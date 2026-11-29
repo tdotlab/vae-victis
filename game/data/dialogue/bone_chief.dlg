@@ -1,0 +1,97 @@
+// Tasgillos, who leads the men digging the old iron out of the Bone Field's
+// ditch and selling it by weight to Dannotalos's agent at Bibracte. Routes of
+// The God's Iron that run through him: drive them off (fight), scare them off
+// (Lore: whose iron it is; or a Fortune omen), buy the iron, or leave it.
+// Spoils heaped in consecrated places, and death with torture for taking
+// from them: BG VI.17. Arms quotas: VII.4.
+=== start
+[flag bone_robbers_gone] -> gone
+[flag bone_chief_met] -> again
+~ set bone_chief_met
+[quest god_iron none] ~ quest god_iron start
+He comes out from the fire to meet you with an axe in his belt and his hands loose at his sides, and stops where he can see the whole of you.
+
+"This field's taken," he says. "If you've come to pray, pray from the road. If you've come for iron, you're late. If you've come from the priests" (he looks past you down the slope) "you've come on your own, and that's brave of you."
+-> hub
+
+=== again
+Tasgillos looks up from the sacks. "You again."
+-> hub
+
+=== hub
+* "What are you digging for?" -> iron
+* [flag bone_iron_heard] "Who buys it?" -> buyer
+* [flag bone_iron_heard] "Your men are dying of it." -> dying
+* [flag bone_iron_heard, lore 45] "Do you know whose iron this is?" -> lore
+* [flag bone_iron_heard, roll FOR 0] Look up at the crows over the ditch, and say nothing until he looks too. -> omen_win | omen_lose
+* [flag bone_iron_heard, priced god_iron] "Sell it to me." -> sell
+* [flag bone_iron_heard] "Get off this field." -> threat
+* "Goodbye." -> END
+
+=== iron
+~ set bone_iron_heard
+"Iron." He kicks a sack, and it clanks. "Swords, spearheads, shield bosses. A whole army's worth went into that ditch, before anybody's grandfather. Rusted, most of it, but a smith doesn't care. He puts it in the fire and it comes out iron."
+
+He nods at the bone stacks inside the fence without looking at them. "They don't need it."
+-> hub
+
+=== buyer
+~ set bone_buyer_heard
+[quest god_iron=start] ~ quest god_iron buyer
+"A man in Bibracte who pays by weight and doesn't ask." He shrugs. "Every people in Gaul has to send the king so many swords by such a day. You can't buy iron this year for silver. You can buy it from me." He smiles, not much. "Gaul's going to war on the god's iron. If the god minds, he can say so."
+-> hub
+
+=== dying
+His face goes still. "Litugenos cut his foot on a spearhead nine days ago. Now his jaw's locked and his back's bent like a bow." He looks at the lean-to and away again. "And Vepos's hand is going bad. That's all. It's a dirty ditch."
+
+"The others say it's the god." He spits. "The god had three hundred years to complain."
+-> hub
+
+=== lore
+He listens. Everybody does, when you tell it right.
+
+You tell him what the old men tell: that when the peoples go to war they vow to the god of battles everything they take, and that after the battle they bring it to him, the beasts killed and the rest heaped in a holy place. That the dead in this field were left standing in the enclosure as the god's, until they fell, and the heads were taken because the heads were the victors' share, and the rest was his. That nobody touches the heaps, and the one who does is put to death in ways that take a long time.
+
+"And the god doesn't wait for the priests," you say. "He closes a thief's mouth so he can't eat what he stole. Ask Litugenos."
+-> lore_end
+
+=== lore_end
+~ set bone_robbers_gone; set bone_scared; quest god_iron done_scared done; xp 75; leave_all bone_robbers
+One of the diggers by the fire has stopped working to listen. Then another. Tasgillos says something sharp to them and nobody answers him.
+
+He looks at the ditch for a long time. "Keep the iron," he says at last, very quietly. "Keep all of it." By the time you look round the diggers are already going down the slope, and in a while he goes after them. They leave the sacks, and their sick.
+
+=== omen_win
+~ set bone_robbers_gone; set bone_scared; quest god_iron done_scared done; xp 75; leave_all bone_robbers
+A crow comes down onto the nearest bone stack, and then another, and sits there looking at Tasgillos with its head on one side. Nobody says anything. The third one lands on the sacks of iron.
+
+One of the diggers puts down his spear. "I'm done," he says. "I'm done with it." Then they're all going, quickly, down the slope, and Tasgillos shouting after them, and then Tasgillos too. They leave the sacks, and their sick.
+
+=== omen_lose
+The crows go on about their business. Tasgillos follows your eyes up and down again and laughs, short and not kindly. "Birds," he says. "There's a lot of dead here. Birds come." He turns his back on you. "Say what you want, or go."
+-> hub
+
+=== sell
+"Brigodunon?" He weighs you as if you were a sack. "Somebody's buying iron for Brigodunon. Well. Silver's silver, and your hill's further from the priests than Bibracte is."
+
+"{price god_iron} for what's dug, and my men carry it down to the road for you. Nobody needs to know where it came from."
+* [price god_iron] "Done. Here's your silver." -> bought ~ pay god_iron
+* "I'll think about it." -> hub
+
+=== bought
+~ set iron_bought; set brig_iron; set bone_robbers_gone; quest god_iron done_bought done; honor -5; xp 50; leave_all bone_robbers
+They load the sacks onto two mules, quickly and without much talk, the way men load something they don't want to look at. Tasgillos counts the silver twice.
+
+"The road west, and the fort at the top," he says. "They'll be there in four days." He doesn't offer you his hand.
+
+=== threat
+"Is it yours?" He hasn't moved. "No. It's the god's, you'll say, and you're the god's man." His hand goes to the axe. "There are five of us, and a field full of iron."
+* "Five of you, and two of them can't stand." -> fight
+* "Then let's leave it to the god." -> hub
+
+=== fight
+~ fight_all bone_robbers; fight
+"So be it." He shouts over his shoulder, and the diggers come up out of the ditch with their spears.
+
+=== gone
+Tasgillos is gone.

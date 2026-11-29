@@ -108,7 +108,7 @@ static func figure(ci: CanvasItem, pos: Vector2, a: Actor, walk_phase: float, ri
 		ci.draw_arc(Vector2.ZERO, 15.0, 0, TAU, 28, ring, 2.5)
 	ci.draw_circle(Vector2.ZERO, 11.0, Color(0, 0, 0, 0.3))
 	ci.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
-	if a.dead or a.unconscious:
+	if a.dead or a.unconscious or a.has_meta("lying"):
 		# Lying on the ground.
 		var body := PackedVector2Array([pos + Vector2(-16, -2), pos + Vector2(10, -5), pos + Vector2(12, 2), pos + Vector2(-14, 4)])
 		ci.draw_colored_polygon(body, tunic.darkened(0.3))

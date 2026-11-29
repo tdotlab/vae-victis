@@ -131,6 +131,16 @@ func test_maps_reference_real_things() -> void:
 		for ad in def.get("arrive_dialogues", []):
 			check(_dlg_exists(ad.get("dialogue", "")), "%s: arrival scene %s has no dialogue" % [id, ad.get("id", "")])
 			check(ad.has("id"), "%s: arrival scene without an id" % id)
+		for qd in def.get("quiet_dialogues", []):
+			check(_dlg_exists(qd.get("dialogue", "")), "%s: quiet scene %s has no dialogue" % [id, qd.get("id", "")])
+			if qd.has("speaker"):
+				var found := false
+				for a in def.get("actors", []):
+					found = found or a.get("uid", a["template"]) == qd["speaker"]
+				check(found, "%s: quiet scene speaker %s isn't on the map" % [id, qd["speaker"]])
+			for c in qd.get("if", []):
+				var head := String(c).trim_prefix("!").split(" ")[0]
+				check(head in Dialogue.COND_HEADS or head in Dialogue.SKILL_IDS or head in Dialogue.ATTR_IDS, "%s: quiet scene condition %s" % [id, c])
 		for h in def.get("hospitality", []):
 			check(h.get("host", "") != "", "%s: a roof with no host" % id)
 			if h.has("mark"):

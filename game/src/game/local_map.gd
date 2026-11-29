@@ -164,6 +164,7 @@ func check_quiet() -> void:
 		return
 	var uid := Companions.next_to_part(Game.state)
 	if uid == "":
+		_quiet_scene()
 		return
 	var a := _actor_by_uid(uid)
 	if a == null or not a.is_companion:
@@ -175,6 +176,22 @@ func check_quiet() -> void:
 	else:
 		Game.say(Companions.text("parts", "%s has had enough of you, and goes.") % a.display_name(), "bad")
 		part_companion(a)
+
+
+## A map can open a scene at the first quiet moment its conditions hold
+## ("quiet_dialogues": [{"id", "dialogue", "if": [conditions], "speaker"}]),
+## each once: what is left of the robbers after the fight at the Bone Field.
+func _quiet_scene() -> void:
+	var gs := Game.state
+	var fired: Dictionary = gs.map_states[map.id].get("quiet", {})
+	for e in map.def.get("quiet_dialogues", []):
+		var id: String = e.get("id", e["dialogue"])
+		if fired.has(id) or not Dialogue.all_true(gs, e.get("if", [])):
+			continue
+		fired[id] = 1
+		gs.map_states[map.id]["quiet"] = fired
+		open_dialogue(String(e["dialogue"]), _actor_by_uid(String(e.get("speaker", ""))))
+		return
 
 
 ## A companion stops following and stays where they stand, to be found (and

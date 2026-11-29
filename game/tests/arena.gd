@@ -54,6 +54,11 @@ const QUEST_FIGHTS := {
 	"ava sentry": {"foes": ["legionary"], "levels": [2, 3]},
 	"ava garrison": {"foes": ["legionary", "legionary", "legionary", "legionary", "legionary", "legionary", "legionary"], "levels": [2, 3]},
 	"epomeduos": {"foes": ["epomeduos"], "levels": [2]},
+	"bone robbers": {"foes": ["bone_chief", "bone_robber", "bone_robber"], "levels": [2, 3]},
+	"agilo duel": {"foes": ["camp_agilo"], "levels": [2, 3]},
+	"haldo duel": {"foes": ["haldo"], "levels": [2, 3]},
+	"wido duel": {"foes": ["camp_survivor"], "levels": [2, 3]},
+	"paymaster": {"foes": ["house_paymaster", "house_pay_guard", "house_pay_guard"], "levels": [2, 3]},
 }
 # Where each build puts its skill points as it levels, and the perk it takes.
 const GROWTH := {

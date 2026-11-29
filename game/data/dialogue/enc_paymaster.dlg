@@ -1,0 +1,45 @@
+// Road encounter: the house of Vettius's paymaster coming up from Cabillonum
+// to the Germanic camp with the band's back pay (after Theudo says it's late,
+// wages_late). Take the chest and the Germans go unpaid and turn on the
+// house; let it pass and nothing changes. Away from any roof, this is robbery.
+=== start
+[flag paymaster_done] -> done
+The paymaster's party comes up the forest road at a mule's pace: a soft man in a good cloak on a hard mule, an iron-bound chest roped behind the saddle, and two hired spearmen walking either side of it, looking at the trees.
+
+The paymaster sees you first. "Ah," he says. "Not a German. That's something." His hand doesn't go anywhere near the chest. "I'm Eburos. I pay the house's people. If you're one of them, I'm afraid you'll have to come to Cabillonum like everyone else."
+-> hub
+
+=== hub
+* [PRE 7] "The chest. Then walk home and tell the house the Germans' pay was lost on the road." -> rob
+* [silver 60] To the spearmen: "Sixty silver says you saw nothing, and you go home tonight." -> bribe
+* "What's in the chest?" -> what
+* Take it from them. -> fight
+* "Go on. I'm only passing." -> pass
+
+=== what
+"Two months for forty horsemen, and the house's apologies." He pats the chest. "The Germans have been very patient. I've been told to tell them the boats were slow." He looks at you. "They were not slow."
+-> hub
+
+=== rob
+~ set paymaster_done; set germans_turned; silver 150; quest wages done_robbed done; honor -5; xp 50; leave_all house_pay
+The spearmen look at each other, and at the trees, and at you, and do the arithmetic hired men always do. One of them starts untying the rope himself.
+
+Eburos watches the chest go with the expression of a man adding a line to a long account. "The Germans won't thank you," he says. "When they aren't paid, they pay themselves. Remember you started it." He turns the mule around.
+
+=== bribe
+~ silver -60
+The spearmen look at each other. Then the elder one takes the purse, weighs it, and walks off into the trees without a word, and the younger one follows him.
+
+Eburos looks at the road where they went, and at you, and sighs. He unties the chest himself. "The house will put it in the price," he says, and turns his mule around.
+~ set paymaster_done; set germans_turned; silver 150; quest wages done_robbed done; honor -5; xp 75; leave_all house_pay
+
+=== fight
+~ set paymaster_done; set germans_turned; quest wages done_robbed done; honor -10; fight_all house_pay; fight
+"So," Eburos says, and slides off the mule on the far side from you. The spearmen step apart to give themselves room.
+
+=== pass
+~ set paymaster_done; leave_all house_pay
+He nods, as though a small piece of business had gone satisfactorily, and the party goes on up the road. The rear spearman walks backward for the first twenty paces.
+
+=== done
+The paymaster has nothing more to say to you.

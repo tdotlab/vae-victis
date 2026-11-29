@@ -1,0 +1,61 @@
+// Vepos, a young digger at the Bone Field whose cut hand is going bad. Clean
+// it (Healing with a bandage, or Surgery) or argue him round (Speech), and he
+// swears to go ahead to Bibracte and tell Esugenos at the spring who bought
+// the iron (robber_sworn). With the robbers' tally too, that's the evidence.
+=== start
+[flag robber_sworn] -> gone
+[flag vepos_cleaned] -> better
+He holds his hand up so you can see it before you ask: the rag, the swelling under it, the red going up the inside of his arm like a stain in cloth.
+
+"The god's in the iron," he says. His teeth are chattering, though he's sitting by the fire. "Litugenos cut his foot and now his mouth won't open. I cut my hand. Do you know how long it takes?" He laughs, badly. "Neither do I."
+-> hub
+
+=== hub
+* [healing 40, item bandage] Unwrap the rag, wash the cut out with hot water and bind it clean. -> clean ~ take bandage; time 30
+* [surgery 30] "Hold still. This is going to hurt more than the god did." Open the cut and clean out the rot. -> cut ~ time 45
+* [speech 45] "The priests judge the man who buys the god's iron, not the hungry man who digs it. Tell them who bought it, and they'll know which is which." -> sworn_talk
+* "I can't help you." -> END
+
+=== clean
+~ set vepos_cleaned; xp 40; honor 2
+It's ugly under the rag, but it's only a cut gone bad, not a curse. You wash it till it runs clean, and bind it, and he watches you do it as if you were doing a trick.
+
+"It doesn't hurt as much," he says, surprised. "Is that the god leaving?"
+-> after
+
+=== cut
+~ set vepos_cleaned; xp 50; honor 2
+He holds still, mostly. When you're done he's grey and sweating and the hand is clean, and he sits looking at it for a long time.
+
+"Is that the god leaving?" he says.
+-> after
+
+=== after
+* "There's no god in a dirty cut. The god's in that ditch, and he wants to know who's buying." -> swear_ask
+* "Keep it clean. Goodbye." -> END
+
+=== better
+Vepos holds up his bound hand to show you. The red has gone down.
+-> after
+
+=== swear_ask
+He looks over at Tasgillos, and back at you, and swallows.
+
+"Moricos," he says. "The steward. Dannotalos's man at Bibracte, with the horse on his rings. He comes himself, with a mule, and pays by the weight on a Roman scale." He wipes his face. "If I tell Esugenos that, at the spring, with my hand on the stone, do the priests let me live?"
+* "If you tell it straight, they'll know who the thief is." -> sworn
+* "I don't know. But the god knows already." -> sworn
+
+=== sworn_talk
+He thinks about it, shivering. "Moricos," he says at last. "The steward, Dannotalos's man at Bibracte. He pays by the weight on a Roman scale." He looks at his hand. "If I go to the spring and say it, the priests will know who's the thief?"
+-> sworn
+
+=== sworn
+~ set robber_sworn; set bone_buyer_named; xp 50
+[quest god_iron=start] ~ quest god_iron buyer
+[item robbers_tally] ~ set iron_tally
+[item robbers_tally, !quest god_iron done] ~ quest god_iron evidence
+He gets up, holding the hand against his chest. "Tonight, then, when Tasgillos is asleep. It's two days to Bibracte. I'll be at the spring." He tries to smile. "If the god lets me."
+* "Go carefully." -> END ~ leave
+
+=== gone
+Nobody is sitting where Vepos sat.

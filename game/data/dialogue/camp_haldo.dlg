@@ -1,0 +1,61 @@
+// Haldo at the Germanic camp, after the player lied him off the ford with an
+// Arvernian army that wasn't there (ford_lied). Haldo's Debt: pay it, settle
+// it one on one (a duel; win or lose, it's square), or own it to his face
+// (Honor or Presence). The duel's result opens by itself (quiet_dialogues).
+=== start
+[quest haldo_debt done] -> square
+[flag haldo_dueled] -> settled
+[flag haldo_camp_met] -> again
+~ set haldo_camp_met
+[quest haldo_debt none] ~ quest haldo_debt start_lied
+Haldo sees you before you see him. He gets up from the fire with his spear, and his riders get up with him, and the men of Theudo's band move back out of the way to watch, the way men move back from a dogfight.
+
+"There was no army," he says. "We rode two days west with our horses blown, looking over our shoulders for a thousand Arverni. We found a shepherd. He laughed at us." He comes closer. "A man who lies to a man's face at his fire. Among my people that's a debt. I've come to collect it."
+-> hub
+
+=== again
+Haldo watches you across the clearing, and doesn't come any closer.
+-> hub
+
+=== hub
+* [price haldo_debt] "You're right. I owe you. Name it in silver." -> pay
+* [honor >= 20] "I lied to you. I did it for Brigodunon's grain, and I'd do it again, and I'm sorry it was you. That's the truth, to your face." -> own
+* [PRE 7] Look him in the eye. "I lied. You'd have done the same for your own people's bread. Take it or leave it." -> own
+* "Settle it the old way, then. You and me." -> duel
+* "I don't owe you anything." -> refuse
+* "Later." -> END
+
+=== pay
+"Silver." He spits. "A Gaul's answer." But he thinks about it. "{price haldo_debt}. For the horses we nearly killed."
+* [price haldo_debt] Pay him. -> paid ~ pay haldo_debt
+* "Too much." -> hub
+
+=== paid
+~ quest haldo_debt done_paid done
+He weighs the purse in his hand and puts it inside his shirt. "Paid," he says. "The debt's paid." He looks at you a moment longer. "Don't lie to me again."
+-> END
+
+=== own
+~ quest haldo_debt done_owned done; renown 2
+He looks at you for a long time. His riders are watching him, and Theudo's men are watching his riders.
+
+Then he laughs, short. "To my face." He turns to his men and says it again in his own language, and one or two of them laugh too. "All right. It was a good lie. It was a better truth." He holds out his hand. "We're square."
+-> END
+
+=== refuse
+His face doesn't change. "Then it's the old way, whether you like it or not." He taps the spear on the ground. "Here, now, with everybody watching. Not to the death; Theudo's men won't have blood at their fires. Who falls, falls."
+-> duel
+
+=== duel
+~ set haldo_dueled; duel haldo haldo_beaten
+Theudo's men make a ring. Nobody takes bets this time.
+
+=== settled
+~ quest haldo_debt done_fought done
+[flag haldo_beaten] Haldo gets up slowly and leans on his spear, breathing hard. "Square," he says, to everyone. He doesn't look at you. "We're square."
+[!flag haldo_beaten] Haldo stands over you a moment before he steps back and lets you get up. "Square," he says, to everyone. "We're square." He almost smiles. "Next time, lie to somebody else."
+-> END
+
+=== square
+Haldo nods at you across the fire. It isn't friendly, but it isn't anything else either.
+* "Goodbye." -> END

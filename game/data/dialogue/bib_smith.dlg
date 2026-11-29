@@ -11,8 +11,17 @@ The smithy is a roofed yard full of heat and noise, and a man with forearms like
 === trade
 ~ barter
 
+=== old_iron
+[!flag bone_heard] ~ set bone_heard; known bone_field
+He takes a lump off the scrap heap and puts it in your hand: a sword, or it was, folded double and rusted into a single bar. "Where would you think? There's none to be had for silver. The king wants every people's quota by such a day and every smith in Gaul is scraping."
+
+"This came in a sack, by weight, with forty like it." He takes it back. "Swords bent like that, they bent for the god, in my grandfather's grandfather's time. There's an old field on the ridge north-west of here where they did that. I don't ask." He goes back to the anvil. "I don't have to."
+* "Show me what you have." -> trade
+* "Goodbye." -> END
+
 === iron
 He looks at the racks of spearheads, a hundred of them at least, black and new. "Somebody who pays on time," he says. "Half of it's spoken for, and I don't say by whom."
 [flag dan_met] He glances up the hill, though, when he says it.
+* "Where do you get the iron, this year?" -> old_iron
 * "Show me what you have." -> trade
 * "Goodbye." -> END

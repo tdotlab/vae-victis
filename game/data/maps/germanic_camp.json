@@ -1,0 +1,262 @@
+{
+ "id": "germanic_camp",
+ "name": "The Germanic camp",
+ "default": "grass",
+ "legend": {
+  ".": "grass",
+  "T": "tree",
+  "P": "pine",
+  "b": "bush",
+  "_": "road",
+  "n": "fence",
+  "H": "meadow",
+  "S": "shelter",
+  "h": "hearth",
+  "K": "rack",
+  "x": "crate",
+  "W": "woodpile",
+  "@": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "e": {
+   "terrain": "road",
+   "mark": "exit"
+  },
+  "q": {
+   "terrain": "grass",
+   "mark": "captive"
+  },
+  "L": {
+   "terrain": "grass",
+   "mark": "theudo"
+  },
+  "a": {
+   "terrain": "grass",
+   "mark": "agilo"
+  },
+  "1": {
+   "terrain": "grass",
+   "mark": "c1"
+  },
+  "2": {
+   "terrain": "grass",
+   "mark": "c2"
+  },
+  "3": {
+   "terrain": "grass",
+   "mark": "c3"
+  },
+  "4": {
+   "terrain": "grass",
+   "mark": "c4"
+  },
+  "u": {
+   "terrain": "grass",
+   "mark": "gundo"
+  },
+  "D": {
+   "terrain": "grass",
+   "mark": "haldo"
+  },
+  "5": {
+   "terrain": "grass",
+   "mark": "h1"
+  },
+  "6": {
+   "terrain": "grass",
+   "mark": "h2"
+  },
+  "i": {
+   "terrain": "grass",
+   "mark": "wido"
+  }
+ },
+ "rows": [
+  "PTPTTPPTPTPPPPTTTPTPTTTTTTPPTTTTTTPTTTTPPPTT",
+  "PTPTTTTTTPPTTTPTTTPTTTTTTTTTTTTTTTTTTTTPTTTT",
+  "PTTTPTPTTTTPTTTPPTT..TbTb.TPPTTTPPPPTTTTTPTP",
+  "PTTTTPTPTPPPPTbPTTT.b..T..TTb.TPTTTPTPTPTTTT",
+  "TPPPTPPTTTTTT..TTbbb.T.TT.bnnnnnnnnnnnTTPTTT",
+  "PPTPTPTTTPTb.bP............nHHHHHHHHHnTTPTTT",
+  "TPPTTTPTTb.TPb.....S.......nHHHHHHHHHnTTTPTT",
+  "TPPTTTTTTP.b...S...........nHHHHHHHHHnPTTTTT",
+  "PPPTTTTTTTb................nnnnn.nnnnnTTTTPT",
+  "TTTTPP.P....S.................q....TP..PTPTT",
+  "PTTPPP.PP.........2.................bTPbTTTT",
+  "TTTTT.TPP...............K...........bbP.PPTP",
+  "TTTTTT.b.....1..............3........TTTTPTT",
+  "TTPPb.T...........................S..T.TTTPT",
+  "TPPPb.bT.......D.......L..............TTTTPP",
+  "TTTPT.PP......h.......h..............TTTTPPT",
+  "e_@_________.5..6............h.......bbPbTTP",
+  "TTTTTP.T.................a....i......bPPbTTP",
+  "PTPTP..P........4.....................PbTTTT",
+  "TTPPTT.P...........xx....W..........PbTTTTTT",
+  "TTTPT.TPb......................S......TTTPPT",
+  "TTTPTTbbPT..S......................b...TPTTT",
+  "PTTTTPT..Pb................S......TbP.PPPTTT",
+  "PTPTTTPPT.TT....S..................TTTTTTPPT",
+  "TPTTTTTTTPTPbT...................u..TTTPTTPT",
+  "TPPPTTPTTPTTPP.T.................TbTTPPPPTTP",
+  "TTTTTTTTTTTT.bTTbbT.TPb.bb.TT.PPbTTTTPTTTTTP",
+  "TTPPTTTTTTTTPTTPP.TP.bbT.T..bb.TTTTTTTPTTTTP",
+  "TTTTTTTPTTTTPTTTPTP...T.TTTTTTTPTTTTTPTTPTTT",
+  "TTPTTPPTPPPTTTPTTTTTPPTTTTTPTTTTPTTTTTPTTTTP",
+  "TTTPTPTTTTTPPTTPTPTTTTTPTTTTPTPTTTPTTPTTTTPT",
+  "PTPTTPTTTTTTTTTTPTPTTTTPTTPTTTTTPTTTTTPTTTTT"
+ ],
+ "arrive_text": "The track goes into the forest and keeps going until you think it's lost, and then the trees open on a wide clearing full of smoke. Horses on a fenced line, hide shelters round the edge, men sitting at the fires with their hair knotted on the side of the head. Nobody gets up. Everybody has seen you.",
+ "hospitality": [
+  {
+   "host": "camp_germans",
+   "if_flag": "camp_guest"
+  }
+ ],
+ "actors": [
+  {
+   "uid": "camp_theudo",
+   "template": "camp_theudo",
+   "mark": "theudo",
+   "unless_flag": [
+    "germans_home"
+   ]
+  },
+  {
+   "uid": "camp_agilo",
+   "template": "camp_agilo",
+   "mark": "agilo",
+   "unless_flag": [
+    "germans_home"
+   ]
+  },
+  {
+   "uid": "camp_rider1",
+   "template": "camp_rider",
+   "mark": "c1",
+   "unless_flag": [
+    "germans_home"
+   ]
+  },
+  {
+   "uid": "camp_rider2",
+   "template": "camp_rider",
+   "mark": "c2",
+   "unless_flag": [
+    "germans_home"
+   ]
+  },
+  {
+   "uid": "camp_rider3",
+   "template": "camp_rider",
+   "mark": "c3",
+   "unless_flag": [
+    "germans_home"
+   ]
+  },
+  {
+   "uid": "camp_rider4",
+   "template": "camp_rider",
+   "mark": "c4",
+   "unless_flag": [
+    "germans_home"
+   ]
+  },
+  {
+   "uid": "camp_runaway",
+   "template": "camp_runaway",
+   "mark": "captive",
+   "unless_flag": [
+    "runaway_freed",
+    "germans_home"
+   ]
+  },
+  {
+   "uid": "gundo",
+   "template": "gundo",
+   "mark": "gundo"
+  },
+  {
+   "uid": "haldo",
+   "template": "haldo",
+   "mark": "haldo",
+   "dialogue": "camp_haldo",
+   "ai": "idle",
+   "if_flag": "ford_lied"
+  },
+  {
+   "uid": "haldo_rider1",
+   "template": "rider",
+   "mark": "h1",
+   "dialogue": "camp_haldo_rider",
+   "ai": "idle",
+   "if_flag": "ford_lied"
+  },
+  {
+   "uid": "haldo_rider2",
+   "template": "rider",
+   "mark": "h2",
+   "dialogue": "camp_haldo_rider",
+   "ai": "idle",
+   "if_flag": "ford_lied"
+  },
+  {
+   "uid": "camp_survivor",
+   "template": "camp_survivor",
+   "mark": "wido",
+   "if_flag": "riders_recalled"
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "agilo_result",
+   "dialogue": "camp_agilo",
+   "speaker": "camp_agilo",
+   "if": [
+    "flag agilo_fought",
+    "!flag agilo_done"
+   ]
+  },
+  {
+   "id": "haldo_result",
+   "dialogue": "camp_haldo",
+   "speaker": "haldo",
+   "if": [
+    "flag haldo_dueled",
+    "quest haldo_debt active"
+   ]
+  },
+  {
+   "id": "wido_result",
+   "dialogue": "camp_survivor",
+   "speaker": "camp_survivor",
+   "if": [
+    "flag wido_dueled",
+    "quest haldo_debt active"
+   ]
+  },
+  {
+   "id": "haldo_dead",
+   "dialogue": "camp_haldo_dead",
+   "if": [
+    "flag wiped_riders",
+    "quest haldo_debt active"
+   ]
+  },
+  {
+   "id": "wido_dead",
+   "dialogue": "camp_haldo_dead",
+   "if": [
+    "flag wiped_riders_stayed",
+    "quest haldo_debt active"
+   ]
+  }
+ ],
+ "exits": [
+  {
+   "mark": "exit",
+   "to": "world",
+   "label": "The track back to the road"
+  }
+ ]
+}

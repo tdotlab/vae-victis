@@ -1,0 +1,4 @@
+// The diggers at the Bone Field. They let Tasgillos do the talking.
+=== start
+The digger looks at you, then at Tasgillos by the fire, and goes back to his spade without a word.
+* "Goodbye." -> END

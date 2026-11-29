@@ -121,6 +121,7 @@ func _join(a: Actor) -> void:
 func _end_combat() -> void:
 	active = false
 	current = null
+	_note_beaten_factions()
 	if duel_with:
 		var beaten := duel_with.dead or duel_with.unconscious or duel_with.has_meta("broken")
 		if beaten and map.player.is_active() and duel_flag != "":
@@ -145,6 +146,28 @@ func _end_combat() -> void:
 	map.hud.refresh()
 	map.save_map_state()
 	map.check_quiet.call_deferred()
+
+
+## Sets beaten_<faction> when the player is still standing at the end of a
+## fight and nobody of a faction that fought them is left on their feet and
+## willing: dead, fled, down or broken. Content reads it to know a fight was
+## won without counting bodies (the robbers at the Bone Field). A duel
+## doesn't count.
+func _note_beaten_factions() -> void:
+	if not map.player.is_active() or duel_with:
+		return
+	var fought := {}
+	var standing := {}
+	for a in map.actors:
+		if a.is_player or a.is_companion or a.faction == "neutral" or a.faction == "player":
+			continue
+		if a.hostile:
+			fought[a.faction] = true
+			if a.is_active() and not a.has_meta("broken"):
+				standing[a.faction] = true
+	for f in fought:
+		if not standing.has(f):
+			Game.state.set_flag("beaten_" + f)
 
 
 ## Sets wiped_<faction> when every member of a faction on this map is dead,

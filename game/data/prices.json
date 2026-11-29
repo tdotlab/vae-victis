@@ -70,6 +70,50 @@
    "base": 300,
    "barter": true,
    "steps": []
+  },
+  "camp_wages": {
+   "_comment": "A month's wages for Theudo's band, out of the player's purse. Cheaper once the house's credit is called and its pay is later than ever.",
+   "base": 150,
+   "barter": true,
+   "steps": [
+    {
+     "if": [
+      "flag credit_called"
+     ],
+     "x": 0.7
+    }
+   ]
+  },
+  "haldo_debt": {
+   "_comment": "What Haldo asks for the lie at the ford: the toll he lost and a horse's worth for the trouble.",
+   "base": 60,
+   "barter": true,
+   "steps": []
+  },
+  "riders_blood": {
+   "_comment": "What Haldo's last rider asks for the men who went to their pardon at Noviodunum.",
+   "base": 80,
+   "barter": false,
+   "steps": []
+  },
+  "god_iron": {
+   "_comment": "The robbers' sacks of iron from the Bone Field, bought for Brigodunon's spears.",
+   "base": 50,
+   "barter": true,
+   "steps": []
+  },
+  "runaway": {
+   "_comment": "What Theudo will take for a runaway the house hasn't paid for yet.",
+   "base": 40,
+   "barter": true,
+   "steps": [
+    {
+     "if": [
+      "flag wages_late"
+     ],
+     "x": 0.75
+    }
+   ]
   }
  },
  "markets": [

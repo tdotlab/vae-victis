@@ -294,6 +294,32 @@
    "entry": "start",
    "size": 2,
    "hidden": true
+  },
+  {
+   "id": "bone_field",
+   "name": "The Bone Field",
+   "cell": [
+    21,
+    9
+   ],
+   "desc": "A bare ridge north-west of Bibracte with an old square of ditches on its crown, where a beaten army's dead were left for the god.",
+   "map": "bone_field",
+   "entry": "start",
+   "size": 1,
+   "hidden": true
+  },
+  {
+   "id": "germanic_camp",
+   "name": "The Germanic camp",
+   "cell": [
+    29,
+    12
+   ],
+   "desc": "A clearing in the forest east of the Arar, where Caesar's old German horse wait to be paid.",
+   "map": "germanic_camp",
+   "entry": "start",
+   "size": 1,
+   "hidden": true
   }
  ],
  "encounters": [
@@ -474,7 +500,8 @@
   },
   {"id": "house_runner", "forced": true, "days": [150, 229], "if": ["flag house_due", "!flag house_met"], "map": "enc_open", "actors": ["brig_runner"], "dialogue": "enc_runner", "button": "Wait for him", "text": "Someone is running up the road behind you, calling your name."},
   {"id": "house_road_epo", "forced": true, "days": [121, 9999], "if": ["flag house_waylay", "flag house_epo", "!flag house_road_done"], "map": "enc_wood", "actors": ["house_epomeduos", "house_spearman", "house_spearman"], "dialogue": "enc_house_road", "button": "Step into the road", "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and Epomeduos's voice complaining about the cold."},
-  {"id": "house_road_dio", "forced": true, "days": [121, 9999], "if": ["flag house_waylay", "flag house_dio", "!flag house_road_done"], "map": "enc_wood", "actors": ["diodotos", "house_spearman", "house_spearman"], "dialogue": "enc_house_road", "button": "Step into the road", "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and the freedman's careful voice asking how far it is to the next village."}
+  {"id": "house_road_dio", "forced": true, "days": [121, 9999], "if": ["flag house_waylay", "flag house_dio", "!flag house_road_done"], "map": "enc_wood", "actors": ["diodotos", "house_spearman", "house_spearman"], "dialogue": "enc_house_road", "button": "Step into the road", "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and the freedman's careful voice asking how far it is to the next village."},
+  {"id": "house_paymaster", "forced": true, "days": [121, 9999], "if": ["flag wages_late", "!flag paymaster_done", "!quest wages done"], "near": [28, 13, 3], "map": "enc_wood", "actors": ["house_paymaster", "house_pay_guard", "house_pay_guard"], "dialogue": "enc_paymaster", "button": "Step into the road", "text": "On the forest road east of the Arar you hear a mule, and two men on foot, and the creak of a loaded saddle. Somebody is in a hurry not to be in a hurry."}
  ],
  "reveal_radius": 1
 }

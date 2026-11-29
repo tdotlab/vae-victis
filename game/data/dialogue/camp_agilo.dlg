@@ -1,0 +1,42 @@
+// Agilo (placeholder), the band's best spear. Beat him one on one, by
+// agreement, and the band stands aside at the Pens (germans_aside). A duel,
+// not a killing; the arena keeps it near even at level 3. The result opens
+// by itself after the duel (quiet_dialogues on the camp map).
+=== start
+[flag agilo_fought] -> result
+[flag agilo_offer] -> challenge
+The tall young German looks you up and down, grins, and says something in his own language to the man beside him. The man beside him laughs.
+* "Goodbye." -> END
+
+=== challenge
+Agilo has been waiting for you. He has a spear in one hand and a little round shield in the other, and he bounces on his toes.
+
+"Theudo says I fight you." He has about twenty words of Gallic and he's proud of all of them. "Not die. Fight. Who falls, falls." He taps the shield with the spear. "Yes?"
+* "Yes." -> duel
+* "Not now." -> END
+
+=== duel
+~ set agilo_fought; duel camp_agilo agilo_beaten
+The men leave their fires and make a ring, laughing and shouting bets. Theudo doesn't get up, but he watches.
+
+=== result
+[flag agilo_done] -> after
+~ set agilo_done
+[flag agilo_beaten] -> won
+-> lost
+
+=== won
+~ set germans_aside; quest wages done_aside done; standing camp_germans 10; renown 3; xp 50
+Agilo gets up out of the grass slowly, holding his ribs, and looks at you, and then he starts to laugh, and the whole ring laughs with him and somebody throws you a skin of beer.
+
+Theudo raises his spear from where he sits. "Fair," he says, loud enough for all of them. "When somebody comes for the Pens, we'll have business somewhere else."
+
+=== lost
+Agilo helps you up, which is worse than if he hadn't. "Good," he says. "Good fight." He pats your shoulder. The ring goes back to its fires, settling bets.
+
+Theudo looks at you without unkindness. "Germans don't fight the same man twice for the same thing. It's bad luck for one of them." He shrugs. "Find another way."
+
+=== after
+[flag agilo_beaten] Agilo grins at you and touches his ribs, and says something that makes the men near him laugh.
+[!flag agilo_beaten] Agilo grins at you and says, "Good fight," again. It's one of his twenty words.
+* "Goodbye." -> END

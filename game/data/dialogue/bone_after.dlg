@@ -1,0 +1,20 @@
+@speaker The Bone Field
+// After the robbers are beaten (beaten_bone_robbers) or scared off: what to
+// do with the sacks of iron they had dug. Opens once, at the first quiet moment.
+=== start
+[!flag bone_scared] ~ set bone_robbers_gone; quest god_iron done_driven done
+[!flag bone_scared] The field is quiet. The wind comes over the ridge and moves the grass on the ditch banks, and the crows that went up when the shouting started come down again, one by one, onto the bone stacks.
+[flag bone_scared] The robbers' fire is still smoking. The wind comes over the ridge and moves the grass on the ditch banks, and the crows walk about on the bone stacks as if they owned them.
+
+By the robbers' fire there are eleven sacks of iron, a Roman steelyard, and a heap of tools.
+* Carry the iron back to the ditch and put it where they dug it from. -> returned ~ time 120
+* [quest brig_line active] Load it up for Brigodunon's forge. The god can spare it, this year. -> taken
+* Leave it where it is. -> END
+
+=== returned
+~ set iron_returned; honor 5; xp 50
+It takes two hours. When it's done you stand at the edge of the ditch, filthy, and say what you think the god would want to hear. Nobody answers, which is about right.
+
+=== taken
+~ set iron_bought; set brig_iron; honor -5
+It's too much to carry. In the end you load the robbers' mules, which are as glad to leave as anyone, and send the iron down the western road toward Brigodunon with a carter you pay at the first village and won't see again.

@@ -1,0 +1,68 @@
+// A Mandubian woman (no name yet) the band caught on the road, running from
+// the Pens before the house had paid for her. Buy her off Theudo, cut her
+// loose at night (a guest who steals from his host's horse lines had better
+// not be caught), or leave her. Freeing her is the freed_captives deed.
+=== start
+[flag runaway_freed] -> gone
+[flag runaway_caught] -> caught_after
+[flag runaway_met] -> again
+~ set runaway_met
+The woman tied at the horse lines watches you come, and when you're close enough she says in Gallic, very low, without moving her lips much, "You're not one of theirs."
+
+"I'm a Mandubian. From Alesia. My uncle owed the house at Cabillonum, and when he couldn't pay, the house took me for the debt and put me in the Pens. I ran, and these caught me on the road." She looks at the rope on her ankle. "The house hasn't paid them for me yet. Until it does I'm theirs, and they'll sell me to anybody." She looks at you properly. "Are you anybody?"
+-> hub
+
+=== again
+The Mandubian woman watches you from the horse lines.
+-> hub
+
+=== hub
+* [price runaway] "I'll buy you from Theudo." -> buy
+* [night] Wait until the fires are low, then cut the rope. -> cut
+* [!night] "Tonight, when the fires are low." -> later
+* "Where would you go?" -> where
+* "I can't help you." -> END
+
+=== where
+"Home." She says it as if it were obvious. "Alesia. Mandubii. My mother's people keep pigs under the wall on the west side. Nobody will look for me there, and if they do, they'll have to climb." She almost smiles. "It's a long way. I walked here. I can walk back."
+-> hub
+
+=== later
+She looks at the sky and at the men by the fires, and nods once, and stops looking at you.
+-> END
+
+=== buy
+Theudo comes over when you call him and looks at her the way he'd look at a horse. "{price runaway}," he says. "The house will say she was theirs. Let the house come and tell me so."
+* [price runaway] Pay him. -> bought ~ pay runaway
+* "Not today." -> hub
+
+=== bought
+~ set runaway_freed; deed freed_captives; honor 3; xp 50
+Theudo cuts the rope himself and walks away counting. She stands there a moment rubbing her ankle, as if she doesn't quite believe it.
+
+"I'll tell my mother a Cadurcan bought me," she says. "She'll want to know how much." Then she goes, west through the trees, not running, and not looking back either.
+~ leave
+
+=== cut
+* [roll sneak -10] Crawl down the horse lines in the dark. -> cut_win | cut_lose
+* "Not tonight." -> END
+
+=== cut_win
+~ set runaway_freed; deed freed_captives; honor 2; xp 75
+The horses shift and blow and nobody wakes. The rope parts under your knife. She doesn't say thank you; she's gone between the trees before you've put the knife away, quick and low, the way she must have run from the Pens.
+
+In the morning there's a lot of shouting in German, and everyone looks at everyone. Nobody looks at you longer than at anyone else.
+~ leave
+
+=== cut_lose
+~ set runaway_caught; standing camp_germans -15
+A horse screams and kicks, and in a moment the whole line is awake, and there are men with spears all round you and the woman flat on the ground with somebody's knee in her back.
+
+Theudo comes over with a torch, and looks at you for a long time. "A guest," he says at last. "So nobody touches you." He jerks his chin toward the trees. "Go and sleep somewhere else tonight. And don't come to my horse lines again."
+
+=== caught_after
+The woman at the horse lines has a fresh bruise on her face. She doesn't look at you.
+* "I'm sorry." -> END
+
+=== gone
+There's nothing at the horse lines but a cut end of rope.

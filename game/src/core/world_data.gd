@@ -212,11 +212,16 @@ func encounter_chance(c: Vector2i, night: bool) -> int:
 ## A scripted encounter that is due: one marked "forced" whose "if"
 ## conditions hold and that hasn't happened yet (fired is recorded as the flag
 ## enc_<id>). It finds the player on the next stretch of road, wherever they
-## are, as the runner from home does. {} if none is due.
-static func forced_encounter(encounters: Array, gs: GameState) -> Dictionary:
+## are, as the runner from home does, unless it has "near": [x, y, r], when it
+## waits for the player to pass within r cells of (x, y). {} if none is due.
+static func forced_encounter(encounters: Array, gs: GameState, c: Vector2i = Vector2i(-9999, -9999)) -> Dictionary:
 	for e in encounters:
 		if not e.get("forced", false) or gs.flag("enc_" + String(e["id"])) != 0:
 			continue
+		if e.has("near"):
+			var n: Array = e["near"]
+			if maxi(absi(c.x - int(n[0])), absi(c.y - int(n[1]))) > int(n[2]):
+				continue
 		var days: Array = e.get("days", [0, 9999])
 		if gs.day() < int(days[0]) or gs.day() > int(days[1]):
 			continue

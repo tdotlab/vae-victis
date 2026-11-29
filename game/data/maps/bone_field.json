@@ -1,0 +1,196 @@
+{
+ "id": "bone_field",
+ "name": "The Bone Field",
+ "default": "meadow",
+ "legend": {
+  ";": "meadow",
+  ".": "grass",
+  "_": "road",
+  "T": "tree",
+  "b": "bush",
+  "r": "rock",
+  "D": "ditch",
+  "p": "palisade",
+  "O": "ossuary",
+  "K": "rack",
+  "z": "bones",
+  "m": "mud",
+  "w": "wall_wood",
+  "f": "floor_earth",
+  "d": "door",
+  "h": "hearth",
+  "B": "bed",
+  "x": "crate",
+  "S": "shelter",
+  "@": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "e": {
+   "terrain": "road",
+   "mark": "exit"
+  },
+  "G": {
+   "terrain": "road",
+   "mark": "gate"
+  },
+  "g": {
+   "terrain": "meadow",
+   "mark": "dig"
+  },
+  "U": {
+   "terrain": "floor_earth",
+   "mark": "hut"
+  },
+  "k": {
+   "terrain": "grass",
+   "mark": "dog"
+  },
+  "c": {
+   "terrain": "grass",
+   "mark": "chief"
+  },
+  "1": {
+   "terrain": "grass",
+   "mark": "r1"
+  },
+  "2": {
+   "terrain": "grass",
+   "mark": "r2"
+  },
+  "v": {
+   "terrain": "grass",
+   "mark": "sick"
+  },
+  "y": {
+   "terrain": "grass",
+   "mark": "dying"
+  }
+ },
+ "rows": [
+  "rbrrrbrbrbrrbrrbrrbbbbrrrbrbrrbbrrrbrrrrbrrr",
+  "rb;;;;;r;;;;rr;;;r;;r;;r;r;;;;;;;r;rrr;;;;;r",
+  "r;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
+  "r;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
+  "r;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;b;;;;;;;",
+  "rb;;;;DDDDDDDDDDDDDDDDDDDDDD;;;;;;;;;;;;;;;;",
+  "rb;;;;DDDDDDDDDDDDDDDDDDDDDD;;;;;wwwwww;;;;;",
+  "r;;;;;DDp.p.pp......ppppppDD;;;;;wBfffw;;;;;",
+  "r;;;;;DDp.......z........pDD;;;;Twffhfw;;;;;",
+  "r;;;;;DDp.O....O...zO.....DD;;;;;wfffUw;;;;;",
+  "r;;;;;DD..........z.z..KzpDD;;;;;wwdwww;T;;;",
+  "r;;;;;DDpz.z......z.z.....DD;;;;;;;;;;;;;;;;",
+  "rb;;;;DD.................pDD;;;;;;;;k;;;;;;;",
+  "rb;;;;DDp...K.....K......___G____________@_e",
+  "r;;;;;DD.....z............DD;;;;;;;;;;;;;;;;",
+  "rb;;;;DDp...........z....pDD;;;;;;;;;b;;;;;;",
+  "r;;;;;DDp.....zzzz.....K..DD;;;;;;;;;;;;;;;;",
+  "rb;;;;DD..O....O....O...zpDD;;;;;;;;;;;;;;;;",
+  "rb;;;;DDp.....z...z......pDD;;;;;;;;;;;;;;;;",
+  "r;;;;;DD..................DD;;;;;;bT;;;;;;;;",
+  "rb;;;;DD...ppppppp.pp...ppDD;;;;;;;;;;;;;;;;",
+  "r;;;;;DDDDDDDDDDDDDmmmmmmDDD;;;;;;;;;;;;;;;;",
+  "r;;;;;DDDDDDDDDDDDDmmmmmmDDD;;;;;;c;2;;;T;;;",
+  "r;;;;;;;;;;;;;;;;;;;;bg;;;;;;;;;b;;;;;;;;;;;",
+  "r;;;;;;;;;;;;;;;;b;;b;;b;;;;;;;1;S;;S;;;;;;;",
+  "rbb;;;;;;;;;;;;;;;;;;;b;;;;;;;;;;;;;;;;;;b;;",
+  "r;;;;;;;;bb;;;;;;;;;;;;;;;;;;;;;x;h;;xx;;;;;",
+  "rb;;;;;;;;;;;;;;;;b;;;;;;b;;;;;;;y;v;;;;;;;;",
+  "rb;;;;;;b;;;;;;;;;;;;;;;;;b;;;;;;;;;b;;T;;;;",
+  "r;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+ ],
+ "arrive_text": "The ridge is bare except for the wind. On its crown is a square of old ditches, grassed over and slumped, and inside them, rising out of the grass in pale log-crib stacks, are the long bones of a beaten army, laid there by the men who beat it, with their arms bent and racked beside them for the god. Nobody alive remembers whose they were. Someone has been digging in the ditch.",
+ "actors": [
+  {
+   "uid": "bone_chief",
+   "template": "bone_chief",
+   "mark": "chief",
+   "unless_flag": [
+    "bone_robbers_gone"
+   ]
+  },
+  {
+   "uid": "bone_robber1",
+   "template": "bone_robber",
+   "mark": "r1",
+   "unless_flag": [
+    "bone_robbers_gone"
+   ]
+  },
+  {
+   "uid": "bone_robber2",
+   "template": "bone_robber",
+   "mark": "r2",
+   "unless_flag": [
+    "bone_robbers_gone"
+   ]
+  },
+  {
+   "uid": "bone_sick",
+   "template": "bone_sick",
+   "mark": "sick",
+   "unless_flag": [
+    "robber_sworn"
+   ]
+  },
+  {
+   "uid": "bone_dying",
+   "template": "bone_dying",
+   "mark": "dying"
+  },
+  {
+   "uid": "keeper_dog",
+   "template": "keeper_dog",
+   "mark": "dog",
+   "unless_flag": [
+    "dog_joined"
+   ]
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "gate",
+   "id": "gate",
+   "once": true,
+   "say": "The causeway into the enclosure is only a strip of turf between the ditches. Under it, where the rain has cut the bank, you can see bone."
+  },
+  {
+   "mark": "dig",
+   "id": "dig",
+   "once": true,
+   "say": "The robbers have opened the south ditch like a grave: spoil heaps, a ladder, a sieve, and in the trench bottom a tangle of green bone and red iron, swords bent double, spearheads, shield bosses. The smell isn't the dead. It's older than that. It's the ditch water."
+  },
+  {
+   "mark": "hut",
+   "id": "hut",
+   "once": true,
+   "say": "The keeper is on his bed, under his cloak, as if he lay down to wait for something. He has been dead for some days."
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "bone_after",
+   "dialogue": "bone_after",
+   "if": [
+    "flag beaten_bone_robbers",
+    "!flag bone_robbers_gone",
+    "!flag iron_bought"
+   ]
+  },
+  {
+   "id": "bone_after_scared",
+   "dialogue": "bone_after",
+   "if": [
+    "flag bone_scared",
+    "!flag iron_bought"
+   ]
+  }
+ ],
+ "exits": [
+  {
+   "mark": "exit",
+   "to": "world",
+   "label": "The road off the ridge"
+  }
+ ]
+}

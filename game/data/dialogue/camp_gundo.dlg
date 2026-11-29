@@ -1,0 +1,57 @@
+// Gundo (placeholder), a young rider of Theudo's band who wants to go home
+// across the Rhine the hard way: on foot, owing nobody. Joins once the wages
+// are settled (The Way Home, which resolves in Act III). Also his talk while
+// he travels with the player.
+=== start
+[companion gundo] -> comp
+[flag gundo_joined] -> rejoin
+[flag gundo_met] -> again
+~ set gundo_met
+A young German is sitting on his own at the edge of the clearing, oiling a spear and looking east through the trees. He has a broken front tooth and a little Gallic.
+
+"You came from the west." He says it as a fact. "I'm Gundo. Everybody here came from the east. Some of us would like to go back to it."
+-> hub
+
+=== again
+Gundo looks up from his spear. "The Cadurcan."
+-> hub
+
+=== hub
+* "Why don't you go home?" -> home
+* [quest wages done, room] "Come with me, then. It's the long way round to the Rhenus, but it's a way." -> join
+* [quest wages done, !room] "Come with me." -> full
+* "Goodbye." -> END
+
+=== home
+"How?" He spreads his hands. "On a Roman horse, with Caesar's mark on it, through the Sequani, who hate us, and the Helvetii, who hate everybody? Theudo goes home when the band goes home. The band goes home when it's paid." He looks east again. "My grandfather walked here from the Suebi. Before Ariovistus. He said the forests go all the way, if you don't mind sleeping in them."
+
+"One day I'll go the hard way. On foot. Owing nobody."
+-> hub
+
+=== full
+He shakes his head. "You've got too many people already. I'd only be one more mouth." He grins. "Ask me when you've lost somebody."
+-> hub
+
+=== join
+~ set gundo_joined
+[quest way_home none] ~ quest way_home start
+[flag germans_home] ~ quest way_home home_begun
+He's on his feet before you've finished. "The long way round." He laughs. "That's the only way I know."
+[flag germans_home] He looks round the clearing, at the men packing. "They're going home the quick way. Through the Sequani. They'll be lucky." He shoulders the spear. "I'll take my chances with you."
+[!flag germans_home] He looks over at Theudo, who looks back and shrugs, which is as much permission as a German gives. "He says I'm a fool. He's right. Let's go."
+* "Let's go." -> END ~ join
+
+=== rejoin
+Gundo gets up when he sees you. "Still going east?"
+* [room] "Come on." -> END ~ join
+* "Not yet." -> END
+
+=== comp
+Gundo walks beside you with his spear on his shoulder, looking at the country as though he might have to walk back through it.
+* "How's your Gallic coming on?" -> gallic
+* "Wait here for me." -> END ~ part
+* "Nothing." -> END
+
+=== gallic
+"Better." He grins with the broken tooth. "I know forty words now. Twenty are for horses. Ten are for beer." He thinks. "Six are rude. I learned them from you."
+* "Good." -> END

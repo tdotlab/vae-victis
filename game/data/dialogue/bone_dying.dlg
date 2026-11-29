@@ -1,0 +1,46 @@
+// Litugenos, dying of lockjaw at the Bone Field. Nothing can save him. Sit
+// with him (or ease him with herbs and Healing) and he names the buyer and
+// gives up the robbers' tally; or take it off his belt.
+=== start
+[flag tally_taken] -> after
+He's lying on a hide under the lean-to with his back arched off the ground and his heels dug in, like a man trying to lift something enormous. His jaw is locked shut. His face has been pulled into a wide grin that has nothing to do with him, and his eyes, above it, are frightened.
+
+When you kneel by him the eyes find you. Something comes out between his teeth: a word, perhaps.
+* Sit with him for a while. -> sit ~ time 60
+* [healing 30, item herbs] Steep herbs in water and drip it into his mouth through his teeth, slowly, to ease the cramp. -> ease ~ take herbs; time 60
+* There's a split stick on a thong at his belt, with a horse burned into it. Take it. -> take
+* Leave him be. -> END
+
+=== sit
+~ honor 2; xp 25
+You sit with him while the light changes on the bone stacks. When the cramps take him he holds onto your wrist. In between he works at the words, one at a time, through his teeth.
+-> names
+
+=== ease
+~ honor 3; xp 40
+It takes a long time, a mouthful at a time through his teeth. It doesn't help much. It helps a little, and he knows you're trying, and in between the cramps he works at the words through his teeth.
+-> names
+
+=== names
+~ set bone_buyer_named; set tally_taken; give robbers_tally
+[quest god_iron none] ~ quest god_iron start
+[quest god_iron=start] ~ quest god_iron buyer
+[flag robber_sworn] ~ set iron_tally
+[flag robber_sworn, !quest god_iron done] ~ quest god_iron evidence
+"Mo... ri... cos." A breath. "Dan... no... ta... los." His hand goes to the stick on his belt and pulls at the thong until it gives, and he pushes it at you. "Priests." He's grinning, the dreadful grin, and crying. "Tell."
+
+He doesn't say anything else. You take the tally.
+-> END
+
+=== take
+~ set tally_taken; give robbers_tally; honor -3
+[quest god_iron none] ~ quest god_iron start
+[quest god_iron=start] ~ quest god_iron buyer
+[flag robber_sworn] ~ set iron_tally
+[flag robber_sworn, !quest god_iron done] ~ quest god_iron evidence
+His hand comes up and closes on your wrist, but there's no strength left in it. The thong gives. His eyes follow the stick into your hand, and then go back to the roof of the lean-to.
+-> END
+
+=== after
+His eyes find you, and the grin that isn't his. He doesn't try to speak any more.
+* Leave him be. -> END

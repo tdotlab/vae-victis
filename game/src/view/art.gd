@@ -179,7 +179,7 @@ static func draw_figure(ci: CanvasItem, pos: Vector2, a: Actor, walk_phase: floa
 		ci.draw_set_transform(pos, 0, Vector2(1, 0.45))
 		ci.draw_arc(Vector2.ZERO, 17.0, 0, TAU, 28, ring, 2.5)
 		ci.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
-	var down := a.dead or a.unconscious or a.knocked_down
+	var down := a.dead or a.unconscious or a.knocked_down or a.has_meta("lying")
 	var idx := 18
 	if not down:
 		var s := sin(walk_phase)

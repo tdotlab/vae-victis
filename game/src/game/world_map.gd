@@ -315,7 +315,7 @@ func _show_news() -> bool:
 
 func _roll_encounter(c: Vector2i) -> void:
 	var gs := Game.state
-	var due := WorldData.forced_encounter(world.def.get("encounters", []), gs)
+	var due := WorldData.forced_encounter(world.def.get("encounters", []), gs, c)
 	if not due.is_empty():
 		gs.set_flag("enc_" + String(due["id"]))
 		_offer_encounter(due, c)

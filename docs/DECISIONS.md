@@ -2,6 +2,19 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-11-28 (The road east, A2.4)
+
+- **Combat leaves a `beaten_<faction>` flag** when the player is standing and every hostile of that faction is down, fled or broken (duels don't count), next to the old `wiped_<faction>` for all dead. Quests that care whether you won, not whether you killed, read it.
+- **Maps can hold `quiet_dialogues`:** a scene that opens by itself, once, at the first quiet moment after its conditions hold (after a fight or a dialogue closes). Duel results and the Bone Field's "what about the iron" use it, so a dialogue that ends in a duel doesn't need the player to click the loser to find out.
+- **Forced road encounters can wait for a place** (`"near": [x, y, r]`). The paymaster is on the road to the camp, not wherever the player happens to be when the pay is late.
+- **Telling the Germans is a skill check before day 205 and free after.** Before Caesar sends over the Rhine it's a forecast; after, everyone knows, and the player only has to say what it means.
+- **Buying or taking the god's iron gets the player interdicted alongside Dannotalos** if the druid hears the case. The sworn robber knows where the iron went. The forge route is a real temptation with a real price.
+- **Gundo is his own faction,** so the band's going home (`leave_all camp_germans`) doesn't take the companion with it.
+- **Haldo's and Wido's duels square the debt win or lose.** It's the settling that matters among them; making the player win would turn an honor route into a fighter's route.
+- **Agilo is a level-4 spearman:** about 45% for a balanced build at level 3, 82% for a sword fighter, almost nothing for a talker, who has four other Wages routes.
+- **The camp's captive is a debt slave of the house,** not war booty: Caesar says many of the plebs are in servitude for debt (VI.13), which puts the house's business inside the Gallic economy, not only the Roman one.
+- **Art, small:** a template can be `lying` (the dying robber); terrain gets a ditch, bone stacks and an arms rack; the hide shelter reuses the tent art (`PROP_ALIAS`); the keeper's dog is a brindled variant of the wolf rig.
+
 ## 2026-11-28 (The partner, A2.3)
 
 - **Duels are non-lethal.** A challenge at a feast is an agreement: whoever drops yields at 1 HP, and losing a duel is never game over. The duel engine (`duel <uid> <flag>`) fights one named actor, sets the flag if the player wins, and leaves everyone else out of it. Posidonius says men once fought to the death over the thigh joint; Dannotalos's "we're more civilized now" is the hall's own excuse.

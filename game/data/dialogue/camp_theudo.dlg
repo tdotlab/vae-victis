@@ -1,0 +1,96 @@
+// Theudo (placeholder), leader of the Germanic band in the forest east of the
+// Arar: Caesar's horse between masters, catching and guarding for the house
+// of Vettius, paid late. Wages: outbid the house, rob its paymaster (on the
+// road, enc_paymaster), tell them what's coming (Caesar has sent across the
+// Rhine for fresh horse and mounted them on his officers' horses, VII.65),
+// beat their champion (camp_agilo), or hire them to the house. A guest in a
+// German camp is sacred (VI.23).
+=== start
+[flag camp_left] -> gone
+[flag theudo_met] -> again
+~ set theudo_met; set camp_guest
+[quest wages none] ~ quest wages start
+The horsemen in the clearing watch you come in the way men watch weather. Nobody gets up. An older man by the biggest fire, grey in his beard, with a Roman mail shirt over a hide and a long spear across his knees, looks you over and says something in his own language, and somebody laughs.
+
+"I said you walk like a man who has been told there are Germans here," he says in Gallic, carefully. "There are. Sit. Eat. Nobody touches a guest at our fires: not us, not you." He waits until you sit. "I'm Theudo. What do you want?"
+[flag riders_hired] He studies your face. "Haldo's friend. The Cadurcan who hires horsemen for a hill fort. We've heard of you." He sounds as if he hasn't decided what he's heard.
+-> hub
+
+=== again
+Theudo nods at the fire. "Sit."
+[flag germans_turned] "The house's silver didn't come," he says. "We know whose fault that was. We've decided not to mind."
+-> hub
+
+=== hub
+* "Who are you people?" -> who
+* [!flag wages_late] "Who pays you?" -> pay
+* [flag wages_late, !quest wages done, priced camp_wages] "I'll pay your men a month myself, and the house can wait." -> outbid
+* [!quest wages done, !flag tell_tried] "You should know what's coming up the road behind you." -> tell
+* [flag wages_late, !quest wages done, !flag agilo_offer] "What would it take for your men to stand aside when someone comes for the Pens?" -> aside
+* [!quest wages done, flag house_factor] "I'm the house's man here now. You'll ride for me." -> house
+* [!quest wages done, !flag house_factor, quest partner=done_partner] "Dannotalos and I own the house's trade now. You'll ride for us." -> house
+* "Goodbye." -> END
+
+=== who
+"Horsemen. From over the Rhenus: Ubii, Batavi, a Sueb or two." He touches the knot of hair on the side of his head. "Caesar hired us four summers ago. We rode for him in the Belgae lands, and over the sea to Britannia, and back. This spring his war turned, and he went south in a hurry, and he paid us in promises." He shrugs. "A promise doesn't eat. The house of Vettius pays in silver. Late, but silver."
+
+"We catch runaways on the roads for it. We sit by the Pens at night so the people inside stay inside. It's a job." He looks at you to see if you'll make something of it. "Nobody here is anybody's slave."
+-> hub
+
+=== pay
+~ set wages_late
+[quest wages=start] ~ quest wages late
+He laughs, and the men nearest laugh with him. "The house. When it remembers." He holds up two fingers. "Two months, this time. The paymaster comes up the road from Cabillonum with a box and two spears and says the boats were slow." He pokes the fire. "One more month, and we'll stop sitting by the Pens. Two more, and we'll go and see what's in them."
+-> hub
+
+=== outbid
+"A month." He looks at you as if you'd offered him a horse. "For forty men. {price camp_wages} silver." He doesn't haggle. He watches.
+* [price camp_wages] "Here it is." -> outbid_paid ~ pay camp_wages
+* "Not today." -> hub
+
+=== outbid_paid
+~ set germans_hired; quest wages done_outbid done; standing camp_germans 10; renown 2
+He counts it, slowly, and then he calls the men over and pays them out of it, every one, there by the fire, so you can see. When he's done he comes back.
+
+"A month's silver. So: once, when you send for us, we come, and we fight for you, and then we're square." He holds out his hand. "The house can wait for its catching. Let it see how it likes waiting."
+-> hub
+
+=== tell
+~ set tell_tried
+[flag german_horse] -> tell_news
+"Something you know and we don't?" He leans on the spear. "Tell it, then."
+* [latin 40] "I've been near the Roman lines. They're short of horse. Caesar has sent across the Rhenus for more of your people, and he means to take his tribunes' horses off them to mount them." -> tell_win
+* [lore 45] "When a general sends home for fresh horse, the first thing he sets them to is hunting the old ones. Deserters cost him more than enemies do." -> tell_win
+* [speech 50] "Caesar has sent over the Rhenus for new horsemen. When they come, who do you think he'll send them after first?" -> tell_win
+* "Nothing. Never mind." -> hub
+
+=== tell_news
+"Everyone knows it now." He says it before you can. "Caesar sent over the Rhenus. New men, our cousins some of them, in Roman saddles on Roman tribunes' horses." He spits. "And you've come to tell me what they'll be for."
+* "To hunt men who left his pay. You know it." -> tell_win
+* "Nothing you don't know." -> hub
+
+=== tell_win
+~ set germans_home; quest wages done_home done; xp 100
+He doesn't answer for a long time. The men nearest have stopped talking.
+
+"He would," he says at last. "He's not a fool. A man who rode for Caesar knows the roads, and the fords, and how Caesar thinks. That's a man to catch first." He looks round at his men, at the horses on the lines, at the hide shelters. "We came for wages. We can find wages at home, and nobody's cousin hunting us for them."
+
+He stands up, which he hasn't done since you came, and says something loud in his own language, and the clearing starts to move. "Tomorrow we go east. The house can guard its own Pens." He looks at you. "That was a guest's gift. We'll remember it."
+[!flag runaway_freed] He looks over at the horse lines. "The woman too. We won't drag her to the Rhenus. She can walk wherever she likes."
+[!flag runaway_freed] ~ set runaway_freed; deed freed_captives
+-> hub
+
+=== aside
+~ set agilo_offer
+He considers you for a while. "Somebody, you say. Not you." He smiles slightly. "We don't sell the house to the first man with a question. But we're Germans. A man who can beat our best one on one, fairly, in front of everyone, we'd be ashamed to fight for silver." He jerks his head toward a tall young man with his hair knotted high, who has already stood up. "Agilo. Beat him, and when someone comes for the Pens, we'll find we're busy."
+-> hub
+
+=== house
+~ set germans_house; quest wages done_house done; deed joined_house; honor -5
+He looks at you for a long time, and then he laughs, without much in it. "So the house has a new face. Good. Faces are easier to collect from than boxes." He holds up two fingers. "Two months owing. Paid by the new moon, by you, or we stop sitting by the Pens. That's all we want from anybody."
+
+He spits into the fire. "Your face is the house's now. Remember what that means to the people inside the fence."
+-> hub
+
+=== gone
+The clearing is empty except for the trampled grass and the black rings of the fires.

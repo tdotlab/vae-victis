@@ -1026,9 +1026,68 @@ def smithy():
     bpy.context.scene.collection.objects.link(lo)
 
 
+def ossuary():
+    """A square stack of long bones laid crosswise in courses like a log
+    crib, as at Ribemont-sur-Ancre, the hollow middle filled with smaller
+    bones and ash. No skulls: the heads were taken."""
+    bone = mat("bone", "#b8ae92", "#cec4a8", scale=30, bump=0.6)
+    old = mat("oldbone", "#9a8e72", "#ada284", scale=30, bump=0.7)
+    ash = mat("ash", "#5a544a", "#6e665a", scale=14)
+    rnd = random.Random(11)
+    half = 0.5
+    for course in range(7):
+        z = 0.04 + course * 0.075
+        along_x = course % 2 == 0
+        for side in (-1, 1):
+            for k in range(2):
+                off = side * (half - 0.04 - k * 0.07)
+                ln = 1.0 + rnd.uniform(-0.06, 0.04)
+                m = bone if rnd.random() < 0.6 else old
+                r = rnd.uniform(0.026, 0.034)
+                if along_x:
+                    a, b = (-ln / 2, off, z), (ln / 2, off + rnd.uniform(-0.02, 0.02), z)
+                else:
+                    a, b = (off, -ln / 2, z), (off + rnd.uniform(-0.02, 0.02), ln / 2, z)
+                rod("long", a, b, r, m, seg=6)
+                ball("knob", r * 1.6, m, sub=1, loc=a, scale=(1, 1, 0.8))
+                ball("knob", r * 1.6, m, sub=1, loc=b, scale=(1, 1, 0.8))
+    box("fill", 0.72, 0.72, 0.44, ash, loc=(0, 0, 0))
+    for i in range(14):
+        x, y = rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3)
+        rod("frag", (x, y, 0.47), (x + rnd.uniform(-0.15, 0.15), y + rnd.uniform(-0.15, 0.15), 0.48),
+            0.018, bone if i % 2 else old, seg=5)
+
+
+def rack():
+    """A rack of the beaten army's arms left for the god: two posts and a
+    crossbar hung with swords bent double and spearheads, shields leaning
+    below with their bosses rusted through."""
+    w, p = wood_mats()
+    iron = mat("rust", "#5a3a26", "#7a4e30", scale=30, bump=0.8, metal=0.3, rough=0.8)
+    board = mat("board", "#4a3a28", "#5c4a34", scale=10, bump=0.6)
+    rnd = random.Random(5)
+    for x in (-0.7, 0.7):
+        cyl("post", 0.06, 0.055, 1.2, p, seg=7, smooth=False, loc=(x, 0.1, 0))
+    rod("bar", (-0.78, 0.1, 1.08), (0.78, 0.1, 1.1), 0.045, p)
+    for i in range(5):
+        x = -0.5 + i * 0.25
+        top = 1.04
+        if i % 2 == 0:
+            # A sword bent double over the bar.
+            rod("blade", (x, 0.07, top), (x + 0.02, 0.05, top - 0.55), 0.022, iron, seg=4)
+            rod("blade", (x, 0.13, top), (x - 0.03, 0.16, top - 0.42), 0.022, iron, seg=4)
+        else:
+            rod("shaft", (x, 0.08, top), (x + rnd.uniform(-0.04, 0.04), 0.08, top - 0.35), 0.015, p, seg=4)
+            cyl("head", 0.035, 0.0, 0.2, iron, seg=4, loc=(x, 0.08, top - 0.55))
+    for i, x in enumerate((-0.45, 0.05, 0.5)):
+        ball("shield", 0.32, board, sub=2, loc=(x, -0.18, 0.3), scale=(0.75, 0.12, 1.0), rot=(math.radians(-18), 0, 0))
+        ball("boss", 0.07, iron, sub=1, loc=(x, -0.24, 0.32), scale=(1, 0.6, 1))
+
+
 PROP_BUILDERS = [("hearth", hearth), ("bed", bed), ("table", table), ("crate", crate), ("altar", altar),
                  ("stall", stall), ("amphorae", amphorae), ("loom", loom), ("granary", granary), ("quern", quern),
-                 ("woodpile", woodpile), ("cart", cart), ("tent", tent), ("rubble", rubble), ("smithy", smithy)]
+                 ("woodpile", woodpile), ("cart", cart), ("tent", tent), ("rubble", rubble), ("smithy", smithy),
+                 ("ossuary", ossuary), ("rack", rack)]
 
 
 def render_props():
@@ -1699,9 +1758,13 @@ BEAST_FRAME = (92, 80, 22)
 class Wolf:
     """A gray wolf, built and posed like the figure so it renders the same way."""
 
-    def __init__(self):
-        fur = mat("fur", "#6e665c", "#8a8274", scale=40, bump=0.9)
-        pale = mat("pale", "#a49a88", "#b8ae9a", scale=40, bump=0.8)
+    def __init__(self, dog=False):
+        if dog:
+            fur = mat("fur", "#4a3626", "#7a5c3c", scale=14, bump=0.9)
+            pale = mat("pale", "#6a5a4a", "#847260", scale=30, bump=0.8)
+        else:
+            fur = mat("fur", "#6e665c", "#8a8274", scale=40, bump=0.9)
+            pale = mat("pale", "#a49a88", "#b8ae9a", scale=40, bump=0.8)
         dark = mat("dark", "#2e2a26")
         self.root = root = empty("root")
         self.body = []
@@ -1717,13 +1780,25 @@ class Wolf:
         part(ball("ruff", 0.24, fur, parent=root, loc=(0.36, 0, 0.72), scale=(0.8, 0.95, 0.85)))
         part(cyl("neck", 0.13, 0.11, 0.28, fur, seg=8, parent=root, loc=(0.5, 0, 0.72), rot=(0, math.radians(55), 0)))
         hd = empty("head", root, (0.66, 0, 0.9))
-        part(ball("skull", 0.13, fur, parent=hd, scale=(1.15, 0.95, 0.9)))
-        part(cyl("muzzle", 0.075, 0.045, 0.2, pale, seg=8, parent=hd, loc=(0.1, 0, -0.03), rot=(0, math.radians(100), 0)))
-        part(ball("nose", 0.03, dark, sub=1, parent=hd, loc=(0.3, 0, -0.06)))
-        for s in (1, -1):
-            part(cyl("ear", 0.045, 0.0, 0.12, fur, seg=5, parent=hd, loc=(-0.02, s * 0.07, 0.09),
-                     rot=(s * math.radians(-15), 0, 0)))
-            part(ball("eye", 0.018, dark, sub=1, parent=hd, loc=(0.1, s * 0.06, 0.03)))
+        if dog:
+            # A hound's head: broader skull, a short deep muzzle, ears that
+            # hang, and the keeper's leather collar.
+            part(ball("skull", 0.15, fur, parent=hd, scale=(1.1, 1.05, 0.95)))
+            part(cyl("muzzle", 0.09, 0.07, 0.15, pale, seg=8, parent=hd, loc=(0.1, 0, -0.04), rot=(0, math.radians(100), 0)))
+            part(ball("nose", 0.035, dark, sub=1, parent=hd, loc=(0.26, 0, -0.06)))
+            for s in (1, -1):
+                part(ball("ear", 0.06, fur, sub=1, parent=hd, loc=(-0.02, s * 0.12, -0.02), scale=(0.7, 0.3, 1.2)))
+                part(ball("eye", 0.018, dark, sub=1, parent=hd, loc=(0.1, s * 0.065, 0.03)))
+            part(torus("collar", 0.13, 0.025, mat("collar", "#3a2618"), parent=root, loc=(0.52, 0, 0.76),
+                       rot=(0, math.radians(55), 0)))
+        else:
+            part(ball("skull", 0.13, fur, parent=hd, scale=(1.15, 0.95, 0.9)))
+            part(cyl("muzzle", 0.075, 0.045, 0.2, pale, seg=8, parent=hd, loc=(0.1, 0, -0.03), rot=(0, math.radians(100), 0)))
+            part(ball("nose", 0.03, dark, sub=1, parent=hd, loc=(0.3, 0, -0.06)))
+            for s in (1, -1):
+                part(cyl("ear", 0.045, 0.0, 0.12, fur, seg=5, parent=hd, loc=(-0.02, s * 0.07, 0.09),
+                         rot=(s * math.radians(-15), 0, 0)))
+                part(ball("eye", 0.018, dark, sub=1, parent=hd, loc=(0.1, s * 0.06, 0.03)))
         tl = empty("tail", root, (-0.42, 0, 0.66), (0, math.radians(-130), 0))
         part(cyl("tail", 0.07, 0.04, 0.5, fur, seg=8, parent=tl))
         self.legs = {}
@@ -1735,7 +1810,7 @@ class Wolf:
             self.legs[name] = lg
         root.scale = (1.15,) * 3
 
-    def pose(self, facing, step):
+    def pose(self, facing, step, stride=1.0):
         self.root.rotation_euler = (0, 0, math.radians(60 * facing))
         self.root.location = (0, 0, 0.02 * abs(step))
         sw = math.radians(28) * step
@@ -1755,6 +1830,9 @@ def render_beasts():
     new_scene(48)
     frame(*BEAST_FRAME)
     render_layers(Wolf(), ["body"], "beasts/wolf")
+    new_scene(48)
+    frame(*BEAST_FRAME)
+    render_layers(Wolf(dog=True), ["body"], "beasts/keeper_dog")
 
 
 def render_preview():

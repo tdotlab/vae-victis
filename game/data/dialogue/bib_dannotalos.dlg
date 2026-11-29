@@ -75,6 +75,7 @@ The thigh joint, the best of the pig, goes by right to the big man with the brok
 * [flag iron_tally, !quest brig_line done, !flag dan_iron_tried] "The iron out of the Bone Field. I know whose agent buys it." -> iron
 * [!flag dan_partner, !flag dan_enemy, !flag partners_split] "Is there a way to be your partner?" -> partner_offer
 * [item master_book, !flag dan_partner, !flag dan_enemy, !flag partners_split] "I have the house's master book." -> join
+* [!flag camp_heard] "Who does your catching?" -> catching
 * [!flag dan_draw] Draw your knife. -> draw
 * "Goodbye." -> END
 
@@ -202,6 +203,11 @@ He writes the release, and seals it, and sends it to the Arar tonight. Then he r
 "The gods' iron." He says it softly, so the men at the next table don't hear. "Out of the Bone Field, through my agent, to the king's smiths. Sacrilege, the priests would call it. If they heard it from you, with a sworn man beside you, nobody in Gaul would speak to me again."
 
 He calls for wax and writes the release, and seals it, and sends it to the Arar tonight. "Go to the priests anyway, if you like," he says. "But you'd be wasting a good threat on a bad man."
+-> hub
+
+=== catching
+~ set camp_heard; known germanic_camp
+"I don't catch. I buy." He seems faintly offended. "Vettius catches. He hires Germans for it, a band of Caesar's horse who came over the Rhenus for wages and stayed for them. They're in the forest east of the Arar, on the Dubis track." He turns his cup. "He pays them late. Romans always pay soldiers late. It's how they keep them."
 -> hub
 
 === draw

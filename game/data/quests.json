@@ -296,6 +296,66 @@
         "done_settled": "I paid what Theron owed his family for the lost ship. Demarchos embraced his brother in the doorway. It changes nothing for the house, and everything for Theron.",
         "failed": "Theron went to his brother without me and told him, and the house, what I mean to do. Then he went home to his family."
       }
+    },
+    {
+      "id": "god_iron",
+      "name": "The God's Iron",
+      "xp": 250,
+      "stages": {
+        "start": "On a bare ridge north-west of Bibracte there is an old square enclosure where the victors of a battle nobody remembers left the beaten army's dead and their arms for the god. Robbers are digging the iron out of the ditch and selling it by weight. The men who dig are dying of it.",
+        "buyer": "The iron goes to Bibracte, to an agent of Dannotalos, who sells it to the king's smiths to fill the arms quotas. The robbers keep their half of a split tally with his horse mark on it.",
+        "evidence": "I have the robbers' tally, with Dannotalos's mark, and a man who dug the iron has gone ahead to Bibracte to swear to it before Esugenos at the spring. Taking from the gods' heaps is the one crime nobody in Gaul forgives.",
+        "done_driven": "I drove the robbers off the Bone Field. Whatever iron they had dug is still in their sacks by the fire, and nobody is going to sell it this month.",
+        "done_scared": "I told the robbers whose iron it was, and they believed me. They ran, and left the iron and their sick behind them.",
+        "done_bought": "I bought the robbers' iron myself, for Brigodunon's spears. It's on its way to Cobnertos's forge. The gods' iron will arm my own people, and nobody needs to know where it came from.",
+        "done_judged": "Esugenos has heard the robber's oath and seen the tally. The druids will judge the man who bought the gods' iron, and the field is left to the gods."
+      }
+    },
+    {
+      "id": "keeper_dog",
+      "name": "The Keeper's Dog",
+      "xp": 75,
+      "stages": {
+        "start": "The old keeper of the Bone Field is dead in his hut, and has been for some days. His dog won't leave him, and won't let anyone near.",
+        "done_buried": "I buried the keeper by his hut, the way it should be done. His dog watched the whole time, and when I left, it came with me.",
+        "done_fed": "I fed the keeper's dog, a little at a time, until it would take bread from my hand. When I left the Bone Field, it came with me."
+      }
+    },
+    {
+      "id": "wages",
+      "name": "Wages",
+      "xp": 250,
+      "stages": {
+        "start": "In a forest clearing toward the Dubis, a band of Germanic horsemen who rode for Caesar now catch runaways and guard the Pens for the house of Vettius. They are the house's muscle, and the house pays them late.",
+        "late": "Theudo says the house's pay is late again. His men ride for whoever pays them, and the house has been slow to remember it. The paymaster comes up from Cabillonum on the road with an iron-bound box.",
+        "done_outbid": "I paid Theudo's band a month's wages out of my own purse. They'll ride for me once, when I call them, and the house can wait for its catching.",
+        "done_robbed": "I took the house's pay chest on the road. Theudo's men went unpaid, and men like that don't stay unpaid: they've turned on the house, and they mean to help themselves to its stock.",
+        "done_home": "I told Theudo what was coming: Caesar has sent across the Rhine for fresh horsemen and mounted them on his officers' horses, and men in his new pay will be set to hunting men who left it. The band has broken camp and gone home. The Pens have lost their guards.",
+        "done_aside": "I beat their champion, Agilo, one on one and fairly. Theudo's men will stand aside when someone comes for the Pens.",
+        "done_house": "I hired Theudo's band to the house myself, with my own word and the house's coin behind it. The muscle is mine now, and the house's."
+      }
+    },
+    {
+      "id": "haldo_debt",
+      "name": "Haldo's Debt",
+      "xp": 150,
+      "stages": {
+        "start_lied": "Haldo's riders are at the Germanic camp. They rode west from the Oltis because I told them the Arverni were coming. There were no Arverni, and Haldo knows it.",
+        "start_recalled": "One of Haldo's riders didn't go north to Noviodunum for the pardon in the Roman order I gave them. He knows what happened to the ones who did, and he knows whose order it was.",
+        "done_paid": "I paid what I owed for the lie, in silver. It settled the debt, if not the matter.",
+        "done_owned": "I owned what I did to their faces. Nobody was pleased, but the debt is square, and a straight word counts for something among men who live by their oaths.",
+        "done_fought": "It was settled one on one, the old way. We're square.",
+        "done_dead": "It was settled with iron, and one of us isn't walking away from it."
+      }
+    },
+    {
+      "id": "way_home",
+      "name": "The Way Home",
+      "xp": 0,
+      "stages": {
+        "start": "Gundo, a young rider from Theudo's band, wants to go home across the Rhine. Not in a Roman saddle with Caesar's new recruits riding the other way: on foot, through the forests, owing nobody. He'll come with me until he finds his road.",
+        "home_begun": "Theudo's band has broken up and gone home its own ways. Gundo says the hard way is the only one left that's his."
+      }
     }
   ]
 }

@@ -1,0 +1,55 @@
+// Wido (placeholder), the one rider of Haldo's band who didn't go north to
+// the "pardon" in the forged Roman order (riders_recalled). He knows how the
+// others died at Noviodunum, beaten to death by their own comrades in the
+// Roman way, and whose order sent them. Haldo's Debt: talk, pay, or fight.
+=== start
+[quest haldo_debt done] -> square
+[flag wido_dueled] -> settled
+[flag wido_met] -> again
+~ set wido_met
+[quest haldo_debt none] ~ quest haldo_debt start_recalled
+The man sitting apart from the fire watches you all the way across the clearing. When you're close he says, quietly, in Gallic, "You were at the ford."
+
+"I was the one with the lame horse. I stayed with it. The others went north to Noviodunum with your tablet, for the pardon and the back pay." He doesn't raise his voice at all. "The quartermaster read it and laughed. Then they gave each of the others a club, and made them beat Haldo to death with them, in a ring, in front of the whole depot. Then the next one. They do it that way. It's called the cudgel." He looks at his hands. "A man who'd ridden with them came back past here and told me. He'd been made to hold one."
+-> hub
+
+=== again
+Wido watches you, and says nothing.
+-> hub
+
+=== hub
+* [speech 45] "I didn't write that tablet. I carried it to get your band off a ford. I didn't think about what it would do. That's the truth, and it's worse than a lie." -> talk
+* [price riders_blood] "There's nothing I can give back. But there's blood-price, among your people and mine." -> pay
+* "If you want to settle it, settle it." -> duel
+* "Later." -> END
+
+=== talk
+~ quest haldo_debt done_owned done; xp 50
+He listens to all of it without moving. When you've finished he nods slowly.
+
+"You didn't think." He turns it over. "No. Nobody thinks about us. We're the horses." He gets up. "I believe you, which doesn't help either of us. I'm going home. Don't come east."
+-> END
+
+=== pay
+"Blood-price." He says the word as if it hurt his mouth. "For eleven men? There isn't that much silver." He looks at you. "{price riders_blood}. For their wives, if I find them. Not for me."
+* [price riders_blood] Pay him. -> paid ~ pay riders_blood
+* "I don't have it." -> hub
+
+=== paid
+~ quest haldo_debt done_paid done; honor 3
+He takes it without counting. "For their wives," he says again, and puts it away. "It doesn't make you clean. It makes you square." He turns his back on you, and that's the end of it.
+-> END
+
+=== duel
+~ set wido_dueled; duel camp_survivor wido_beaten
+He stands up and takes his spear. "Not here; Theudo won't have blood at his fires. Out by the horse lines. Who falls, falls." Theudo's men come to watch, without much talk.
+
+=== settled
+~ quest haldo_debt done_fought done
+[flag wido_beaten] Wido gets up out of the trampled grass with blood in his beard. "Square," he says. "The gods saw it." He goes back to his fire.
+[!flag wido_beaten] Wido stands over you for a long moment with the spear in his hand. Then he lets you up. "Square," he says. "The gods saw it." He goes back to his fire.
+-> END
+
+=== square
+Wido doesn't look at you.
+* "Goodbye." -> END

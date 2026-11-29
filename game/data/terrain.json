@@ -38,5 +38,9 @@
   "cart":        {"name": "Cart",         "color": "#6b4a2a", "walk": false, "sight": true,  "height": 14},
   "tent":        {"name": "Leather tent", "color": "#6e5236", "walk": false, "sight": false, "height": 22},
   "rubble":      {"name": "Burnt rubble", "color": "#3a3430", "walk": true,  "cost": 2},
-  "smithy":      {"name": "Forge",        "color": "#7a5a40", "walk": false, "sight": true,  "height": 12, "glow": true}
+  "smithy":      {"name": "Forge",        "color": "#7a5a40", "walk": false, "sight": true,  "height": 12, "glow": true},
+  "ditch":       {"name": "Ditch",        "color": "#4a3c28", "walk": true,  "cost": 3},
+  "ossuary":     {"name": "Bone stack",   "color": "#b8ae92", "walk": false, "sight": true,  "height": 10},
+  "rack":        {"name": "Arms rack",    "color": "#5a3a26", "walk": false, "sight": true,  "height": 16},
+  "shelter":     {"name": "Hide shelter", "color": "#5a4a38", "walk": false, "sight": false, "height": 20}
 }

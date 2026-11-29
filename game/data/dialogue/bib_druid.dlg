@@ -3,7 +3,9 @@
 // judgment is barred from the sacrifices (BG VI.13); Convictolitavis was made
 // vergobret through the priests, by the custom of the city, when the
 // magistracies lapsed (VII.33). Interdiction is the bloodless route against
-// Dannotalos: it needs the Bone Field's evidence (iron_tally, set in A2.4).
+// Dannotalos: it needs the Bone Field's evidence (iron_tally: the robbers'
+// tally and a sworn digger). A player who bought or took the iron is judged
+// with him (player_interdicted).
 // The hostage roll is a matter for all Gaul at the council (A2.7).
 === start
 [flag druid_met] -> again
@@ -21,7 +23,8 @@ Esugenos opens one eye. "Brigodunon."
 * "What do the druids do here?" -> druids
 * "How was the vergobret chosen?" -> vergobret
 * [flag dan_met, !flag dannotalos_dead, !flag dannotalos_interdicted] "What would it take for the druids to judge Dannotalos?" -> judge
-* [flag iron_tally, flag dan_met, !flag dannotalos_dead, !flag dannotalos_interdicted] "I've brought you the iron out of the Bone Field, and the man who dug it." -> iron
+* [flag iron_tally, !flag dannotalos_dead, !flag dannotalos_interdicted] "I've brought you the iron out of the Bone Field, and the man who dug it." -> iron
+* [flag iron_tally, flag dannotalos_dead, !flag iron_judged] "I've brought you the iron out of the Bone Field, and the man who dug it." -> iron_dead
 * [item hostage_roll, flag roll_read, !flag druid_roll] Show him the hostage roll. -> roll
 * "Goodbye." -> END
 
@@ -39,17 +42,41 @@ Esugenos opens one eye. "Brigodunon."
 "For selling people?" He almost smiles. "Half the great houses on the hill buy and sell people, and the other half wish they could. That's not a matter for the gods."
 
 "Bring me something that is. A wrong done to the gods, not to men: proof of it, in his hand or his agent's, and a man who'll swear to it before the priests and take the consequences of swearing. Then we'll judge him, and he'll abide by it, or he won't."
+[!flag bone_heard] ~ set bone_heard; known bone_field
+[!quest god_iron done] He looks at the water for a while. "Somebody is digging at the old field on the ridge, north-west of here, where nobody digs. The keeper hasn't been down for his bread since the frost. I'm too old to walk that far." He doesn't say anything else, which is a way of saying it.
 -> hub
 
 === iron
-~ set dannotalos_interdicted; xp 200
-[!quest partner done] ~ quest partner done_interdicted done
-~ quest house_vettius partner_interdicted
-[!quest brig_line done] ~ quest brig_line done_barred done; set house_left; clear epo_at_brig
+~ set dannotalos_interdicted; set iron_judged; xp 200
+[item robbers_tally] ~ take robbers_tally
+[quest partner active] ~ quest partner done_interdicted done
+[quest house_vettius active] ~ quest house_vettius partner_interdicted
+[quest brig_line active] ~ quest brig_line done_barred done; set house_left; clear epo_at_brig
 [quest house_collects active] ~ quest house_collects done_struck done
+~ quest god_iron done_judged done
+[flag iron_bought] -> iron_you
 He hears the robber out, all of it, with his eyes closed, and turns the tally over and over in his hands without looking at it. When it's done he sits a long time.
 
 "The gods' iron," he says at last. "Pulled out of the ground where it was given, and sold, through an agent, to the smiths." He gets up, slowly, an old man getting up. "We'll judge him at the next new moon. He won't come. They never come." He looks up the hill at the great houses. "And after that, nobody in Gaul will take delivery of anything from Dannotalos, ever again."
+-> hub
+
+=== iron_you
+~ set player_interdicted; honor -10
+He hears the robber out, all of it, with his eyes closed. Halfway through, Vepos stops, and looks at you, and goes on. He tells it all. He's an honest thief.
+
+When it's done Esugenos sits a long time. "The gods' iron," he says at last. "Sold through an agent to the smiths, and the rest of it carried west to a hill fort of the Cadurci, by the man who brought me the tally." He opens his eyes. "Did you think I wouldn't hear it? He swore with his hand on the stone."
+
+"We'll judge Dannotalos at the next new moon. We'll judge you at the same time. You'll come, I think, which is more than he will." He looks at you without anger, which is worse. "Abide by it, and in a year you may eat at a fire again."
+-> hub
+
+=== iron_dead
+~ set iron_judged; xp 100
+[item robbers_tally] ~ take robbers_tally
+~ quest god_iron done_judged done
+[flag iron_bought] ~ set player_interdicted; honor -10
+He hears the robber out with his eyes closed. "Dannotalos is past our judging," he says at last. "The steward isn't. Nor the smiths who knew what they were buying."
+[flag iron_bought] He opens his eyes. "Nor you. The robber says the rest of it went west, to a hill fort of the Cadurci, on your silver. We'll judge that too. Abide by it, and in a year you may eat at a fire again."
+"The field is left to the gods. I'll send someone to keep it."
 -> hub
 
 === roll

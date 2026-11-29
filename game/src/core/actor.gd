@@ -124,6 +124,10 @@ static func from_template(tid: String, uid_: String = "") -> Actor:
 	a.look = t.get("look", {})
 	a.leader = t.get("leader", false)
 	a.ally = t.get("ally", false)
+	# Someone too far gone to stand (the dying digger at the Bone Field) is
+	# drawn on his back, and can still be talked to.
+	if t.get("lying", false):
+		a.set_meta("lying", true)
 	return a
 
 

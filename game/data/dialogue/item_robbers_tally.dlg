@@ -1,0 +1,7 @@
+@speaker The robbers' tally
+// Read from the inventory.
+=== start
+Half of a hazel stick split down its length, the kind two men use when neither can write. The notches along the edge are loads of iron: you count nineteen. The other half, with the same notches, belongs to the buyer. At the top, burned into the bark, a little horse: Dannotalos's mark.
+[!flag robber_sworn] On its own it's a stick. With a man to swear to it before the priests, it's sacrilege with a name on it.
+[flag robber_sworn] Vepos has gone ahead to Bibracte to swear to it before Esugenos at the spring.
+* Put it away. -> END

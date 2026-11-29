@@ -1,0 +1,5 @@
+// Haldo's riders at the Germanic camp. They let Haldo talk.
+=== start
+[quest haldo_debt done] The rider nods at you, without much in it.
+[!quest haldo_debt done] The rider looks at you, and then at Haldo, and keeps his hand near his spear.
+* "Goodbye." -> END

@@ -1,0 +1,27 @@
+// Gundo has had enough of the player (opinion at or below his leave_at).
+// Talk him round (Speech, or Honor if the player has some), or let him go.
+=== start
+[flag guest_murder] -> guest
+Gundo has stopped walking and stuck the butt of his spear in the ground, which among his people means he has something to say and you should listen.
+
+"At home," he says, "a man goes with a chief because the chief is worth going with. When he isn't, the man goes home." He looks east. "I think I'll go home."
+-> plead
+
+=== guest
+Gundo won't come near you. He keeps the spear between you, not pointing, just there.
+
+"At our fires a guest is sacred. Even an enemy. Even a Roman." He shakes his head. "You did that. I can't eat with you. I'm sorry."
+* "Then go." -> goes
+
+=== plead
+* [speech 50] "Go home the hard way, on your own, with forty words of Gallic? You'll be sold before the Arar." -> stays ~ opinion gundo 15; xp 25
+* [honor >= 25] "Have I ever broken my word to you?" -> stays ~ opinion gundo 12; xp 25
+* "Then go. Luck on the road." -> goes
+
+=== stays
+He thinks about it, scowling. Then he pulls the spear out of the ground. "You talk like Theudo," he says. "All right. A while longer."
+-> END
+
+=== goes
+~ part
+He nods once and goes, east, at a long walk, and doesn't look back.

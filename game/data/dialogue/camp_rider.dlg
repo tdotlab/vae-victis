@@ -1,0 +1,5 @@
+// The riders of Theudo's band. They let Theudo talk.
+=== start
+[flag germans_home] The rider is rolling up a hide shelter and tying it behind his saddle. He nods at you, east, and grins. "Home," he says, in Gallic.
+[!flag germans_home] The rider looks at you, then over at Theudo by the big fire, and lifts his chin toward him. Talk to him, it means.
+* "Goodbye." -> END

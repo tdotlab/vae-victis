@@ -1,0 +1,8 @@
+@speaker The Germanic camp
+// Haldo's Debt settled the worst way: Haldo's band (or Wido) dead at the
+// camp. Under Theudo's roof that is also the guest-bond broken.
+=== start
+~ quest haldo_debt done_dead done
+The clearing is very quiet. Nobody at the fires is looking at you, which is worse than if they were. Somebody has gone to cover the dead with their own cloaks, the way it's done among them.
+
+Whatever was owed is paid. Nobody here will call it square.

@@ -1,0 +1,61 @@
+// Cunos, the dead keeper's hound at the Bone Field: the war dog companion
+// (a pet, outside the Presence cap). Feed him, wait him out (Survival), or
+// bury his master (an hour's digging; Lore for the rites), and he follows.
+=== start
+[companion keeper_dog] -> comp
+[flag dog_joined] -> again
+[quest keeper_dog none] ~ quest keeper_dog start
+The dog lies across the doorway of the hut with his chin on his paws, and lifts his lip as you come, without getting up. He doesn't need to get up. He's the size of a calf.
+
+Past him, in the dark of the hut, an old man is lying on a bed of bracken in his cloak, with his hands folded on his chest the way he must have folded them himself. He's been dead some days. The cold has been kind to him.
+-> hub
+
+=== hub
+* [item bread] Sit down on your heels where he can see you, and hold out a piece of bread. -> fed ~ take bread; time 30
+* [survival 40] Sit down a little way off with your back half to him, and wait. -> waited ~ time 120
+* "Your master needs burying." Go and find something to dig with. -> bury
+* Leave him. -> END
+
+=== fed
+He doesn't take it. Then, a long time later, he does: up off the threshold, three stiff steps, the bread gone in one snap, and back to the door. You hold out another piece. This time he eats it at your feet.
+
+When you stand up he looks back at the hut once, and then at you.
+* "Come on, then." -> joined_fed
+
+=== joined_fed
+~ quest keeper_dog done_fed done; set dog_joined; xp 25
+He comes.
+* "Good dog." -> END ~ join
+
+=== waited
+You sit. The wind goes over the ridge. After a long while you hear him get up, and the click of his claws on the stones, and then his nose, cold, against the back of your neck.
+
+He smells you all over very seriously, the way a guard reads a pass. Then he sits down beside you and leans.
+* "Come on, then." -> joined_fed
+
+=== bury
+There's a broken shield in the ditch with half its boards gone, which will do for a spade. You choose a place beside the hut, out of the wind, where the keeper could see the gate.
+
+The dog watches you dig. When you go into the hut he gets up and stands with his head low, and you stop, and wait, and go on slowly, and he lets you carry the old man out.
+* [lore 35] Lay him out properly: his spear at his side, a pot of food for the road, the fire's ash on him. -> rites ~ time 90
+* Lay him in the ground and cover him. -> buried ~ time 60
+
+=== rites
+~ honor 3; xp 25
+You do it the way it's done, as much of it as you can on a bare ridge with what's to hand. When it's finished you say the words. The wind takes most of them, which is the idea.
+-> buried
+
+=== buried
+~ quest keeper_dog done_buried done; set keeper_buried; set dog_joined; honor 2; xp 25
+When the earth's on him the dog goes and lies down on it. You let him. After a while he gets up, and shakes himself, and comes and stands by your leg as though he's always stood there.
+* "Come on, Cunos." -> END ~ join
+
+=== again
+Cunos gets up when he sees you, and comes, and pushes his head under your hand.
+* "Come on." -> END ~ join
+* "Stay here." -> END
+
+=== comp
+Cunos looks up at you and thumps his tail once on the ground.
+* "Stay here for now. I'll come back for you." -> END ~ part
+* "Good dog." -> END

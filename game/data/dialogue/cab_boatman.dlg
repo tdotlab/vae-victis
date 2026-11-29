@@ -16,6 +16,7 @@ The boatman nods. "Still on dry land?"
 === hub
 * "What goes down?" -> down
 * [!flag pens_heard, !flag pens_known] "Where does the house load its cargo?" -> pens
+* [!flag camp_heard] "Who guards it on the way?" -> germans
 * "Goodbye." -> END
 
 === down
@@ -25,6 +26,11 @@ The boatman nods. "Still on dry land?"
 === pens
 ~ set pens_heard; xp 15
 He looks at you a long time before he answers. "Below the town there's a crossing, where the river flat's wide. There's a fence on the flat, and a few huts, and smoke. The barges tie up there at night and they're gone before it's light." He pushes off the bank. "I don't carry for them. I'm just telling you where not to fish."
+-> hub
+
+=== germans
+~ set camp_heard; known germanic_camp; xp 15
+"Germans." He says it the way he'd say wasps. "Horsemen Caesar brought over the Rhenus and then didn't need for a while. They're camped in the forest across the river, east, on the old track to the Dubis, and they catch for the house: runaways, debtors, anybody walking on their own." He pushes his pole into the mud. "Their pay comes up the road from here in a box. When it's late, you'll hear them before you see them."
 -> hub
 
 === paconius

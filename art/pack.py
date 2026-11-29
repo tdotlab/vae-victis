@@ -47,13 +47,16 @@ WALLS = {
 DOOR = {"connect": ["wall_wood", "wall_stone"]}
 PROPS = {"hearth": "floor_earth", "bed": "floor_earth", "table": "floor_earth", "crate": "floor_earth", "altar": None,
          "stall": "dirt", "amphorae": "dirt", "loom": "floor_earth", "granary": None, "quern": "floor_earth",
-         "woodpile": "dirt", "cart": "dirt", "tent": "dirt", "rubble": "dirt", "smithy": "dirt"}
+         "woodpile": "dirt", "cart": "dirt", "tent": "dirt", "rubble": "dirt", "smithy": "dirt",
+         "ossuary": "dirt", "rack": "dirt"}
+
+PROP_ALIAS = {"shelter": "tent"}
 
 # Ground: blend priority (higher spreads soft edges over lower) and aliases
 # for terrains that borrow another's texture.
 BLEND = {"water": 0, "shallows": 1, "mud": 2, "cave": 2, "grass": 3, "meadow": 4, "field": 4,
          "snow": 5, "dirt": 6, "road": 7, "floor_earth": 9, "floor_wood": 9}
-ALIAS = {"door": "floor_earth", "bed": "floor_earth", "bush": "grass", "bones": "cave"}
+ALIAS = {"door": "floor_earth", "bed": "floor_earth", "bush": "grass", "bones": "cave", "ditch": "mud"}
 
 
 def frame_info(fr):
@@ -322,6 +325,11 @@ def main():
         sh = sheet(frames, len(frames), "props.png")
         for i, p in enumerate(names):
             man["props"][p] = dict(frame_info(WALL_FRAME), sheet=sh, cols=len(frames), frame=i, under=PROPS[p])
+        # Terrains drawn with another's prop: the Germans' hide shelters
+        # use the tent.
+        for p, src in PROP_ALIAS.items():
+            if src in man["props"]:
+                man["props"][p] = man["props"][src]
     fig = os.path.join(RENDER, "figure")
     if os.path.isdir(fig):
         man["figure"] = dict(frame_info(FIG_FRAME), cols=3, gear=GEAR, layers=layers(fig, "figure"))
