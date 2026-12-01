@@ -1,0 +1,47 @@
+// After a fight at the Pens is won (beaten_pens_guard), at the first quiet
+// moment. The fence is opened. If Theudo's unpaid riders stormed it with the
+// player, they claim the people as their wages: pay them a month, talk them
+// out of it (Presence or Speech), or let them take them. If the Cabillonum
+// crowd did, some are lost in the crush. Where the rest go is pens_where.
+@speaker The Pens
+=== start
+~ set pens_stormed
+[flag pens_raid_joined] -> split
+[flag pens_mob_led] -> mob
+-> open
+
+=== open
+~ set pens_out 60; set pens_open; quest pens open active; xp 100; leave_all pens_captives
+The last of the overseer's men is down or gone. The key hangs on its peg by Bodocnos's bed. The padlocks come open one by one, and the people in the gangs stand up and rub their necks, and walk out of the gate into the road, and stand there, waiting for somebody to say where.
+* Go out to them. -> END
+
+=== mob
+~ set pens_out 45; set pens_open; quest pens open active; xp 100; leave_all pens_captives
+The crowd is through the gate before you are, and then through the hut and the shed, and then through the hurdles, and you can't stop any of it. Some of the chained get trampled in the gate. A few are carried off by men from the town who think a strong slave is worth having, whoever sold him. When it's over and the crowd has gone back up the road with the house's jars, there are perhaps forty-five people left standing in the road, still in their rings, waiting for you.
+* Go out to them. -> END
+
+=== split
+The broken-nosed rider walks into the pen and looks round it with his hands on his hips, like a man buying a field. "Now," he says, "the arithmetic."
+* [price camp_wages] "Here's a month's wages, in silver. Take the house's barley and the overseer's box, and leave the people." -> paid ~ pay camp_wages
+* [roll PRE -10] "You came for wages, not for people. People have to be fed and walked and sold. Silver doesn't." -> talked | refused
+* [roll speech -10] "Caesar's new horse will be on these roads by the autumn. Sixty people on foot leave a trail they can follow from the Rhine. Take the silver and ride." -> talked | refused
+* "Take them, then." -> give
+
+=== paid
+He weighs the purse, and nods. "Wages." He calls the others out of the pen. "The house can keep its people. We'll keep the house's box."
+-> open
+
+=== talked
+He looks at the sixty, and does the sum you put to him, and doesn't like the answer. "Feeding them all the way to the Sequani," he says. "Fine." He kicks the overseer's box. "This, and the barley, and the horses on the line. You can have the walking ones."
+-> open
+
+=== refused
+"Wages," he says again, and his men are already among the hurdles.
+* [price camp_wages] "Then here are your wages." -> paid ~ pay camp_wages
+* "Take them, then." -> give
+
+=== give
+~ set pens_plundered; set pens_done; honor -5; quest pens done_plundered failed; quest house_vettius stock_plundered active; leave_all pens_captives; leave_all camp_germans
+They take them east in the morning, still in the house's chains, across the crossing toward the Sequani, at a walk, with a rider at each end of every gang.
+[!flag counter_bought, !flag pens_sold_plan] Mageta is at the end of one of them, counting. She doesn't look back.
+* Go. -> END

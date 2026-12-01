@@ -378,7 +378,7 @@ The house's seat: an Aeduan river port on the Arar (Saône), east of Bibracte, w
 
   The next day the Aedui claim it was the mob (VII.43).
 
-#### The Pens (designed)
+#### The Pens (built in A2.5)
 
 A fenced compound on the river flat at a crossing below Cabillonum, where what the house has bought waits for the boats down the Arar and the Rhodanus to the Province. Iron gang-chains, which are known from Late Iron Age Gaul and Britain. Hidden until found: the master book, the house's man followed, the Germans, Hermeros, or the boatmen at Cabillonum show the way.
 
@@ -394,6 +394,17 @@ The overseer is a Gaul, one of Dannotalos's ambacti, doing a job. The captives a
   - Sell runaways to it, or take the overseer's job (joining).
 
   Freeing the Pens' captives has its own slides. A stock the house can't replace is a camp it can't fill at Alesia.
+
+  As built (A2.5): the Pens are hidden until the boatman at Cabillonum, Theudo, Hermeros, the master book or its copied pages, or following the house's man names them. Bodocnos (placeholder), Dannotalos's ambactus, keeps sixty people in a hurdle pen inside a palisade, with three spearmen; while the house still pays Theudo's band (or once the player has hired it to the house), two Germans sit at the gate. Named captives: Ritumaros (placeholder), a Cadurcan from a fort two days up the valley, sold with his sons by his own lord; a Biturigan boy from Avaricum (from Hermeros's pen, or caught on the road after the player freed it); Mageta (placeholder), a Senone woman who counts the nights since Cenabum on a knotted cord (Gauls counted by nights, VI.18); Statius (placeholder), a legionary of the Thirteenth who walked away from Agedincum, a quartermaster's clerk before that. Routes as built:
+  - The guards' wages: any settlement at the camp except hiring them to the house takes the Germans off the gate (`pens_watch_gone`), which makes the night route much easier.
+  - By night: the padlocks (the key on the peg in Bodocnos's hut, which Mageta or Statius tells of, or Locks, a failed try costing the night), then past the watch (Sneak, -30 with the Germans on the gate, +20 without them and with Mageta's count of the change of watch), out through the landing gate, and across the river in the house's own dugouts to break the trail, or straight up the road. Caught: run, bluff (Speech), pay forty silver, or fight.
+  - Storm it, with whoever the player can send for from the rise: Theudo's band for their one paid fight, Haldo's riders (`riders_hired`), Brigodunon's young men (rose or split, until they go south on day 205), or after the riot the Cabillonum crowd, led with Presence or Speech (in the crush fifteen are lost). Robbed of their pay, Theudo's riders are already in the trees waiting for the dark of the moon: storm with them and they claim the people as wages (pay a month, talk them out of it, or let them take them); come eight days after the robbery or later and they've been (`pens_plundered`, an arrival scene). Alone, a sword fighter at level 3-4 wins one fight in ten at best and almost none with the Germans on the gate; with Theudo's band about 70-90%.
+  - A forged order of the house: the seal and a Latin roll, or Statius's hand, which Bodocnos takes on its shape.
+  - Buy people: one of the named four, or everyone, at 1100 silver before day 196 and twice that after.
+  - Burn it, at night: forty get out into the woods in their chains, twenty don't, and nobody leads them anywhere.
+  - Joining: the house's factor or Dannotalos's partner takes Bodocnos's job (`pens_kept`; the master can still open his own fence later); turning the stock to Dannotalos's own account (Speech, Presence, or his letter; automatic for his partner) is the "bring me the Pens" partnership at Bibracte. Betraying: tell Bodocnos the Germans are holding the Mandubian runaway, or sell Mageta and Ritumaros's plan.
+
+  Where sixty people go is a choice at the first quiet moment after they're out: the druids' grove (if the player knows the way), Bibracte as free Gauls (only after day 196; before that it's the partner's city), Brigodunon (if Vellaunos agreed: yes if the village rose or split, a Speech roll or Honor 20 if it kept faith), or scattered on the roads, where about a third get clear. The walk is an escort (`src/core/escort.gd`): every day on the road a Survival roll, eased if the boats broke the trail, decides whether a few are lost; more than 24 days on the road and they scatter; entering the destination delivers the rest, and the destination's own scene closes the quest.
 
 #### The Germanic camp (built in A2.4)
 
@@ -514,7 +525,7 @@ What Act III reads: the line (struck or standing), Dannotalos (interdicted, disg
 |---|---|
 | `epo_out`, `iccios_out`, `ateula_out`, `ateula_stays`, `hostages_left` | Who is in Bibracte after day 196; how personal The Children of Gaul is |
 | `hostage_roll`, `roll_read` | Evidence at the council and against Dannotalos |
-| `brig_rising`, `brig_split`, `brig_faith`, `quest hostages=done_late` | The war band; the law route for the line (faith); the Aedui threatening Brigodunon's hostages (faith) |
+| `brig_rising`, `brig_split`, `brig_faith`, `quest hostages=done_late` | The war band (and allies at the Pens until day 205); whether Brigodunon takes in the Pens' people; the law route for the line (faith); the Aedui threatening Brigodunon's hostages (faith) |
 | `pledge_void`, `pledge_bound` | Druid law for the hostages; the Roman-law route for the line |
 | `druid_shown` and the druid's token | The Bibracte gate; a patron at the council |
 | `factor_turned`, `factor_gone`, `factor_unmasked` | Who comes to Brigodunon; how Dannotalos receives you |
@@ -522,6 +533,7 @@ What Act III reads: the line (struck or standing), Dannotalos (interdicted, disg
 | `clerk_saved`, `clerk_betrayed` | The inside hand at the Countinghouse, or a house that knows your name |
 | `theron_joined` | Theron's Debt |
 | `ford_lied`, `riders_recalled`, `riders_hired` | Haldo's debt at the camp; allies for the Pens |
+| `pen_freed` (Avaricum) | The Biturigan boy in the Pens remembers who let him out the first time |
 | `levy_pledged`, `levy_self` | The children in the king's hostage yard; the King's Errand as an order |
 | `verc_surety` | The accused in The Sutler |
 | `dubnacos_pardoned` | Rides with the war band |
@@ -586,7 +598,7 @@ Length, by Fallout 1's HowLongToBeat figures (T's reference): about 16 hours for
 
 ## Open questions for T
 
-- Real names for Brigodunon, Vindomagos, Vettius, Dannotalos, and the companions. Placeholders are in use until then. The demo adds more placeholders: Vellaunos (chief elder), Matugenta (the player's mother), Cintugnatos (vates), Cobnertos (smith), Moccos (gate guard), Dubnacos (the exile), Sulicena (headwoman of Vindomagos), Lugurix (salt merchant), Banna (healer), Haldo (the deserters' leader), and the hostages Ateula and Iccios. The player's sister is Eponina. Gergovia adds: Theron (the Greek), Paconius (the Vettius clerk), Ollognatos (hostage-master), Ategnatos and his son Eppillos, Senognatos (levy captain), Excingos (smith), Nammia (food seller) and Uxellos (potter). Avaricum adds: Senodonnos (Biturigan magistrate), Epomeduos (the Aeduan factor), Nertomara (weaver), Andecamulos (master of the mines), Vindos (boatman), Sumelis (market woman) and Hermeros (Vettius's freedman). Act II's design adds: Bitugenos (the bard), Gundo (the German rider), Cintillus (the auxiliary), Diodotos (the house's freedman), Demarchos (Theron's elder brother), Felix (Vettius's slave clerk), and at Bibracte Cingetos (Dannotalos's champion), Moricos (his steward), Esugenos (the druid of the spring) and Gobannos (smith); the road east adds Tasgillos (the robbers' chief), Vepos and Litugenos (robbers), Cunos (the keeper's dog), Theudo (the band's leader), Agilo (its champion), Wido (Haldo's last rider) and Eburos (the house's paymaster); and still-unnamed roles: the Mandubian captive at the camp, the overseer of the Pens, the Pens' named captives, and the sutler at Gergovia.
+- Real names for Brigodunon, Vindomagos, Vettius, Dannotalos, and the companions. Placeholders are in use until then. The demo adds more placeholders: Vellaunos (chief elder), Matugenta (the player's mother), Cintugnatos (vates), Cobnertos (smith), Moccos (gate guard), Dubnacos (the exile), Sulicena (headwoman of Vindomagos), Lugurix (salt merchant), Banna (healer), Haldo (the deserters' leader), and the hostages Ateula and Iccios. The player's sister is Eponina. Gergovia adds: Theron (the Greek), Paconius (the Vettius clerk), Ollognatos (hostage-master), Ategnatos and his son Eppillos, Senognatos (levy captain), Excingos (smith), Nammia (food seller) and Uxellos (potter). Avaricum adds: Senodonnos (Biturigan magistrate), Epomeduos (the Aeduan factor), Nertomara (weaver), Andecamulos (master of the mines), Vindos (boatman), Sumelis (market woman) and Hermeros (Vettius's freedman). Act II's design adds: Bitugenos (the bard), Gundo (the German rider), Cintillus (the auxiliary), Diodotos (the house's freedman), Demarchos (Theron's elder brother), Felix (Vettius's slave clerk), and at Bibracte Cingetos (Dannotalos's champion), Moricos (his steward), Esugenos (the druid of the spring) and Gobannos (smith); the road east adds Tasgillos (the robbers' chief), Vepos and Litugenos (robbers), Cunos (the keeper's dog), Theudo (the band's leader), Agilo (its champion), Wido (Haldo's last rider) and Eburos (the house's paymaster); the Pens add Bodocnos (the overseer), Ritumaros (the Cadurcan), Mageta (the Senone woman who counts) and Statius (the Roman deserter); and still-unnamed roles: the Mandubian captive at the camp, the Biturigan boy in the Pens, and the sutler at Gergovia.
 - Act II's scope: about eight new or changed maps (Cabillonum in three faces, the Pens, the Germanic camp, the Bone Field, Gergovia's slope, Noviodunum burned, Bibracte's two maps) and about seventeen quests. If it has to shrink, Gergovia besieged and the Aeduan column are the first to cut, since the act's spine (the line, the house, the council) doesn't depend on them.
 - Facts to verify before they go into game text: the Chalon-sur-Saône amphora numbers, the details of Ribemont-sur-Ancre, and the width of the Porte du Rebout.
 - The secret ahistorical path: yes or no. Default no.

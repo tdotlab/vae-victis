@@ -6,8 +6,8 @@
 // (dan_guest). Routes against him here: claim the champion's portion at the
 // feast and beat Cingetos (a duel; the forfeit strikes the line); threaten
 // him with Ateula's roll, or sell it to him; the Bone Field's iron (A2.4
-// sets iron_tally); join him with the house's master book (the Pens are
-// A2.5); or the knife. The night routes are at his chamber door
+// sets iron_tally); join him with the house's master book or with the Pens
+// (pens_dannotalos, turned at the Pens in A2.5); or the knife. The night routes are at his chamber door
 // (bib_chamber), the split at Cabillonum (cab_vettius), and interdiction
 // with the druid (bib_druid).
 === start
@@ -75,6 +75,7 @@ The thigh joint, the best of the pig, goes by right to the big man with the brok
 * [flag iron_tally, !quest brig_line done, !flag dan_iron_tried] "The iron out of the Bone Field. I know whose agent buys it." -> iron
 * [!flag dan_partner, !flag dan_enemy, !flag partners_split] "Is there a way to be your partner?" -> partner_offer
 * [item master_book, !flag dan_partner, !flag dan_enemy, !flag partners_split] "I have the house's master book." -> join
+* [flag pens_dannotalos, !flag dan_partner, !flag dan_enemy, !flag partners_split] "Your overseer at the Pens holds the stock on your account now. Not Vettius's." -> join_pens
 * [!flag camp_heard] "Who does your catching?" -> catching
 * [!flag dan_draw] Draw your knife. -> draw
 * "Goodbye." -> END
@@ -123,6 +124,22 @@ He holds out his hand for it, and you don't give it to him yet, and he laughs.
 He takes the book onto his knees and opens it, and goes through it leaf by leaf for a long time with his lips moving, while the hall gets on with its dinner around him. When he finds Brigodunon he draws his thumbnail through the wax, deliberately, and shows you.
 
 "Struck. Partners' villages are kept off the book." He closes it. "Vettius will hear by the end of the month. By then it won't matter what he hears." He hands you a purse. "Your share of the first quarter, in advance. Welcome to the house of Dannotalos."
+-> hub
+
+=== join_pens
+He puts the tablet down. "Bodocnos." He says the name the way a man tastes wine he paid too much for and finds he likes. "The next barge went down empty, then. Vettius will be counting on his fingers."
+* "Make me your partner." -> joined_pens
+* "Not yet." -> hub
+
+=== joined_pens
+~ set dan_partner; deed joined_house; honor -10; silver 100; xp 100
+[!quest partner done] ~ quest partner done_partner done
+~ quest house_vettius partner_joined_pens; quest pens done_dannotalos done
+[!quest brig_line done] ~ quest brig_line done_partner done; set house_left; clear epo_at_brig
+[quest house_collects active] ~ quest house_collects done_struck done
+He calls for a tablet, and in front of the whole hall he writes Brigodunon's name on it and draws a line through it with his thumbnail, deliberately, and shows you.
+
+"Struck. Partners' villages are kept off the book. And the stock is mine." He hands you a purse. "Your share of the first quarter, in advance. Welcome to the house of Dannotalos. Vettius has the boats, still." He smiles with half his mouth. "Boats rot."
 -> hub
 
 === claim

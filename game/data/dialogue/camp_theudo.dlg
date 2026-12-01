@@ -32,9 +32,10 @@ Theudo nods at the fire. "Sit."
 * "Goodbye." -> END
 
 === who
+~ set pens_heard; known pens
 "Horsemen. From over the Rhenus: Ubii, Batavi, a Sueb or two." He touches the knot of hair on the side of his head. "Caesar hired us four summers ago. We rode for him in the Belgae lands, and over the sea to Britannia, and back. This spring his war turned, and he went south in a hurry, and he paid us in promises." He shrugs. "A promise doesn't eat. The house of Vettius pays in silver. Late, but silver."
 
-"We catch runaways on the roads for it. We sit by the Pens at night so the people inside stay inside. It's a job." He looks at you to see if you'll make something of it. "Nobody here is anybody's slave."
+"We catch runaways on the roads for it. We sit by the Pens at night so the people inside stay inside: down the Arar, below Cabillonum, where the flat is wide. It's a job." He looks at you to see if you'll make something of it. "Nobody here is anybody's slave."
 -> hub
 
 === pay
@@ -49,7 +50,7 @@ He laughs, and the men nearest laugh with him. "The house. When it remembers." H
 * "Not today." -> hub
 
 === outbid_paid
-~ set germans_hired; quest wages done_outbid done; standing camp_germans 10; renown 2
+~ set germans_hired; set pens_watch_gone; quest wages done_outbid done; standing camp_germans 10; renown 2
 He counts it, slowly, and then he calls the men over and pays them out of it, every one, there by the fire, so you can see. When he's done he comes back.
 
 "A month's silver. So: once, when you send for us, we come, and we fight for you, and then we're square." He holds out his hand. "The house can wait for its catching. Let it see how it likes waiting."
@@ -70,7 +71,7 @@ He counts it, slowly, and then he calls the men over and pays them out of it, ev
 * "Nothing you don't know." -> hub
 
 === tell_win
-~ set germans_home; quest wages done_home done; xp 100
+~ set germans_home; set pens_watch_gone; quest wages done_home done; xp 100
 He doesn't answer for a long time. The men nearest have stopped talking.
 
 "He would," he says at last. "He's not a fool. A man who rode for Caesar knows the roads, and the fords, and how Caesar thinks. That's a man to catch first." He looks round at his men, at the horses on the lines, at the hide shelters. "We came for wages. We can find wages at home, and nobody's cousin hunting us for them."

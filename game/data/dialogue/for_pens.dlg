@@ -1,0 +1,12 @@
+// The people of the Pens brought to the druids' grove (A2.5): an arrival scene
+// on the Carnute forest map once the escort arrives (pens_at_carnute_forest).
+=== start
+~ quest pens done_grove done; renown 4; honor 5; xp 150
+[flag pens_saved>=40] They come into the grove behind you in a long line, {flag pens_saved} of them, and stop at the ditch as if it were a wall. Nobody has to tell them it's a holy place.
+[flag pens_saved<40] They come into the grove behind you, {flag pens_saved} of them, fewer than left the Pens, and stop at the ditch as if it were a wall. Nobody has to tell them it's a holy place.
+Senouindos comes out from under the oak with his staff and looks at them for a long time, and then at you.
+
+"Suppliants," he says. Not a question. "From the house of the Roman wine-seller, on the Arar." He has heard, then. The druids hear most things. "Under the oak nobody is anybody's. They can stay until the roads are kinder, and then the druids' roads will take them home, a few at a time, with a word from the grove that nobody on those roads would dare to ignore."
+
+He looks at the neck-rings. "Somebody bring a file."
+* "Thank you." -> END

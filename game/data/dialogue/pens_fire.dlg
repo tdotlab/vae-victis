@@ -1,0 +1,20 @@
+// The woodpile between the store shed and the overseer's hut (A2.5): burn the
+// Pens, at night only. The shed, the hut and the gate go up; the guards run to
+// the fire; the people in the hurdles break out in the dark in their gangs,
+// still chained. Most get away. Not all. Nobody leads them anywhere after.
+@speaker The woodpile
+=== start
+[!night] Dry split oak, stacked against the store shed's wall under the eaves, where the boatmen's tar is kept. Nobody watches it, because nobody would think to.
+[!night] -> END
+In the dark the woodpile is a black shape against the shed wall. Inside the shed are the house's jars, the boatmen's tar, a season's barley. The hut is ten steps away, and the gate ten more, and the wind is off the river.
+* Fire it. -> burn
+* Leave it. -> END
+
+=== burn
+~ set pens_burned; set pens_done; set pens_saved 40; set pens_lost 20; quest pens done_burned done; quest house_vettius stock_burned active; deed freed_captives; honor -5; xp 150; leave_all pens_guard; leave_all pens_captives
+The tar goes up first, and then the shed, all at once, with a sound like a sail filling. The overseer comes out of his hut in his shirt. His men come out of the shed with their hair alight. Nobody is looking at the pen.
+
+The people in the hurdles break them down, gang by gang, still chained in tens, and go out through the burning gate into the dark, because there's nowhere else to go. Not every gang gets through. A chain is only as fast as its slowest neck.
+
+By morning there's a black square on the gravel and forty people, perhaps, in the reeds and the woods, scattering, still chained to each other. You don't count the rest. Mageta would have.
+* Go. -> END ~ travel world

@@ -254,7 +254,13 @@
         "partner_dead": "The partner: Dannotalos is dead. His account passes to the house, which is bigger for it, not smaller.",
         "partner_shamed": "The partner: I took the champion's portion at Dannotalos's own feast and beat his man for it. A lord who can't hold his own hall loses his clients, and a partner without clients is no use to the house.",
         "partner_interdicted": "The partner: the druids have barred Dannotalos from the sacrifices. Nobody will speak to him, no court will hear him, and no one in Gaul will deliver to him.",
-        "partner_joined": "The partner: I gave Dannotalos the house's master book and became his partner. He means to cut Vettius out and own the trade himself, a Gallic house in place of a Roman one."
+        "partner_joined": "The partner: I gave Dannotalos the house's master book and became his partner. He means to cut Vettius out and own the trade himself, a Gallic house in place of a Roman one.",
+        "partner_joined_pens": "The partner: I gave Dannotalos the house's stock at the Pens and became his partner. He means to cut Vettius out and own the trade himself, a Gallic house in place of a Roman one.",
+        "stock_freed": "The stock: the Pens are empty, and the people who were in them are walking away from the boats.",
+        "stock_burned": "The stock: I burned the Pens. The house has nothing to fill its boats with this season.",
+        "stock_plundered": "The stock: Theudo's Germans emptied the Pens for their own wages. The house has lost its stock. The people in it have only changed owners.",
+        "stock_kept": "The stock: I keep the Pens for the house now. Whatever else I am, I'm that.",
+        "stock_dannotalos": "The stock: the overseer holds the Pens on Dannotalos's account, not the house's. The house's boats wait at the landing for a cargo that isn't coming."
       }
     },
     {
@@ -355,6 +361,27 @@
       "stages": {
         "start": "Gundo, a young rider from Theudo's band, wants to go home across the Rhine. Not in a Roman saddle with Caesar's new recruits riding the other way: on foot, through the forests, owing nobody. He'll come with me until he finds his road.",
         "home_begun": "Theudo's band has broken up and gone home its own ways. Gundo says the hard way is the only one left that's his."
+      }
+    },
+    {
+      "id": "pens",
+      "name": "The Pens",
+      "xp": 300,
+      "stages": {
+        "start": "What the house of Vettius has bought waits in pens on the river flat at a crossing below Cabillonum, until the boats take it down the Arar and the Rhodanus to the Province. Sixty people, more or less, in iron gang-chains. An Aeduan overseer and his spearmen keep them by day, and Theudo's Germans sit by the gate at night, when they're paid.",
+        "seen": "I've seen the Pens: debtors sold by their own lords, runaways caught on the roads, a few from Avaricum, a Roman deserter. The overseer is one of Dannotalos's ambacti, doing a job. The hard part of getting sixty people out isn't the fence. It's where they go afterward.",
+        "turned": "The overseer at the Pens now holds the stock on Dannotalos's own account, not the house's. The boats will wait a long time. Dannotalos said that if I brought him the Pens, I could be his partner.",
+        "open": "The people of the Pens are outside the fence. Now somebody has to say where sixty people go.",
+        "escort": "I'm walking the people from the Pens to safety. Sixty barefoot people leave a trail even a Roman could follow, and the roads are full of men who know what a runaway is worth.",
+        "done_grove": "I brought the people from the Pens to the druids' grove in the Carnute forest. Senouindos took them in as suppliants of the gods. Nobody takes a suppliant from the grove, and from there they can go home by the druids' roads, a few at a time.",
+        "done_brig": "I brought the people from the Pens home to Brigodunon. The village has more mouths than it can easily feed, more hands than it has had since the young men went south, and a Roman house's stock living in its empty houses.",
+        "done_bibracte": "I brought the people from the Pens to Bibracte. The Aedui are at war with Rome now, and the vergobret's men wrote them down as free Gauls, which is a thing written down by the same men who wrote them down as stock a month ago.",
+        "done_scattered": "The people from the Pens scattered, each family its own road. Some of them will get home. Most of them won't: the roads are full of men who know what a runaway is worth.",
+        "done_lost": "I lost them on the road, all of them, a few each night. Freed from the house isn't the same as free.",
+        "done_burned": "I burned the Pens. The people in them got out in the fire and the dark, most of them, in their gangs, still chained. Not all of them got out.",
+        "done_plundered": "Theudo's Germans got to the Pens before I did. They killed the overseer's men and took the people in the fence for their wages, east, toward the Rhine. Freed from the house is not the same as freed.",
+        "done_overseer": "I took the overseer's job at the Pens. The stock is mine to keep, feed and deliver to the boats, on the house's account.",
+        "done_dannotalos": "I brought Dannotalos the Pens, and he made me his partner. The stock is his now, not the house's, which is a difference to Vettius and to nobody in the fence."
       }
     }
   ]

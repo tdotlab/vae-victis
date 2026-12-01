@@ -1,0 +1,49 @@
+// The rise above the road at the Pens (A2.5): where the player can look the
+// place over, wait for dark, and send for whoever owes them a fight: Theudo's
+// band if they were paid a month (germans_hired), Haldo's riders if they were
+// hired at the ford, Brigodunon's young men if the village rose or split
+// (before they go south against the Volcae on day 205). They come to the trees
+// below the rise; storming is in each group's own dialogue.
+@speaker The rise
+=== start
+[flag pens_done] -> done
+From the rise you can see the whole of it: the palisade, the store shed, the hut, the hurdles inside, and the landing with the dugouts drawn up. Three spearmen and the overseer by day.
+[!quest wages done] Two Germans at the gate.
+[flag germans_house] Two Germans at the gate.
+[flag pens_germans_here] In the trees below you, Theudo's men are sitting by their horses.
+[flag pens_riders_here] Haldo's riders are under the oaks below the rise, the way they waited at the ford.
+[flag pens_band_here] Brigodunon's young men are in the trees by the road, trying to look like veterans.
+-> hub
+
+=== hub
+* [flag germans_hired, !flag germans_used] Send to the forest for Theudo's band. They owe you one fight. -> germans
+* [flag riders_hired, !flag pens_riders_here] Send south to the Oltis for Haldo's riders. -> riders
+* [flag brig_rising, !flag volcae_raid, !flag pens_band_here] Send home for Brigodunon's young men. -> band
+* [flag brig_split, !flag volcae_raid, !flag pens_band_here] Send to Lucterius's camp for Brigodunon's forty. -> band
+* [!night] Wait here until dark. -> wait
+* Come down from the rise. -> END
+
+=== germans
+~ set germans_used; set pens_germans_here; time 1440
+You pay a boy on the river road to ride into the forest with your name. Theudo comes the next evening with three riders, and they sit their horses in the trees below the rise, and look at the fence, and then at you.
+* Go down to them. -> END ~ travel pens rally
+
+=== riders
+~ set pens_riders_here; time 7200
+The ford is five days south. The rider you send takes four and Haldo takes five coming back, with two men and the look of somebody collecting on a promise from the other side.
+* Go down to them. -> END ~ travel pens rally
+
+=== band
+~ set pens_band_here; time 8640
+It takes six days. Four of them come, in the end: Brigodunon's young men, with their fathers' spears and new shields and the look of boys who have been told about this and are ready to have it be true.
+* Go down to them. -> END ~ travel pens rally
+
+=== wait
+~ wait_until 22
+The sun goes down behind you over the trees. Down on the flat the overseer goes into his hut, and the people in the hurdles lie down where they sit.
+-> hub
+
+=== done
+[flag pens_burned] From the rise the Pens are a black square on the gravel with a few stakes standing up out of it like teeth.
+[flag pens_plundered] From the rise the Pens are a trampled fence and a gate on the ground. The landing is empty. So is everything else.
+[!flag pens_burned, !flag pens_plundered] From the rise the Pens are a fence with nothing in it. The overseer is still down there, keeping it.

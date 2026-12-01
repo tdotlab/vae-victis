@@ -165,6 +165,9 @@ func _refresh_panel() -> void:
 	else:
 		lines.append(t.get("name", ""))
 	lines.append(gs.date_text())
+	var walking := Escort.panel_line(gs, world)
+	if walking != "":
+		lines.append(walking)
 	_here.text = "\n".join(lines)
 	_enter_btn.visible = not loc.is_empty() and _known(loc)
 	if _enter_btn.visible:
@@ -267,6 +270,8 @@ func _arrive_cell(c: Vector2i) -> void:
 	gs.world_pos = c
 	_marker = _center(c)
 	_pass_time(int(round(hours * 60.0)), 3.0)
+	for m in Escort.walk(gs, hours):
+		Game.say(m[0], m[1])
 	_reveal(c)
 	_discover()
 	_refresh_panel()
@@ -431,6 +436,8 @@ func _enter(l: Dictionary) -> void:
 		if gs.flag(String(v["flag"])) != 0:
 			_popup(l["name"], "%s\n\n%s" % [l.get("desc", ""), v.get("text", "")], [["Back", func(): pass]])
 			return
+	for m in Escort.arrive(gs, String(l["id"])):
+		Game.say(m[0], m[1])
 	var where := WorldData.map_entry(l, gs.flags)
 	gs.map_id = where["map"]
 	gs.entry = where["entry"]

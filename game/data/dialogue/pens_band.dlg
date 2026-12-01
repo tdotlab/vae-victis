@@ -1,0 +1,17 @@
+// Brigodunon's young men at the Pens, sent for from home (brig_rising or
+// brig_split), before they go south against the Volcae on day 205.
+=== start
+The tallest of them, the smith's nephew, comes up to you with his spear held the way somebody told him to hold it.
+
+"Vellaunos said to come." He looks at the fence and swallows. "He said you'd know what to do. Do you?"
+* "We go in at the gate. Stay together. Don't kill anyone in a neck-ring." -> storm
+* "Wait." -> END
+
+=== storm
+~ set pens_storm
+~ ally_all brigodunon
+[flag pens_germans_here] ~ ally_all camp_germans
+[flag pens_riders_here] ~ ally_all riders
+He nods too many times, and turns round, and tells the others what you said, louder, as if he'd thought of it.
+* "Now." -> END ~ fight_all pens_guard; fight
+* "Not yet." -> END

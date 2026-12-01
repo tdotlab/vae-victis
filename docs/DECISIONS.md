@@ -2,6 +2,22 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-01 (The Pens, A2.5)
+
+- **Freed people are an escort, not actors.** Sixty followers on a hex map would wreck pathing, combat and the screen, and Fallout would have done it in text anyway. `src/core/escort.gd` keeps a count, a destination and the time on the road: each day of walking is a Survival roll that loses a few on a failure, a trail broken by the boats makes the roll easier and the losses smaller, more than 24 days and they scatter (about a third get clear), and entering the destination delivers the rest. The destination's own arrival scene closes the quest, so each place gets its words. The world map's panel says who is walking with you.
+- **Where they go is the hard part, as the design said, so it's gated.** The grove needs the player to know the way. Bibracte is only safe after day 196; before that it is the partner's city among Rome's friends, and the people say so. Brigodunon needs Vellaunos's yes: a village that rose or split needs hands, one that kept faith with Rome needs convincing (Speech, or Honor 20 to take it on the player's own name). Scattering is always there and costs most of them.
+- **Robbing the paymaster starts a clock.** The unpaid Germans go for the Pens eight days later (`stamp germans_turned` and `[since germans_turned >= 8]`): come first and they find an empty fence, storm with them and they want the people as wages, come late and they've been. "Freed from the house is not the same as freed."
+- **The German watch follows Wages.** Any settlement but hiring them to the house takes them off the gate (`pens_watch_gone`), which is worth 30 points on the night's Sneak roll. Map actors can't keep hours, so the watch sits there day and night and the text says so; there's no drawn fire for them, because terrain can't go out when they leave.
+- **"Bring me the Pens" means turning the overseer.** Bodocnos is Dannotalos's ambactus, so the stock changes hands without moving: Speech, Presence or Dannotalos's own letter persuade him (his partner just tells him), a failed try needs Dannotalos's mark next time, and Dannotalos then makes the player his partner at Bibracte.
+- **The forged order is judged by its shape.** Bodocnos can't read Latin but has seen a hundred of the house's orders: a self-written one is a Latin roll at -10, and Statius, the deserter who was a quartermaster's clerk, writes one that always passes, if the player has the seal.
+- **"Sell runaways to it" became two betrayals the player can actually commit:** tell Bodocnos the Germans are holding the Mandubian runaway (she turns up in the Pens, and says so), or sell Mageta and Ritumaros's plan to run (they go down on the first barge).
+- **Buying everyone costs 1100 silver, twice that after day 196.** Ruinous on purpose; buying one of the named four is cheap and changes nothing for the other sixty.
+- **Burning it is the reckless route:** forty of sixty get out still chained, nobody leads them anywhere, Honor -5.
+- **Storming is balanced by the arena.** Bodocnos dropped to level 3 (a counter of heads, not a champion), and his spearmen and the paid German watch got nerve -25: hired men by a fence break early. A level-3 sword fighter now wins 72% with Theudo's band, 59% with the unpaid riders, 55% with Haldo's riders, Brigodunon's boys or the crowd (22% for the boys with the watch still on the gate), and 9% alone. Talkers have six other routes.
+- **Mageta counts nights, not days,** because Gauls did (VI.18). `{day}` in text shows the day count.
+- **Engine, small:** `stamp <flag>` and `[since <flag> >= n]`; `[known <place>]`; `[escort]`; `~ escort <key> <place>`; `{day}` and `{flag x}` in text. Godot now also runs here on Linux (`GODOT=` the Linux binary; screenshots under `xvfb-run`).
+- **Art gaps, accepted:** no boats or chains are drawn (the dugouts are in the landing's text), and the chain post is the arms rack.
+
 ## 2026-11-28 (The road east, A2.4)
 
 - **Combat leaves a `beaten_<faction>` flag** when the player is standing and every hostile of that faction is down, fled or broken (duels don't count), next to the old `wiped_<faction>` for all dead. Quests that care whether you won, not whether you killed, read it.

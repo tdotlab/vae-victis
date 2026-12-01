@@ -1,0 +1,28 @@
+// Theudo's riders at the Pens after the house's paymaster was robbed
+// (germans_turned): unpaid, they mean to take the house's stock for their
+// wages. They wait for the dark of the moon; eight days after the robbery
+// they go in (pens_plundered, an arrival scene). Storm with them, and they
+// claim the people afterward (pens_after); get there first, and they find an
+// empty fence.
+=== start
+The one who does the talking is a rider with a broken nose and a Roman's belt. He doesn't get up.
+
+"The house didn't pay," he says. "Somebody robbed its paymaster on the forest road." He looks at you with no particular expression. "So we're here for the house's property. Wages are wages."
+
+"We go in at the dark of the moon. You can come in with us, or you can stay out of the way."
+* "With you. Now." -> storm
+* "The people in there aren't the house's wages." -> claim
+* "Not yet." -> END
+
+=== claim
+He shrugs. "They're the house's. The house owes us. That's arithmetic." He spits. "We'll sell them east, to the Sequani, to men who don't ask. Better than the Province. Colder." He thinks about it. "Not much better."
+* "With you, then. Now." -> storm
+* "Not yet." -> END
+
+=== storm
+~ set pens_storm; set pens_raid_joined
+~ ally_all camp_germans
+[flag pens_riders_here] ~ ally_all riders
+[flag pens_band_here] ~ ally_all brigodunon
+He grins for the first time, and gets up, and whistles the others onto their horses.
+* Go with them. -> END ~ fight_all pens_guard; fight

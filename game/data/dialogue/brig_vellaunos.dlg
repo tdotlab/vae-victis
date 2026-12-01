@@ -252,8 +252,34 @@ It isn't peace. It isn't war. It's Brigodunon.
 [flag brig_rising] "The young men are drilling in the lower field. Every one of them thinks he'll be home for the harvest." He rubs his face. "There's war everywhere now, and Brigodunon can't spare anyone who knows the roads."
 [flag brig_faith] "We kept faith." He says it as if testing a floorboard. "Lucterius hasn't sent anyone. That worries me more than if he had."
 [flag brig_split] "Forty of ours are with Lucterius. The rest are here, pretending not to count the days." He looks at the fire. "Half a village at war is still a village at war."
+[flag brig_newcomers, !flag hall_cursed] "The people you brought from the Arar are earning their bread. Some of them are better at it than ours." He almost smiles. "Don't tell anyone I said so."
 * [flag house_met, !flag house_left, !flag hall_cursed] "About our guest." -> guest
+* [flag pens_seen, !flag pens_done, !flag pens_brig_asked, !flag hall_cursed] "There are sixty people in the house's pens on the Arar. If I get them out, can they come here?" -> pens_ask
 * "Goodbye." -> END
+
+=== pens_ask
+~ set pens_brig_asked
+He's quiet for a long time. "Sixty," he says at last. "Sixty mouths, before a harvest, in a war. From a Roman house that knows exactly where we live."
+[flag brig_faith] -> pens_faith
+[flag brig_rising] "And every one of them is somebody Rome won't get. The young men are with Lucterius and the fields need hands." He nods slowly. "Bring them. The houses of the men who went south are standing empty."
+[flag brig_split] "Forty of our houses are standing empty." He rubs his face. "Bring them. We'll call them cousins and hope nobody counts."
+~ set pens_brig_yes
+* "Thank you." -> post
+
+=== pens_faith
+"We kept faith with Rome." He looks at the fire. "That was the whole of it: give Rome no reason. Sixty runaways from a Roman house, living on our hill, is a reason."
+* [roll speech -10] "Keeping faith with Rome means not fighting it. It doesn't mean keeping its stock for it. They're Gauls, sold by their own lords for a Roman's wine." -> pens_faith_yes | pens_faith_no
+* [honor >= 20] "Then let it be my reason, not the village's. My name, on the gate, in front of everyone." -> pens_faith_yes
+* "I understand." -> post
+
+=== pens_faith_yes
+~ set pens_brig_yes
+He sighs, the way he sighed before the assembly. "Bring them, then. Quietly. And if the house comes for them, it comes for you first." He looks at you. "I suppose it would anyway."
+* "Thank you." -> post
+
+=== pens_faith_no
+"No." He says it gently, which is worse. "I'm sorry. Find them somewhere that isn't sitting on the house's own book."
+* "I understand." -> post
 
 === guest
 He keeps his voice down. "I know what he is. I knew before he'd finished his bow." He feeds the fire. "But he asked at my door and I let him in, and that's the end of it. Under this roof he's as safe as my own grandchildren. Whatever you want to do about the house of Vettius, you do it on the road, or in Cabillonum, or in your dreams. Not at my hearth."

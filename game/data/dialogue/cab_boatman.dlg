@@ -24,7 +24,7 @@ The boatman nods. "Still on dry land?"
 -> hub
 
 === pens
-~ set pens_heard; xp 15
+~ set pens_heard; known pens; xp 15
 He looks at you a long time before he answers. "Below the town there's a crossing, where the river flat's wide. There's a fence on the flat, and a few huts, and smoke. The barges tie up there at night and they're gone before it's light." He pushes off the bank. "I don't carry for them. I'm just telling you where not to fish."
 -> hub
 

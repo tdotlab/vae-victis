@@ -1,0 +1,17 @@
+// The first arrival at the Pens (A2.5): starts the quest and says who is on
+// the gate, which follows how Wages went at the Germanic camp, and who else
+// has come down the river road.
+@speaker The Pens
+=== start
+~ set pens_seen; set pens_known
+[quest pens none] ~ quest pens start active
+~ quest pens seen active
+[flag house_followed] You've seen this place before, from the trees, the night you followed the house's man south: he stopped here an hour, and counted, and went on.
+The overseer sits by his hut with a tally stick. Three spearmen of his lean on the palisade and talk about nothing. Inside the hurdles the people sit in their gangs, ten to a chain, and don't talk at all.
+[!quest wages done] Outside the gate two Germans sit on their heels with their hair knotted on the side of the head and their spears across their knees. Theudo's men: the house's watch, as long as the house pays them.
+[flag germans_house] Outside the gate sit two of Theudo's Germans. They nod to you. You pay them now, or the house does through you.
+[flag pens_watch_gone] Outside the gate there's nobody. There's a patch of trampled grass where the Germans used to sit, and whoever sat there doesn't any more.
+[flag germans_turned] In the trees to the west there are horses that weren't on any road you came by, and men sitting by them who aren't sitting by the gate. Theudo's riders. Waiting for something.
+[flag cabillonum_riot] Up the river road there's a crowd from Cabillonum, drinking out of Roman jars in the shade: dockers, carters, a few men in good Roman cloaks that don't fit them. The town has been killing its Romans. Some of it has come down to see what the Romans kept here.
+Above the road, on the west side, there's a rise where you can see the whole of it.
+* Go on. -> END

@@ -168,7 +168,8 @@
    "mark": "captive",
    "unless_flag": [
     "runaway_freed",
-    "germans_home"
+    "germans_home",
+    "runaway_sold"
    ]
   },
   {

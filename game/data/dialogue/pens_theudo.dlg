@@ -1,0 +1,20 @@
+// Theudo's band at the Pens, called in for the one fight a month's wages
+// bought (germans_hired). Storming takes every group the player has called.
+=== start
+Theudo sits his horse in the trees with the spear across his saddle, and looks at the fence for a long time before he looks at you.
+
+"One fight," he says. "We said so. This one?" He nods at the gate. "Bodocnos is an Aeduan. Nobody will cry for him at home, and nobody at home will cry for us." He gathers the reins. "Say when."
+* "Now." -> storm
+* [!night] "Tonight, when they're tired." -> later ~ wait_until 22
+* "Not yet." -> END
+
+=== later
+He nods, and gets down off his horse, and sits with his back to a tree, and goes to sleep at once, the way soldiers do.
+
+=== storm
+~ set pens_storm
+~ ally_all camp_germans
+[flag pens_riders_here] ~ ally_all riders
+[flag pens_band_here] ~ ally_all brigodunon
+Theudo says one word in his own language, and the riders put their heels in.
+* Go with them. -> END ~ fight_all pens_guard; fight

@@ -320,6 +320,19 @@
    "entry": "start",
    "size": 1,
    "hidden": true
+  },
+  {
+   "id": "pens",
+   "name": "The Pens",
+   "cell": [
+    27,
+    18
+   ],
+   "desc": "A fenced compound on the river flat at a crossing below Cabillonum, where the house of Vettius keeps what it has bought until the boats come.",
+   "map": "pens",
+   "entry": "start",
+   "size": 1,
+   "hidden": true
   }
  ],
  "encounters": [

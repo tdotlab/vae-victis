@@ -1,0 +1,15 @@
+// The Germans got there first (A2.5): Wages was settled by robbing the house's
+// paymaster, and the player took eight days or more to come to the Pens.
+// Theudo's band has taken the stock for its wages. Freed from the house is
+// not the same as freed.
+@speaker The Pens
+=== start
+~ set pens_plundered; set pens_done; set pens_seen; set pens_known
+[quest pens none] ~ quest pens start active
+~ quest pens done_plundered failed; quest house_vettius stock_plundered active
+The gate of the Pens is down, dragged off its posts by horses. The overseer's spearmen are in the mud where they stood; somebody has taken their shoes. The hurdles inside are trampled flat, and the gang-chains are gone. Chains are worth something too.
+
+The tracks go east across the crossing: horses, and a great many bare feet, close together, the way people walk when they're chained in tens.
+
+Theudo's men got here first. The house didn't pay them, so they paid themselves.
+* Go on. -> END ~ travel pens start

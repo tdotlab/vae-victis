@@ -1,0 +1,219 @@
+// Bodocnos (placeholder), overseer of the Pens: one of Dannotalos's ambacti,
+// keeping the house of Vettius's stock until the boats come. Routes through
+// him: buy people, one at a time or all of them at a ruinous price; a forged
+// order of the house (the seal and Latin, or Statius's hand); turn the stock
+// to Dannotalos's own account (Speech, Presence or Dannotalos's own letter;
+// automatic for his partner); take his job (the house's factor or
+// Dannotalos's partner); sell him the runaway the Germans are holding, or
+// the captives' plan to run; or a fight. The night routes are the chain
+// (pens_chain) and the fire (pens_fire); the allies wait on the rise
+// (pens_approach).
+=== start
+[flag pens_kept] -> boss
+[flag pens_open] -> open
+[flag pens_done] -> empty
+[flag overseer_met] -> again
+~ set overseer_met
+A big Aeduan in a good cloak gets up from a stool by the hut door when he sees you and puts a tally stick back through his belt. He has a bronze ring on every finger of his left hand and none on the right, which is his spear hand.
+
+"Buying or selling?" he says. "Nobody comes down here to look at the river."
+[flag house_factor] He looks at you again. "Or you're the house's new factor from the hills. I was told about you." He doesn't say who told him.
+[flag dan_partner] He looks at you again, more carefully. "My lord's new partner. I was told about you too."
+"Bodocnos. I keep this for my lord Dannotalos, who keeps it for the house of Vettius, who keeps it for the boats."
+-> hub
+
+=== again
+Bodocnos nods from his stool. "Back again."
+[flag pens_dannotalos] "My lord's stock is doing well. Nobody's died this week."
+-> hub
+
+=== hub
+* "What is this place?" -> what
+* "Who are they?" -> who
+* "I'm buying." -> buy
+* [item vettius_seal, !item pens_order, !flag pens_order_tried] "I have orders from the house." -> order_own
+* [item pens_order, !flag pens_order_tried] "Orders from the house." Hand him the tablet. -> order_paper
+* [flag dan_offer, !flag dan_partner, !flag dan_enemy, !flag partners_split, !flag pens_dannotalos, !flag pens_turn_tried] "Your lord wants this stock on his own account, not Vettius's." -> turn
+* [flag dan_partner, !flag pens_dannotalos] "I'm your lord's partner. From today this stock is his, not the house's." -> turn_partner
+* [flag house_factor, !flag pens_kept] "The house wants its own man on this fence. Me." -> job
+* [flag dan_partner, !flag house_factor, !flag pens_kept] "Your lord wants his partner on this fence. Me." -> job
+* [flag runaway_met, !flag runaway_freed, !flag runaway_sold, !flag germans_home] "The Germans at the camp have one of yours. A Mandubian woman. They haven't brought her in." -> runaway
+* [flag pens_plan_heard, !flag pens_sold_plan] "Some of your stock mean to run." -> betray
+* "Open the pen. Now." Put your hand on your knife. -> draw
+* "Goodbye." -> END
+
+=== what
+"A pen." He says it as if you'd asked what a field is. "The house buys, and the house sells, and in between somebody has to feed what it's bought and keep it in one place. The barges come up from Matisco twice a month and go down full: the Arar, the Rhodanus, the Province, and then wherever the house's buyers are. Italy, mostly. Farms. Mines."
+
+"I count them in and I count them out. Fewer die here than on the road. My lord is proud of that."
+-> hub
+
+=== who
+"Debtors, mostly." He nods at the fence. "A lord falls behind with the house, so he sells the house the people who've fallen behind with him. Some of them are my lord's own clients. A man who can't pay his patron is a man nobody needs."
+
+"Runaways the Germans catch on the roads. A few from Avaricum, that the freedman Hermeros sent up after the town fell." He smiles slightly. "And a Roman. A soldier, run off from his legion, and the Germans caught him too and the house bought him. The house doesn't care where a man was born, only where he's going."
+-> hub
+
+=== buy
+He doesn't get up. "One at a time, or the lot?"
+
+"One of them: {price pens_one}. All of them, the whole fence, chains included: {price pens_all}." He watches you do the sum. "The boats pay more. But silver here is silver now, and the boats are on the river."
+* [price pens_one, !flag cadurcan_bought, !flag pens_sold_plan] "The Cadurcan." -> buy_cadurcan ~ pay pens_one
+* [price pens_one, !flag pboy_bought] "The Biturigan boy." -> buy_boy ~ pay pens_one
+* [price pens_one, !flag counter_bought, !flag pens_sold_plan] "The Senone woman with the cord." -> buy_counter ~ pay pens_one
+* [price pens_one, !flag deserter_bought] "The Roman." -> buy_deserter ~ pay pens_one
+* [priced pens_all] "All of them." -> buy_all
+* "Not today." -> hub
+
+=== buy_cadurcan
+~ set cadurcan_bought; deed freed_captives; honor 3; xp 40
+He counts the silver, goes into the pen with the key and comes out with Ritumaros, rubbing his neck where the ring was.
+
+Ritumaros looks at you, and at the fence, and at the road home. "I'll tell them at the fort who bought me," he says. "And I'll tell them who's still in there." He goes up the road without looking back, walking like a man who isn't sure the ground will hold.
+-> hub
+
+=== buy_boy
+~ set pboy_bought; deed freed_captives; honor 3; xp 40
+Bodocnos brings the boy out by the arm. The boy stands in the road and doesn't know what to do with his hands.
+
+"Argentomagus," he says at last, to nobody in particular. "My mother's sister. If she's alive." He sets off west along the river road, very fast, then stops, then comes back and says "Thank you" in a voice that breaks in the middle, and goes again.
+-> hub
+
+=== buy_counter
+~ set counter_bought; deed freed_captives; honor 3; xp 40
+Mageta comes out of the pen with her cord wound round her wrist. She doesn't thank you. She ties a knot in the cord, a big one, different from the others.
+
+"Not Agedincum," she says. "The Romans keep their legions' baggage at Agedincum. Somewhere between." She looks back at the fence. "I'll count for them from outside. It's not the same." She goes.
+-> hub
+
+=== buy_deserter
+~ set deserter_bought; deed freed_captives; honor 2; xp 40
+Statius comes out squinting at the light as if he hadn't seen it from outside a fence for a while. "Bought by a Gaul," he says in Latin, and then in bad Gallic: "It's not the worst thing that's happened to me this year."
+
+"Not south. They crucify deserters in the Province." He shrugs. "North, then. Somewhere there's a war that pays its men." He goes, at a legionary's pace, as if he couldn't walk any other way.
+-> hub
+
+=== buy_all
+He says the number again, slowly, so that you hear every part of it. "{price pens_all}. Sixty head, chains, and I'll throw in the barley they've got left." He leans back. "The house would rather have the boats. But I can tell the house what I sold them for, and the house can count."
+* [price pens_all] Pay it. -> bought_all ~ pay pens_all
+* "That's more than I have." -> hub
+
+=== bought_all
+~ set pens_bought; set pens_out 60; set pens_open; quest pens open active; xp 100; leave_all pens_captives
+He counts it twice, and writes it on his tally stick with his thumbnail, and then he goes into the pen himself with the key and opens the padlocks one at a time, as if it were any other morning. The people in the gangs don't move until the last ring is off. Then they stand up, all at once, and walk out through the gate, and wait in the road, looking at you.
+
+"They're yours," Bodocnos says. "What you do with them is your business." He hands you the empty chain like a man handing over a rope halter with a horse sold. "If you're letting them go, don't let them go north. The Germans are hungry."
+* Go out to them. -> END
+
+=== order_own
+He takes the tablet you've written, and holds it to the light, and runs his thumb over the seal. He can't read much Latin. He doesn't need to. He has seen a great many of these: the hand, the fold, the boar.
+* [roll latin -10] Watch him read it. -> order_win | order_fail
+
+=== order_paper
+~ take pens_order
+He takes the tablet and holds it to the light, and runs his thumb over the seal. Statius's hand is a quartermaster's clerk's: square, quick, bored. Bodocnos reads the shape of it the way a man reads weather.
+-> order_win
+
+=== order_win
+~ set pens_order_tried; set pens_forged; set pens_out 60; set pens_open; quest pens open active; xp 125; leave_all pens_captives
+"'The whole of the stock, into the keeping of the bearer, to be walked up to the house's partner.'" He says it in his own words; it's the shape of it he knows. "Walked. Not the boats." He looks at you. "You?"
+
+He waits, and you wait, and the seal does the talking. In the end he shrugs. "The house wants what it wants. It always does." He gives you the key and calls his men, and they bring the gangs out still chained, because that's what the order says, and stand them in the road in a line.
+
+"Sixty," he says, writing it on his stick. "Counted out."
+* Walk them out. -> END
+
+=== order_fail
+~ set pens_order_tried; set pens_suspicious
+He reads it for a long time. Then he gives it back to you.
+
+"The house's clerk makes his letters smaller than that," he says. "And he never writes 'partner'. He writes my lord's name, because my lord likes to see it." He sits back down. "Bring me the paymaster with it, and I'll do what it says. Until then, it's wax."
+-> hub
+
+=== turn
+He looks at you a long while.
+
+"My lord has said so to you, has he." It isn't a question. "In his hall, I suppose, over the meat. He says a great many things over the meat."
+* [roll speech -10] "He said Vettius takes the price and he takes the risk. You're the risk. Hold the stock for him, not for the boats, and the price is his." -> turned | turn_fail
+* [roll PRE 0] "Ask him yourself, then. I'll tell him you wanted to." -> turned | turn_fail
+* [item aeduan_letter] Show him Dannotalos's letter: "the bearer is his." -> turned
+* "Never mind." -> hub
+
+=== turned
+~ set pens_dannotalos; quest pens turned active; quest house_vettius stock_dannotalos active; xp 75
+He takes a long breath and lets it out. "The house won't like it." He thinks about the house not liking it, and decides he can live with that. "Very well. The next barge goes down empty, and the boatmen can tell Vettius why."
+
+"My lord's stock," he says, trying it out. "On my lord's account." He nods at the fence. "It's the same fence."
+-> hub
+
+=== turn_fail
+~ set pens_turn_tried
+"My lord tells me things himself," Bodocnos says. "Or he sends his ring, or his letter. He doesn't send a Cadurcan." He sits back. "Next time, bring me something with his mark on it."
+-> hub
+
+=== turn_partner
+~ set pens_dannotalos; quest pens done_dannotalos done; quest house_vettius stock_dannotalos active; xp 75
+He doesn't argue. "Partners," he says. "He said there'd be one." He takes the tally stick out of his belt, looks at it, and puts it back. "The barge goes down empty, then. Vettius will have to buy his own people."
+-> hub
+
+=== job
+He considers you the way he considers a new gang coming in: what it'll eat, how much trouble it'll be.
+
+"You'll want my spears," he says. "And you'll want to know the boatmen, and which of the stock will run, and which will die if you don't watch them." He takes the tally stick out of his belt and holds it out. "Sixty. Barley every morning, water twice. The Germans sit at the gate. If you're the house's man, they're your Germans."
+* Take the tally. -> job_taken
+* "Not yet." -> hub
+
+=== job_taken
+~ set pens_kept; deed joined_house; honor -10; silver 60; quest pens done_overseer done; quest house_vettius stock_kept active; xp 100
+He puts the stick in your hand. It's warm from his belt. "Your first quarter," he says, and gives you a purse too. "The house pays on time. You'll see."
+
+The people in the fence watch you take it. None of them looks surprised.
+-> hub
+
+=== boss
+Bodocnos gets up when he sees you, which he never did before. "Master."
+[flag pens_done] "Nothing to count," he says. "The fence is empty."
+* [!flag pens_done] "Open the pen. All of them. They're going." -> boss_open
+* "Carry on." -> END
+
+=== boss_open
+He looks at you for a long moment, and then at the tally stick in your belt. "The house will hear."
+"It will," you say.
+He shrugs. It is, after all, a job. "Your stock," he says, and goes to get the key.
+~ set pens_out 60; set pens_open; set pens_turncoat; quest pens open active; honor 5; xp 50; leave_all pens_captives
+* Go out to them. -> END
+
+=== runaway
+~ set runaway_sold; deed sold_captives; honor -10; silver 30; xp 25
+He sits up. "The Mandubian? Theudo said she ran off into the trees." He laughs, once. "Of course he did. A runaway the house hasn't paid him for is a runaway he can sell twice."
+
+He counts out thirty silver from the purse at his belt. "Finder's price." He calls one of his men and sends him up the river road with a word for Theudo. "She'll be back in the fence by tomorrow. The house thanks you."
+-> hub
+
+=== betray
+~ set pens_sold_plan; deed sold_captives; honor -15; silver 40; xp 25
+He listens, and nods, and doesn't seem surprised. "Which ones?"
+
+You tell him. He goes into the pen with two of his men, and you hear it, and then he comes out coiling a cord with knots in it, and puts it in his belt next to the tally stick.
+
+"They'll go down on the first barge," he says. "The ones who count are always the ones who run." He gives you forty silver. "The house thanks you."
+-> hub
+
+=== draw
+He doesn't reach for his spear. He whistles, two notes, and two men come round the shed with theirs, and another from the landing gate.
+[!quest wages done] Outside the gate, the Germans stand up.
+[flag germans_house] Outside the gate, the Germans stand up.
+"I'd think about that," Bodocnos says. "Before."
+* "Then come on." -> fight
+* "I've thought about it." -> hub
+
+=== fight
+~ set pens_draw; fight_all pens_guard; fight
+Bodocnos picks up his spear.
+
+=== open
+"Go on, then," Bodocnos says, without getting up. "They're waiting for you."
+
+=== empty
+[flag pens_forged] Bodocnos is sitting by a cold fire, turning his tally stick over and over. "The paymaster came," he says. "With a real order. For the stock I'd sent up to the partner." He doesn't look at you. "My lord will have to decide what I am now. So will the house."
+[!flag pens_forged] The fence is empty. Bodocnos is sitting by a cold fire, turning his tally stick over and over. "I keep a fence," he says. "There's nothing in it."

@@ -1,0 +1,12 @@
+// The people of the Pens brought to Bibracte after the Aedui go over to the
+// revolt (A2.5): an arrival scene once the escort arrives (pens_at_bibracte).
+// It sits on bibracte_lower; if A2.7 gives Bibracte a different map after
+// day 196, move the scene (map arrive_dialogues id pens_bibracte) there.
+=== start
+~ quest pens done_bibracte done; renown 3; honor 3; xp 125
+They come up the Rebout corridor behind you, {flag pens_saved} of them, under the great gate, between the walls of earth and timber and stone, and the men on the gate let them through, because the Aedui are at war with Rome now and everybody coming from the Arar has a story about Romans.
+
+At the spring, Esugenos hears them out, and sends a boy up the hill, and in the afternoon a scribe of the vergobret's comes down with a tablet and writes each of them down as a free Gaul of a people at war with Rome. He writes in Greek letters, quickly, the way Gauls write. A month ago the same scribe was writing down what the Aedui sold.
+
+"It's the same wax," Esugenos says, watching him. "It's never the wax that matters."
+* "Thank you." -> END

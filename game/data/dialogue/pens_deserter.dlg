@@ -1,0 +1,44 @@
+// Statius (placeholder), a legionary of the Thirteenth who walked away from
+// the winter camp at Agedincum: caught on the road by the Germans and bought
+// by the house. The machine eats its own. With the house's seal he writes the
+// player an order of the house (pens_order), in a quartermaster's clerk's hand.
+=== start
+[flag statius_met] -> again
+~ set statius_met
+The man on the end of the second gang has a soldier's haircut grown out and a soldier's sunburn gone pale. He watches you come with the particular blankness of someone who used to stand in front of officers.
+
+"Statius," he says, in Gallic that hurts to listen to. "Of the Thirteenth. Formerly." He lifts the chain an inch, by way of explanation. "I walked away from the winter camp at Agedincum. The Germans found me on the road. Caesar pays for deserters, but the house pays better." He thinks about that. "Caesar would have crucified me. The house will sell me to a mine in Hispania. On balance, it's a better offer."
+-> hub
+
+=== again
+Statius raises a hand an inch, as far as the chain allows. "Still here."
+-> hub
+
+=== hub
+* [latin 30, !flag statius_latin] Speak to him in Latin. -> latin
+* "Why did you walk away?" -> why
+* [item vettius_seal, !item pens_order, !flag pens_order_tried] "Could you write an order of the house, if I gave you its seal?" -> write
+* "Goodbye." -> END
+
+=== latin
+~ set statius_latin; set pens_key_heard; xp 20
+He shuts his eyes when he hears it, as a man does in a warm bath. Then he talks, quickly, the way a man drinks.
+
+"There's a peg in the overseer's hut, by his bed. The key to the padlocks hangs there at night. He's afraid somebody will cut his throat for it in the dark, so he keeps it as far from his throat as he can." He opens his eyes. "I was a quartermaster's clerk for two years before they gave me a spade. I know what a man is afraid of from where he keeps his keys."
+-> hub
+
+=== why
+"Because I was cold." He shrugs, and the chain clinks. "Because they gave the cavalry the dry ground and us the ditch, and the ditch was full of snow, and I'd been in that ditch for six years and the war didn't seem to be ending." He looks at the fence. "Because a man can only dig so many holes for someone else before he wants to walk."
+-> hub
+
+=== write
+He holds his hand out through the hurdle for the ring, and looks at it a long time when he has it.
+
+"A VET C." He turns it to the light. "I wrote letters for a quartermaster at Noviodunum, once. Orders, receipts, requisitions. This house's paper came across my table every week." He gives it back. "Bring me a tablet and a lamp tonight. 'The whole of the stock, into the keeping of the bearer, to be walked up to the house's partner.' He can't read it, but he knows the shape. I know the shape too."
+* "Do it." -> written
+* "Not yet." -> hub
+
+=== written
+~ give pens_order; time 600; xp 40
+In the morning there's a tablet in the mud by the hurdle where you left the stylus, closed and sealed. The hand on it is square, quick and bored: a clerk who has written a thousand of them.
+-> hub

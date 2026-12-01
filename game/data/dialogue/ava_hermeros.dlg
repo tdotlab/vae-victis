@@ -17,6 +17,7 @@ Under an awning rigged from a wagon cover, on a folding stool, a man in a Roman 
 * [flag tablets_read] "I've read your master's day book. The one Paconius kept at Gergovia." -> daybook
 * [!flag tablets_read] "What's in the book?" -> book
 * [!flag pen_freed] "The people in the pen. What do you want for them?" -> pen
+* [!known pens] "Where do they go from here?" -> where_pens
 * [item aeduan_letter, !flag letter_read] "Can you read this?" -> letter
 * "Goodbye." -> END
 
@@ -67,3 +68,9 @@ He writes something in the book, a short line, and draws a stroke through it. Th
 He breaks the seal with a thumbnail and reads it to you in a flat voice. "Dannotalos of the Aedui, to the keeper of the gate at Noviodunum: the bearer is his. Let him in and out, show him the pens, and don't trouble the Roman quartermaster." He hands it back. "Dannotalos has very good manners for a man in his line of work. So do I. It's the line of work."
 [flag factor_turned] "There's a second hand at the bottom. 'And the bearer's partner, likewise.'" He raises his eyebrows. "Congratulations."
 -> hub
+
+=== where_pens
+~ set pens_heard; known pens
+"Up the rivers to the Arar, by cart and then by barge." He says it as if giving directions to an inn. "Below Cabillonum there's a crossing, and on the flat by the crossing the house keeps a pen of its own, a proper one, with a fence and an overseer, where the stock waits for the boats down to the Province." He makes a small note in the book. "The house calls it the Pens. The house isn't a poet."
+-> hub
+

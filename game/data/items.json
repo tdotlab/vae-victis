@@ -721,6 +721,23 @@
       "value": 0,
       "read": "item_robbers_tally",
       "desc": "Half of a split hazel stick, notched along one edge, with a horse burned into the bark at the top. The other half is with whoever bought the iron."
+    },
+    {
+      "id": "pens_key",
+      "name": "Gang-chain key",
+      "type": "quest",
+      "weight": 0.2,
+      "value": 0,
+      "desc": "A heavy iron key on a leather loop, worn bright at the bit. It opens the padlocks that close the gang-chains at the Pens."
+    },
+    {
+      "id": "pens_order",
+      "name": "An order of the house",
+      "type": "quest",
+      "weight": 0.2,
+      "value": 0,
+      "read": "item_pens_order",
+      "desc": "A wax tablet in a Roman clerk's hand, closed with a running boar and A VET C. It tells the overseer at the Pens to give the whole of his stock into the bearer's keeping, to be walked up to the house's partner. The house never wrote it."
     }
   ]
 }

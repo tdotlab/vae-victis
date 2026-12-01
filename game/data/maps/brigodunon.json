@@ -345,6 +345,14 @@
         "day >= 150"
       ],
       "speaker": "vellaunos"
+    },
+    {
+      "id": "pens_home",
+      "dialogue": "brig_pens",
+      "if": [
+        "flag pens_at_brigodunon"
+      ],
+      "speaker": "vellaunos"
     }
   ],
   "hospitality": [

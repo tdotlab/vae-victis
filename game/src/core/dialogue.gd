@@ -19,6 +19,8 @@ extends RefCounted
 ##   [perk silver_tongue]  [sex f]  [day >= 30]  [season winter]  [companion theron]
 ##   [opinion theron >= 10]  [room] (another companion would follow)
 ##   [price brig_line] (can be had, and you can pay)  [priced brig_line] (can be had)
+##   [since x >= 7] (days since `~ stamp x`)  [known pens] (a place on the map)
+##   [escort] [escort pens] (people walking with you, see Escort)
 ## Skill and attribute conditions show to the player as a tag like [Speech];
 ## others silently hide the line.
 ## Effects:
@@ -32,7 +34,10 @@ extends RefCounted
 ##   ally (the speaker fights on your side) | ally_all faction | part (a
 ##   companion stays here instead of following) | duel uid [flag] (the
 ##   player fights that actor alone, by agreement; flag is set on a win)
-## Text can show a price: {price brig_line}.
+##   stamp flag (set it to today's day) | escort key location (the people
+##   counted in the flag <key>_out walk with you there; see Escort)
+## Text can show a price: {price brig_line}, the day: {day}, and a flag's number:
+## {flag pens_saved}.
 ## A line "@speaker Name" before the first node names a speaker-less talk.
 ## [night] is true from 20:00 to 06:00.
 
@@ -226,6 +231,16 @@ static func _check(gs: GameState, c: String, ctx: Dictionary) -> bool:
 			if o[1] == "":
 				return gs.flag(o[0]) != 0
 			return _cmp(gs.flag(o[0]), o[1], int(o[2]))
+		"since":
+			# Days since a flag was stamped with the day (`~ stamp flag`).
+			var os := _split_op(rest)
+			if gs.flag(os[0]) == 0:
+				return false
+			return _cmp(gs.day() - gs.flag(os[0]), os[1] if os[1] != "" else ">=", int(os[2]) if os[2] != "" else 0)
+		"known":
+			return gs.known_locations.has(rest)
+		"escort":
+			return Escort.active(gs) and (rest == "" or String(gs.escort.get("key", "")) == rest)
 		"item":
 			var parts := rest.split(" ")
 			var n := int(parts[1]) if parts.size() > 1 else 1
@@ -387,6 +402,10 @@ static func _apply_one(gs: GameState, e: String, out: Dictionary) -> void:
 				out["messages"].append(["Word of this will spread.", "good"])
 		"standing":
 			gs.add_standing(args[0], int(args[1]))
+		"stamp":
+			gs.set_flag(args[0], gs.day())
+		"escort":
+			out["messages"].append_array(Escort.start(gs, args[0], args[1]))
 		"time":
 			gs.advance(int(args[0]))
 		"wait_until":
@@ -412,11 +431,12 @@ static func _apply_one(gs: GameState, e: String, out: Dictionary) -> void:
 
 
 const COND_HEADS := ["flag", "item", "silver", "honor", "renown", "day", "level", "standing", "quest",
-	"trait", "perk", "sex", "season", "night", "companion", "has", "opinion", "room", "price", "priced"]
+	"trait", "perk", "sex", "season", "night", "companion", "has", "opinion", "room", "price", "priced",
+	"since", "known", "escort"]
 const FX_HEADS := ["set", "clear", "add", "xp", "quest", "give", "take", "silver", "honor", "renown",
 	"standing", "time", "wait_until", "heal", "say", "title", "known", "fight", "barter", "join", "leave",
 	"travel", "end", "heal_all", "rest", "leave_all", "fight_all", "ending",
-	"opinion", "deed", "violate", "pay", "ally", "ally_all", "part", "duel"]
+	"opinion", "deed", "violate", "pay", "ally", "ally_all", "part", "duel", "stamp", "escort"]
 
 
 ## Problems in a parsed script: unknown conditions or effects, jumps to
@@ -469,11 +489,19 @@ static func validate(d: Dictionary) -> Array:
 	return errs
 
 
-## Replaces {name}, {sibling} and {price id} tokens in text.
+## Replaces {name}, {sibling}, {day}, {flag x} and {price id} tokens in text.
 static func fill(gs: GameState, text: String) -> String:
-	var t := text.replace("{name}", gs.player.name)
+	var t := text.replace("{name}", gs.player.name).replace("{day}", str(gs.day()))
 	if t.find("{sibling}") >= 0:
 		t = t.replace("{sibling}", DB.story().get("sibling", "your sibling"))
+	var fi := t.find("{flag ")
+	while fi >= 0:
+		var fc := t.find("}", fi)
+		if fc < 0:
+			break
+		var fname := t.substr(fi + 6, fc - fi - 6).strip_edges()
+		t = t.substr(0, fi) + str(gs.flag(fname)) + t.substr(fc + 1)
+		fi = t.find("{flag ", fi)
 	for id in _price_tokens(t):
 		var p := Prices.named(gs, id)
 		t = t.replace("{price %s}" % id, str(p) if p >= 0 else "?")

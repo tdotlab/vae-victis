@@ -114,6 +114,32 @@
      "x": 0.75
     }
    ]
+  },
+  "pens_one": {
+   "_comment": "One named person out of the Pens, at the house's price. Dearer once the forward sale is real.",
+   "base": 45,
+   "barter": true,
+   "steps": [
+    {
+     "if": [
+      "flag aedui_defected"
+     ],
+     "x": 2
+    }
+   ]
+  },
+  "pens_all": {
+   "_comment": "Everyone in the Pens, bought at once. Meant to ruin anyone who pays it; the forward sale doubles it.",
+   "base": 1100,
+   "barter": true,
+   "steps": [
+    {
+     "if": [
+      "flag aedui_defected"
+     ],
+     "x": 2
+    }
+   ]
   }
  },
  "markets": [

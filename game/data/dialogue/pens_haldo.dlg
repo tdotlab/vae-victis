@@ -1,0 +1,20 @@
+// Haldo's riders at the Pens: sworn at the ford to ride for Brigodunon when
+// they were called (riders_hired).
+=== start
+Haldo is sitting on a stump with his helmet in his lap, polishing it with his sleeve. He looks up.
+
+"Sworn to ride for Brigodunon when you call. You called." He looks past you at the fence. "Is this for Brigodunon?"
+* "There's a man from the Cadurci hills in there, and sixty others. It's for whoever's in there." -> yes
+* "Not yet." -> END
+
+=== yes
+He thinks about it. "We came out of Caesar's pay at Noviodunum, with no pay. We've been bought and sold and lied to." He puts the helmet on. "Fine. It's for whoever's in there."
+-> storm
+
+=== storm
+~ set pens_storm
+~ ally_all riders
+[flag pens_germans_here] ~ ally_all camp_germans
+[flag pens_band_here] ~ ally_all brigodunon
+* "Now." -> END ~ fight_all pens_guard; fight
+* "Not yet." -> END

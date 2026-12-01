@@ -1,0 +1,31 @@
+{
+ "_comment": "Text for people walking with the player (src/core/escort.gd). One block per escort key. %d is a count; lost takes two (how many went, how many are left); panel takes the count and the place.",
+ "default": {
+  "start": "%d people are walking with you.",
+  "panel": "Walking with you: %d, to %s",
+  "lost": "In the night %d of them are gone. %d still with you.",
+  "lost_all": "There is nobody left behind you on the road.",
+  "arrive": "You bring %d of them in.",
+  "scatter": "They stop waiting for you, and go their own ways."
+ },
+ "pens": {
+  "start": "%d people from the Pens fall in behind you: a long, quiet, barefoot line, with the children in the middle and the strongest at the back.",
+  "panel": "Walking with you: %d from the Pens, to %s",
+  "lost": "Riders on a ridge at dusk, and by morning %d of the people from the Pens are gone: run, or caught, or lying down for good in the bracken. %d still walk behind you.",
+  "lost_all": "One morning there's nobody behind you on the road. The last of the people from the Pens have gone, caught or run, and you never saw which.",
+  "arrive": "%d people from the Pens come in behind you, footsore and silent, and stand looking at the place as if it might not be real.",
+  "scatter": "You've been too long on the road. One morning the people from the Pens are simply gone, in twos and threes, each family its own way. Some of them will get home. Most of them won't: the roads are full of men who know what a runaway is worth. Perhaps %d get clear.",
+  "quests": {
+   "scatter": [
+    "pens",
+    "done_scattered",
+    "done"
+   ],
+   "lost_all": [
+    "pens",
+    "done_lost",
+    "failed"
+   ]
+  }
+ }
+}

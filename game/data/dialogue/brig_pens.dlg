@@ -1,0 +1,11 @@
+// The people of the Pens brought home to Brigodunon (A2.5): an arrival scene
+// once the escort arrives (pens_at_brigodunon), after Vellaunos agreed.
+=== start
+~ quest pens done_brig done; renown 3; honor 5; xp 150; set brig_newcomers
+Half the village comes down to the gate to look. {flag pens_saved} strangers from the house's pens on the Arar, footsore and silent, standing in the road under the rampart with the marks of the rings still on their necks.
+
+Vellaunos comes down last, slowly, and stands in front of them, and says the words the old men say to anybody who comes to the gate asking for a roof: the hearth, the bread, the water. He says them to all of them at once, because there isn't time to say them sixty times.
+[flag brig_rising] "There are houses empty," he says to you afterward. "The young men are with Lucterius. The fields need hands, and every one of these is somebody Rome won't get." He looks tired. "And somebody the house will come looking for. Well. It knows the way."
+[!flag brig_rising] "We'll manage," he says to you afterward. "We always say that." He watches the women take the strangers up the hill in twos and threes. "The house will come looking for them. Well. It knows the way already."
+[!flag cadurcan_bought, !flag pens_sold_plan] Ritumaros is among them. He'll go on up the valley to his own fort tomorrow, to tell his wife he's alive and that he doesn't know about the boys.
+* "Thank you." -> END

@@ -21,7 +21,7 @@ The paymaster sees you first. "Ah," he says. "Not a German. That's something." H
 -> hub
 
 === rob
-~ set paymaster_done; set germans_turned; silver 150; quest wages done_robbed done; honor -5; xp 50; leave_all house_pay
+~ set paymaster_done; stamp germans_turned; set pens_watch_gone; silver 150; quest wages done_robbed done; honor -5; xp 50; leave_all house_pay
 The spearmen look at each other, and at the trees, and at you, and do the arithmetic hired men always do. One of them starts untying the rope himself.
 
 Eburos watches the chest go with the expression of a man adding a line to a long account. "The Germans won't thank you," he says. "When they aren't paid, they pay themselves. Remember you started it." He turns the mule around.
@@ -31,10 +31,10 @@ Eburos watches the chest go with the expression of a man adding a line to a long
 The spearmen look at each other. Then the elder one takes the purse, weighs it, and walks off into the trees without a word, and the younger one follows him.
 
 Eburos looks at the road where they went, and at you, and sighs. He unties the chest himself. "The house will put it in the price," he says, and turns his mule around.
-~ set paymaster_done; set germans_turned; silver 150; quest wages done_robbed done; honor -5; xp 75; leave_all house_pay
+~ set paymaster_done; stamp germans_turned; set pens_watch_gone; silver 150; quest wages done_robbed done; honor -5; xp 75; leave_all house_pay
 
 === fight
-~ set paymaster_done; set germans_turned; quest wages done_robbed done; honor -10; fight_all house_pay; fight
+~ set paymaster_done; stamp germans_turned; set pens_watch_gone; quest wages done_robbed done; honor -10; fight_all house_pay; fight
 "So," Eburos says, and slides off the mule on the far side from you. The spearmen step apart to give themselves room.
 
 === pass

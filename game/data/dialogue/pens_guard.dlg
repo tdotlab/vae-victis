@@ -1,0 +1,8 @@
+// One of the overseer's spearmen at the Pens.
+=== start
+[flag pens_kept] He straightens up. "Master."
+[flag pens_kept] -> END
+[flag pens_done] He's sitting on the fence that has nothing left in it. "Nothing to guard. They still pay us to guard it."
+[flag pens_done] -> END
+[night] He's sitting by the fire with his spear across his knees, half asleep. "Talk to Bodocnos in the morning."
+[!night] "Talk to Bodocnos." He nods at the hut. "I just stand here."

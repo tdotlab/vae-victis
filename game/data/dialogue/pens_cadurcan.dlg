@@ -1,0 +1,45 @@
+// Ritumaros (placeholder), a Cadurcan in the Pens, from a fort two days up
+// the valley from Brigodunon: his own lord sold him and his sons to the house
+// for a debt. He and Mageta are planning to run (pens_counter).
+=== start
+[flag cad_met] -> again
+~ set cad_met
+He hears your accent before he sees your face, and his head comes up so fast the chain jerks the men on either side of him.
+
+"Cadurcan," he says. "From the Oltis. You talk like the hill forts." He looks at you properly. "I'm Ritumaros. From the fort above the two rivers, two days up the valley from Brigodunon. You'll know it. Everyone used to buy our cheese."
+-> hub
+
+=== again
+Ritumaros nods to you, as well as a man can nod in a neck-ring.
+-> hub
+
+=== hub
+* "How did you end up here?" -> how
+* "Do you know my people?" -> family
+* [flag pens_plan_heard] "Mageta told me what you're planning." -> plan
+* "I'll get you out." -> out
+* "Goodbye." -> END
+
+=== how
+"Our lord owed the house." He says it without heat; it's the weather. "Wine, a Greek helmet, a horse from the Sequani. The house was very patient for two years, and then it wasn't. So he paid in what he had, and what he had was us. Me, my two sons, the potter's family, the widow at the ford." He looks at his hands. "My sons went down on the last barge. I don't know where."
+
+"It's on Dannotalos's account, they say. I'd never heard of Dannotalos until a month ago. Now I know his name better than my lord's."
+-> hub
+
+=== family
+"Brigodunon?" He thinks. "Vellaunos is still chief there? Good. A careful man." He looks at you. "And you went north for the hostages, didn't you. We heard about that at the fort. Everyone heard." He almost smiles. "And now you're here. You get around."
+
+"If you go home, tell them at my fort I'm alive. Tell my wife." He stops. "Tell her I don't know about the boys."
+-> hub
+
+=== plan
+He glances at the gate before he answers. "Twenty of us can run. The rest are too old or too young or too sick, and they'd hold the chains back." He keeps his voice low. "At the dark of the moon. She counts the days for it."
+
+"If you're going to help, help all of them or don't bother. Twenty running and forty left behind isn't a rescue. It's a lottery."
+-> hub
+
+=== out
+"Get us all out or don't bother." He says it flatly. "Bodocnos will sell you one of us. You could buy me, and I'd walk home, and the rest would go down the river." He looks along the chain. "And then where would sixty people go? Home? Half of them haven't got a home. Their lords sold them."
+
+"Find somewhere that'll take sixty people. Then come at night. Then we'll talk about chains."
+-> hub

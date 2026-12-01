@@ -1,0 +1,56 @@
+// Where sixty people go (A2.5): opens by itself at the first quiet moment
+// after the people of the Pens are outside the fence, however they got out.
+// The druids' grove (if the player knows the way), Bibracte (as free Gauls,
+// only once the Aedui have gone over on day 196), Brigodunon (if Vellaunos
+// has said yes), or scattered on the roads, where most are caught again. The
+// walk itself is an escort (src/core/escort.gd): it loses people each day on
+// the road, fewer with Survival and fewer if the trail was broken by the
+// boats; the destination's own scene closes the quest.
+@speaker The people of the Pens
+=== start
+[flag pens_forged] They walk out behind you in their chains, because that's what the order said, past the landing and up the road until the Pens are out of sight. Then you open the padlocks, one gang at a time, and let the chains down in the road.
+[flag pens_out>=60] Sixty people stand in the road and look at you.
+[flag pens_out<60] Forty-odd people stand in the road and look at you.
+They're barefoot, mostly, and thin, and the rings have left their necks raw. Some of them have nowhere to go: their own lords sold them. Some of them have somewhere, a long way off, through country full of men who know what a runaway is worth.
+
+An old man asks it for all of them. "Where?"
+-> hub
+
+=== hub
+* [known carnute_forest] "The druids' grove in the Carnute forest. Nobody takes a suppliant from the grove." -> grove
+* [flag aedui_defected] "Bibracte. The Aedui are at war with Rome now. They won't sell Gauls down the river." -> bibracte
+* [!flag aedui_defected] "Bibracte." -> bib_no
+* [flag pens_brig_yes] "Home, to Brigodunon, in the Cadurci hills. Our elders have said you can come." -> brig
+* [!flag pens_brig_yes] "Home, to Brigodunon, in the Cadurci hills." -> brig_no
+* "Scatter. Every family its own road, and go now." -> scatter
+
+=== bib_no
+Somebody at the back says what you were thinking. "Bibracte is Dannotalos's city. And the Aedui are Rome's friends." Somebody else laughs, not kindly. "We'd be back in a fence in a week."
+-> hub
+
+=== brig_no
+"Will they have us?" the old man asks. "Your people. Sixty mouths from nowhere, in a war, before a harvest."
+You don't know. Vellaunos hasn't said.
+-> hub
+
+=== grove
+~ set pens_led; set pens_done; clear pens_open; set pens_freed; deed freed_captives; honor 5; quest house_vettius stock_freed active; quest pens escort active; escort pens carnute_forest
+"The grove," the old man says, and then everybody is saying it, passing it back along the road. Not everyone knows where it is. Everyone knows what it is.
+* Lead them north. -> END
+
+=== bibracte
+~ set pens_led; set pens_done; clear pens_open; set pens_freed; deed freed_captives; honor 5; quest house_vettius stock_freed active; quest pens escort active; escort pens bibracte
+"Bibracte." They look at each other. A month ago Bibracte was the house's partner's city. Now it's at war with Rome. Nobody knows what that makes them, and they come anyway.
+* Lead them west. -> END
+
+=== brig
+~ set pens_led; set pens_done; clear pens_open; set pens_freed; deed freed_captives; honor 5; quest house_vettius stock_freed active; quest pens escort active; escort pens brigodunon
+"The Cadurci." The old man nods slowly. "A long way." He looks at the sixty. "Good. A long way is what we want."
+* Lead them south. -> END
+
+=== scatter
+~ set pens_led; set pens_done; clear pens_open; set pens_freed; set pens_scattered; deed freed_captives; honor 2; quest house_vettius stock_freed active; quest pens done_scattered done
+[flag pens_out>=60] ~ set pens_saved 20
+[flag pens_out<60] ~ set pens_saved 15
+They go the way people go when nobody is leading them: in twos and threes, families together, each its own road, quickly, without goodbyes. By noon the road is empty. Some of them will get home. Most of them won't. The roads are full of men who know what a runaway is worth, and the house knows every one of them.
+* Go. -> END

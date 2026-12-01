@@ -23,6 +23,7 @@ var world_pos := Vector2i.ZERO
 var known_locations: Array = []
 var world_seen: Array = []     # world-map cell indexes the player has seen
 var encounter: Dictionary = {} # the random encounter in progress, if any
+var escort: Dictionary = {}    # people walking with the player (Escort)
 var titles: Array = []
 var messages: Array = []       # recent log lines, for the HUD
 var dice := Dice.new()
@@ -94,7 +95,7 @@ func to_dict() -> Dictionary:
 		"map_states": map_states,
 		"world_pos": [world_pos.x, world_pos.y],
 		"known_locations": known_locations, "titles": titles,
-		"world_seen": world_seen, "encounter": encounter,
+		"world_seen": world_seen, "encounter": encounter, "escort": escort,
 		"dice_state": str(dice.get_state()),
 	}
 
@@ -126,6 +127,7 @@ static func from_dict(d: Dictionary) -> GameState:
 	for i in range(g.world_seen.size()):
 		g.world_seen[i] = int(g.world_seen[i])
 	g.encounter = d.get("encounter", {})
+	g.escort = d.get("escort", {})
 	if d.has("dice_state"):
 		g.dice.set_state(int(d["dice_state"]))
 	return g

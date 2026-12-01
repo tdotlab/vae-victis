@@ -59,6 +59,14 @@ const QUEST_FIGHTS := {
 	"haldo duel": {"foes": ["haldo"], "levels": [2, 3]},
 	"wido duel": {"foes": ["camp_survivor"], "levels": [2, 3]},
 	"paymaster": {"foes": ["house_paymaster", "house_pay_guard", "house_pay_guard"], "levels": [2, 3]},
+	"pens alone": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard"], "levels": [3, 4]},
+	"pens + watch": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard", "pens_german", "pens_german"], "levels": [3, 4]},
+	"pens w/ theudo": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard"], "levels": [3, 4], "allies": ["camp_theudo", "camp_rider", "camp_rider", "camp_rider"]},
+	"pens w/ raiders": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard"], "levels": [3, 4], "allies": ["camp_rider", "camp_rider", "camp_rider", "camp_rider"]},
+	"pens w/ haldo": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard", "pens_german", "pens_german"], "levels": [3, 4], "allies": ["haldo", "rider", "rider"]},
+	"pens w/ band": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard"], "levels": [3, 4], "allies": ["brig_warrior", "brig_warrior", "brig_warrior", "brig_warrior"]},
+	"pens w/ band+watch": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard", "pens_german", "pens_german"], "levels": [3, 4], "allies": ["brig_warrior", "brig_warrior", "brig_warrior", "brig_warrior"]},
+	"pens w/ mob": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard"], "levels": [3, 4], "allies": ["pens_mob", "pens_mob", "pens_mob", "pens_mob", "pens_mob"]},
 }
 # Where each build puts its skill points as it levels, and the perk it takes.
 const GROWTH := {

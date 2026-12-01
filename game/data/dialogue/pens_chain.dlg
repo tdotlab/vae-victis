@@ -1,0 +1,87 @@
+// The chain post in the hurdle pen (A2.5): the night route. Open the padlocks
+// (the overseer's key, or Locks; a failed try costs the night), then lead
+// sixty people out past the watch (Sneak: much harder while Theudo's Germans
+// sit by the gate, easier with Mageta's count of the watch), out through the
+// landing gate, and either across the river in the house's own dugouts to
+// break the trail (pens_easy: the escort loses fewer on the road) or straight
+// up the road. Caught, there are ways out: run, bluff, pay, or fight.
+@speaker The chain
+=== start
+[flag pens_kept] -> kept
+[!night] -> day
+The gangs lie where they sit, ten to a chain, sixty people asleep or pretending. The long chain runs from gang to gang to an iron staple in the post, and every gang is closed at each end with a Roman padlock as big as your fist. In the dark you can hear somebody counting under her breath.
+* [item pens_key] Open the padlocks with the overseer's key. -> open
+* [roll locks -20] Work the padlocks with your knife and a bent nail. -> open | stuck
+* Leave them for now. -> END
+
+=== kept
+Your stock. Bodocnos has the key, or you do. Nobody here will stop you, except you.
+
+=== day
+By day the overseer's men are ten steps away and every one of the sixty is watching you. Not by daylight.
+[!flag pens_key_heard] The padlocks take a key. Somebody must keep it somewhere.
+
+=== stuck
+~ wait_until 7
+The padlocks are old Roman work, stiffer than they look. You get one open, and then the second fights you for an hour and wins, and by then the sky over the river is grey. You close the one you opened again and get out of the pen before the light does.
+
+=== open
+~ set pens_chains_off
+The rings come open one after another. Nobody makes a sound; they've had a long time to learn how not to. They wait, with the chains lying slack on the mud between them, for you to tell them what happens next.
+[!quest wages done] Outside the road gate two Germans are still sitting with their spears across their knees.
+[flag germans_house] Outside the road gate two Germans are still sitting with their spears across their knees.
+[flag pens_watch_gone] Outside the road gate there's nobody. Inside, by the guards' fire, one man sits with his spear, and his head keeps going down.
+[flag pens_counted] Mageta has her cord in her fist. "Second watch," she breathes. "He's asleep. He's always asleep by now."
+* [!quest wages done, !flag pens_counted, roll sneak -30] Lead them out by the landing gate, past the guards' fire and under the Germans' noses. -> out | caught
+* [!quest wages done, flag pens_counted, roll sneak -10] Wait for Mageta's second watch, then lead them out by the landing gate. -> out | caught
+* [flag germans_house, !flag pens_counted, roll sneak -30] Lead them out by the landing gate, past the guards' fire and under the Germans' noses. -> out | caught
+* [flag germans_house, flag pens_counted, roll sneak -10] Wait for Mageta's second watch, then lead them out by the landing gate. -> out | caught
+* [flag pens_watch_gone, !flag pens_counted, roll sneak 0] Lead them out by the landing gate, past the man by the fire. -> out | caught
+* [flag pens_watch_gone, flag pens_counted, roll sneak 20] Wait for Mageta's second watch, then lead them out by the landing gate. -> out | caught
+
+=== out
+~ set pens_out 60; set pens_open; quest pens open active; xp 150; leave_all pens_captives
+They go out of the landing gate in the dark, one gang at a time, holding the slack of their chains so it won't drag, down onto the gravel where the house's dugouts are drawn up, black and long, with the paddles under them. Behind you the man by the fire is asleep sitting up, so he can say he wasn't.
+* Put them across the river in the house's own boats, along the far bank in the shallows, and back over at the ford a mile up. -> boats
+* Take them up the road, now, fast, while it's dark. -> road
+
+=== boats
+~ set pens_easy; time 240
+It takes six trips and most of the night. You leave the dugouts on the far bank, a long way from the landing, pulled up in the reeds. In the morning the overseer's men will look for sixty people on the east side of the river, and the Germans' dogs will follow the scent to the water and stop.
+* Go. -> END
+
+=== road
+~ time 60
+You get them up the road and into the trees before the sky starts to lighten, with the children in the middle and the strongest at the back. Behind you nobody shouts yet.
+* Go. -> END
+
+=== caught
+~ set pens_caught
+A shout from the fire. The man who always sleeps after the second watch didn't, tonight. He's up with a torch in one hand and his spear in the other, and he's shouting for the others.
+[!quest wages done] At the gate the Germans are on their feet.
+[flag germans_house] At the gate the Germans are on their feet.
+* Leave them and run for the trees. -> run
+* [roll speech -10] "Bodocnos's orders. The first barge is early. Get that torch out of their faces before they bolt." -> bluffed | bluff_fail
+* [silver 40] Put forty silver in his hand. "You were asleep. You still are." -> paid ~ silver -40
+* Fight. -> fight
+
+=== run
+~ set pens_alarm
+You run, and nobody follows you far. Behind you the torches go round the pen, and the padlocks go back on, and somebody is beaten for it who wasn't you.
+* Go. -> END ~ travel world
+
+=== bluffed
+He hesitates with the torch up, looking at you, at the sixty, at the dark where the river is. Then he swears, and lowers it, and goes back to the fire to wake the others for the barge that isn't coming.
+-> out
+
+=== bluff_fail
+"Bodocnos doesn't give orders at night," he says. "Bodocnos is asleep." He shouts again, louder.
+* Run for the trees. -> run
+* Fight. -> fight
+
+=== paid
+He looks at the silver, and at the sixty people, and at the gate. Then he puts the silver inside his tunic, and sits down by the fire, and closes his eyes, and makes a small snoring noise, badly.
+-> out
+
+=== fight
+~ fight_all pens_guard; fight

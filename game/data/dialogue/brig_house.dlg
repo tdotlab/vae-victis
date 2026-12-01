@@ -116,7 +116,7 @@ The protection is offered, in a clerk's tidy cursive, "on the account of Dannota
 -> hub
 
 === follow
-~ set house_followed; set house_left; clear epo_at_brig; set pens_heard; known cabillonum; quest brig_line seat; quest house_vettius start; quest house_collects done_followed done; time 17280; xp 75
+~ set house_followed; set house_left; clear epo_at_brig; set pens_heard; known pens; known cabillonum; quest brig_line seat; quest house_vettius start; quest house_collects done_followed done; time 17280; xp 75
 He leaves at first light with his spearmen. You leave an hour later and keep a ridge between you.
 
 It takes twelve days. They go northeast over the mountains of the Arverni and down to the Liger, across it at a ford, and on past Bibracte without going up to it, to a river port on the Arar where Roman wine comes upriver in boats. The night before they get there they turn off south along the bank, to a crossing below the town where there's a fence on the river flat and smoke behind it, and the freedman goes in alone and comes out an hour later writing in his little book. Then into the town, to a stone house by the quay with a strongroom at the back.

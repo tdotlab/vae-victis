@@ -1,0 +1,11 @@
+// The people chained in the Pens.
+=== start
+[flag pens_kept] They look at you, and away, quickly, the way they look at Bodocnos.
+[flag pens_kept] -> END
+Whoever you speak to doesn't answer. The rest of the gang looks at you, and away. In the end a woman at the end of the chain says, in an accent from somewhere a long way north: "Water. If you're not buying. Water."
+* [item bread] Give them your bread. -> bread ~ take bread
+* Leave them. -> END
+
+=== bread
+~ honor 1
+They divide it among the ten of them, exactly, with their fingers, before anybody eats.

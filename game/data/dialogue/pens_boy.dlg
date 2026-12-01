@@ -1,0 +1,30 @@
+// A Biturigan boy in the Pens: one of Avaricum's few. If the player freed
+// Hermeros's pen in the ruins, he was among those who ran into the marsh, and
+// the Germans caught him on the road.
+=== start
+[flag pboy_met] -> again
+~ set pboy_met
+The boy at the end of the chain keeps his eyes on the gate while you talk to him, as if it might open by itself if he watched it long enough.
+
+"Avaricum," he says, when you ask. "From Avaricum."
+[!flag pen_freed] "There was a Roman in the ruins with a hat and a book. He wrote me in it, and his men put me on a cart, and the cart came here." He says the next part carefully, the way he's practised it. "He said I was the house's property now."
+[flag pen_freed] "There was a Roman in the ruins with a pen like this one. Somebody let us out of it, a Cadurcan, and we ran into the marsh. The Germans caught me on the road three days after." He looks at you properly for the first time, and his face changes. "It was you."
+-> hub
+
+=== again
+The boy looks at the gate, and then at you.
+-> hub
+
+=== hub
+* "Where are your family?" -> family
+* "I'll get you out." -> out
+* "Goodbye." -> END
+
+=== family
+"In Avaricum." He doesn't say anything else for a while. "My mother's sister is at Argentomagus. She married a man there with a mill. If she's alive." He scratches at the ring on his neck where it rubs. "I'm going there. After."
+-> hub
+
+=== out
+[flag pen_freed] "You let us out before." He doesn't say it like an accusation, quite. "It didn't take."
+[!flag pen_freed] He doesn't believe you, and he doesn't say so. He just looks at the gate.
+-> hub

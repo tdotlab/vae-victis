@@ -1,0 +1,12 @@
+// Theudo's Germans on the night watch at the Pens' gate, while the house
+// still pays them (or the player has hired them to the house).
+=== start
+[flag germans_house] He looks up. "The house's face. We're here. Like you paid for." He looks back at the road. "Mostly."
+[flag germans_house] -> END
+He looks you over without getting up. "We sit here, so the people in there stay in there. Two of us, day and night, and we change at dusk and at dawn." He shrugs. "It's a job."
+* "Who pays you?" -> pay
+* "Goodbye." -> END
+
+=== pay
+~ set camp_heard; known germanic_camp
+"The house. Late." He spits. "Ask Theudo about it, if you want something different. In the forest, across the river and east, where the track goes in and keeps going." He looks at the fence and then away from it. "He likes visitors. He feeds them."

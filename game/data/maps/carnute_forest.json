@@ -148,5 +148,15 @@
    "once": false,
    "dialogue": "for_vigil"
   }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "pens_grove",
+   "dialogue": "for_pens",
+   "if": [
+    "flag pens_at_carnute_forest"
+   ],
+   "speaker": "senouindos"
+  }
  ]
 }

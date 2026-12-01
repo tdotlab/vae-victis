@@ -1,0 +1,25 @@
+// The crowd from Cabillonum after the riot (VII.42): the town has been killing
+// its Romans and plundering their warehouses, and some of it has come down
+// the river road. Led to the gate (Presence or Speech), it storms the Pens
+// with the player; in the crush, not everyone in the fence gets out
+// (pens_after).
+=== start
+[flag pens_mob_tried] They've forgotten you. Somebody has found a Roman's wine jar, and that's the only thing in the world.
+[flag pens_mob_tried] -> END
+A man in a Roman's cloak that doesn't fit him holds out a jar to you. "Wine? It's Vettius's. Was." He laughs. "The town's had all the Romans it wants. We've come to see what they kept down here."
+* [roll PRE -10] "Those are Gauls in there, sold by a Roman. Come and open it with me." -> led | no
+* [roll speech -10] "The house's silver is in the overseer's hut. Bodocnos has three spears and a fence. You've got the whole town." -> led | no
+* "Enjoy the wine." -> END
+
+=== no
+~ set pens_mob_tried
+They look at the fence, and at the spears behind it, and at the jar. The jar wins. "Tomorrow," somebody says, and everybody laughs.
+
+=== led
+~ set pens_storm; set pens_mob_led
+~ ally_all aedui_mob
+[flag pens_germans_here] ~ ally_all camp_germans
+[flag pens_riders_here] ~ ally_all riders
+[flag pens_band_here] ~ ally_all brigodunon
+The man with the jar throws it at the fence. It's a signal, of a sort. The whole crowd gets up and goes down the road shouting, and you have to run to keep in front of it.
+* Run with them. -> END ~ fight_all pens_guard; fight

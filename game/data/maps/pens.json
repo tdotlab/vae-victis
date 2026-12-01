@@ -1,0 +1,755 @@
+{
+ "id": "pens",
+ "name": "The Pens",
+ "default": "grass",
+ "legend": {
+  ".": "grass",
+  "o": "dirt",
+  "H": "meadow",
+  "_": "road",
+  "m": "mud",
+  "=": "shallows",
+  "~": "water",
+  "T": "tree",
+  "P": "pine",
+  "b": "bush",
+  "p": "palisade",
+  "n": "fence",
+  "w": "wall_wood",
+  "f": "floor_earth",
+  "d": "door",
+  "a": "amphorae",
+  "x": "crate",
+  "B": "bed",
+  "h": "hearth",
+  "W": "woodpile",
+  "K": "rack",
+  "@": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "e": {
+   "terrain": "road",
+   "mark": "exit"
+  },
+  "G": {
+   "terrain": "door",
+   "mark": "gate"
+  },
+  "g": {
+   "terrain": "door",
+   "mark": "landing_gate"
+  },
+  "D": {
+   "terrain": "door",
+   "mark": "pen_gate"
+  },
+  "C": {
+   "terrain": "dirt",
+   "mark": "chain"
+  },
+  "F": {
+   "terrain": "dirt",
+   "mark": "burn"
+  },
+  "L": {
+   "terrain": "road",
+   "mark": "landing"
+  },
+  "V": {
+   "terrain": "dirt",
+   "mark": "rise"
+  },
+  "k": {
+   "terrain": "crate",
+   "mark": "peg"
+  },
+  "X": {
+   "terrain": "crate",
+   "mark": "box"
+  },
+  "O": {
+   "terrain": "dirt",
+   "mark": "overseer"
+  },
+  "1": {
+   "terrain": "dirt",
+   "mark": "g1"
+  },
+  "2": {
+   "terrain": "dirt",
+   "mark": "g2"
+  },
+  "3": {
+   "terrain": "dirt",
+   "mark": "g3"
+  },
+  "j": {
+   "terrain": "grass",
+   "mark": "j1"
+  },
+  "J": {
+   "terrain": "grass",
+   "mark": "j2"
+  },
+  "c": {
+   "terrain": "dirt",
+   "mark": "cadurcan"
+  },
+  "y": {
+   "terrain": "dirt",
+   "mark": "boy"
+  },
+  "z": {
+   "terrain": "dirt",
+   "mark": "counter"
+  },
+  "v": {
+   "terrain": "dirt",
+   "mark": "deserter"
+  },
+  "4": {
+   "terrain": "dirt",
+   "mark": "p1"
+  },
+  "5": {
+   "terrain": "dirt",
+   "mark": "p2"
+  },
+  "6": {
+   "terrain": "dirt",
+   "mark": "p3"
+  },
+  "7": {
+   "terrain": "dirt",
+   "mark": "p4"
+  },
+  "8": {
+   "terrain": "dirt",
+   "mark": "p5"
+  },
+  "9": {
+   "terrain": "dirt",
+   "mark": "p6"
+  },
+  "0": {
+   "terrain": "dirt",
+   "mark": "p7"
+  },
+  "R": {
+   "terrain": "grass",
+   "mark": "rally"
+  },
+  "t": {
+   "terrain": "grass",
+   "mark": "ge1"
+  },
+  "u": {
+   "terrain": "grass",
+   "mark": "ge2"
+  },
+  "U": {
+   "terrain": "grass",
+   "mark": "ge3"
+  },
+  "Y": {
+   "terrain": "grass",
+   "mark": "ge4"
+  },
+  "r": {
+   "terrain": "grass",
+   "mark": "ri1"
+  },
+  "s": {
+   "terrain": "grass",
+   "mark": "ri2"
+  },
+  "S": {
+   "terrain": "grass",
+   "mark": "ri3"
+  },
+  "q": {
+   "terrain": "grass",
+   "mark": "ba1"
+  },
+  "Q": {
+   "terrain": "grass",
+   "mark": "ba2"
+  },
+  "M": {
+   "terrain": "grass",
+   "mark": "ba3"
+  },
+  "N": {
+   "terrain": "grass",
+   "mark": "ba4"
+  },
+  "i": {
+   "terrain": "grass",
+   "mark": "mo1"
+  },
+  "I": {
+   "terrain": "grass",
+   "mark": "mo2"
+  },
+  "l": {
+   "terrain": "grass",
+   "mark": "mo3"
+  },
+  "E": {
+   "terrain": "grass",
+   "mark": "mo4"
+  },
+  "A": {
+   "terrain": "grass",
+   "mark": "mo5"
+  }
+ },
+ "rows": [
+  "TTTT.TTTTTTP.TPTTTTTTPTTTTPT.TTTTTPTTm~~~~~~",
+  "PPPT.P.TPTTTT.TTPTPTP.TPT.TTPTT.TT.PTm~~~~~~",
+  "T..TTP.TPT..TPTTPP.T..PPT.P..T.T.bT..m~~~~~~",
+  "PTT.T..T.bPTb..T..TTPT.....TT..TT.P.Tm~~~~~~",
+  "TT.P......b.....b..............T.....m~~~~~~",
+  "TTT.P................................m~~~~~~",
+  "TTT..................................m~~~~~~",
+  "TTT.........ppppppppppppppppppp......m~~~~~~",
+  "TTT...i.I...pooooooooooooooooop......m~~~~~~",
+  "PP.b.A.l.E..powwwwwwwwoowwwwwop.o....m~~~~~~",
+  "PTT.........powaaffaawoowBfhwop......m~~~~~~",
+  ".T..oVo.....powxfffffwoowXfkwop......m~~~~~~",
+  ".T..ooobj...powwwdwwwwoowwdwwopooaaoom~~~~~~",
+  "PTPP.......HpoooooooooFWoooooopooaoxo=======",
+  "PTT.b....bJ.po1ohooooooooOooo3poooooo=======",
+  "e_@_________G_________________g_____L=======",
+  "TTP.....T...poooo2oooooooooooopoooooo=======",
+  "TP...R......poonnnnnnDnnnnnnnopooooxo=======",
+  "TPT.t.u.....poonooc4oo5ooovonopoooooom~~~~~~",
+  "PPT..U.Y....poonKCoozoo6o7oonop......m~~~~~~",
+  "TP..........poonoo8oo9ooyo0onop......m~~~~~~",
+  "PT.r.s..q.Q.poonnnnnnnnnnnnnnopo.....m~~~~~~",
+  "TP..S.b..M.Npooooooooooooooooop......m~~~~~~",
+  "TTT.b......opppppppppppppppppppo.H...m~~~~~~",
+  "T.PT.b.........................o.....m~~~~~~",
+  "TT.P.....................o..H........m~~~~~~",
+  "TT..TT.....P....PT.T...TT......Tb.TTPm~~~~~~",
+  "TTP.T.TT.TTPTT.T.TTT.P.TTTTTTTTTPTPPTm~~~~~~",
+  "TTTPPTTPPTPPPTTTTPTTTTPTTTTTT.PTTTTTTm~~~~~~",
+  "TTTTTTTPTTTTTPTTTTPPT.TTTTPTPTPTTTP.Tm~~~~~~"
+ ],
+ "arrive_text": "The road comes out of the trees onto a flat of river gravel and coarse grass, and there it is: a square of split-oak stakes taller than a man, a store shed, a hut with smoke coming out of it, and inside, where the ground is trodden to mud, a fence of woven hurdles. Down at the water there's a landing with jars stacked on it, and dugouts drawn up on the gravel. It's quiet. Sixty people make very little noise when they're chained.",
+ "arrive_dialogues": [
+  {
+   "id": "pens_plundered",
+   "dialogue": "pens_plundered",
+   "if": [
+    "flag germans_turned",
+    "since germans_turned >= 8",
+    "!flag pens_done",
+    "!flag pens_open"
+   ]
+  },
+  {
+   "id": "pens_first",
+   "dialogue": "pens_arrive",
+   "if": [
+    "!flag pens_seen"
+   ]
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "pens_after",
+   "dialogue": "pens_after",
+   "if": [
+    "flag beaten_pens_guard",
+    "!flag pens_open",
+    "!flag pens_done"
+   ]
+  },
+  {
+   "id": "pens_where",
+   "dialogue": "pens_where",
+   "if": [
+    "flag pens_open",
+    "!flag pens_led"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "uid": "pens_overseer",
+   "template": "pens_overseer",
+   "mark": "overseer",
+   "unless_flag": [
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_guard1",
+   "template": "pens_guard",
+   "mark": "g1",
+   "unless_flag": [
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_guard2",
+   "template": "pens_guard",
+   "mark": "g2",
+   "unless_flag": [
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_guard3",
+   "template": "pens_guard",
+   "mark": "g3",
+   "unless_flag": [
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_german1",
+   "template": "pens_german",
+   "mark": "j1",
+   "unless_flag": [
+    "pens_watch_gone",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_german2",
+   "template": "pens_german",
+   "mark": "j2",
+   "unless_flag": [
+    "pens_watch_gone",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_cadurcan",
+   "template": "pens_cadurcan",
+   "mark": "cadurcan",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered",
+    "cadurcan_bought",
+    "pens_sold_plan"
+   ]
+  },
+  {
+   "uid": "pens_boy",
+   "template": "pens_boy",
+   "mark": "boy",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered",
+    "pboy_bought"
+   ]
+  },
+  {
+   "uid": "pens_counter",
+   "template": "pens_counter",
+   "mark": "counter",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered",
+    "counter_bought",
+    "pens_sold_plan"
+   ]
+  },
+  {
+   "uid": "pens_deserter",
+   "template": "pens_deserter",
+   "mark": "deserter",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered",
+    "deserter_bought"
+   ]
+  },
+  {
+   "uid": "pens_cap1",
+   "template": "pens_captive",
+   "mark": "p1",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_cap2",
+   "template": "pens_captive_f",
+   "mark": "p2",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered",
+    "runaway_sold"
+   ]
+  },
+  {
+   "uid": "pens_cap3",
+   "template": "pens_captive",
+   "mark": "p3",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_cap4",
+   "template": "pens_captive_f",
+   "mark": "p4",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_cap5",
+   "template": "pens_captive",
+   "mark": "p5",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_cap6",
+   "template": "pens_captive_f",
+   "mark": "p6",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_cap7",
+   "template": "pens_captive",
+   "mark": "p7",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_theudo",
+   "template": "camp_theudo",
+   "mark": "ge1",
+   "dialogue": "pens_theudo",
+   "if_flag": "pens_germans_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_rider1",
+   "template": "camp_rider",
+   "mark": "ge2",
+   "dialogue": "pens_theudo",
+   "if_flag": "pens_germans_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_rider2",
+   "template": "camp_rider",
+   "mark": "ge3",
+   "dialogue": "pens_theudo",
+   "if_flag": "pens_germans_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_rider3",
+   "template": "camp_rider",
+   "mark": "ge4",
+   "dialogue": "pens_theudo",
+   "if_flag": "pens_germans_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_raider1",
+   "template": "camp_rider",
+   "mark": "ge1",
+   "dialogue": "pens_raiders",
+   "if_flag": "germans_turned",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_raider2",
+   "template": "camp_rider",
+   "mark": "ge2",
+   "dialogue": "pens_raiders",
+   "if_flag": "germans_turned",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_raider3",
+   "template": "camp_rider",
+   "mark": "ge3",
+   "dialogue": "pens_raiders",
+   "if_flag": "germans_turned",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_raider4",
+   "template": "camp_rider",
+   "mark": "ge4",
+   "dialogue": "pens_raiders",
+   "if_flag": "germans_turned",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_mandubian",
+   "template": "camp_runaway",
+   "mark": "p2",
+   "dialogue": "pens_mandubian",
+   "if_flag": "runaway_sold",
+   "unless_flag": [
+    "pens_open",
+    "pens_done",
+    "pens_plundered"
+   ]
+  },
+  {
+   "uid": "pens_haldo",
+   "template": "haldo",
+   "mark": "ri1",
+   "dialogue": "pens_haldo",
+   "ai": "guard",
+   "if_flag": "pens_riders_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_hrider1",
+   "template": "rider",
+   "mark": "ri2",
+   "dialogue": "pens_haldo",
+   "if_flag": "pens_riders_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_hrider2",
+   "template": "rider",
+   "mark": "ri3",
+   "dialogue": "pens_haldo",
+   "if_flag": "pens_riders_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_band1",
+   "template": "brig_warrior",
+   "mark": "ba1",
+   "dialogue": "pens_band",
+   "if_flag": "pens_band_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_band2",
+   "template": "brig_warrior",
+   "mark": "ba2",
+   "dialogue": "pens_band",
+   "if_flag": "pens_band_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_band3",
+   "template": "brig_warrior",
+   "mark": "ba3",
+   "dialogue": "pens_band",
+   "if_flag": "pens_band_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_band4",
+   "template": "brig_warrior",
+   "mark": "ba4",
+   "dialogue": "pens_band",
+   "if_flag": "pens_band_here",
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ]
+  },
+  {
+   "uid": "pens_mob1",
+   "template": "pens_mob",
+   "mark": "mo1",
+   "if_flag": "cabillonum_riot",
+   "unless_flag": [
+    "pens_done",
+    "pens_open",
+    "pens_kept"
+   ]
+  },
+  {
+   "uid": "pens_mob2",
+   "template": "pens_mob",
+   "mark": "mo2",
+   "if_flag": "cabillonum_riot",
+   "unless_flag": [
+    "pens_done",
+    "pens_open",
+    "pens_kept"
+   ]
+  },
+  {
+   "uid": "pens_mob3",
+   "template": "pens_mob",
+   "mark": "mo3",
+   "if_flag": "cabillonum_riot",
+   "unless_flag": [
+    "pens_done",
+    "pens_open",
+    "pens_kept"
+   ]
+  },
+  {
+   "uid": "pens_mob4",
+   "template": "pens_mob",
+   "mark": "mo4",
+   "if_flag": "cabillonum_riot",
+   "unless_flag": [
+    "pens_done",
+    "pens_open",
+    "pens_kept"
+   ]
+  },
+  {
+   "uid": "pens_mob5",
+   "template": "pens_mob",
+   "mark": "mo5",
+   "if_flag": "cabillonum_riot",
+   "unless_flag": [
+    "pens_done",
+    "pens_open",
+    "pens_kept"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "mark": "peg",
+   "name": "A peg by the overseer's bed",
+   "items": [
+    [
+     "pens_key",
+     1
+    ]
+   ],
+   "owner": "pens_guard"
+  },
+  {
+   "mark": "box",
+   "name": "The overseer's box",
+   "items": [
+    [
+     "bronze_torque",
+     1
+    ]
+   ],
+   "silver": 90,
+   "lock": 45,
+   "owner": "pens_guard",
+   "if_seen": "fight"
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "rise",
+   "id": "rise",
+   "once": false,
+   "dialogue": "pens_approach"
+  },
+  {
+   "mark": "chain",
+   "id": "chain",
+   "once": false,
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ],
+   "dialogue": "pens_chain"
+  },
+  {
+   "mark": "burn",
+   "id": "burn",
+   "once": false,
+   "unless_flag": [
+    "pens_done",
+    "pens_open"
+   ],
+   "dialogue": "pens_fire"
+  },
+  {
+   "mark": "landing",
+   "id": "landing",
+   "once": true,
+   "say": "The landing is packed gravel and a few piles driven into the mud. Dugouts lie on the bank, long and black, hollowed out of whole oaks, with their paddles under them. Amphorae for the hills, stacked and roped. Down the river, past the bend, is the Rhodanus, and then the sea, and then whoever paid."
+  },
+  {
+   "mark": "pen_gate",
+   "id": "pen_gate",
+   "once": true,
+   "say": "The hurdles are woven hazel, head high, staked into the mud. Inside, the people of the Pens sit in their gangs because they can't do anything else in them: ten to a chain, an iron ring round every neck, a padlock at each end. Nobody looks at the gate when it opens. They've learned what comes through it."
+  }
+ ],
+ "exits": [
+  {
+   "mark": "exit",
+   "to": "world",
+   "label": "The road back to Cabillonum"
+  }
+ ]
+}

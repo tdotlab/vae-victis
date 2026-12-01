@@ -1,0 +1,47 @@
+// Mageta (placeholder), a Senone woman in the Pens who counts the days on a
+// knotted cord: one knot a night since the Carnutes killed the Roman traders at
+// Cenabum (day 1). Gauls counted time by nights (BG VI.18). She and Ritumaros plan to run with twenty others at the
+// dark of the moon. Trusted (Ritumaros's word, Speech, or Honor), she tells
+// the player how the watch keeps (pens_counted, easing the night route) and
+// where the key hangs (pens_key_heard). The plan can be sold to the overseer.
+=== start
+[flag mageta_met] -> again
+~ set mageta_met
+A woman sits with a knotted cord across her knees, running it through her fingers the way some people tell beads.
+
+"Night {day}," she says, without looking up. "Since the Carnutes killed the Roman traders at Cenabum. I was there, at the market, buying salt. I've counted every night since, the way our grandmothers counted." She ties nothing; it isn't sunset yet. "Somebody has to."
+-> hub
+
+=== again
+"Night {day}," Mageta says, by way of good morning.
+-> hub
+
+=== hub
+* "Why count?" -> why
+* [!flag pens_counted] "How do they keep you?" -> watch
+* "Goodbye." -> END
+
+=== why
+"So that when I get out I'll know how long." She runs the cord through her fingers. "So I can say at home exactly how long, to the day, and they can't say it was a season, or a bad year, or the war. It was this many nights." She holds up the cord. "It's true. Somebody should keep something true."
+-> hub
+
+=== watch
+She looks at you for the first time: a long look, the kind a woman gives a horse she's been offered at a good price.
+* [flag cad_met] "Ritumaros knows me. Ask him." -> trust
+* [roll speech 0] "I'm not the house's. If I were, I wouldn't need to ask." -> trust | no
+* [honor >= 15] "I went to Noviodunum for three children who weren't mine. Ask anyone on the roads." -> trust
+* "Never mind." -> hub
+
+=== no
+"No," she says, and goes back to her cord. "You look like a buyer. Buyers ask that."
+-> hub
+
+=== trust
+~ set pens_counted; set pens_plan_heard; set pens_key_heard; xp 40
+[flag cad_met] She looks down the chain at Ritumaros, who nods. That's all it takes.
+She talks fast and low, without moving her lips much, the way people learn to in places like this.
+
+"The Germans sit by the gate, two at a time, and change at dusk and dawn, and at the change they stand and talk for as long as it takes to say everything twice. Bodocnos's men sleep in the store shed; one stays up by the fire inside the gate, and he sleeps after the second watch, every night, sitting up, so he can say he didn't. The padlocks on the chains take a key. Bodocnos doesn't like it on him when he sleeps, so it hangs on a peg by his bed." She ties a slow knot in the cord, though it isn't sunset. "We were going to run at the dark of the moon. Twenty of us. The rest can't run."
+
+"Now you know as much as I do. That's either the best thing I've done this year or the worst."
+-> hub

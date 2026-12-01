@@ -4,7 +4,7 @@
 @speaker The master book
 === start
 [flag book_seen] -> look
-~ set book_seen; set pens_known
+~ set book_seen; set pens_known; known pens
 [quest countinghouse none] ~ quest countinghouse start
 ~ quest countinghouse found
 The strongroom is small and cold and smells of wax. Strongboxes along one wall, an iron lamp, a brazier for the clerks' hands, and on a lectern by the slit window a book of twenty beech leaves, waxed on both sides and bound with thongs. It lies open, as if someone had only stepped out.
