@@ -1,0 +1,11 @@
+// The Roman traders in the ring of carts on the road west of Cabillonum.
+=== start
+[flag road_roman_talked] -> again
+~ set road_roman_talked
+[flag aristius_latin] The trader answers you in Latin from behind his cart wheel, with an accent from somewhere south of Rome and a kitchen knife he holds like a pen. "Eleven years I've been on this river. I stood at their weddings. I lent half that field money at a third of the rate the bankers charge." He looks over the wheel at the men with the boathooks. "That one in the brown, by the hedge. I lent him money for his daughter's dowry."
+[!flag aristius_latin] The trader answers you in a Gallic as good as yours, from behind his cart wheel, with a kitchen knife he holds like a pen. "Eleven years I've been on this river. I stood at their weddings. I lent half that field money." He looks over the wheel at the men with the boathooks. "That one in the brown, by the hedge. I lent him money for his daughter's dowry."
+* "Goodbye." -> END
+
+=== again
+He doesn't look away from the hedge. "Still out there," he says. "Still waiting."
+* "Goodbye." -> END

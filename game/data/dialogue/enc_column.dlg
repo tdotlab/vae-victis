@@ -1,0 +1,94 @@
+// Road scene, days 172-175 on the way to Gergovia: Litaviccus has halted the
+// Aeduan column and told it Caesar murdered its nobles (BG VII.37-38). The
+// Roman citizens traveling with it are about to pay for that. Routes: get
+// them out quietly, talk them into ransom, call the lie (much easier knowing
+// Eporedorix is alive), rob the dead, ride with the column, or walk away.
+=== start
+[quest column none] ~ quest column start
+The man on the cart is young, in a good cloak and a gold torc, with tears running down his face. His voice carries the way a trained voice does, to the back of a crowd of thousands, without ever seeming to shout.
+
+"Where are we marching, men of the Aedui? All our horsemen, all our nobles, are dead. Eporedorix and Viridomarus, the first men of our people, accused of treason by the Romans and killed without a hearing." He points to two men beside the cart, mud to the thighs, grim. "Don't take it from me. Ask them. They got out of the killing. They saw it."
+
+The two men tell it, and they tell it well. A sound goes through the column like wind through barley.
+
+"Caesar's grain is in our carts. Caesar's citizens are walking beside them, under our protection." Litaviccus wipes his face with the back of his hand. "We're going to the Arverni. And we'll bring our guests."
+
+By the grain carts, somebody already has a rope round a Roman's neck.
+-> hub
+
+=== hub
+* [!flag col_try_sneak, roll sneak -10] Slip back along the column to the grain carts and get the traders out before anyone looks round. -> saved_sneak | sneak_fail
+* [!flag col_try_ransom, roll speech -10] "Dead Romans are worth nothing. Live ones are worth a noble apiece, when you go to Caesar to bargain for yours." -> saved_ransom | ransom_fail
+* [flag eporedorix_alive, !flag col_try_lie, roll speech 10] "Eporedorix is alive. He's in Caesar's camp with the Aeduan horse. A Roman sentry saw him this morning. Send a rider and ask him." -> exposed | exposed_fail
+* [!flag eporedorix_alive, !flag col_try_lie, roll speech -20] "You're lying, Litaviccus. Where are the bodies? Who buried them?" -> exposed | exposed_fail
+* [!flag col_try_steal, roll steal] In the crush round the carts, get a hand on the traders' satchels. -> papers | papers_fail
+* Shout with them. Go to Gergovia with the column. -> rode
+* Get off the road and leave them to it. -> left
+
+=== sneak_fail
+~ set col_try_sneak
+You're halfway along the carts when an Aeduan with a spear steps in front of you and looks at you, and keeps looking. You go back the way you came. The traders are watched now.
+-> hub
+
+=== saved_sneak
+~ set column_saved; quest column done_saved done; honor 5; renown 2; xp 200; leave_all col_romans
+Nobody is looking at the carts. Everybody is looking at Litaviccus. You cut the rope off the first Roman's neck with your own knife and push him into the ditch, and the others follow him without being told, because they've understood at last what's being said about them.
+
+They go down the road the way the column came, toward Caesar's camp, as fast as fat men can run. One of them looks back once, at you, as if to remember your face.
+* Get away from the column. -> END ~ travel world
+
+=== ransom_fail
+~ set col_try_ransom
+"Caesar bargains with nobody." Litaviccus doesn't even look at you. "Caesar kills. Ask the Carnutes. Ask Avaricum." The column roars, and you've lost them.
+-> hub
+
+=== saved_ransom
+~ set column_saved; quest column done_saved done; honor 3; renown 2; xp 200
+For a moment there's quiet round the carts. A man with a grey moustache says, "He's right. Tie them, don't hang them. A Roman's worth a lot of horses." Litaviccus looks at you over the crowd, and you can see him working out whether he can afford to argue, and deciding he can't.
+
+The traders are tied, not hanged, and thrown in the back of their own carts. When Caesar's legions come up the road two days later, they're still alive, and they're still in the carts, and the man with the grey moustache is the first to cut their ropes.
+* Go on. -> END ~ travel world
+
+=== exposed_fail
+~ set col_try_lie; quest column failed_shouted failed; standing aedui -5
+"Who is this?" Litaviccus says, gently, to the column. "Who sent this one to us, with Caesar's words in his mouth?" And the column answers for him. You're shoved and struck and passed from hand to hand to the edge of the road, and thrown off it into a field.
+
+Behind you, by the carts, the shouting changes. You don't look back, and you hear it anyway.
+* Get away. -> END ~ travel world
+
+=== exposed
+~ set column_saved; set litaviccus_enemy; quest column done_exposed done; honor 5; renown 4; standing aedui 5; xp 250; leave_all col_romans
+It goes quiet at the front. Somebody near you says, "He's right. Send a rider." Somebody else says, "Where are the bodies, Litaviccus?" and the two witnesses by the cart find that they're looking at their boots.
+
+Litaviccus doesn't argue. He's too clever to argue with a column that has started thinking. He smiles at you instead, the warmest smile you have ever been given, and you know he'll remember your face for as long as he lives.
+
+In the quiet, by the carts, the Romans run.
+* Get away from the column. -> END ~ travel world
+
+=== papers_fail
+~ set col_try_steal
+A hand closes on your wrist. An Aeduan with a broken nose shakes his head at you, and lets go, and doesn't stop watching.
+-> hub
+
+=== papers
+~ give grain_contracts; quest column done_papers done; honor -5; xp 150
+The killing starts while you're still in the press round the carts. You don't help, and you don't stop it. When the crowd moves on there's a satchel in your hands that was on a Roman's shoulder a moment before: wax tablets, contracts, closed with the house of Vettius's running boar.
+
+Nobody notices. Everybody's busy.
+* Get away from the road. -> END ~ travel world
+
+=== rode
+~ set column_rode; quest column done_rode done; standing aedui 10; honor -5; xp 150; time 2880; travel gergovia_slope world
+You shout with them. It's easy. Ten thousand men are shouting, and your voice is one.
+
+The Romans by the carts take a long time to die, and you watch, because looking away would be noticed. Then the column turns off the road toward Gergovia with Caesar's grain in its carts.
+
+Two days later Caesar comes up the road behind it at a run with four legions and all his horse, and at the front of the horse, on a grey, is Eporedorix, alive, shouting at his own people to look at him. The column throws down its shields and holds out its hands. You don't wait to see what Caesar does with it. You go for Gergovia across the fields with Litaviccus and his household riding hard, and none of you says a word the whole way.
+* Go on. -> END
+
+=== left
+~ quest column failed_left failed
+You get off the road and go round the column through the fields, and don't look at the carts.
+
+Later, a long way off, you hear the sound change.
+* Go on. -> END ~ travel world

@@ -1,0 +1,16 @@
+// After the camp fight on the wall day.
+@speaker The stone wall
+=== start
+~ set wall_done; quest wall done_held done; honor 5; renown 5; standing arverni 15; title who stood at Gergovia; xp 300
+The last of them goes back over the stone wall with his shield on his back. Senognatos stands in the trampled tents with a Roman sword in his hand and blood running into one eye and laughs, and can't stop.
+
+"They ran!" he shouts down the hill. "Run, then! You'll be running all the way to Rome!"
+-> outcome
+
+=== outcome
+It ended the way an avalanche ends. The camps came back up from the western ridge at a run, and the legions in the camps were scattered and looting, and the trumpet had sounded for them and they hadn't heard it. Some of them got as far as the town wall. A centurion called Fabius had himself lifted onto it by three of his men, and the camps threw him off it dead.
+
+On the Romans' right flank a column appeared with their right shoulders bare: the Aedui, Caesar's own allies, sent round to draw us off. The legions took them for more of us and lost their nerve. A centurion called Petronius held the gate road alone so his men could get away. They got away.
+
+By evening the legions are back on the flat, and the stone wall is ours, and the slope is covered with Roman shields. Nearly seven hundred dead, the deserters say. Forty-six centurions.
+* Go on. -> END

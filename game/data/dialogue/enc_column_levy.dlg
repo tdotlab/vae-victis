@@ -1,0 +1,9 @@
+// Aeduan foot in Litaviccus's column.
+=== start
+"Murdered." He grips his spear. "Eporedorix. Viridomarus. Our own lords, in Caesar's camp, while we were marching to help him." He looks at you, wanting you to say something, and you aren't sure what he wants it to be. "They say they saw it. They say they saw it."
+* "Do you believe them?" -> believe
+* "Goodbye." -> END
+
+=== believe
+"Litaviccus says." He swallows. "Litaviccus is a noble. Nobles don't lie to their own people." It sounds like something his father told him once, and he wants it to still be true.
+* "Goodbye." -> END

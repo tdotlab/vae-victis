@@ -1,0 +1,383 @@
+{
+ "id": "cabillonum_riot",
+ "name": "Cabillonum, the riot",
+ "default": "grass",
+ "legend": {
+  ".": "grass",
+  "o": "dirt",
+  "_": "road",
+  "p": "palisade",
+  "w": "wall_wood",
+  "#": "wall_stone",
+  "f": "floor_earth",
+  "d": "door",
+  "h": "hearth",
+  "B": "bed",
+  "t": "table",
+  "a": "amphorae",
+  "S": "stall",
+  "y": "granary",
+  "F": "woodpile",
+  "/": "cart",
+  "T": "tree",
+  "=": "shallows",
+  "~": "water",
+  "m": "floor_wood",
+  "@": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "e": {
+   "terrain": "grass",
+   "mark": "exit"
+  },
+  "H": {
+   "terrain": "floor_wood",
+   "mark": "vhouse"
+  },
+  "R": {
+   "terrain": "floor_wood",
+   "mark": "vhall"
+  },
+  "V": {
+   "terrain": "floor_wood",
+   "mark": "vettius"
+  },
+  "J": {
+   "terrain": "floor_wood",
+   "mark": "felix"
+  },
+  "P": {
+   "terrain": "floor_wood",
+   "mark": "paconius"
+  },
+  "K": {
+   "terrain": "floor_wood",
+   "mark": "keeper"
+  },
+  "G": {
+   "terrain": "floor_wood",
+   "mark": "strongroom"
+  },
+  "L": {
+   "terrain": "floor_wood",
+   "mark": "lectern"
+  },
+  "D": {
+   "terrain": "door",
+   "mark": "strong_door"
+  },
+  "X": {
+   "terrain": "crate",
+   "mark": "strongbox"
+  },
+  "k": {
+   "terrain": "crate",
+   "mark": "ware_stock"
+  },
+  "M": {
+   "terrain": "floor_wood",
+   "mark": "demarchos"
+  },
+  "Z": {
+   "terrain": "road",
+   "mark": "quay"
+  },
+  "1": {
+   "terrain": "dirt",
+   "mark": "t1"
+  },
+  "2": {
+   "terrain": "dirt",
+   "mark": "t2"
+  },
+  "3": {
+   "terrain": "dirt",
+   "mark": "t3"
+  },
+  "4": {
+   "terrain": "dirt",
+   "mark": "t4"
+  },
+  "5": {
+   "terrain": "grass",
+   "mark": "t5"
+  },
+  "6": {
+   "terrain": "dirt",
+   "mark": "boatman"
+  },
+  "7": {
+   "terrain": "dirt",
+   "mark": "mob0"
+  },
+  "8": {
+   "terrain": "dirt",
+   "mark": "mob1"
+  },
+  "9": {
+   "terrain": "dirt",
+   "mark": "mob2"
+  },
+  "0": {
+   "terrain": "dirt",
+   "mark": "mob3"
+  },
+  "!": {
+   "terrain": "dirt",
+   "mark": "mob4"
+  },
+  "?": {
+   "terrain": "dirt",
+   "mark": "mob5"
+  },
+  "%": {
+   "terrain": "dirt",
+   "mark": "mob6"
+  },
+  "&": {
+   "terrain": "dirt",
+   "mark": "mob7"
+  },
+  "x": "rubble"
+ },
+ "rows": [
+  "..p.....................................oo==~~",
+  "..p..T.............T....................oo==~~",
+  "..p..........T......................T...oo==~~",
+  "..p...................#############.....oo==~~",
+  "..p.wwwwww..wwwwww....#XGL#HHHHHHH#wxxxwoo==~~",
+  "..p.wfhfBw..wfhfBw....#GGt#HhHHHHH#waxxxoo==~~",
+  "..p.wffffw..wffffw....#aGG#HHHHHHH#xxxxdoo==~~",
+  "..p.wffftw..wffftw....##D##HHHtttH#xxaaxoo==~~",
+  "..p.wwdwww..wwdwww....#KRHHHHHHVHH#wwxxwoo==~~",
+  "..p...o.......o.......#HHHHHHHHHHH#.....oo==~~",
+  "..p...o..y....o.......#HHtJHHHHHHH#.....oo==~~",
+  "..pT..o.......o../....#HHHHHHHtPHH#.....oo==~~",
+  "..p...o.......o.....5.#HHHHHHHHHHH#.....o6==~~",
+  "e.p...o..S.S..o..S.S..######d######?....oo==~~",
+  "e._ooooo&ooooooooooo!ooooooo_o7ooooo93oooo==~~",
+  "e@_______________________________________Z==~~",
+  "e._ooooooooo%ooo2ooooooo0oooooooo8oooo/o4o==~~",
+  "e.p...o..S.S...o....S......o.......xxxwwoo==~~",
+  "..p...o........o.......####d####...waaaxoo==~~",
+  "..p.wxdxww...wwdwww....#mmmmmmm#...wfffdoo==~~",
+  "..p.wffftx...wffftw....#mtMmmmm#...wxkxxoo==~~",
+  "..p.xxxxfw...wffffw.T..#mmmmmBm#...xxxaxoo==~~",
+  "..p.xfhfBx...wfhfBw....#mammmmm#...xxxwwoo==~~",
+  "..p.xwxwww...wwwwww....#########........oo==~~",
+  "..p..................................T..oo==~~",
+  "..p.....F.........T.....................oo==~~",
+  "..p.T...................T...............oo==~~",
+  "..p........T..................T.........oo==~~",
+  "..p.....................................oo==~~",
+  "..p.....................................oo==~~"
+ ],
+ "arrive_text": "Cabillonum is loud. Smoke stands up from the Roman houses by the quay, and from one of the warehouses, black with pitch. The street is full of people carrying things: amphorae on their shoulders, bolts of cloth, a bronze lamp stand, a bed. A boy runs past with a ledger under his arm and no idea what it is. At the stone house by the quay the blue door is shut, and men are shouting at it.",
+ "arrive_dialogues": [
+  {
+   "id": "riot_first",
+   "dialogue": "cab_riot_arrive",
+   "if": [
+    "!flag riot_seen"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "uid": "vettius",
+   "template": "vettius",
+   "mark": "vettius",
+   "unless_flag": [
+    "vettius_dead"
+   ]
+  },
+  {
+   "uid": "cab_keeper",
+   "template": "cab_keeper",
+   "mark": "keeper",
+   "unless_flag": [
+    "mob_at_door",
+    "keeper_freed"
+   ]
+  },
+  {
+   "uid": "felix",
+   "template": "felix",
+   "mark": "felix"
+  },
+  {
+   "uid": "paconius_cab",
+   "template": "paconius",
+   "mark": "paconius",
+   "dialogue": "cab_paconius",
+   "if_flag": "clerk_saved",
+   "unless_flag": [
+    "paconius_blamed"
+   ]
+  },
+  {
+   "uid": "demarchos",
+   "template": "demarchos",
+   "mark": "demarchos"
+  },
+  {
+   "uid": "cab_boatman",
+   "template": "cab_boatman",
+   "mark": "boatman",
+   "dialogue": "cab_boatman_riot"
+  },
+  {
+   "uid": "cab_mob0",
+   "template": "riot_spear",
+   "mark": "mob0",
+   "dialogue": "cab_rioter",
+   "unless_flag": []
+  },
+  {
+   "uid": "cab_mob1",
+   "template": "riot_man",
+   "mark": "mob1",
+   "dialogue": "cab_rioter",
+   "unless_flag": []
+  },
+  {
+   "uid": "cab_mob2",
+   "template": "riot_man",
+   "mark": "mob2",
+   "dialogue": "cab_rioter",
+   "unless_flag": []
+  },
+  {
+   "uid": "cab_mob3",
+   "template": "riot_spear",
+   "mark": "mob3",
+   "dialogue": "cab_rioter",
+   "unless_flag": []
+  },
+  {
+   "uid": "cab_mob4",
+   "template": "riot_man",
+   "mark": "mob4",
+   "dialogue": "cab_rioter",
+   "unless_flag": []
+  },
+  {
+   "uid": "cab_mob5",
+   "template": "riot_man",
+   "mark": "mob5",
+   "dialogue": "cab_rioter",
+   "unless_flag": []
+  },
+  {
+   "uid": "cab_mob6",
+   "template": "riot_spear",
+   "mark": "mob6",
+   "dialogue": "cab_rioter",
+   "unless_flag": [
+    "riot_joined"
+   ]
+  },
+  {
+   "uid": "cab_mob7",
+   "template": "riot_man",
+   "mark": "mob7",
+   "dialogue": "cab_rioter",
+   "unless_flag": [
+    "riot_joined"
+   ]
+  },
+  {
+   "uid": "cab_ware_wife",
+   "template": "gavius_wife",
+   "mark": "t3",
+   "if_flag": "gavius_asked",
+   "unless_flag": [
+    "gavius_family_out",
+    "gavius_family_lost"
+   ]
+  },
+  {
+   "uid": "cab_ware_child",
+   "template": "gavius_child",
+   "mark": "t4",
+   "if_flag": "gavius_asked",
+   "unless_flag": [
+    "gavius_family_out",
+    "gavius_family_lost"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "mark": "strongbox",
+   "name": "The house's strongbox",
+   "items": [
+    [
+     "bronze_torque",
+     1
+    ]
+   ],
+   "silver": 250,
+   "lock": 60,
+   "owner": "vettius",
+   "if_seen": "fight",
+   "unless_flag": "house_robbed",
+   "gone_text": "The strongbox is open and empty."
+  },
+  {
+   "mark": "ware_stock",
+   "name": "Wine for the hills",
+   "items": [
+    [
+     "roman_wine",
+     4
+    ]
+   ],
+   "owner": "vettius",
+   "unless_flag": "house_robbed",
+   "gone_text": "Somebody has had the wine."
+  }
+ ],
+ "exits": [
+  {
+   "mark": "exit",
+   "to": "map:tribune_road",
+   "entry": "town",
+   "label": "The west gate, to the road"
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "strong_door",
+   "id": "riot_strongroom",
+   "once": false,
+   "unless_flag": [
+    "book_gone",
+    "strongroom_open"
+   ],
+   "dialogue": "cab_riot_strongroom"
+  },
+  {
+   "mark": "lectern",
+   "id": "lectern",
+   "once": false,
+   "unless_flag": "book_gone",
+   "dialogue": "cab_book"
+  },
+  {
+   "mark": "quay",
+   "id": "riot_quay",
+   "say": "The barges are gone from the quay. Somebody cut their lines in the night and let them go down the river empty, so the Romans can't use them, or so nobody else can. There are amphorae floating in the shallows, bobbing, with their necks up, like a crowd of drowned men."
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "riot_door_after",
+   "dialogue": "cab_riot_door_after",
+   "if": [
+    "flag mob_at_door"
+   ]
+  }
+ ]
+}

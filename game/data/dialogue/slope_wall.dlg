@@ -1,0 +1,69 @@
+// Arrival on the slope on the wall day (day 190, before 16:00): the noon
+// assault. Five ways through it: the line, the wounded, the gate, the Roman
+// side (with roman_interp), or out of it.
+@speaker The stone wall
+=== start
+~ wait_day 190 12
+[quest wall none] ~ quest wall start
+It comes at noon, when the camps are half asleep in the heat and half the men are away on the western ridge with their baskets.
+
+There's no trumpet that you can hear. There's a sound like hail on a roof, which is the legions running uphill, and then they're at the stone wall all along it, and over it, and the first camp below you is full of red shields. The Nitiobriges' camp goes next. Teutomatus comes out of his tent naked to the waist and throws himself onto a horse that is already bleeding, and is gone up the hill.
+
+Senognatos is on his feet, shouting. "Here! To me, you herdsmen! Shields!"
+-> hub
+
+=== hub
+* Get into the line with Senognatos. -> hold
+* [healing 30] Go for the wounded: get them out of it and up to the gate, ours and theirs. -> wounded
+* [!healing 30, surgery 20] Go for the wounded: get them out of it and up to the gate, ours and theirs. -> wounded
+* [PRE 7] Run for the lower town and bring up everyone who can hold a stick. -> gate
+* [!PRE 7, roll speech -10] Run for the lower town and bring up everyone who can hold a stick. -> gate | gate_fail
+* [flag roman_interp] Go down the side of the hill to the Roman lines, where they want a tongue. -> watched
+* Keep out of it. -> hid
+
+=== hold
+~ set wall_assault; travel gergovia_slope camp
+"With me!" Senognatos has twenty men in a line, then forty, shields overlapping, the herdsmen and debtors the old families wouldn't let into their council. The legionaries come through the tents at a run, looting as they go, and they aren't in a line any more. They're men.
+* Shields up. -> END
+
+=== wounded
+~ set wall_done; quest wall done_wounded done; honor 5; renown 3; standing arverni 10; title who stood at Gergovia; xp 300
+You spend the afternoon on your knees and on your feet, running. A levy boy with a javelin through his thigh. A Nitiobrigan with no fingers on one hand. A legionary with his helmet gone and his face open, who calls you something in Latin and then lets you carry him anyway. You get them up the hill to where the women have come out of the gate with water and linen, and go back for more, and go back for more.
+
+You don't see the fight. You hear it, and then you hear it go away down the hill.
+-> outcome
+
+=== gate
+-> gate_held
+
+=== gate_fail
+~ honor -2
+They look at you as if you're mad. A few come. Most bar their doors. You go back up with an old man and three boys and a pitchfork, and by then it doesn't matter.
+-> gate_held
+
+=== gate_held
+~ set wall_done; quest wall done_gate done; honor 5; renown 4; standing arverni 10; title who stood at Gergovia; xp 300
+You come up to the town gate with the potter and the smith, old men with hunting spears, boys with slings, and a woman with a cleaver who won't be sent home. Above you on the wall the women of Gergovia are shouting down at the Romans, begging them to spare the women and children, not to do what was done at Avaricum. Some of them are throwing silver. Some are climbing down.
+
+The Romans who get as far as the gate are few and very tired. One centurion with a crest is hacking at the gate timbers on his own, and then not on his own, because the camps have come back up the hill behind him.
+-> outcome
+
+=== watched
+~ set wall_done; set heard_caesar; quest wall done_watched done; standing arverni -5; xp 300
+You come into the Roman lines on the flank with your hands open, and a tribune's slave with a wax tablet takes you by the sleeve to a knot of officers on a rise. From there you can see the whole of it: the legions over the stone wall, the three camps taken, the trumpet sounding the recall, and most of the legions not hearing it, because there's a valley between them and the trumpet.
+
+You translate what the deserters shout. You translate what the women shout from the wall. Nobody on the rise thanks you for that.
+-> outcome
+
+=== hid
+~ quest wall failed_hid failed; honor -5
+You get behind the stones of a sheepfold up the hill and stay there. It's very loud for a while, and then it isn't.
+-> outcome
+
+=== outcome
+It ends the way an avalanche ends. The camps came back up from the western ridge at a run, and the legions in the camps were scattered and looting, and the trumpet had sounded for them and they hadn't heard it. Some of them got as far as the town wall. A centurion called Fabius had himself lifted onto it by three of his men, and the camps threw him off it dead.
+
+On the Romans' right flank a column appeared with their right shoulders bare: the Aedui, Caesar's own allies, sent round to draw us off. The legions took them for more of us and lost their nerve. A centurion called Petronius held the gate road alone so his men could get away. They got away.
+
+By evening the legions are back on the flat, and the stone wall is ours, and the slope is covered with Roman shields. Nearly seven hundred dead, the deserters say. Forty-six centurions.
+* Go on. -> END

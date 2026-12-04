@@ -1,0 +1,45 @@
+// The boatman on the quay during the riot. He has kept his dugout when the
+// barges were cut loose. For Gavius's family (gavius_asked) he will take a
+// woman and two children down to Matisco: for silver, or for nothing if he's
+// told whose they are (Speech) or the player already has his trust.
+=== start
+[flag boat_hired] -> hired
+He's sitting on the bow of his dugout with his pole across his knees, the only boat left at the quay, and he looks at the street the way he looks at the river: as weather.
+
+"They cut the barges loose last night," he says. "The house's barges and everybody else's. Went down to Matisco on their own, empty, turning round and round. Pretty, it was." He spits. "Nobody's cutting mine."
+-> hub
+
+=== hub
+* [flag gavius_asked] "A woman and two children, down to Matisco. Quietly." -> ask
+* "What happened here?" -> what
+* "Goodbye." -> END
+
+=== what
+"Somebody came up the river road yesterday saying Caesar had killed the Aeduan lords at Gergovia. By noon they were carrying the Romans' furniture down the street. By evening the magistrates had promised the tribune a safe road out, him and the traders." He shrugs. "Then they went after them on the road. Same men. That's a town for you."
+-> hub
+
+=== ask
+"Gavius's wife." It isn't a question. "Cottia. She's my wife's cousin's girl." He looks at the river. "You know what they'll do to me if they see me take her?"
+* [silver 30] "Thirty silver says they won't see." -> pay
+* [!flag boat_refused, roll speech 0] "She's your wife's cousin's girl. You just said so." -> free | refuse
+* "Never mind." -> hub
+
+=== pay
+~ silver -30; set boat_hired; xp 25
+He takes it, and weighs it in his hand, and puts it inside his tunic. "Bring them down at a walk. Don't run. Nobody looks twice at people walking."
+* "Goodbye." -> END
+
+=== free
+~ set boat_hired; xp 50
+He's quiet for a long time. "Aye," he says at last. "I did say so." He pushes the dugout a little further under the piles, out of sight of the street. "Bring them down at a walk. Don't run."
+* "Goodbye." -> END
+
+=== refuse
+~ set boat_refused
+"Cousins." He shakes his head. "I've got children of my own in this town. Thirty silver, and I'll forget I have."
+* [silver 30] "Thirty, then." -> pay
+* "Goodbye." -> END
+
+=== hired
+He's still on the bow of the dugout. "Well? I'm not sitting here all day."
+* "Goodbye." -> END

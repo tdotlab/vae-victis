@@ -6,6 +6,8 @@
 // Accepting his wine makes the player his guest (vettius_guest), and the
 // guest-bond runs both ways.
 === start
+[flag riot_over] -> after_riot
+[flag cabillonum_riot] -> riot
 [flag vettius_met] -> again
 ~ set vettius_met
 [quest house_vettius none] ~ quest house_vettius start
@@ -31,6 +33,22 @@ A Roman of fifty sits at a table covered in tablets. He doesn't look surprised t
 === wine
 ~ set vettius_guest
 He pours it himself, and watered, the Roman way, and watches you drink it the way Vellaunos watched the house's man eat his bread. You both know what it means. Neither of you says so.
+-> hub
+
+=== riot
+~ set vettius_met
+[quest house_vettius none] ~ quest house_vettius start
+[flag riot_spearmen] He's at his table with the tablets, and the hall smells of wet ash, and there's soot on his tunic he hasn't noticed. He looks up. "Dannotalos's men are in the street. We're quite safe now. I'm told it was the mob." A small dry smile. "It always is."
+[!flag riot_spearmen] He's at his table with the tablets, with the shutters closed and a lamp lit, writing, while the town shouts outside. He looks up. "Aulus Vettius Calvus. You'll forgive me if I don't offer you wine today. The magistrates have promised me a guard. Dannotalos has promised me a guard. Meanwhile I'm bringing the book up to date." He dips the stylus. "If the house burns, the book is all that's left of it."
+-> hub
+
+=== after_riot
+~ set vettius_met
+[quest house_vettius none] ~ quest house_vettius start
+He's at his table, writing, in a hall that smells of old smoke. There are spearmen at his door and no other Roman left in Cabillonum. He looks up.
+
+[flag mob_at_door] "You were in the street that day. I saw you." He goes back to his tablet. "I don't hold it against you. I hold it in the book. What can the house do for you?"
+[!flag mob_at_door] "Aulus Vettius Calvus, the last Roman in Cabillonum, at your service." He gestures at the tablets. "Every Roman house on the quay, plundered, and two burned. I'm writing them all down for the magistrates, who are going to pay for every one. They've said so. They've said it to Caesar." He dips the stylus. "What can the house do for you?"
 -> hub
 
 === again

@@ -1,0 +1,260 @@
+{
+ "id": "tribune_road",
+ "name": "The road west of Cabillonum",
+ "default": "grass",
+ "legend": {
+  ".": "grass",
+  "F": "field",
+  "b": "bush",
+  "_": "road",
+  "T": "tree",
+  "H": "meadow",
+  "m": "mud",
+  "c": "cart",
+  "o": "dirt",
+  "x": "crate",
+  "a": "amphorae",
+  "R": "rubble",
+  "@": {
+   "terrain": "road",
+   "mark": "world"
+  },
+  "e": {
+   "terrain": "road",
+   "mark": "exit"
+  },
+  "z": {
+   "terrain": "road",
+   "mark": "to_town"
+  },
+  "Z": {
+   "terrain": "road",
+   "mark": "town"
+  },
+  "A": {
+   "terrain": "dirt",
+   "mark": "aristius"
+  },
+  "1": {
+   "terrain": "dirt",
+   "mark": "r1"
+  },
+  "2": {
+   "terrain": "dirt",
+   "mark": "r2"
+  },
+  "3": {
+   "terrain": "dirt",
+   "mark": "r3"
+  },
+  "4": {
+   "terrain": "dirt",
+   "mark": "r4"
+  },
+  "w": {
+   "terrain": "dirt",
+   "mark": "gavius"
+  },
+  "q": {
+   "terrain": "grass",
+   "mark": "m1"
+  },
+  "Q": {
+   "terrain": "grass",
+   "mark": "m2"
+  },
+  "u": {
+   "terrain": "grass",
+   "mark": "m3"
+  },
+  "U": {
+   "terrain": "grass",
+   "mark": "m4"
+  },
+  "v": {
+   "terrain": "road",
+   "mark": "m5"
+  },
+  "V": {
+   "terrain": "road",
+   "mark": "m6"
+  },
+  "y": {
+   "terrain": "field",
+   "mark": "m7"
+  },
+  "Y": {
+   "terrain": "field",
+   "mark": "m8"
+  },
+  "$": {
+   "terrain": "road",
+   "mark": "start"
+  }
+ },
+ "rows": [
+  "TTTTTTTTTT.FF.F.FFFF..FF.F.FFFF.FF.FF...",
+  "TTTT.T..TT.FF..FF..FFFFFF..FF...F.FF..F.",
+  "FTT.FTTTFTFFFF..F..FFFF...FFF.F.F.F..FFF",
+  "TFTTTTTF..F..F...FFFFF.FF.FFFF...F.FFFF.",
+  "TTT..TTT.T.FFF.F.F.F.FFFFF..F...FF..F.FF",
+  "TFTFTTTFFTF..FFFF..Fy....FF.F.FF....F..F",
+  "..FFFFF.F..F.FF.FF.F.F.FF...FF.....F.FFF",
+  "............................b...........",
+  "....b...........ccccccccc...............",
+  "................coooo4ooc.q.............",
+  ".............u..coxooo2oc......b........",
+  ".b..............cowoAoooo....R..........",
+  "e@$___________V_c__________v__________Zz",
+  "................co1oooooc...R.b.........",
+  "............U...coooaoxoc...............",
+  "........b.......coo3oooocb.Q......b.....",
+  "................ccccccccc........b....b.",
+  "...b....................................",
+  "F.FFFFFFFF.F.F..F....F.FFF..FFmHmmHHHHHH",
+  "..FF.FFF.FF.F.FFF....YFF.F..FFHmHHHHHmHH",
+  "F.FFF.FF.FFF.....FF...FF.F.FFFHHHHmHHHmH",
+  "FF.F....FFFFFFF..F..FFF...FFF.HHHHHmHHHH",
+  "..F.F.FFF.FFF.F...FFFF.FF.F..FmHmHHHHHmH",
+  "F..F.F..F.FFF.FFF.FFFF...FFFF.HmHHmmmHHm"
+ ],
+ "arrive_text": "Half a mile short of Cabillonum the road is blocked by carts drawn up in a ring, wheel to wheel, with men behind them: Romans, a few in helmets, most in their tunics with whatever they could find. All round the ring, in the fields and on the road, are the men of Cabillonum. Some have spears. Most have what a town has: boathooks, cleavers, cudgels, stones. There's a dead mule on the road and a cart that has been burned to the axle, and nobody is doing anything at all for the moment, which is somehow worse.",
+ "arrive_dialogues": [
+  {
+   "id": "road_first",
+   "dialogue": "road_arrive",
+   "if": [
+    "!flag tribune_over",
+    "quest tribune none"
+   ]
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "road_after",
+   "dialogue": "road_after",
+   "if": [
+    "flag beaten_road_riot",
+    "!flag tribune_over"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "uid": "aristius",
+   "template": "aristius",
+   "mark": "aristius",
+   "unless_flag": [
+    "tribune_over"
+   ]
+  },
+  {
+   "uid": "gavius",
+   "template": "gavius",
+   "mark": "gavius",
+   "unless_flag": [
+    "tribune_over",
+    "gavius_family_out"
+   ]
+  },
+  {
+   "uid": "road_r1",
+   "template": "road_roman",
+   "mark": "r1",
+   "unless_flag": [
+    "tribune_over"
+   ]
+  },
+  {
+   "uid": "road_r2",
+   "template": "road_roman",
+   "mark": "r2",
+   "unless_flag": [
+    "tribune_over"
+   ]
+  },
+  {
+   "uid": "road_r3",
+   "template": "road_roman",
+   "mark": "r3",
+   "unless_flag": [
+    "tribune_over"
+   ]
+  },
+  {
+   "uid": "road_r4",
+   "template": "road_roman",
+   "mark": "r4",
+   "unless_flag": [
+    "tribune_over"
+   ]
+  },
+  {
+   "uid": "road_m1",
+   "template": "road_rioter",
+   "mark": "m1",
+   "unless_flag": [
+    "tribune_over",
+    "riot_joined"
+   ]
+  },
+  {
+   "uid": "road_m2",
+   "template": "road_rioter",
+   "mark": "m2",
+   "unless_flag": [
+    "tribune_over",
+    "riot_joined"
+   ]
+  },
+  {
+   "uid": "road_m3",
+   "template": "road_rioter_spear",
+   "mark": "m3",
+   "unless_flag": [
+    "tribune_over",
+    "riot_joined"
+   ]
+  },
+  {
+   "uid": "road_m4",
+   "template": "road_rioter",
+   "mark": "m4",
+   "unless_flag": [
+    "tribune_over",
+    "riot_joined"
+   ]
+  },
+  {
+   "uid": "road_m5",
+   "template": "road_rioter",
+   "mark": "m5",
+   "unless_flag": [
+    "tribune_over",
+    "riot_joined"
+   ]
+  },
+  {
+   "uid": "road_m6",
+   "template": "road_rioter_spear",
+   "mark": "m6",
+   "unless_flag": [
+    "tribune_over",
+    "riot_joined"
+   ]
+  }
+ ],
+ "exits": [
+  {
+   "mark": "exit",
+   "to": "world",
+   "label": "The road west"
+  },
+  {
+   "mark": "to_town",
+   "to": "map:cabillonum_riot",
+   "entry": "start",
+   "label": "Into Cabillonum"
+  }
+ ]
+}

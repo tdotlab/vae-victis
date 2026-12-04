@@ -1,0 +1,61 @@
+// The man in the pit for the sutler's grain: Eppillos, Ategnatos or the carter
+// Ulatos (sut_epp / sut_ateg / sut_carter). He can be got out at night and
+// over to the Roman lines, which saves him and makes him a deserter.
+=== start
+[flag sut_epp] -> eppillos
+[flag sut_ateg] -> ategnatos
+-> carter
+
+=== eppillos
+Eppillos is back at the bottom of the pit, in the same mud. He laughs when he sees you, which is worse than if he'd cried.
+
+"The king spared me. Everyone saw. So now everyone who thinks the king's soft looks at me, and when the grain goes missing, who else would it be?" He holds up his tied hands. "I haven't sold anything. I haven't got anything. My father won't speak to me."
+-> hub
+
+=== ategnatos
+Ategnatos sits in the pit as if it were his own hall, with his back straight and his cloak folded under him, and only his hands give him away.
+
+"I sold barley," he says, before you can ask. "Of course I sold barley. I have barns, and a man came to buy, round face, a Roman buckle on his belt, and paid twice the price. I didn't ask where it went. I'm old enough to know better than to ask." His mouth twists. "That's what they'll burn me for. Not asking."
+~ set sut_buyer_hint
+-> hub
+
+=== carter
+Ulatos the carter has his back to the pit wall and his knees up, and he won't look at you.
+
+"I drive," he says. "Anyone pays, I drive. I drove sacks. I don't open sacks."
+-> hub
+
+=== hub
+* [flag sut_carter, !flag sutler_known, PRE 6] "Who paid you, Ulatos? He won't burn for you." -> carter_tells
+* [flag sut_carter, !flag sutler_known, !PRE 6, roll speech -10] "Who paid you, Ulatos? He won't burn for you." -> carter_tells | carter_shut
+* [!night, !flag sut_alert] "Tonight. Be ready." -> wait
+* [night, !flag sut_alert, roll sneak -15] "Quiet. I'm getting you out, and down to the Roman lines." -> smuggled | caught
+* "I'm looking for the man who did it." -> END
+
+=== carter_tells
+~ set sutler_known; xp 50
+[quest sutler active] ~ quest sutler known
+He looks up at last. "Cassignatos. The grain man in the lower town, round face, Roman belt. He has a string of mules nobody's seen in the day." He swallows. "I took them down the mule track past the end of the stone wall, three nights. Down to the little camp. The Romans paid him at the bottom. In silver. I saw it." He puts his face in his knees. "He said he'd say it was me if I talked. He said it anyway, and I didn't talk."
+-> hub
+
+=== carter_shut
+He shakes his head and doesn't stop shaking it. Whoever paid him frightens him more than the pit does.
+* Leave him. -> END
+
+=== wait
+He nods. He doesn't say anything. In a pit, there isn't much to say.
+* Leave. -> END
+
+=== smuggled
+~ set sutler_over; set sut_fled; clear sut_held; clear ateg_pit; quest sutler done_smuggled done; standing arverni -20; xp 100
+[flag sut_ateg] ~ set ategnatos_fled
+[flag sut_epp, flag verc_surety] ~ set surety_broken; standing arverni -10; honor -5
+[flag sut_ateg] Ategnatos takes the rope like a much younger man. At the bottom of the slope, below the end of the stone wall, he stops and looks back up at Gergovia for a long time, and then goes on toward the Roman lines without a word. The old uncle's party said wait. He's done waiting.
+[flag sut_epp] Eppillos comes up the rope for the second time in his life. "Twice," he says at the top, and laughs, and stops. "There's nowhere to go but down there, is there? To them." He goes down the slope toward the Roman ditch with his hands open, and you don't see him again.
+[flag sut_carter] Ulatos comes up the rope like a sack of his own grain, and down the mule track at a run, and you hear a Roman sentry challenge him at the bottom, and him shouting the only Latin he knows, which is "friend".
+* Get away before the guard turns. -> END ~ leave
+
+=== caught
+~ set sut_alert; standing arverni -10
+The pit guard turns round before the rope's halfway down. He shouts, and the shout goes round the plateau, and men come running with torches. You're gone before anyone sees your face, but there'll be two guards on the pit from now on.
+* Get away. -> END

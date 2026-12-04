@@ -383,6 +383,74 @@
         "done_overseer": "I took the overseer's job at the Pens. The stock is mine to keep, feed and deliver to the boats, on the house's account.",
         "done_dannotalos": "I brought Dannotalos the Pens, and he made me his partner. The stock is his now, not the house's, which is a difference to Vettius and to nobody in the fence."
       }
+    },
+    {
+      "id": "sutler",
+      "name": "The Sutler",
+      "xp": 250,
+      "stages": {
+        "start": "Someone in Gergovia is selling grain across the valley to the Roman camp, which is hungry and waiting for the Aeduan column. Ollognatos already has a man in the pit on the plateau for it. The king wants it settled by the new moon, about day 185. After that, it will be settled the king's way.",
+        "surety": "The man in the pit is Eppillos, whom I stood surety for before the king. If Eppillos sold grain to Rome, then as far as the king is concerned, so did I.",
+        "known": "The grain goes out at night on mules, down the slope past the stone wall to the Roman small camp. The man who sells it is Cassignatos, the house of Vettius's new man in the lower town, who buys it from the old uncle's party. Now somebody has to be told.",
+        "turned": "Cassignatos will send the Romans what Ollognatos wants them to hear, if he lives. Ollognatos has to be told before anyone burns.",
+        "done_exposed": "I gave Ollognatos the sutler: Cassignatos, the house's man, with his mules and his Roman silver. The man in the pit came out of it. Cassignatos went in.",
+        "done_turned": "I turned the sutler, and told Ollognatos in private. Cassignatos still sells grain to the Roman camp, a little, and with it whatever the king wants the Romans to believe. The man in the pit came out of it.",
+        "done_smuggled": "I got the accused out of the pit by night and down across the valley to the Roman lines. He is alive, and a deserter, and the king knows who did it.",
+        "done_surety": "I stood surety for Eppillos, and when he was accused the king called it in. I paid in his place: not the fire, because I sold nothing, but an ear. Everyone in Gergovia knows why.",
+        "done_convenient": "I told Ollognatos that the man in the pit was guilty. He wasn't. It was quicker.",
+        "failed_sentenced": "The new moon came and nobody had found the sutler, so the king's sentence was carried out on the man in the pit. The grain still goes down the slope at night.",
+        "failed_surety": "The new moon came and nobody had found the sutler, and Eppillos burned. The king remembers that I stood surety for him. The king remembers everything."
+      }
+    },
+    {
+      "id": "wall",
+      "name": "The Wall",
+      "xp": 300,
+      "stages": {
+        "start": "The Romans have been digging their ditch for a month. Sooner or later they will come up the slope. Senognatos says a spear is worth more in the camps behind the stone wall than anywhere else, and he'd like mine there when it happens.",
+        "done_held": "The legions came over the stone wall at noon and took three camps, and I was in the line that stopped them. They went back down the hill. I stood at Gergovia.",
+        "done_wounded": "The legions came over the stone wall at noon and took three camps. I spent the day carrying the wounded out of the fighting and up to the gate, theirs and ours. I stood at Gergovia.",
+        "done_gate": "The legions came over the stone wall at noon. I brought the old men and the boys of the lower town up to the gate and held it with them, with the women shouting from the wall. I stood at Gergovia.",
+        "done_watched": "I watched the assault on Gergovia from the Roman lines, as an interpreter. Afterward I heard what the Romans said about it, and the next day I heard what Caesar said about it.",
+        "failed_hid": "The legions came over the stone wall at noon, and I kept out of it.",
+        "failed_missed": "The legions came over the stone wall at Gergovia, and I wasn't there."
+      }
+    },
+    {
+      "id": "errand",
+      "name": "The King's Errand",
+      "xp": 200,
+      "stages": {
+        "start": "Vercingetorix gave me half of a bronze boar and sent me to Bibracte, to watch the Aedui. They will turn on Rome; he means them to turn to him, and they mean the command for themselves. When all Gaul meets in council, the half boar gets me in."
+      }
+    },
+    {
+      "id": "column",
+      "name": "The Aeduan Column",
+      "xp": 200,
+      "stages": {
+        "start": "On the road to Gergovia, Litaviccus has halted the Aeduan column and told it Caesar murdered its nobles. He has witnesses. The Roman citizens traveling with the column are about to find out what that means.",
+        "done_saved": "I got the Roman traders out of the Aeduan column before the killing started. They went down the road toward Caesar's camp as fast as fat men can run.",
+        "done_exposed": "I told the Aeduan column that Litaviccus was lying, and enough of the front ranks wavered for the Roman traders to run. Litaviccus will remember my face.",
+        "done_rode": "I rode with the Aeduan column. The Romans in it were tortured and killed. Two days later Caesar came up the road with four legions and showed the column its nobles, alive, and I ran for Gergovia with Litaviccus.",
+        "done_papers": "In the confusion on the Aeduan road I took a dead trader's satchel: grain contracts, closed with the house of Vettius's boar.",
+        "failed_left": "I left the Aeduan column on the road and went on my way. I know what happened to the Romans in it.",
+        "failed_shouted": "I told the Aeduan column that Litaviccus was lying. They threw me off the road, and then they killed the Romans in it."
+      }
+    },
+    {
+      "id": "tribune",
+      "name": "The Tribune's Road",
+      "xp": 250,
+      "stages": {
+        "start": "Cabillonum has risen against its Romans. The tribune Marcus Aristius and the traders were promised safe conduct out of town, and attacked on the road west. They're behind a ring of carts, and the town is all round them.",
+        "asked": "Gavius, a Roman trader in the ring of carts, has an Aeduan wife and two children still in the town, in a warehouse by the quay. To the town today, a Roman's wife is a Roman.",
+        "done_held": "I held the road with Aristius and the traders until the town's men gave it up. The next day the magistrates came out to Aristius to say it had been the mob.",
+        "done_river": "I got Gavius's wife and children out of Cabillonum by the river, past the mob, to a boat going downstream. Whatever happens on the road, they aren't in the town.",
+        "done_parley": "I told the men of Cabillonum on the road what had happened to the column: their nobles alive, Litaviccus fled. They didn't believe me, and then they did, and went home in ones and twos. Aristius and the traders walked away west with their lives and not much else.",
+        "done_plunder": "I joined the plunder of the Romans at Cabillonum. The next day the magistrates said it had been the mob. They were right: I was in it.",
+        "failed_aside": "The Romans on the road west of Cabillonum held out for a day and a night without me. Then the truth about the column came, and the town went to Aristius to say how sorry it was."
+      }
     }
   ]
 }

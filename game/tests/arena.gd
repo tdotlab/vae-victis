@@ -67,6 +67,10 @@ const QUEST_FIGHTS := {
 	"pens w/ band": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard"], "levels": [3, 4], "allies": ["brig_warrior", "brig_warrior", "brig_warrior", "brig_warrior"]},
 	"pens w/ band+watch": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard", "pens_german", "pens_german"], "levels": [3, 4], "allies": ["brig_warrior", "brig_warrior", "brig_warrior", "brig_warrior"]},
 	"pens w/ mob": {"foes": ["pens_overseer", "pens_guard", "pens_guard", "pens_guard"], "levels": [3, 4], "allies": ["pens_mob", "pens_mob", "pens_mob", "pens_mob", "pens_mob"]},
+	"the wall": {"foes": ["wall_centurion", "wall_legionary", "wall_legionary"], "levels": [3, 4], "allies": ["ger_recruiter", "teutomatus", "nitio_rider", "nitio_rider", "ger_levy", "ger_levy", "ger_levy", "ger_levy", "ger_levy", "ger_levy"]},
+	"the road": {"foes": ["road_rioter_spear", "road_rioter_spear", "road_rioter", "road_rioter", "road_rioter", "road_rioter"], "levels": [2, 3], "allies": ["aristius", "road_roman", "road_roman", "road_roman", "road_roman"]},
+	"town mob": {"foes": ["riot_spear", "riot_spear", "riot_man", "riot_man", "riot_man", "riot_man"], "levels": [2, 3]},
+	"sutler": {"foes": ["ger_sutler"], "levels": [2, 3]},
 }
 # Where each build puts its skill points as it levels, and the perk it takes.
 const GROWTH := {

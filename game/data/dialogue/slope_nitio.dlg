@@ -1,0 +1,9 @@
+// Teutomatus's riders on the slope.
+=== start
+[flag caesar_beaten] -> after
+"Cadurci?" He grins at your accent, and you at his. "Down the Oltis? We're down the Garunna. Practically cousins. My cousin stole three of your cows once." He thinks about it. "Four."
+* "Goodbye." -> END
+
+=== after
+"The king ran in his trousers." He says it fondly. "We'll be singing about that one for years. He'll make us stop, and then we'll sing it when he isn't there."
+* "Goodbye." -> END

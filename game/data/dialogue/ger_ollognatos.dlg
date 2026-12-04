@@ -18,6 +18,9 @@ A long low house full of tally sticks: bundles of them on every beam, tied with 
 * [quest levy active] "About Brigodunon's levy." -> levy
 * [flag clerk_unmasked, !flag clerk_gone, !flag clerk_betrayed] "There's a Roman hiding in the lower town." -> betray_clerk
 * [quest pit active, flag pit_plan, !flag ategnatos_taken] "Ategnatos means to get his son out of the pit." -> betray_ateg
+* [quest sutler active, flag sutler_known, !flag sutler_turned] "The grain seller is Cassignatos, the house of Vettius's man in the lower town." -> sut_name
+* [quest sutler active, flag sutler_turned] "The grain seller is Cassignatos. And he's yours now, if you want him." -> sut_turned
+* [quest sutler active, flag sut_held] "The man in your pit did it. You can stop looking." -> sut_convenient
 * "What are the hostages for?" -> why
 * "Goodbye." -> END
 
@@ -94,4 +97,48 @@ Ollognatos listens without moving. Then he sighs, as if you'd brought him more w
 "The old man. I told the king he'd try." He calls a name, and two of the king's guard come in, and go out again. "He was the last of the uncle's party with any sense. He should have used it."
 
 By nightfall there are two of them in the pit.
+-> hub
+
+=== sut_name
+"Cassignatos." He stops cutting. "The grain man. Round face." He sets down the knife. "He sells to me, too. Half the bread on this plateau came off his mules." He looks at you. "That's a big thing to say about a man who feeds Gergovia. What have you got?"
+* [item grain_contracts] Put the contracts on his table. -> sut_exposed ~ take grain_contracts
+* [flag beaten_house_sutler] "He pulled a knife on me when I asked him. He won't sell anything to anyone now." -> sut_dead_seller
+* [roll speech -15] Tell him about the mule track, the wheat on it, the Roman silver at the bottom. -> sut_exposed | sut_doubt
+* "Nothing he can't talk his way out of. Yet." -> hub
+
+=== sut_dead_seller
+~ set sutler_gone; set sutler_over; clear sut_held; clear ateg_pit; quest sutler done_exposed done; standing arverni 5; xp 100
+He hears you out, and then sends two men down to the lower town. When they come back, one of them has a bundle of wax tablets with the house's boar on them, from the dead man's house, and Ollognatos turns them over and over in his hands as if they were warm.
+
+"I'd have liked to ask him some things." He drops the tablets in a basket. "Still. The man in the pit can come out." He cuts a notch on a stick, and a second one across it. "You'll be careful with your knife in my town, Cadurcan. I'll be careful with mine."
+-> hub
+
+=== sut_exposed
+~ set sutler_gone; set sutler_over; clear sut_held; clear ateg_pit; quest sutler done_exposed done; standing arverni 10; renown 2; xp 150
+He listens without moving, and when you've finished he calls a name, and two of the king's guard go down to the lower town at a run.
+
+They bring Cassignatos up before dark, still pleasant, still explaining. The mules come up behind him, and his Roman silver in a sack, and the man in the pit comes up out of it and stands blinking in the wind. Cassignatos goes down into it.
+
+"Good." Ollognatos cuts a notch, deep. "The king doesn't like to burn the wrong man. It wastes wood, and it wastes the lesson."
+-> hub
+
+=== sut_doubt
+He shakes his head slowly. "A track. Some wheat. A story about silver." He picks up his knife again. "Every man in Gergovia has an enemy who'd say that about him. Bring me something I can hold."
+-> hub
+
+=== sut_turned
+~ clear sut_held; clear ateg_pit; set sutler_over; quest sutler done_turned done; standing arverni 15; renown 2; xp 200
+He hears you out, and for the first time since you've known him, Ollognatos smiles.
+
+"A man in Caesar's quartermaster's tent. Who sells him bread, and the king's lies with it." He cuts a stick fresh, a new one, and ties it to no bundle at all. "Better than a stake. Much better." He calls for the pit guard. "Let him up. Tell him he's lucky. Tell him nothing else."
+-> hub
+
+=== sut_convenient
+~ set sut_dead; set sutler_over; clear sut_held; quest sutler done_convenient done; honor -10; standing arverni 5; xp 50
+[flag sut_ateg] ~ set ategnatos_taken; clear ateg_pit
+He looks at you for a while. He doesn't ask how you know. He's a man who has kept a lot of tallies, and he knows exactly what you've just done, and what it's worth to him, which is a quiet plateau by the new moon.
+
+"Good," he says. "Then it's settled." He cuts the notch across the grain.
+
+The man in the pit doesn't come out of it again.
 -> hub

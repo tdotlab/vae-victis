@@ -1,0 +1,21 @@
+// The mule track down past the east end of the stone wall (trigger). Read it
+// and it leads to the sutler.
+@speaker The mule track
+=== start
+A track goes down past the end of the stone wall, between two boulders, where nobody on the slope can see it unless they're standing on it. The grass on it is beaten flat.
+* [PER 6] Look closer. -> read
+* [flag sut_track_hint] Look closer: the levy man said mules. -> read
+* [roll survival] Look closer. -> read | missed
+* Leave it. -> END
+
+=== read
+~ set sutler_known; xp 50
+[quest sutler active] ~ quest sutler known
+Mules, a string of five or six, loaded heavy: the hoofprints are deep, and the dung is fresh and full of barley husk. Not Roman mules, which are shod. These are bare hooves, Gallic, and they go down at night, because there's a scatter of spilled wheat along the track and the birds haven't had it yet.
+
+At the bottom of the boulders someone has dropped a bit of cord with a lead tag on it, the kind a dealer ties to a sack. Stamped on the tag is a running boar: the house of Vettius. And scratched under it, by hand, in Gallic letters, the beginning of a name. CASSI.
+* Take the tag. -> END
+
+=== missed
+You look at it for a while. Grass, hoofprints, dung. Sheep go everywhere. So do goats.
+* Leave it. -> END

@@ -1,0 +1,8 @@
+// The fight in the camps, after "hold" in slope_wall. BG VII.46: the Romans
+// came over the wall so fast that Teutomatus, king of the Nitiobriges, was
+// caught in his tent at midday and got away half-naked on a wounded horse.
+@speaker The camps
+=== start
+~ ally_all arverni; ally_all nitiobriges; fight_all wall_romans
+They come through the tents at a run with their shields up: not a legion, a handful, the ones who got furthest. Somewhere off to the left Teutomatus of the Nitiobriges comes out of his tent bare to the waist, shouting for a horse. The levy turn round with their spears. Then the Romans are among you.
+* Fight. -> END

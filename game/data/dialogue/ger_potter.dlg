@@ -2,6 +2,7 @@
 === start
 "Mind the pots." Uxellos is up to his elbows in clay. "Everything you can see is somebody's supper dish, and I'll charge you for breaking it."
 * [quest vettius active, !flag clerk_unmasked, !flag potter_hint] "Seen any strangers in the lower town?" -> strangers
+* [quest sutler active, !flag sutler_known] "Somebody's selling grain down the hill to the Romans. Any idea who?" -> sutler
 * "Business good?" -> business
 * "Goodbye." -> END
 
@@ -14,4 +15,12 @@
 
 "My dog doesn't like him. My dog doesn't like Romans. It's the smell. Olive oil." He spits in the clay and works it in. "I'm not saying anything. I make pots."
 ~ set potter_hint; xp 15
+* "Thanks." -> END
+
+=== sutler
+He doesn't look up from the wheel. "Grain." The wheel goes round. "I don't sell grain. I sell jars. Big ones, for grain, with a lid you seal with pitch so the damp can't get in. Very good for carrying grain a long way."
+
+"I sold twenty of them this month, to a man with a round face and a Roman buckle who doesn't eat any more than you do." He puts his thumb in the clay. "Cassignatos. In the house by the market with the mules behind it. And his mules go out at night, because my dog barks at them." He shrugs. "I'm not saying anything. I make pots."
+~ set sutler_known; xp 50
+[quest sutler active] ~ quest sutler known
 * "Thanks." -> END

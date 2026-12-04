@@ -1,5 +1,6 @@
 // People of the lower town.
 === start
+[flag siege_on] -> siege
 [flag verc_north] -> after
 "Mind the mud." They step round you, then stop. "You've come to see the king? Everyone comes to see the king. The prices have tripled."
 [quest vettius none] ~ quest vettius rumor
@@ -12,4 +13,9 @@
 
 === after
 "The king's gone north. Half the army with him, and all the noise." They sound relieved and ashamed of it. "There are stakes on the plateau, black ones. Don't look at them."
+* "Goodbye." -> END
+
+=== siege
+[flag caesar_beaten] "They got to the wall." They say it as if they still can't believe it. "To our wall. Some of the women up there climbed down to them, did you hear? Thought it was over. Thought they'd do what they did at Avaricum." They look away. "Then it wasn't over."
+[!flag caesar_beaten] "Every morning I go up to the wall and look, and they're still there, and the ditch is still longer." They hug their shawl. "Bread's dear. There's a man sells it cheap, Cassignatos, round face. I don't know where he gets it. Nobody asks."
 * "Goodbye." -> END

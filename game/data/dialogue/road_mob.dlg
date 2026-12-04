@@ -1,0 +1,39 @@
+// The men of Cabillonum round the ring of carts on the road west. Routes: tell
+// them what happened to the column (their nobles alive, Litaviccus fled), with
+// the best chance if the player rode with the column and saw it, and a fair one
+// with the Roman sentry's word; once only (tribune done_parley). Nothing for
+// someone who has already fought them.
+=== start
+[flag road_held] -> enemy
+A man with a boathook and a leather cap, older than the rest, with a boatman's shoulders. He's been out here since yesterday and he looks it.
+
+"Who are you for?" he says. "You were over there with the Romans. I saw you."
+-> hub
+
+=== hub
+* [quest column=done_rode, !flag road_try_parley, roll speech 10] "I was with your column on the Gergovia road. I saw Caesar ride up with Eporedorix beside him, alive. Litaviccus lied, and ran." -> parley | parley_fail
+* [!quest column=done_rode, flag eporedorix_alive, !flag road_try_parley, roll speech 0] "Your nobles are alive. Eporedorix and Viridomarus are in Caesar's camp. I heard it from his own sentries." -> parley | parley_fail
+* [!quest column=done_rode, !flag eporedorix_alive, !flag road_try_parley, roll speech -15] "Nobody murdered your nobles. Caesar has shown them to the column alive. Litaviccus lied to you all." -> parley | parley_fail
+* "What are you waiting for?" -> waiting
+* "Nobody's." -> END
+
+=== waiting
+"The villages." He nods up the road. "There'll be more of us by tonight. Then we go in." He looks at the carts, not at you. "Or the magistrates send out to say it was all a mistake and they never meant it. Either one."
+-> hub
+
+=== parley
+~ set road_try_parley; set road_parley; set tribune_over; leave_all road_riot; honor 5; renown 3; xp 150
+[quest tribune active] ~ quest tribune done_parley done
+He doesn't believe you. Then the man beside him asks a question, and you answer it, and then another, and the questions get smaller and more exact: who was riding beside Eporedorix, what colour his horse was, where Litaviccus went. Somebody further back says, quite quietly, "My brother's in that column."
+
+It doesn't stop all at once. A man puts his spear on his shoulder and walks back toward the town. Two more go with him. In an hour there's nobody in the field but a dead mule and the burned cart, and the Romans behind their wheels, looking at an empty road as if it might be a trick.
+* Go on. -> END
+
+=== parley_fail
+~ set road_try_parley
+"Did you." He looks round at the others, and somebody laughs, and then a stone comes past your ear. "Go back to your Romans, Roman's dog. You can tell them that one too."
+* Go. -> END
+
+=== enemy
+He doesn't answer. He looks at you over the boathook the way a man looks at a wolf that has already taken a lamb.
+* Go. -> END

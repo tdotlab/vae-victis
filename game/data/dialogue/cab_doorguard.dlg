@@ -1,0 +1,7 @@
+// Dannotalos's spearmen at Vettius's blue door in Cabillonum after the riot.
+=== start
+The spearman doesn't move his shield, or his eyes, which are on the street.
+
+"The Roman's under Dannotalos's roof now," he says. "Go in if he'll see you. Come out with anything you didn't go in with, and we'll talk again."
+[flag mob_at_door] He looks at you for a moment longer. "I've seen you before. In the street, the day of the pole."
+* "Goodbye." -> END

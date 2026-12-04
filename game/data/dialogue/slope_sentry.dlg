@@ -1,0 +1,49 @@
+// The Roman sentry on the causeway over the double ditch. Bored, chatty in
+// Latin. Gives the sutler's grain (sutler_known), that Eporedorix is alive in
+// the Roman camp (eporedorix_alive), and with Latin 50 an interpreter's job on
+// the wall day (roman_interp).
+@speaker Sentry
+=== start
+[flag caesar_beaten] -> after
+[!latin 20] -> gallic
+He watches you come down the slope with his pilum level, and when you stop at the plank bridge he doesn't lower it.
+
+You say something in Latin and his face changes completely: the face of a man in a month-long ditch who has just heard his own language from a stranger. "Jupiter, a Gaul who talks. What do you want? We don't buy horses. We don't buy anything. We dig."
+-> hub
+
+=== gallic
+He watches you come down the slope with his pilum level. "No," he says in Gallic, which is all the Gallic he has. "Go back. No." He says something in Latin to the ditch, and laughs at it.
+* Go back up. -> END
+
+=== hub
+* "You eat well, for an army that's short of grain." -> grain
+* [!flag eporedorix_alive] "They say the Aeduan lords are dead. Eporedorix, Viridomarus." -> aedui
+* [latin 50, !flag roman_interp] "Your officers need men who speak both tongues." -> interp
+* "Goodbye." -> END
+
+=== grain
+[flag sutler_known] "I told you. Mules." He grins. "Long live the mules."
+[!flag sutler_known] -> grain_tell
+* "Goodbye." -> END
+
+=== grain_tell
+~ set sutler_known; xp 50
+[quest sutler active] ~ quest sutler known
+"Short?" He laughs. "We were short. Then a friend of ours up your hill started sending mules down by night. Good wheat, Arvernian wheat. The quartermaster pays in silver and asks no questions, because the Aedui have been promising us a grain column for a month and it hasn't come."
+
+He leans on the pilum and lowers his voice, though there's nobody to hear but you and the ditch. "Grain man in your lower town. Round face, Roman belt. He was a Vettius man before all this. Cassi-something. They all sound the same to me." He shrugs. "Don't tell him I said. He brings figs, sometimes."
+* "Goodbye." -> END
+
+=== aedui
+~ set eporedorix_alive; xp 25
+"Dead?" He snorts. "Eporedorix rode past me this morning on a grey horse, complaining about the bread. Viridomarus with him. They're in our camp, both, with the Aeduan horse." He squints at you. "Who's saying they're dead?"
+-> hub
+
+=== interp
+~ set roman_interp; xp 25
+"They do." He looks at you differently. "The tribunes have a Greek who speaks Gallic like a cow speaks Greek. Come down the flank in daylight, empty-handed, and ask for the tribune's tent. If anything happens, they'll want someone to tell them what your lot are shouting." He grins. "Something's going to happen. Don't ask me what."
+-> hub
+
+=== after
+He looks thinner, and older, and he doesn't lower his pilum this time. "Seven hundred," he says in Latin, not to you. "Forty-six centurions. And the old man stood up in front of us the next day and told us it was our own fault for being brave." He spits into the ditch. "He was right. That's the worst of it."
+* "Goodbye." -> END

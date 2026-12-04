@@ -1,0 +1,53 @@
+// Cassignatos, the house of Vettius's grain man in the lower town, who sells
+// to both sides. Once the player knows (sutler_known) he can be turned to send
+// the Romans what Ollognatos wants, or bought off, or killed.
+=== start
+[flag sutler_turned] -> turned_again
+"Grain? Mules? Sacks?" Cassignatos is round and pleasant and smells of bread, with a Roman bronze buckle on his belt and soft hands. "Everything's dear in a siege, friend, but I'm cheaper than the others, because I'm honest about it."
+-> hub
+
+=== hub
+* "Let's trade." -> trade
+* [flag sutler_known] "You sell grain to the Roman small camp. At night. By the mule track." -> confront
+* "Goodbye." -> END
+
+=== trade
+~ barter
+"Everything's for sale. The trick is knowing to whom."
+* "Thanks." -> hub
+
+=== confront
+His face doesn't change at all, which is how you know. "Do I." He wipes his hands on a cloth, slowly, finger by finger. "Somebody has to feed the Romans, friend. If they go hungry, they get angry, and angry Romans come up hills. Fed Romans sit in their ditch and wait for the Aedui." He smiles. "I'm a patriot, really."
+-> confront_hub
+
+=== confront_hub
+* [item grain_contracts] Show him the contracts with his name on them. "Ollognatos reads Latin. Or knows a man who does." -> turn
+* [PRE 6] "You'll go on selling. You'll sell them what the king wants them to hear, and you'll tell Ollognatos what they say. Or you'll go in the pit." -> turn
+* [!PRE 6, roll speech -10] "You'll go on selling. You'll sell them what the king wants them to hear. Or you'll go in the pit." -> turn | laughed
+* [!flag sut_bribed] "What's it worth to you, if I forget?" -> bribe
+* "I'm taking you to Ollognatos." -> fight
+* "Enjoy your silver." -> END
+
+=== turn
+~ set sutler_turned; xp 75
+[quest sutler active] ~ quest sutler turned
+He sits down on a sack, and for a moment he isn't pleasant at all, just tired. "Ollognatos." He thinks. "He'd do it. He'd rather have a man in the Roman quartermaster's tent than a man on a stake." He looks up. "Tell him, then. Tell him I'm his. And tell him I want the man in his pit out of it first, because if that one burns, the Romans will wonder why nobody looked further."
+* "I'll tell him." -> END
+
+=== laughed
+He laughs, a soft comfortable laugh. "No, friend. Ollognatos needs grain. So do I. And I don't think you have anything but a story." He picks up his cloth again. "Come back with something better."
+-> confront_hub
+
+=== bribe
+~ set sut_bribed; silver 80; honor -5
+He counts it out on a sack without being asked how much: eighty. "For your eyes," he says, "which are very sharp, and very tired, and need rest." He pats the silver. "There's more where that came from. There's a war on."
+-> confront_hub
+
+=== fight
+"No, friend, I don't think so." He has a knife out from somewhere under the cloth, and he holds it like a man who has used one before, on something other than bread.
+* Fight. -> END ~ fight_all house_sutler
+
+=== turned_again
+[quest sutler=turned] "Have you told him?" Cassignatos doesn't look up from his tallies. "The man's still in the pit. The Romans are asking me why."
+[!quest sutler=turned] "Friend." He doesn't smile. "I sell what I'm told to sell, to whom I'm told. Go and talk to Ollognatos if you want news. He has more than I do now."
+-> hub

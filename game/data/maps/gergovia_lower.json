@@ -136,7 +136,11 @@
   "<": "smithy",
   "y": "granary",
   "#": "woodpile",
-  "/": "cart"
+  "/": "cart",
+  "Z": {
+   "terrain": "floor_earth",
+   "mark": "sutler"
+  }
  },
  "rows": [
   "RRRRRRRRRRRRRRRRRRRRRRRGGRRRRRRRRRRRRRRRRRRRRRRRRR",
@@ -153,7 +157,7 @@
   "....y................E.__......................T..",
   "..wwwww..wwwwwwwwwwwww.__.wwwww...wwwww...wwwww...",
   "..wfBfw..wfffffffffffw.__.wfBfw...wfhfw...wfBfw...",
-  "..wfhfd..dffaffNtfftfd.__.dfhfw...wfffw...wfhfw...",
+  "..wfhfd..dffaffNtfftfd.__.dfhfw...wZffw...wfhfw...",
   "..wwwww..wfffffffffffw.__.wwwww...wwdww...wwdww...",
   ".b.......wwwwwwdwwwwww.__.........................",
   "....y..................__...............7.........",
@@ -208,7 +212,8 @@
   {
    "uid": "ger_recruiter",
    "template": "ger_recruiter",
-   "mark": "recruiter"
+   "mark": "recruiter",
+   "unless_flag": "siege_on"
   },
   {
    "uid": "ger_gate",
@@ -259,6 +264,16 @@
    "uid": "ger_t4",
    "template": "ger_townswoman",
    "mark": "t4"
+  },
+  {
+   "uid": "cassignatos",
+   "template": "ger_sutler",
+   "mark": "sutler",
+   "if_flag": "gergovia_besieged",
+   "unless_flag": [
+    "gergovia_lifted",
+    "sutler_gone"
+   ]
   }
  ],
  "containers": [
@@ -298,6 +313,13 @@
  "exits": [
   {
    "mark": "exit",
+   "to": "map:gergovia_slope",
+   "entry": "north",
+   "label": "Down to the camps on the slope",
+   "if_flag": "siege_on"
+  },
+  {
+   "mark": "exit",
    "to": "world",
    "label": "The road out of Gergovia"
   },
@@ -318,6 +340,33 @@
    "mark": "camp_view",
    "id": "camp_view",
    "say": "The levy camp smells of wet wool and smoke. These are the men the elders wouldn't let into the council: herdsmen, debtors, younger sons, runaways. Vercingetorix gave them spears and a name. They would die for him. Some of them are going to."
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "sutler_lower",
+   "dialogue": "ger_sutler_start",
+   "if": [
+    "flag siege_on",
+    "day <= 185",
+    "quest sutler none"
+   ]
+  }
+ ],
+ "phase_texts": [
+  {
+   "if": [
+    "flag siege_on",
+    "!flag caesar_beaten"
+   ],
+   "text": "The lower town is full of the slope's noise: smiths hammering day and night, women carrying stones up to the wall in baskets, carts of wounded coming up from the camps. Down in the valley the Roman ditch is a white line on the green, a little longer every morning."
+  },
+  {
+   "if": [
+    "flag caesar_beaten",
+    "flag siege_on"
+   ],
+   "text": "There are Roman shields stacked by the gate like firewood, and a Roman helmet on a post in the market with a crow sitting in it. Everyone in the lower town has a story about the day the legions came up the hill. Most of the stories are true."
   }
  ]
 }

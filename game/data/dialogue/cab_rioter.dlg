@@ -1,0 +1,61 @@
+// The townsmen of Cabillonum during the riot. Routes: join the plunder
+// (tribune done_plunder), lead them to Vettius's door (mob_at_door; the house
+// is stormed, the strongroom left open, and Dannotalos's spearmen come:
+// cab_riot_door_after), tell them the truth (they don't care: the wine is
+// still here), or fight them.
+=== start
+[flag riot_joined] -> mates
+A man with a club in one hand and a bronze lamp in the other, still lit. His tunic is wine-red to the elbow and none of it's blood. He looks at you the way the whole street is looking at everyone today: whose are you?
+
+"Well?" he says. "You're not from here. You for them or for us?"
+-> hub
+
+=== hub
+* [!flag riot_joined, !quest tribune=done_held, !quest tribune=done_parley] "For you. Where's the good stuff?" -> join
+* [!flag mob_at_door, !flag vettius_dead, PRE 7] "You're robbing wine merchants. The man who owns this town lives in the stone house by the quay." -> door
+* [!flag mob_at_door, !flag vettius_dead, !PRE 7, roll speech -10] "You're robbing wine merchants. The man who owns this town lives in the stone house by the quay." -> door | door_fail
+* [!flag riot_truth] "Your nobles aren't dead. Litaviccus lied to the column." -> truth
+* "Leave the Romans alone." -> fight_ask
+* "Nobody's. Just passing." -> END
+
+=== join
+~ set riot_joined; silver 40; standing aedui 5; honor -10; xp 50
+[quest tribune active] ~ quest tribune done_plunder done
+"Good man." He hands you the lamp, still lit, as if that settles it, and takes you up the street to a Roman's house with its door off. Inside, people you'll never see again are taking it apart: the bed, the shutters, the jars from the cellar, the little bronze gods from the niche by the hearth. Somebody has found the strongbox and is breaking it open with an adze, and when it gives there's a shout like a wedding, and silver on the floor, and everybody on their knees.
+
+You come out with your share in your hands and your pack full of somebody's dinner service. Nobody in the street looks at you twice. That's the thing about it: today, nobody looks at anybody.
+* Go on. -> END
+
+=== mates
+He grins at you with wine on his teeth. "Still here? There's a cooper's on the next street still hasn't been done. Roman cooper. Bring a sack."
+* "Later." -> END
+
+=== door
+~ set mob_at_door; honor -5; xp 25
+You don't have to shout. You just have to say it where a few of them can hear: the house of Vettius. The stone house by the quay. Half the boatmen in this town have a debt with that house, and half the rest have a cousin who was sold through it, and they've walked past the blue door every day for years.
+
+It goes through the street the way fire goes through straw. In a little while there are a hundred people in front of the stone house, and somebody has brought a cart pole.
+* Watch. -> END
+
+=== door_fail
+~ set door_tried
+He laughs at you. "The banker? Dannotalos's Roman?" He shakes his head. "Dannotalos's spearmen would be down this street before you'd finished knocking. Go and burn your own lord's friends, stranger."
+* "Suit yourself." -> END
+
+=== truth
+~ set riot_truth
+He listens to the whole thing. Then he shrugs.
+
+"Maybe. Maybe they're alive and maybe they're dead." He lifts the lamp. "This was a Roman's lamp this morning. Tomorrow it's mine, whatever Litaviccus said. You think anybody in this street cares what's happening at Gergovia?"
+* "No. I don't." -> END
+
+=== fight_ask
+He looks at you for a long moment, then past you, at the men coming up behind with their arms full.
+
+"There's a lot of us," he says. "And there's one of you, and you're not even Aeduan."
+* Put your hand to your weapon. -> fight
+* "Fair enough." -> END
+
+=== fight
+~ fight_all cab_riot
+He drops the lamp. It goes out.

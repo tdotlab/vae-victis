@@ -1,0 +1,5 @@
+// Legionaries in the camps during the assault. No talk.
+@speaker Legionary
+=== start
+He has his shield up and his eyes on you over the rim, and he isn't listening.
+* Fight. -> END ~ ally_all arverni; fight_all wall_romans

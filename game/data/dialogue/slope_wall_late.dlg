@@ -1,0 +1,8 @@
+// Arrival on the slope on the wall day after 16:00: it's over.
+@speaker The stone wall
+=== start
+~ quest wall failed_missed failed
+You come round the shoulder of the mountain in the evening, and you know before anyone tells you. The slope below the stone wall is covered with Roman shields. Three of the camps are smoking. Men are carrying their dead up the hill on doors, and Roman dead down to the stone wall and leaving them there.
+
+The legions came over the wall at noon, a levy man tells you, and took three camps, and got as far as the town wall, and were thrown off it. Seven hundred dead, they say. You missed it.
+* Go on. -> END

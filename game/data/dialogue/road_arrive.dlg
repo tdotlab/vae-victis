@@ -1,0 +1,10 @@
+// First arrival at the ring of carts on the road west of Cabillonum during
+// the riot. Starts the Tribune's Road. BG VII.42.
+=== start
+~ quest tribune start; known cabillonum
+A man in a red-crested helmet stands up on a cart inside the ring and shouts at you in Latin, then, when you don't answer fast enough, in very bad Gallic: "Stop there! Who are you for?"
+
+Out in the field, an Aeduan with a boathook shouts the same thing, in better Gallic, a heartbeat later.
+
+You stop. Everybody looks at you. Somebody on the town's side laughs, and then nobody does.
+* Go on. -> END

@@ -1,0 +1,25 @@
+// Arrival in the lower town or on the slope in the siege: Ollognatos's man
+// with the news that someone has been taken for selling grain to Rome. Who is
+// taken follows earlier choices: Eppillos if the king spared him at the pit,
+// else Ategnatos if he's still free, else a carter.
+@speaker One of Ollognatos's men
+=== start
+~ quest sutler start
+[quest pit=done_spared] ~ set sut_acc 1; set sut_epp
+[!quest pit=done_spared, !flag ategnatos_taken] ~ set sut_acc 2; set sut_ateg; set ateg_pit
+[!quest pit=done_spared, flag ategnatos_taken] ~ set sut_acc 3; set sut_carter
+~ set sut_held
+[flag sut_epp, flag verc_surety] ~ quest sutler surety
+A man with a bundle of tally sticks under his arm finds you before you've been there an hour. One of Ollognatos's, from the plateau.
+
+"Ollognatos says you have eyes," he says. "Use them. Somebody up here is selling grain to the Romans. Bread for the ditch-diggers. The Romans are hungry; the Aedui keep promising them a grain column and it keeps not coming. Without our grain they'd have gone home by now."
+
+"The king wants it stopped. Ollognatos has a man in the pit for it already." He looks at his sticks. "{choose sut_acc|Eppillos, the boy the king spared. Some people think the king's mercy was a mistake. The king is wondering if they're right.|Ategnatos, of the old uncle's party. He has the barns, and he has never liked the war.|A carter called Ulatos, who drives mules for anyone who pays. Somebody paid.}"
+
+"The new moon is in about twenty days. If nobody brings Ollognatos anything better by then, the king will settle it with what he has."
+* "And if the man in the pit didn't do it?" -> innocent
+* "I'll look." -> END
+
+=== innocent
+"Then the man who did it will sleep well." He tucks the sticks under his arm. "Ollognatos doesn't much mind who it is. He minds that it stops."
+* "I'll look." -> END

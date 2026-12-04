@@ -190,6 +190,7 @@
    ],
    "desc": "The Arverni capital on its plateau. Whoever holds it holds the revolt.",
    "map": "gergovia_lower",
+   "map_by_flag": [{"flag": "gergovia_lifted", "map": "gergovia_lower", "entry": "world"}, {"flag": "gergovia_besieged", "map": "gergovia_slope", "entry": "world"}],
    "entry": "world",
    "open_flag": "gergovia_taken",
    "shut_text": "The gates are shut. Gobannitio's men hold the plateau, and the valley below it is full of his nephew's ragged army. Nobody gets in, and anyone who tries to get out is looked at very closely. Come back when one of them has won.",
@@ -291,6 +292,7 @@
    ],
    "desc": "An Aeduan river port on the Arar, where Roman wine comes upriver. The house of Vettius keeps its book here.",
    "map": "cabillonum",
+   "map_by_flag": [{"flag": "riot_over", "map": "cabillonum_after", "entry": "start"}, {"flag": "cabillonum_riot", "map": "tribune_road", "entry": "world"}],
    "entry": "start",
    "size": 2,
    "hidden": true
@@ -511,6 +513,7 @@
    "text": "Roman foragers, a long way from their camp, stripping a farm. They see you.",
    "parley": [{"kind": "pay", "cost": 30, "label": "Pay them off", "text": "It takes everything that can be spared, but they take it. None of them looks at you again."}, {"kind": "skill", "skill": "latin", "bonus": 5, "label": "Speak Latin", "win": "You speak slowly and politely, like a man with nothing to hide, and they lose interest.", "lose": "They don't believe a word. The sergeant calls an order.", "xp": 40}, {"kind": "skill", "skill": "sneak", "bonus": 10, "label": "Slip away", "win": "You stay low behind the wall until they've finished and gone. You don't breathe much.", "lose": "One of them sees the movement and shouts. They come over the wall.", "xp": 35}]
   },
+  {"id": "column", "forced": true, "days": [172, 175], "if": ["flag litaviccus_column", "!flag column_turned"], "near": [19, 19, 4], "map": "enc_open", "actors": ["litaviccus", "col_aeduan", "col_aeduan", "col_aeduan", "col_trader", "col_trader"], "dialogue": "enc_column", "button": "Go up to the column", "text": "The road ahead is full of men from one side to the other, halted: the Aeduan column, spears and shields and carts as far as you can see. The front of it is gathered round a man on a cart, and the sound coming off it isn't marching. It's the sound a crowd makes when it is being told something."},
   {"id": "house_runner", "forced": true, "days": [150, 229], "if": ["flag house_due", "!flag house_met"], "map": "enc_open", "actors": ["brig_runner"], "dialogue": "enc_runner", "button": "Wait for him", "text": "Someone is running up the road behind you, calling your name."},
   {"id": "house_road_epo", "forced": true, "days": [121, 9999], "if": ["flag house_waylay", "flag house_epo", "!flag house_road_done"], "map": "enc_wood", "actors": ["house_epomeduos", "house_spearman", "house_spearman"], "dialogue": "enc_house_road", "button": "Step into the road", "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and Epomeduos's voice complaining about the cold."},
   {"id": "house_road_dio", "forced": true, "days": [121, 9999], "if": ["flag house_waylay", "flag house_dio", "!flag house_road_done"], "map": "enc_wood", "actors": ["diodotos", "house_spearman", "house_spearman"], "dialogue": "enc_house_road", "button": "Step into the road", "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and the freedman's careful voice asking how far it is to the next village."},

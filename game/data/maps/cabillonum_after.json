@@ -1,0 +1,315 @@
+{
+ "id": "cabillonum_after",
+ "name": "Cabillonum",
+ "default": "grass",
+ "legend": {
+  ".": "grass",
+  "o": "dirt",
+  "_": "road",
+  "p": "palisade",
+  "w": "wall_wood",
+  "#": "wall_stone",
+  "f": "floor_earth",
+  "d": "door",
+  "h": "hearth",
+  "B": "bed",
+  "t": "table",
+  "a": "amphorae",
+  "S": "stall",
+  "y": "granary",
+  "F": "woodpile",
+  "/": "cart",
+  "T": "tree",
+  "=": "shallows",
+  "~": "water",
+  "m": "floor_wood",
+  "@": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "e": {
+   "terrain": "grass",
+   "mark": "exit"
+  },
+  "H": {
+   "terrain": "floor_wood",
+   "mark": "vhouse"
+  },
+  "R": {
+   "terrain": "floor_wood",
+   "mark": "vhall"
+  },
+  "V": {
+   "terrain": "floor_wood",
+   "mark": "vettius"
+  },
+  "J": {
+   "terrain": "floor_wood",
+   "mark": "felix"
+  },
+  "P": {
+   "terrain": "floor_wood",
+   "mark": "paconius"
+  },
+  "K": {
+   "terrain": "floor_wood",
+   "mark": "keeper"
+  },
+  "G": {
+   "terrain": "floor_wood",
+   "mark": "strongroom"
+  },
+  "L": {
+   "terrain": "floor_wood",
+   "mark": "lectern"
+  },
+  "D": {
+   "terrain": "door",
+   "mark": "strong_door"
+  },
+  "X": {
+   "terrain": "crate",
+   "mark": "strongbox"
+  },
+  "k": {
+   "terrain": "crate",
+   "mark": "ware_stock"
+  },
+  "M": {
+   "terrain": "floor_wood",
+   "mark": "demarchos"
+  },
+  "Z": {
+   "terrain": "road",
+   "mark": "quay"
+  },
+  "1": {
+   "terrain": "dirt",
+   "mark": "t1"
+  },
+  "2": {
+   "terrain": "dirt",
+   "mark": "t2"
+  },
+  "3": {
+   "terrain": "dirt",
+   "mark": "t3"
+  },
+  "4": {
+   "terrain": "dirt",
+   "mark": "t4"
+  },
+  "5": {
+   "terrain": "grass",
+   "mark": "t5"
+  },
+  "6": {
+   "terrain": "dirt",
+   "mark": "boatman"
+  },
+  "<": {
+   "terrain": "dirt",
+   "mark": "door_guard1"
+  },
+  ">": {
+   "terrain": "dirt",
+   "mark": "door_guard2"
+  },
+  "x": "rubble"
+ },
+ "rows": [
+  "..p.....................................oo==~~",
+  "..p..T.............T....................oo==~~",
+  "..p..........T......................T...oo==~~",
+  "..p...................#############.....oo==~~",
+  "..p.wwwwww..wwwwww....#XGL#HHHHHHH#wxxxwoo==~~",
+  "..p.wfhfBw..wfhfBw....#GGt#HhHHHHH#waxxxoo==~~",
+  "..p.wffffw..wffffw....#aGG#HHHHHHH#xxxxdoo==~~",
+  "..p.wffftw..wffftw....##D##HHHtttH#xxaaxoo==~~",
+  "..p.wwdwww..wwdwww....#KRHHHHHHVHH#wwxxwoo==~~",
+  "..p...o.......o.......#HHHHHHHHHHH#.....oo==~~",
+  "..p...o..y....o.......#HHtJHHHHHHH#.....oo==~~",
+  "..pT..o.......o../....#HHHHHHHtPHH#.....oo==~~",
+  "..p...o.......o.....5.#HHHHHHHHHHH#.....o6==~~",
+  "e.p...o..S.S..o..S.S..######d######.....oo==~~",
+  "e._ooooo1oooooooooooooooooo<_>ooooooo3oooo==~~",
+  "e@_______________________________________Z==~~",
+  "e._ooooooooooooo2ooooooooooooooooooooo/o4o==~~",
+  "e.p...o..S.S...o....S......o.......xxxwwoo==~~",
+  "..p...o........o.......####d####...waaaxoo==~~",
+  "..p.wxdxww...wwdwww....#mmmmmmm#...wfffdoo==~~",
+  "..p.wffftx...wffftw....#mtMmmmm#...wxkxxoo==~~",
+  "..p.xxxxfw...wffffw.T..#mmmmmBm#...xxxaxoo==~~",
+  "..p.xfhfBx...wfhfBw....#mammmmm#...xxxwwoo==~~",
+  "..p.xwxwww...wwwwww....#########........oo==~~",
+  "..p..................................T..oo==~~",
+  "..p.....F.........T.....................oo==~~",
+  "..p.T...................T...............oo==~~",
+  "..p........T..................T.........oo==~~",
+  "..p.....................................oo==~~",
+  "..p.....................................oo==~~"
+ ],
+ "arrive_text": "Cabillonum after the riot: the Roman houses by the quay are black shells, and the warehouses that weren't burned have been emptied to the walls. The barges are gone. People go about their business and don't look at the stone house by the quay, where two of Dannotalos's spearmen stand outside the blue door with their shields grounded, the way men stand outside a shrine.",
+ "arrive_dialogues": [
+  {
+   "id": "theron_cab",
+   "dialogue": "cab_theron_arrive",
+   "if": [
+    "companion theron"
+   ],
+   "speaker": "theron"
+  }
+ ],
+ "hospitality": [
+  {
+   "host": "vettius",
+   "mark": [
+    "vhouse",
+    "vhall",
+    "vettius",
+    "felix",
+    "keeper",
+    "paconius",
+    "strongroom",
+    "lectern",
+    "strong_door"
+   ],
+   "if_flag": "vettius_guest"
+  }
+ ],
+ "actors": [
+  {
+   "uid": "vettius",
+   "template": "vettius",
+   "mark": "vettius",
+   "unless_flag": [
+    "vettius_dead"
+   ]
+  },
+  {
+   "uid": "cab_keeper",
+   "template": "cab_keeper",
+   "mark": "keeper",
+   "unless_flag": [
+    "keeper_freed"
+   ]
+  },
+  {
+   "uid": "felix",
+   "template": "felix",
+   "mark": "felix"
+  },
+  {
+   "uid": "paconius_cab",
+   "template": "paconius",
+   "mark": "paconius",
+   "dialogue": "cab_paconius",
+   "if_flag": "clerk_saved",
+   "unless_flag": [
+    "paconius_blamed"
+   ]
+  },
+  {
+   "uid": "demarchos",
+   "template": "demarchos",
+   "mark": "demarchos"
+  },
+  {
+   "uid": "cab_t1",
+   "template": "cab_aeduan",
+   "mark": "t1"
+  },
+  {
+   "uid": "cab_t2",
+   "template": "cab_aeduan_f",
+   "mark": "t2"
+  },
+  {
+   "uid": "cab_t4",
+   "template": "cab_aeduan",
+   "mark": "t4"
+  },
+  {
+   "uid": "cab_boatman",
+   "template": "cab_boatman",
+   "mark": "boatman"
+  },
+  {
+   "uid": "cab_doorguard1",
+   "template": "bib_ambactus",
+   "mark": "door_guard1",
+   "dialogue": "cab_doorguard",
+   "unless_flag": [
+    "vettius_dead"
+   ]
+  },
+  {
+   "uid": "cab_doorguard2",
+   "template": "bib_ambactus",
+   "mark": "door_guard2",
+   "dialogue": "cab_doorguard",
+   "unless_flag": [
+    "vettius_dead"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "mark": "strongbox",
+   "name": "The house's strongbox",
+   "items": [
+    [
+     "bronze_torque",
+     1
+    ]
+   ],
+   "silver": 250,
+   "lock": 60,
+   "owner": "vettius",
+   "if_seen": "fight",
+   "unless_flag": "house_robbed",
+   "gone_text": "The strongbox is open and empty."
+  },
+  {
+   "mark": "ware_stock",
+   "name": "Wine for the hills",
+   "items": [
+    [
+     "roman_wine",
+     4
+    ]
+   ],
+   "owner": "vettius",
+   "unless_flag": "house_robbed",
+   "gone_text": "Somebody has had the wine."
+  }
+ ],
+ "exits": [
+  {
+   "mark": "exit",
+   "to": "world",
+   "label": "The west gate"
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "strong_door",
+   "id": "strong_door",
+   "once": false,
+   "unless_flag": "strongroom_open",
+   "dialogue": "cab_strongroom"
+  },
+  {
+   "mark": "lectern",
+   "id": "lectern",
+   "once": false,
+   "unless_flag": "book_gone",
+   "dialogue": "cab_book"
+  },
+  {
+   "mark": "quay",
+   "id": "quay_after",
+   "say": "The quay is empty. A few dugouts, a fisherman mending a net, and out on the brown water nothing at all. The amphorae in the mud under the piles have some new company: you can see the shoulders of the newer ones, still red."
+  }
+ ]
+}

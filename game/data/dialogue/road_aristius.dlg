@@ -1,0 +1,60 @@
+// Marcus Aristius, military tribune, in the ring of carts west of Cabillonum.
+// Historical (BG VII.42-43). Routes for the Tribune's Road: hold the ring
+// with him (fight); bring Gavius's family out of the town (road_gavius,
+// cab_gavius_wife); talk the town's men off the road (road_mob). He knows
+// a plunderer when he sees one.
+=== start
+[flag riot_joined] -> plunderer
+[flag aristius_met] -> again
+~ set aristius_met
+[latin 20] -> latin
+He comes down off the cart to look at you over it: a young man with a cut over one eye and a soldier's face and a senator's vowels, which he can't help even in Gallic, which he speaks the way a man walks on ice.
+
+"Marcus Aristius. Tribune. Going to my legion." He points at the town with his sword, and then at the carts. "They told us, go, safe road, no harm. We go. They come after on the road. Now we are here." He looks at you harder. "You are not from them."
+-> hub
+
+=== latin
+~ set aristius_latin
+He comes down off the cart to look at you over it: a young man with a cut over one eye and a soldier's face. When you answer him in Latin his eyebrows go up and stay there.
+
+"Marcus Aristius, military tribune, on my way to join my legion, if I ever get there. The magistrates of this town promised me a safe road and an escort. This is the escort." He nods at the field. "Twenty traders, a tribune, and four soldiers, behind carts, and three hundred of Caesar's loyal allies round us with boathooks. They haven't come in yet. They're waiting for the villages."
+-> hub
+
+=== again
+[flag aristius_latin] "Still here?" he says in Latin.
+[!flag aristius_latin] "Still here," he says.
+-> hub
+
+=== hub
+* [!flag tribune_over] "What happens if they come in?" -> if_in
+* [!flag tribune_over] "I'll stand with you." -> hold_ask
+* [!flag tribune_over, !flag gavius_asked] "Is there anyone else? Anyone in the town?" -> gavius
+* [!flag tribune_over] "Let me talk to them." -> talk
+* "Goodbye." -> END
+
+=== if_in
+"Then we die behind these carts, and some of them die in front of them, and in a month Caesar burns the town and sells everyone in it." He says it without any heat at all. "That's what happens. Everybody here knows it, them too. That's why they're waiting."
+-> hub
+
+=== gavius
+"Gavius." He nods at a grey man sitting against a wheel with his head in his hands. "His wife's Aeduan. His children are in the town. Ask him. Don't promise him anything you can't do."
+-> hub
+
+=== talk
+He looks at the field. "Talk to them? What would you say?" He shrugs. "Try. If you come back with a spear in you, I'll know what they said."
+-> hub
+
+=== hold_ask
+He looks at your arms, and at you, and makes up his mind. "There's room by the third cart. When it starts, keep low and kill whoever comes over first. The second one always hesitates."
+* "Now. Before the villages come." -> hold
+* "Not yet." -> hub
+
+=== hold
+~ set road_held; ally_all cab_romans; fight_all road_riot
+He's on the cart in one movement, shouting in Latin, and the traders come up behind the wheels with their kitchen knives and their basket lids, and out in the field the men of Cabillonum stop waiting.
+
+=== plunderer
+He looks at the bronze you're carrying, and the cloak, and the dinner service clinking in your pack, and doesn't come down off the cart.
+
+"I know that bowl," he says in Latin, to nobody. Then in Gallic: "Go away from my carts."
+* Go. -> END

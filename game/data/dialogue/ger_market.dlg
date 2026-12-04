@@ -11,6 +11,11 @@
 * "Thanks." -> start
 
 === gossip
+[flag siege_on] -> gossip_siege
 [flag verc_north] "The king's gone north. Bread's gone down a little. It'll go up again when the army comes back hungry."
 [!flag verc_north] "The Greek's bookkeeper buys bread for two and eats like one. The potter's dog barks at him. And a boy of the old families is in the pit on the plateau, and they say he'll burn when the king marches."
+* "Goodbye." -> END
+
+=== gossip_siege
+"Bread? I've got none to spare. Cassignatos has, though. Round face, Roman buckle. Always has bread, that one. Never short, even now." She sniffs. "I'd like to know what he feeds his mules."
 * "Goodbye." -> END

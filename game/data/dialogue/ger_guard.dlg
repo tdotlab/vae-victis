@@ -1,5 +1,6 @@
 // The king's guard on the plateau.
 === start
+[flag siege_on] -> siege
 [flag verc_north] -> gone
 "The king sees whoever he wants to see." He looks you up and down. "You're armed. Keep it that way, and keep it in its sheath, and we'll be friends."
 * "Who are you?" -> who
@@ -11,4 +12,8 @@
 
 === gone
 "The king's gone north, into the Bituriges." He doesn't sound happy to be left behind. "Somebody has to hold the plateau. They say it's an honor."
+* "Goodbye." -> END
+
+=== siege
+"The king's back. Every morning the chiefs come up the hill to him at first light, and every morning he tells them no." He looks out over the wall at the valley. "No, we won't go down. No, we won't fight on the flat. Let them dig." He almost smiles. "Some of them didn't like it. Fewer, now."
 * "Goodbye." -> END

@@ -1,0 +1,22 @@
+// Quiet dialogue on the riot face once the player has led the mob to
+// Vettius's door. The house is stormed, the keeper leaves the strongroom door
+// for the front, and Dannotalos's spearmen come and clear the street.
+// Vettius survives (BG VII.42-43: the magistrates later said it was the mob).
+=== start
+The blue door holds for longer than you'd think. The cart pole goes into it, and again, and the crowd counts the blows like a song. Somebody throws a torch through a shutter, and smoke comes out of the hall in a slow grey roll, and the shouting changes. Inside the house a man is bellowing in Gallic for water. It's the strongroom keeper's voice. He's at the front of the house now, not the back.
+* [!flag book_gone, !flag strongroom_open] Go round by the yard, in the smoke, to the strongroom. -> inside
+* Stay in the street and watch. -> watch
+
+=== inside
+~ set strongroom_open; set riot_spearmen; xp 50; travel cabillonum_riot strongroom
+The yard gate has been kicked in and nobody is in the yard. The back of the house is all smoke and noise, and nobody looks at one more shape in it. The strongroom door stands open: the keeper went to the front with his club and didn't stop to bar it.
+
+Out in the street, while you're inside, the noise changes again. Hooves. Shouts of a different kind. Dannotalos's spearmen have come.
+* Go in. -> END
+
+=== watch
+~ set riot_spearmen
+Then the spearmen come down the street at a trot, a dozen of them in a block, with Dannotalos's red on their shields, and they don't use the points. They use the butts and the shield rims, and the crowd comes apart like wet bread. A boy is down and being stepped on. A man is holding his face. In a little while the street in front of the stone house is empty except for the cart pole and a lot of shoes.
+
+The fire in the hall is out. In the doorway, with soot on his good tunic, Aulus Vettius Calvus thanks the spearmen's captain in careful Gallic, and looks down the street, and you think he looks at you.
+* Go on. -> END

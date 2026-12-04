@@ -1,0 +1,52 @@
+// Trigger on the strongroom door in Vettius's house during the riot. The
+// house is shut up and listening to the street. Ways in: the factor or the
+// seal as before; the mob at the front door (mob_at_door) draws the keeper
+// off; talk him into leaving; knock him down; or slip in while the house is
+// at the shutters. Turned away, the player is put back in the hall.
+@speaker The strongroom door
+=== start
+[flag mob_at_door] -> open
+[flag house_factor] -> factor
+The whole house is listening to the street. The keeper is on his stool against the strongroom door with his club across his knees, and his eyes go to every noise from the front.
+
+"Master's room," he says. "Not today. Not anybody."
+* [item vettius_seal] Show him the master's ring. -> seal
+* [speech 40] "When they come through that door, they'll kill whoever's standing at a Roman's strongroom. Go." -> go
+* [sneak 50] Wait until the next shout from the street brings him to his feet, and slip past. -> sneak
+* [brawling 45] Hit him while he's looking at the front. -> knock
+* Step back. -> back
+
+=== open
+~ set strongroom_open; xp 25
+The keeper's stool is on its side and the door stands open on the dark. From the front of the house comes the noise of the crowd and the keeper's voice, bellowing for water.
+* Go in. -> END
+
+=== factor
+~ set strongroom_open; xp 25
+He gets up the moment he sees you. "Master says, if they come in, bring the book out." He lifts the bar. "You bring it. I'm not leaving the door."
+* Go in. -> END
+
+=== seal
+~ set strongroom_open; xp 50
+He looks at the ring, and at you, and at the front of the house. Then he lifts the bar and stands aside, and doesn't ask anything. Today, he doesn't want to know.
+* Go in. -> END
+
+=== go
+~ set strongroom_open; set keeper_freed; leave_all vettius_keeper; xp 75
+He looks at you, and at the front door, which shakes as something hits it from outside. You say the rest of it quietly: the Arar, the roads north, a big man nobody owns in a country at war.
+
+"Matisco," he says, to himself. He puts the club down on the stool, very carefully, as if it belonged to somebody, and goes out through the yard. He doesn't take anything.
+* Go in. -> END
+
+=== sneak
+~ set strongroom_open; xp 75
+It doesn't take long. Something heavy hits the front door, and the keeper is up off his stool and halfway down the passage before he thinks about it. When he comes back the door is pulled to, the way he left it, and you're on the other side of it.
+* Go in. -> END
+
+=== knock
+~ set strongroom_open; set keeper_hit; leave_all vettius_keeper; xp 50
+He's watching the front, and he never sees it. He goes down across his own stool. You drag him into the corner, where he'll wake with a headache, in a house that has bigger things to think about.
+* Go in. -> END
+
+=== back
+~ travel cabillonum_riot vhall

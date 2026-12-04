@@ -1,0 +1,11 @@
+// A Roman trader traveling with the Aeduan column.
+@speaker Roman trader
+=== start
+[!latin 20] He grabs your arm and says something fast in Latin, and then, in very bad Gallic, "What? What is he saying? Why are they looking at us?"
+[latin 20] (In Latin) "You speak Latin? Thank the gods. What's he saying? Why are they all looking at us like that?" He has a merchant's fat hands and a ring on every finger. "We're under their protection. The proconsul arranged it. We have grain for the army."
+* "You need to run. Now." -> run
+* Say nothing. -> END
+
+=== run
+He looks at you, and at the crowd, and at the rope going round his partner's neck by the next cart, and he understands at last. His face goes the color of tallow. But there's nowhere to run to, with the column on both sides of the road, and he only stands there holding your arm.
+* Pull your arm away. -> END

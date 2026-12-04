@@ -1,0 +1,15 @@
+// Levy men in the camps on the slope during the siege.
+=== start
+[flag caesar_beaten] -> after
+"See the ditch?" He doesn't take his eyes off it. "Every morning it's longer. I counted the men digging. Then I stopped counting." He spits. "Back home we'd have called that slave work. Here it's soldiers."
+* "Have you been down there?" -> down
+* "Goodbye." -> END
+
+=== down
+"At night. Not to the ditch, to the stream, for water." He lowers his voice. "There's a track down past the end of the stone wall. Mules use it. Not ours. You hear them going down, late, with the bells tied up so they don't ring." He shrugs. "Not my business. I'm a goat man. I know what a mule sounds like."
+~ set sut_track_hint
+* "Goodbye." -> END
+
+=== after
+"We were here, and they came over." He touches the stone wall. "And then they went back. That's all I'll tell my children. That's enough."
+* "Goodbye." -> END

@@ -1,0 +1,29 @@
+// Gavius, a Roman wine trader in the ring of carts, whose Aeduan wife Cottia
+// and two children are still in Cabillonum. Placeholder name. Asking sets
+// gavius_asked (Cottia appears in the warehouse by the quay) and gives the
+// password: the dog's name.
+=== start
+[flag gavius_asked] -> again
+He's sitting against a cart wheel, a grey man with a Gallic moustache, and when he looks up his face is all one question.
+
+"You came from the town? Did you come through the quay? There's a warehouse with a green door, by the wine steps, Gavius's, it says on the lintel..." He stops himself. "My wife's in there. Cottia. And the children. She's Aeduan, she's from here, her family has been on this river since before there were Romans. They said she'd be safe. They said that about us."
+* "I'll get them out." -> promise
+* "I can't promise anything." -> promise_not
+* "I'm sorry." -> END
+
+=== promise
+~ set gavius_asked; set gavius_word; silver 30
+[quest tribune active] ~ quest tribune asked
+He grips your arm. "She won't trust you. She doesn't trust anybody. Ask her the name of the boy's dog. Only we know it." He presses a purse into your hand, everything in it. "For a boat. Her sister's at Matisco, down the river. Go."
+* "Matisco." -> END
+
+=== promise_not
+~ set gavius_asked; set gavius_word
+[quest tribune active] ~ quest tribune asked
+"No. No, nobody can." He looks at the town. "If you go in there anyway. Ask her the name of the boy's dog. She'll know I sent you."
+* "I'll see." -> END
+
+=== again
+He looks up at you, and you watch him read your face, and find nothing in it yet.
+"The green door," he says. "By the wine steps."
+* "I know." -> END

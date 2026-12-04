@@ -1,5 +1,6 @@
 // Hostages in the king's yard on the plateau.
 === start
+[flag siege_on, flag levy_pledged] -> siege_pledged
 [flag levy_pledged] -> pledged
 "Are you from the south?" The hostage looks at your clothes. "I'm Lemovices. My father is in the council. I'm here so he stays in it." A careful shrug. "They feed us well. We learn to ride with the king's men. It's not bad. It's not home."
 * "Do they let you write home?" -> home
@@ -11,4 +12,8 @@
 
 === pledged
 "They say two more are coming from the Cadurci. Children." The hostage looks at you. "Are you the one who promised them? Somebody in the hall said so." They don't say anything else, and they don't have to.
+* "Goodbye." -> END
+
+=== siege_pledged
+"Your two came. The Cadurci children." The hostage nods across the yard, where two small figures sit together against the fence, apart from everyone. "They cry at night. The little one asked me which of the camps down there was Rome, so she'd know which way not to look." A pause. "I showed her. I think that was wrong."
 * "Goodbye." -> END

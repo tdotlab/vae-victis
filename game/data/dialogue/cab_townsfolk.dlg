@@ -10,5 +10,12 @@
 * "Goodbye." -> END
 
 === after
-They don't want to talk to you. Nobody in Cabillonum wants to talk to anybody this week.
+[!flag riot_over] Nobody in Cabillonum wants to talk to anybody this week.
+[!flag riot_over] -> bye
+[flag riot_joined] "You were there. You carried a lamp." He looks away. "Everybody was there. That's what the magistrates told Caesar: it was the mob, and the mob is everybody, and so it was nobody."
+[!flag riot_joined] {choose riot_talk|"It was the mob," he says, before you've asked anything. "That's what the magistrates told the Roman. The mob. Nobody you'd know."|"They say the nobles are alive after all. Eporedorix, all of them. Caesar showed them to the column." He looks at the black houses by the quay. "So that was all for nothing. Except the wine."|"My cousin's got a Roman bed now. He sleeps on the floor beside it. Says he can't get comfortable in it."}
+~ add riot_talk 1
+-> bye
+
+=== bye
 * "Goodbye." -> END

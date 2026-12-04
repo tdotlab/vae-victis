@@ -1,0 +1,81 @@
+// Cottia, Gavius's Aeduan wife, with their children in a warehouse by the
+// quay during the riot. Placeholder name. Routes out (tribune done_river):
+// along the shallows by Sneak (easier at night; once); the boatman's boat
+// (boat_hired); or walk them through the street as the player's own slaves,
+// bought this morning (PRE 7 or Speech).
+=== start
+[flag cottia_met] -> again
+~ set cottia_met
+A woman stands in the warehouse doorway between the street and two children, a boy and a little girl, with a woodsman's axe held low against her skirt where the street can't see it. Her dress is good wool and the brooches have been taken off it, so it's pinned with thorns.
+
+"There's nothing in here," she says in Aeduan Gallic. "It's been done. Go and look somewhere else."
+* [flag gavius_word] "Gavius sent me. He said to ask you the name of the boy's dog." -> word
+* [!flag gavius_word] "Gavius sent me." -> doubt
+* "Sorry." -> END
+
+=== doubt
+"Did he." She doesn't move. "Anyone could say that. Half the town knows my husband's name, today."
+* "Goodbye." -> END
+
+=== word
+~ set cottia_trusts
+The boy says "Bran!" before she can stop him, and she shuts her eyes for a moment.
+
+"Bran," she says. "He was a Roman dog too. They killed him this morning." She looks past you at the street. "Is Gavius alive?"
+* "He's in the ring of carts on the west road. He's alive." -> plan
+
+=== again
+[!flag cottia_trusts] She's still in the doorway with the axe against her skirt. "I told you. There's nothing here."
+[!flag cottia_trusts] -> start_again
+She's still in the doorway. The boy has stopped crying, and is watching the street with his father's eyes.
+-> plan
+
+=== start_again
+* [flag gavius_word] "Gavius sent me. He said to ask you the name of the boy's dog." -> word
+* "Goodbye." -> END
+
+=== plan
+"We can't stay. They've been past twice. The third time they'll come in." She says it quite flatly. "My sister's at Matisco, down the river. Her man's an Aeduan of the old sort, and nobody there will ask whose these are."
+* [flag boat_hired] "There's a boat at the quay. The boatman's waiting for us." -> boat
+* [night, !flag river_tried, roll sneak 10] "We go along the shallows in the dark, under the quay, to the dugouts below the town." -> river | river_fail
+* [!night, !flag river_tried, roll sneak -10] "We go along the shallows, under the quay, in the smoke. Now." -> river | river_fail
+* [PRE 7] "You walk behind me through the street, with your heads down. You're mine. I bought you this morning." -> slaves
+* [!PRE 7, !flag slaves_tried, roll speech -10] "You walk behind me through the street, with your heads down. You're mine. I bought you this morning." -> slaves | slaves_fail
+* "Wait here. I'll find a way." -> END
+
+=== boat
+~ set gavius_family_out; honor 5; xp 100
+[quest tribune active] ~ quest tribune done_river done
+[!quest tribune active] ~ xp 150
+You bring them down to the quay at a walk, the children between you, and nobody in the street does more than look. The boatman has his dugout in the shallows under the piles, and he doesn't say a word while she lifts the children in, or after.
+
+She looks back once from the boat, not at you, at the town. Then the boatman leans on his pole and the brown water takes them round the bend, and they're gone.
+* Go on. -> END
+
+=== river
+~ set gavius_family_out; set river_tried; honor 5; xp 100
+[quest tribune active] ~ quest tribune done_river done
+[!quest tribune active] ~ xp 150
+You go out by the back, under the warehouse floor, into the river to the knees. Then along the piles of the quay in the shadow, with the children on your backs and the town shouting over your heads. There are dugouts tied below the town, nobody's watching them, and she takes one as if she's been taking boats all her life.
+
+"Tell him Matisco," she says, and pushes off. The current does the rest.
+* Go on. -> END
+
+=== river_fail
+~ set river_tried; set river_watched
+You're under the quay, up to your knees, when the girl slips on the stones and cries out, and a face looks down over the edge, and then three faces. You get them back into the warehouse with stones coming after you. There'll be somebody watching the river from the quay now.
+* "Wait here." -> END
+
+=== slaves
+~ set gavius_family_out; honor 5; xp 100
+[quest tribune active] ~ quest tribune done_river done
+[!quest tribune active] ~ xp 150
+She understands at once. She takes the thorns out of her dress, and the children's hands, and walks behind you with her eyes on your heels, the way she has watched other women walk behind other men all her life, and the boy walks behind her and doesn't cry.
+
+The street looks at you. Somebody calls out, wanting to know what you paid. You tell him. He whistles. Then you're at the quay, and there's a dugout with nobody minding it, and the brown water takes them round the bend.
+* Go on. -> END
+
+=== slaves_fail
+~ set slaves_tried
+You've got as far as the end of the street when a woman on a doorstep says "That's Gavius's wife," quite loudly, and you're all back in the warehouse with the door wedged before the crowd has made up its mind about it. Not that way again.
+* "Wait here." -> END

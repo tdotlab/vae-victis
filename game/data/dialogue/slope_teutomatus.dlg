@@ -1,0 +1,22 @@
+// Teutomatus, king of the Nitiobriges, in his camp on the slope.
+=== start
+[flag caesar_beaten] -> after
+"Cadurci." Teutomatus looks down at you from a height, which is the only way he can look at anyone. "Neighbors. Your Lucterius sends us his greetings every spring, and his cattle thieves every autumn." He laughs, a big laugh with nothing in it. "Sit, if you like. The Romans won't come up today. It's too hot for Romans."
+-> hub
+
+=== hub
+* "Why did you come?" -> why
+* "Your horsemen aren't all Nitiobriges." -> hired
+* "Goodbye." -> END
+
+=== why
+"My father was called a friend by the Roman Senate. Ollovico, friend of the Roman people. They sent him a purple cloak and an ivory chair." He spreads his hands. "I sat in the chair once. It was very uncomfortable. When the king sent round to ask who would stand with him, I found I didn't want to sit in it again."
+-> hub
+
+=== hired
+"No. I bought half of them in Aquitania, with my father's purple cloak and some other things." He shrugs. "Horsemen are horsemen. They fight for whoever feeds the horse. So does everyone, in the end, but horsemen admit it."
+-> hub
+
+=== after
+Teutomatus has a bandage round his ribs and a new horse, and no wish to talk about it. "They caught me asleep," he says, before you can ask. "Like a fat man in a story. I lost a good horse and my shirt." He looks down at the valley. "I still have my head. Fabius doesn't."
+* "Goodbye." -> END

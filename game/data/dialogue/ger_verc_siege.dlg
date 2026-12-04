@@ -1,0 +1,59 @@
+// Vercingetorix on the plateau during the siege (siege_on, before the Aedui
+// defect). Gives the King's Errand to a player he has reason to trust, and is
+// where a player who stood surety for Eppillos pays for it.
+=== start
+[renown >= 15] ~ set verc_trusts
+[flag levy_self] ~ set verc_trusts
+[quest wall done] ~ set verc_trusts
+[quest sutler=done_exposed] ~ set verc_trusts
+[quest sutler=done_turned] ~ set verc_trusts
+[quest sutler=done_surety] ~ set verc_trusts
+[flag verc_met] -> again
+~ set verc_met
+The hall is full of men talking, and then it isn't. At the far end by the fire, a man not much older than you is reading a tally stick with his thumb, the way a blind man reads a face. Vercingetorix. Every morning at first light the chiefs of every people on the slope come up here to tell him what they've seen, and every morning he tells them what to do about it.
+
+"A Cadurcan." His voice is quiet; the room is quieter. "Speak. I listen to everyone once."
+-> hub
+
+=== again
+[flag caesar_beaten] The king looks up. There's no triumph in his face, only arithmetic. "The Cadurcan."
+[!flag caesar_beaten] The king glances up from his tally stick. "The Cadurcan. Again."
+-> hub
+
+=== hub
+* [!flag caesar_beaten] "Why not go down and fight them on the flat?" -> why_not
+* [flag caesar_beaten] "They're beaten. Why not go down and finish it?" -> finish
+* [quest sutler active, flag sut_epp, flag verc_surety] "I stood surety for Eppillos. If he sold grain, so did I. Take it from me." -> surety
+* [flag verc_trusts, flag column_turned, quest errand none] "What do you need?" -> errand
+* [!flag verc_trusts, flag column_turned, quest errand none] "What do you need?" -> not_yet
+* "I'll go." -> END
+
+=== why_not
+"Because that's what he wants." He sets down the tally stick. "Caesar wins on the flat. Everyone wins on the flat, against Caesar's legions. Up here he has to climb, and dig, and eat, and the Aedui keep not sending him grain." A small dry movement of the mouth. "Hunger is my best captain. It doesn't need paying."
+-> hub
+
+=== finish
+"With what? Men who've never stood in a line, against men who do nothing else?" He shakes his head once. "He offered battle on the flat twice since, and I didn't come down, and he'll go. He has to. The Aedui are turning, and his grain and his baggage and his hostages are at Noviodunum on the Liger, in Aeduan hands." He looks at you. "One day isn't a war. It's a day."
+-> hub
+
+=== surety
+~ set sutler_over; set sutler_gone; set lost_ear; clear sut_held; quest sutler done_surety done; attr PRE -1; honor 10; renown 3; standing arverni 5; title who paid for Eppillos; xp 150
+The hall goes quiet. The king looks at you for a long moment, and you can't tell what he's thinking, which is probably the point.
+
+"Eppillos didn't sell grain," he says. "I know who did. Ollognatos will know by tonight." He stands up. "But you stood up in this hall and said that if he broke faith, you'd answer for it, and the whole of Gergovia heard you. Now the whole of Gergovia is waiting to see if a Cadurcan's word is worth more than his skin."
+
+"It isn't the fire. You sold nothing. It's the ear." He says it quietly, as he says everything. "Lesser faults. So everyone who sees you understands."
+
+It's done quickly, by a man who has done it before, and afterward the king himself puts a cloth in your hand. Eppillos is out of the pit by noon. He won't look at you. People in Gergovia will, for the rest of your life, and they'll know exactly why.
+-> hub
+
+=== errand
+~ give king_token; quest errand start; xp 50
+"The Aedui." He says it as if it were a weight he's been carrying uphill. "They've given Caesar grain and horses and soldiers for years. Now Litaviccus has made his column a liar, and Convictolitavis has taken my silver, and they'll turn. Soon. They'll turn to me." He turns the tally stick over. "And then they'll want the command for themselves, because they're the Aedui, and they've always been first."
+
+He takes something from the purse at his belt: half of a small bronze boar, cut down the middle, the cut filed smooth. "Go to Bibracte. Watch who talks to whom, and who is promising what. When all Gaul meets in council there, and it will, come to my door and show me this, and you're in the room." He puts it in your hand, and the other half stays in his purse. "Don't show it to anyone else."
+-> hub
+
+=== not_yet
+"From you?" He doesn't say it unkindly. "Nothing yet. I don't know what you are yet." He goes back to the tally stick. "Stand somewhere I can see you."
+-> hub

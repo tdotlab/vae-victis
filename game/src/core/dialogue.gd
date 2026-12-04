@@ -16,7 +16,7 @@ extends RefCounted
 ##   [flag met_elder]  [!flag met_elder]  [flag x>=2]  [speech 50]  [STR 7]
 ##   [item salt]  [item salt 3]  [silver 20]  [honor >= 25]  [standing aedui 10]
 ##   [quest hostages=find_tally]  [quest hostages active]  [trait once_sold]
-##   [perk silver_tongue]  [sex f]  [day >= 30]  [season winter]  [companion theron]
+##   [perk silver_tongue]  [sex f]  [day >= 30]  [hour < 16]  [season winter]  [companion theron]
 ##   [opinion theron >= 10]  [room] (another companion would follow)
 ##   [price brig_line] (can be had, and you can pay)  [priced brig_line] (can be had)
 ##   [since x >= 7] (days since `~ stamp x`)  [known pens] (a place on the map)
@@ -29,6 +29,8 @@ extends RefCounted
 ##   time minutes | heal n | say text | fight | barter | join | leave | travel map entry
 ##   title text | known location | leave_all faction | fight_all faction | ending textfile
 ##   wait_until hour (pass time until the next time the clock shows that hour)
+##   wait_day day hour (pass time until that day and hour; nothing if it is past)
+##   attr ATTR n (raise or lower one of the player's attributes for good, never below 1)
 ##   opinion uid n | deed tag (companions react, see Companions) | pay price_id
 ##   violate host_faction (break the guest-bond, see Hospitality)
 ##   ally (the speaker fights on your side) | ally_all faction | part (a
@@ -37,7 +39,8 @@ extends RefCounted
 ##   stamp flag (set it to today's day) | escort key location (the people
 ##   counted in the flag <key>_out walk with you there; see Escort)
 ## Text can show a price: {price brig_line}, the day: {day}, and a flag's number:
-## {flag pens_saved}.
+## {flag pens_saved}. {choose sut_acc|Eppillos|Ategnatos|the carter} picks the
+## word by a flag's number, counting from 1 (the last word if out of range).
 ## A line "@speaker Name" before the first node names a speaker-less talk.
 ## [night] is true from 20:00 to 06:00.
 
@@ -247,11 +250,12 @@ static func _check(gs: GameState, c: String, ctx: Dictionary) -> bool:
 			return p.inventory.count(parts[0]) + (1 if p.equipment.values().has(parts[0]) else 0) >= n
 		"silver":
 			return p.silver >= int(rest)
-		"honor", "renown", "day", "level":
+		"honor", "renown", "day", "hour", "level":
 			var o2 := _split_op(c)
 			var v := 0
 			match head:
 				"honor": v = gs.honor
+				"hour": v = gs.hour()
 				"renown": v = gs.renown
 				"day": v = gs.day()
 				"level": v = p.level
@@ -412,6 +416,11 @@ static func _apply_one(gs: GameState, e: String, out: Dictionary) -> void:
 			var target := int(args[0]) * 60
 			var now := gs.minutes % 1440
 			gs.advance((target - now + 1440) % 1440)
+		"wait_day":
+			var at := (int(args[0]) - 1) * 1440 + (int(args[1]) if args.size() > 1 else 0) * 60
+			gs.advance(at - gs.minutes)
+		"attr":
+			p.attrs[args[0]] = maxi(1, int(p.attrs.get(args[0], 5)) + int(args[1]))
 		"heal":
 			p.hp = mini(p.max_hp(), p.hp + int(args[0]))
 			out["messages"].append(["You feel better.", "good"])
@@ -431,10 +440,10 @@ static func _apply_one(gs: GameState, e: String, out: Dictionary) -> void:
 
 
 const COND_HEADS := ["flag", "item", "silver", "honor", "renown", "day", "level", "standing", "quest",
-	"trait", "perk", "sex", "season", "night", "companion", "has", "opinion", "room", "price", "priced",
+	"trait", "perk", "sex", "season", "night", "hour", "companion", "has", "opinion", "room", "price", "priced",
 	"since", "known", "escort"]
 const FX_HEADS := ["set", "clear", "add", "xp", "quest", "give", "take", "silver", "honor", "renown",
-	"standing", "time", "wait_until", "heal", "say", "title", "known", "fight", "barter", "join", "leave",
+	"standing", "time", "wait_until", "wait_day", "attr", "heal", "say", "title", "known", "fight", "barter", "join", "leave",
 	"travel", "end", "heal_all", "rest", "leave_all", "fight_all", "ending",
 	"opinion", "deed", "violate", "pay", "ally", "ally_all", "part", "duel", "stamp", "escort"]
 
@@ -502,6 +511,18 @@ static func fill(gs: GameState, text: String) -> String:
 		var fname := t.substr(fi + 6, fc - fi - 6).strip_edges()
 		t = t.substr(0, fi) + str(gs.flag(fname)) + t.substr(fc + 1)
 		fi = t.find("{flag ", fi)
+	var ci := t.find("{choose ")
+	while ci >= 0:
+		var cc := t.find("}", ci)
+		if cc < 0:
+			break
+		var words := t.substr(ci + 8, cc - ci - 8).split("|")
+		var pick := ""
+		if words.size() > 1:
+			var n := clampi(gs.flag(words[0].strip_edges()), 1, words.size() - 1)
+			pick = words[n]
+		t = t.substr(0, ci) + pick + t.substr(cc + 1)
+		ci = t.find("{choose ", ci)
 	for id in _price_tokens(t):
 		var p := Prices.named(gs, id)
 		t = t.replace("{price %s}" % id, str(p) if p >= 0 else "?")

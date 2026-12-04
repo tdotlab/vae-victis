@@ -346,7 +346,15 @@ func _setup_containers_and_exits() -> void:
 		else:
 			st = {"items": c.get("items", []).duplicate(true), "silver": int(c.get("silver", 0)), "unlocked": not c.has("lock")}
 		containers[mark] = {"def": c, "state": st}
-	exits = map.def.get("exits", [])
+	# Exits can open and close with flags, like actors; the first open exit on
+	# a mark wins.
+	exits = []
+	for e in map.def.get("exits", []):
+		if e.has("if_flag") and not _all_flags(e["if_flag"]):
+			continue
+		if e.has("unless_flag") and _any_flag(e["unless_flag"]):
+			continue
+		exits.append(e)
 
 
 ## Writes actor and container state back into the GameState.

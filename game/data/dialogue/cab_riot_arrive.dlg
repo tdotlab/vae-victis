@@ -1,0 +1,10 @@
+// First arrival in Cabillonum during the riot (days 178-180). BG VII.42: the
+// town plunders its Roman traders on the rumor from the column.
+=== start
+~ set riot_seen
+Inside the gate the town is doing two things at once. Half of it is carrying: men and women and children going up the street with their arms full, a sack of grain, a stack of red Arretine bowls, a cloak with the price still chalked on it, two boys with an amphora slung on a pole between them, giggling at the weight. The other half is standing in doorways, watching the first half, and deciding.
+
+Nobody is in charge. A man on a cart is shouting that Caesar has murdered the Aeduan nobility at Gergovia, every one of them, and that he has it from a man who was there. Nobody is listening to him. They've heard it. They're busy.
+
+Down by the quay, a Roman house is burning with nobody trying to put it out. At the stone house of Vettius the blue door is shut, and the shutters are shut, and there's a knot of young men in front of it with nothing in their hands yet.
+* Go on. -> END

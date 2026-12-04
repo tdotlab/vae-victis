@@ -169,7 +169,11 @@
    "uid": "ategnatos",
    "template": "ategnatos",
    "mark": "ategnatos",
-   "unless_flag": "ategnatos_taken"
+   "unless_flag": [
+    "ategnatos_taken",
+    "ateg_pit",
+    "ategnatos_fled"
+   ]
   },
   {
    "uid": "eppillos",
@@ -216,6 +220,43 @@
    "uid": "ger_p3",
    "template": "ger_townsman",
    "mark": "p3"
+  },
+  {
+   "uid": "vercingetorix_siege",
+   "template": "vercingetorix",
+   "mark": "king",
+   "dialogue": "ger_verc_siege",
+   "if_flag": "siege_on",
+   "unless_flag": "aedui_defected"
+  },
+  {
+   "uid": "acc_eppillos",
+   "template": "eppillos",
+   "mark": "pit",
+   "dialogue": "ger_accused",
+   "if_flag": [
+    "sut_held",
+    "sut_epp"
+   ]
+  },
+  {
+   "uid": "acc_ategnatos",
+   "template": "ategnatos",
+   "mark": "pit",
+   "dialogue": "ger_accused",
+   "if_flag": [
+    "sut_held",
+    "sut_ateg"
+   ]
+  },
+  {
+   "uid": "acc_carter",
+   "template": "ger_carter",
+   "mark": "pit",
+   "if_flag": [
+    "sut_held",
+    "sut_carter"
+   ]
   }
  ],
  "containers": [

@@ -1,0 +1,16 @@
+@speaker Grain contracts
+=== start
+[latin 30] -> read
+Wax tablets in a square Roman hand, figures down one side, a running boar pressed into every seal. You can read the numbers. They're large.
+* Put them away. -> END
+
+=== read
+[flag sutler_known] Wheat by the sack, delivered at night to the small camp below Gergovia, for the quartermaster of the thirteenth legion. Barley, from the barns of the Arvernian old families, bought at twice the market. And at the bottom of every one, the same seller, the house's man in the lower town: Cassignatos.
+[!flag sutler_known] -> learn
+* Put them away. -> END
+
+=== learn
+~ set sutler_known; xp 50
+[quest sutler active] ~ quest sutler known
+Wheat by the sack, delivered at night to the small camp below Gergovia, for the quartermaster of the thirteenth legion. Barley, from the barns of the Arvernian old families, bought at twice the market. And at the bottom of every one, the same seller, the house's man in the lower town: Cassignatos.
+* Put them away. -> END

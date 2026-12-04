@@ -1,0 +1,43 @@
+// Senognatos on the slope during the siege. Starts the Wall, and can keep the
+// player in the levy's camp until the wall day.
+=== start
+[flag caesar_beaten] -> after
+[quest wall none] ~ quest wall start
+"Cadurci! You came back." Senognatos is sitting on a heap of field stones with his shield across his knees, watching the valley. "Look at them. A month of digging. Romans would dig a ditch round the moon if you let them."
+
+He points with his chin: the big camp on the plain, the small camp on the hill opposite, the two straight ditches between them. "That little hill was ours until they took it one night. Now they can walk from one camp to the other behind those ditches, and nobody can touch them, and every day they're a bit closer."
+-> hub
+
+=== hub
+* "Where do you want me?" -> where
+* "What's the wall for?" -> wall
+* [!flag wall_day] "When will they come?" -> when
+* [!flag wall_day] "I'll wait here with the levy until they do." -> wait
+* "Goodbye." -> END
+
+=== where
+"Here. Behind the wall." He slaps the stones. "The king put every people in its own camp up the slope, so each one's ashamed to run in front of the others. The Nitiobriges are next door: Teutomatus, their king. Big fair man with a very good horse. He sleeps in the afternoon." He grins. "A king can."
+-> hub
+
+=== wall
+"It doesn't stop them. It makes them stop. A legion comes up the hill in a line and hits the wall and has to climb, and while it's climbing it isn't a line any more, it's men." He shrugs. "That's the idea. The king's. Most of his ideas have been good."
+-> hub
+
+=== when
+"When they think we're looking the other way." He nods west along the mountain, to the far ridge, where men are carrying baskets of earth. "The king has half the camp over there digging, because the Romans keep looking at that ridge as if they want it. I don't like it. When everybody looks one way, I look the other."
+-> hub
+
+=== wait
+"Good." He moves along the stones to make room. "Sleep in the camp. Eat what we eat. When they come, I want you here."
+* "I'll wait." -> waited ~ wait_day 190 11
+* "Not yet. I've other things to see to." -> hub
+
+=== waited
+~ travel gergovia_slope camp
+The days go by in smoke and grumbling. You sleep in the levy's camp and eat their porridge, and every morning the Roman ditch is a little longer, and every evening the western ridge is a little higher. On the last morning half the camps on the slope empty westward along the mountain, to the ridge, where Roman horse have been seen in force since dawn.
+* Go on. -> END
+
+=== after
+[quest wall done] "There you are." Senognatos has a bandage round his head and a Roman sword through his belt. "They're still down there, lined up on the flat every morning, asking us to come down. The king says no. The king's right." He laughs, and then winces. "Forty-six centurions. That's what the deserters say. Forty-six."
+[!quest wall done] "Where were you?" He has a bandage round his head and a Roman sword through his belt, and he doesn't wait for an answer. "They came over the wall at noon. Took three camps. We sent them back down. You'll hear about it." He turns back to the valley. "You'll hear about it for the rest of your life."
+* "Goodbye." -> END

@@ -738,6 +738,23 @@
       "value": 0,
       "read": "item_pens_order",
       "desc": "A wax tablet in a Roman clerk's hand, closed with a running boar and A VET C. It tells the overseer at the Pens to give the whole of his stock into the bearer's keeping, to be walked up to the house's partner. The house never wrote it."
+    },
+    {
+      "id": "grain_contracts",
+      "name": "Grain contracts",
+      "type": "quest",
+      "weight": 0.5,
+      "value": 0,
+      "read": "item_grain_contracts",
+      "desc": "A bundle of wax tablets with their seals cut: grain bought and grain sold, by the sack and by the wagon. A running boar and A VET C on most of them."
+    },
+    {
+      "id": "king_token",
+      "name": "Half a bronze boar",
+      "type": "quest",
+      "weight": 0.1,
+      "value": 0,
+      "desc": "Half of a small bronze boar, broken clean along its spine. Vercingetorix has the other half. Shown at the right door, it says that the king sent you."
     }
   ]
 }

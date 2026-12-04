@@ -1,0 +1,386 @@
+{
+ "id": "gergovia_slope",
+ "name": "Gergovia, the slope",
+ "default": "grass",
+ "legend": {
+  ".": "grass",
+  "o": "dirt",
+  "H": "meadow",
+  "_": "road",
+  "~": "shallows",
+  "t": "tent",
+  "s": "shelter",
+  "h": "hearth",
+  "c": "cart",
+  "S": "wall_stone",
+  "T": "tree",
+  "b": "bush",
+  "r": "rock",
+  "p": "palisade",
+  "D": "ditch",
+  "e": "dirt",
+  "g": "door",
+  "@": {
+   "terrain": "road",
+   "mark": "world"
+  },
+  "C": {
+   "terrain": "road",
+   "mark": "camp"
+  },
+  "n": {
+   "terrain": "road",
+   "mark": "north"
+  },
+  "N": {
+   "terrain": "road",
+   "mark": "north2"
+  },
+  "0": {
+   "terrain": "dirt",
+   "mark": "senognatos"
+  },
+  "Q": {
+   "terrain": "dirt",
+   "mark": "teutomatus"
+  },
+  "1": {
+   "terrain": "dirt",
+   "mark": "l1"
+  },
+  "2": {
+   "terrain": "dirt",
+   "mark": "l2"
+  },
+  "3": {
+   "terrain": "dirt",
+   "mark": "l3"
+  },
+  "4": {
+   "terrain": "dirt",
+   "mark": "l4"
+  },
+  "5": {
+   "terrain": "dirt",
+   "mark": "l5"
+  },
+  "6": {
+   "terrain": "dirt",
+   "mark": "l6"
+  },
+  "7": {
+   "terrain": "dirt",
+   "mark": "l7"
+  },
+  "8": {
+   "terrain": "dirt",
+   "mark": "l8"
+  },
+  "Y": {
+   "terrain": "road",
+   "mark": "sentry"
+  },
+  "a": {
+   "terrain": "dirt",
+   "mark": "w1"
+  },
+  "A": {
+   "terrain": "dirt",
+   "mark": "w2"
+  },
+  "j": {
+   "terrain": "dirt",
+   "mark": "w3"
+  },
+  "J": {
+   "terrain": "dirt",
+   "mark": "w4"
+  },
+  "k": {
+   "terrain": "dirt",
+   "mark": "w5"
+  },
+  "K": {
+   "terrain": "dirt",
+   "mark": "w6"
+  },
+  "M": {
+   "terrain": "dirt",
+   "mark": "track"
+  },
+  "V": {
+   "terrain": "road",
+   "mark": "wall6"
+  },
+  "$": {
+   "terrain": "road",
+   "mark": "start"
+  }
+ },
+ "rows": [
+  "eeeeeeeeeeeeeeeeeeeeeeeeenNeeeeeeeeeeeeeeeeeeeeeeeee",
+  ".o.o.oo.o..o.oo.ooo..oooo__..ooooooooo..oo....oo...o",
+  "oottott.toottotooto..o.o.__..ttottott.so.ttoto.soooo",
+  "oo.o.o8.oooo.o...ooo.c.o.__..oo..o..o..o..o.ooo....o",
+  "o.soott.tttsoost.st....o.__..t1.toost.t3ott.toosoo.o",
+  "o.ooooo.ttt..o...oo.ooc.o__o.....ooo.oo.o..oo..o...o",
+  "ooto.tt.so.st.to.tto.oo..__o0toost2to.tt.tt.4ootooo.",
+  "oooo.oo..Q.hooo.oo..ooo.o__..ooooo..ho.ho.o...o....o",
+  "_@$________________________ooo.oooo.ooooo...o.oo....",
+  "oo....o.ooo.h.o.o..o..oco__ocooooo..o...ho.o.o.o.o..",
+  "oooto.toottoso.too...o.o.C_..os5ottost.soott.tt..ooo",
+  ".ooo.o..o.o.o7.oo.o.a..oo__...o.oook.6oo.o.oo..o.o..",
+  ".oooo.o...hoo.ooK.o.oo.A.__joooJo.ooo..hoo.ooooo.o.o",
+  "SSSSSSooSSSSSSSSSSSooSSSSVSSSSSSSooSSSSSSSSSSooSSSSS",
+  ".....b.............................o.......b....b...",
+  "TT......................b.......b..o......b.........",
+  "TT........b.....br....b.b..........rM.....b.......b.",
+  "TT...r.....b...........r........bbr.o..............T",
+  "TT.r..........................r......o..............",
+  "Tb.............................r.....o....b.........",
+  "T......b..................b...........ob..r.........",
+  ".T...........b........br.b....b.......o............T",
+  "TH.H.H.H.H.HHH.HHHHH.HHHHH..HH.H.HHHHHHHppppgppppppp",
+  "TH.HHHHHHHHHH.......HHHHH..HHHHHHHHHHHHHp.tt.t..t..t",
+  "HTHH.HHH..HH.HHH..HH..HHHH.HHH.HHHHHH.HHp...ttt....T",
+  "TTHH...H.HHHHHHH..HH.HHH.H.HHHHHHH..HHHHp.....tt...t",
+  "HTHHHHHHHH.H..HHHHHHHHHHHHHHHH....HHH.H.p........t.t",
+  "TT.HH~~~~~~..HH.~~~~~~HHH.H~~~..H.H.H.HHp.t.....t..T",
+  "~~~~~.H.HHH~~~~~H..H.H~~~~~HHHH.HHHHHHH.p..tt...t...",
+  "THHHHH..H.DDDDDDDDDDDDDDDDDDDD_DDDDDDDDDp.......t..T",
+  "HTHH.HHHHH....................Y.........pt.........T",
+  "TH.HHH.HH.DDDDDDDDDDDDDDDDDDDD_DDDDDDDDDp....t...t.T"
+ ],
+ "arrive_text": "The road comes round the shoulder of the mountain and the whole of it opens below you: the plateau and its wall on top, the lower town under it, and below the town the camps of every people in the revolt, tents and shelters and cookfires packed on the slope like sheep in a fold. Halfway down the hill a wall of loose stones six feet high runs along the slope. Below that the grass is empty all the way to the valley, and in the valley are the Romans: a camp on the plain, a small hill opposite with a palisade on it, and between them two ditches, straight as a rule.",
+ "arrive_dialogues": [
+  {
+   "id": "wall_late",
+   "dialogue": "slope_wall_late",
+   "if": [
+    "flag wall_day",
+    "!flag caesar_beaten",
+    "!flag wall_done",
+    "!quest wall done",
+    "hour >= 16"
+   ]
+  },
+  {
+   "id": "wall",
+   "dialogue": "slope_wall",
+   "if": [
+    "flag wall_day",
+    "!flag caesar_beaten",
+    "!flag wall_done",
+    "!quest wall done",
+    "hour < 16"
+   ]
+  },
+  {
+   "id": "wall_assault",
+   "dialogue": "slope_assault",
+   "if": [
+    "flag wall_assault",
+    "!flag wall_done",
+    "!flag beaten_wall_romans"
+   ]
+  },
+  {
+   "id": "sutler_slope",
+   "dialogue": "ger_sutler_start",
+   "if": [
+    "flag siege_on",
+    "day <= 185",
+    "quest sutler none"
+   ]
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "wall_after",
+   "dialogue": "slope_wall_after",
+   "if": [
+    "flag beaten_wall_romans",
+    "!flag wall_done"
+   ]
+  }
+ ],
+ "phase_texts": [
+  {
+   "if": [
+    "flag caesar_beaten",
+    "!flag gergovia_lifted"
+   ],
+   "text": "The slope is quiet the way a place is quiet after a funeral. The dead have been carried off, theirs and ours, and the camps that were taken have been put back up. Down in the valley the legions stand in line every morning, waiting for the king to come down and fight on the flat. He doesn't."
+  }
+ ],
+ "actors": [
+  {
+   "uid": "slope_senognatos",
+   "template": "ger_recruiter",
+   "mark": "senognatos",
+   "dialogue": "slope_senognatos",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "teutomatus",
+   "template": "teutomatus",
+   "mark": "teutomatus",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "slope_l1",
+   "template": "ger_levy",
+   "mark": "l1",
+   "dialogue": "slope_levy",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "slope_l2",
+   "template": "ger_levy",
+   "mark": "l2",
+   "dialogue": "slope_levy",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "slope_l3",
+   "template": "ger_levy",
+   "mark": "l3",
+   "dialogue": "slope_levy",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "slope_l4",
+   "template": "ger_levy",
+   "mark": "l4",
+   "dialogue": "slope_levy",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "slope_l5",
+   "template": "ger_levy",
+   "mark": "l5",
+   "dialogue": "slope_levy",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "slope_l6",
+   "template": "ger_levy",
+   "mark": "l6",
+   "dialogue": "slope_levy",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "slope_n1",
+   "template": "nitio_rider",
+   "mark": "l7",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "slope_n2",
+   "template": "nitio_rider",
+   "mark": "l8",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "ditch_sentry",
+   "template": "ditch_sentry",
+   "mark": "sentry",
+   "unless_flag": [
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "wall_r1",
+   "template": "wall_legionary",
+   "mark": "w1",
+   "if_flag": [
+    "wall_assault"
+   ],
+   "unless_flag": [
+    "wall_done",
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "wall_r2",
+   "template": "wall_legionary",
+   "mark": "w2",
+   "if_flag": [
+    "wall_assault"
+   ],
+   "unless_flag": [
+    "wall_done",
+    "gergovia_lifted"
+   ]
+  },
+  {
+   "uid": "wall_c1",
+   "template": "wall_centurion",
+   "mark": "w6",
+   "if_flag": [
+    "wall_assault"
+   ],
+   "unless_flag": [
+    "wall_done",
+    "gergovia_lifted"
+   ]
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "track",
+   "id": "track",
+   "once": false,
+   "unless_flag": [
+    "sutler_known"
+   ],
+   "if_flag": "siege_on",
+   "dialogue": "slope_track"
+  },
+  {
+   "mark": "wall6",
+   "id": "wall6",
+   "once": true,
+   "say": "The stone wall is as high as a man and as thick as a cart is long: field stones piled dry, the big ones at the bottom, nothing holding them together but their own weight. It wouldn't stop a legion. It isn't meant to. It's meant to make a legion stop."
+  }
+ ],
+ "exits": [
+  {
+   "mark": "world",
+   "to": "world",
+   "label": "The path west, round the mountain"
+  },
+  {
+   "mark": "north",
+   "to": "map:gergovia_lower",
+   "entry": "world",
+   "label": "Up into the lower town"
+  },
+  {
+   "mark": "north2",
+   "to": "map:gergovia_lower",
+   "entry": "world",
+   "label": "Up into the lower town"
+  }
+ ]
+}

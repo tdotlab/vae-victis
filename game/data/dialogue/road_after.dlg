@@ -1,0 +1,14 @@
+// Quiet dialogue on the Tribune's Road after the player has beaten the town's
+// men round the ring of carts. BG VII.43: when news came that the column was in
+// Caesar's power, the town ran to Aristius to say nothing had been done by
+// public authority.
+=== start
+~ set tribune_over; leave_all road_riot; xp 50
+[quest tribune active] ~ quest tribune done_held done; renown 4; honor 3; standing aedui -10
+The field goes quiet. The men of Cabillonum who can still walk are walking back toward the town, helping the ones who can't, and nobody inside the ring of carts goes after them. Aristius stands on his cart and watches them go with his sword point down.
+
+Toward evening more men come from the villages, and stand at the edge of the field, and look at the bodies, and stay where they are. In the night somebody fires a cart. In the morning a rider comes down from the north, and an hour after that a deputation from the magistrates of Cabillonum comes out to the ring of carts on foot, with their hands empty, to tell the tribune that it was all the mob, and the town had nothing to do with it, and they would make good whatever the traders had lost.
+
+[flag aristius_latin] Aristius listens to the whole thing. Afterwards he says to you, in Latin, "I'm going to write that down exactly as he said it."
+[!flag aristius_latin] Aristius listens to the whole thing with a face like a closed door.
+* Go on. -> END

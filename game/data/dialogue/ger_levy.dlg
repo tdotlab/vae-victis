@@ -1,5 +1,6 @@
 // Men of the king's levy.
 === start
+[flag siege_on] -> siege
 [flag verc_north] -> marching
 "The king gave me this." He shows you the spear, as if you might not have noticed it. "Before this I had a goat. The goat was my lord's, really. This is mine."
 * "Good luck with it." -> END
@@ -11,4 +12,9 @@
 
 === marching
 "Most of us went north with the king. They left the slow ones." He grins anyway. "Garrison, they call it."
+* "Goodbye." -> END
+
+=== siege
+[flag caesar_beaten] "Seven hundred, they say. Seven hundred of them on our slope." He shakes his head. "I'd never seen seven hundred of anything, before this year, except sheep."
+[!flag caesar_beaten] "The king brought us back from the north for this. Now we sit on the hill and watch them dig." He jerks his chin at the valley. "My father dug ditches for his lord. I came to war so I wouldn't have to watch."
 * "Goodbye." -> END
