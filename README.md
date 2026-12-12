@@ -42,6 +42,12 @@ tools/shot.sh sandbox /tmp/shot.png 40 "walk:12:5,fight"
 `shot.sh` runs the game windowed in a scenario, performs the listed actions and saves a screenshot. Scenarios and actions are in `game/src/game/scenarios.gd` (`sandbox`, `fight`, `world`, `newgame`, `create`, or any map id). Actions include `talk:<uid>`, `key:<n>` (a dialogue reply), `walk:x:y`, `encounter:<id>` (world map) and `press:<button text>`, and state setters such as `quest:<id>:<stage>`, `flag:<name>`, `give:<item>`, `known:<location>`, `opinion:<uid>:<n>`, `ally:<uid>` and `roof:<host>` (puts the whole map under a host's roof).
 
 ```bash
+tools/playtest.sh
+```
+
+The bot playtest: it random-walks every dialogue node as a fighter, a talker and a sneak from randomized world states (flags, items, quests, day, silver, companions), and reports script errors, talks that close with every choice hidden, redirect loops, unfilled `{tokens}`, nodes no walk could reach, and quest stages nothing set. It's `game/tests/playtest.gd`. Options: `--runs=N` (walks per node and build, default 150; about two minutes at 40), `--only=<dialogue id substring>`. Stages set only by the calendar, an NPC's death or the escort engine show as unreached; that's expected.
+
+```bash
 tools/arena.sh
 ```
 

@@ -52,6 +52,8 @@ Updated 2026-12-04.
   - The act's end: at the first quiet moment after Alesia (day 230), open quests fail and the Act II slides show.
 - Saves: six slots, a quicksave (F5/F9) and an autosave on each arrival (never into a road fight, never right after a load). Each slot shows name, level, date, place and when it was saved; Continue loads the newest, and the title has a Load game screen.
 
+**Playtest:** `tools/playtest.sh` (a bot) walked all 225 dialogues, 187,680 walks over every node as three builds from random states, on 2026-12-12 with no script errors, dead ends, loops or unfilled tokens, and every node reached. The scene hooks were checked in the running game (the day-196 fall, Bibracte's arrival scene, the act end and its slides). Nothing here replaces a human playing it.
+
 **Tests:** 361 headless tests, including content validation (every dialogue, map, NPC and quest reference resolves; everything on a map is reachable; the ford barrier can't be walked around) and scripted playthroughs of every quest route through the real dialogue files.
 
 **Known rough edges:**
