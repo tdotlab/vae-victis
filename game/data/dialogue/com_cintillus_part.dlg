@@ -1,0 +1,32 @@
+// Cintillus has had enough of the player (opinion at or below his leave_at).
+// Talk him round (Speech, or Honor if the player has some), remind him of the
+// debt (once), or let him go.
+=== start
+[flag guest_murder] -> guest
+Cintillus stops on the road and lets you walk on a few steps before you notice.
+
+"I owe you a life," he says. "I've been paying it back. I think I've paid enough." He looks at his hands. "I didn't come out of Noviodunum to do what I've watched you do."
+-> plead
+
+=== guest
+Cintillus has his sword out, not raised, just out. "You killed a man under his own roof, at his own table. The Romans have a word for that, and so do we, and it's the same word." He shakes his head. "I won't eat with you. I won't sleep where you sleep. Don't follow me."
+* "Then go." -> goes
+
+=== plead
+* [speech 50] "You said you didn't want to see another Noviodunum. Walk away and you'll see a dozen, and do nothing about any of them." -> stays ~ opinion cintillus 15; xp 25
+* [honor >= 25] "Have I ever lied to you?" -> stays ~ opinion cintillus 12; xp 25
+* [!flag cint_debt_called] "You owe me a life. You said so." -> debt
+* "Then go. Luck on the road." -> goes
+
+=== debt
+~ set cint_debt_called; opinion cintillus 8
+He looks at you for a long time. "I did say so." He puts the sword away. "All right. But that's the last time you get to say it."
+-> END
+
+=== stays
+He thinks about it, and then he nods, slowly, the way he nods at a horse he's decided to keep. "All right. A while longer."
+-> END
+
+=== goes
+~ part
+He goes south, at a soldier's walk, and doesn't look back.

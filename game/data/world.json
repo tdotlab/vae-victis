@@ -190,7 +190,18 @@
    ],
    "desc": "The Arverni capital on its plateau. Whoever holds it holds the revolt.",
    "map": "gergovia_lower",
-   "map_by_flag": [{"flag": "gergovia_lifted", "map": "gergovia_lower", "entry": "world"}, {"flag": "gergovia_besieged", "map": "gergovia_slope", "entry": "world"}],
+   "map_by_flag": [
+    {
+     "flag": "gergovia_lifted",
+     "map": "gergovia_lower",
+     "entry": "world"
+    },
+    {
+     "flag": "gergovia_besieged",
+     "map": "gergovia_slope",
+     "entry": "world"
+    }
+   ],
    "entry": "world",
    "open_flag": "gergovia_taken",
    "shut_text": "The gates are shut. Gobannitio's men hold the plateau, and the valley below it is full of his nephew's ragged army. Nobody gets in, and anyone who tries to get out is looked at very closely. Come back when one of them has won.",
@@ -207,8 +218,15 @@
    "map": "avaricum",
    "entry": "world",
    "map_by_flag": [
-    {"flag": "avaricum_fallen", "map": "avaricum_ruins", "entry": "world"},
-    {"flag": "avaricum_siege", "entry": "marsh"}
+    {
+     "flag": "avaricum_fallen",
+     "map": "avaricum_ruins",
+     "entry": "world"
+    },
+    {
+     "flag": "avaricum_siege",
+     "entry": "marsh"
+    }
    ],
    "size": 3
   },
@@ -222,14 +240,15 @@
    "desc": "Caesar's depot on the Liger, in the country of the Aedui. Hostages, horses, grain, and the army's pay.",
    "map": "noviodunum",
    "entry": "start",
-   "closed_by_flag": [
+   "size": 2,
+   "hidden": true,
+   "map_by_flag": [
     {
      "flag": "aedui_defected",
-     "text": "Noviodunum is ash. The Aedui have gone over to the revolt, and their young men came over the stakes at night, killed every Roman in the depot, and took the horses, the money and the grain. The hostages of every people in Gaul went east to Bibracte, in Aeduan carts, to be bargained with."
+     "map": "noviodunum_burned",
+     "entry": "start"
     }
-   ],
-   "size": 2,
-   "hidden": true
+   ]
   },
   {
    "id": "cenabum",
@@ -242,7 +261,11 @@
    "map": "cenabum",
    "entry": "start",
    "map_by_flag": [
-    {"flag": "cenabum_burned", "map": "cenabum_burned", "entry": "start"}
+    {
+     "flag": "cenabum_burned",
+     "map": "cenabum_burned",
+     "entry": "start"
+    }
    ],
    "size": 2
   },
@@ -292,7 +315,18 @@
    ],
    "desc": "An Aeduan river port on the Arar, where Roman wine comes upriver. The house of Vettius keeps its book here.",
    "map": "cabillonum",
-   "map_by_flag": [{"flag": "riot_over", "map": "cabillonum_after", "entry": "start"}, {"flag": "cabillonum_riot", "map": "tribune_road", "entry": "world"}],
+   "map_by_flag": [
+    {
+     "flag": "riot_over",
+     "map": "cabillonum_after",
+     "entry": "start"
+    },
+    {
+     "flag": "cabillonum_riot",
+     "map": "tribune_road",
+     "entry": "world"
+    }
+   ],
    "entry": "start",
    "size": 2,
    "hidden": true
@@ -403,7 +437,23 @@
     "brigand"
    ],
    "text": "A man with an axe and a hungry look steps out of the brush. He's alone, or wants you to think so.",
-   "parley": [{"kind": "pay", "cost": 8, "label": "Pay him", "text": "You hold out the coins. He counts them, spits, and steps aside. 'Safe road,' he says, and means the opposite."}, {"kind": "skill", "skill": "speech", "bonus": 20, "label": "Talk", "win": "You talk about the war, the cold and the next village, and the longer you talk the less he wants an argument. He lets you by.", "lose": "He listens to the end and then hits you with the flat of the axe. Talking is over.", "xp": 15}]
+   "parley": [
+    {
+     "kind": "pay",
+     "cost": 8,
+     "label": "Pay him",
+     "text": "You hold out the coins. He counts them, spits, and steps aside. 'Safe road,' he says, and means the opposite."
+    },
+    {
+     "kind": "skill",
+     "skill": "speech",
+     "bonus": 20,
+     "label": "Talk",
+     "win": "You talk about the war, the cold and the next village, and the longer you talk the less he wants an argument. He lets you by.",
+     "lose": "He listens to the end and then hits you with the flat of the axe. Talking is over.",
+     "xp": 15
+    }
+   ]
   },
   {
    "id": "brigand_pair",
@@ -418,7 +468,23 @@
     "brigand_slinger"
    ],
    "text": "Two men on the road with weapons and no village. In a war, that's a trade.",
-   "parley": [{"kind": "pay", "cost": 10, "label": "Pay them", "text": "You pay. The slinger takes the coins and the axeman takes his time, but they let you by."}, {"kind": "skill", "skill": "speech", "bonus": 10, "label": "Talk", "win": "You tell them what the Romans do to men like them, and what Brigodunon does to men who rob its people. They look at each other and let you pass.", "lose": "They're not in a listening mood. The axeman starts toward you.", "xp": 20}]
+   "parley": [
+    {
+     "kind": "pay",
+     "cost": 10,
+     "label": "Pay them",
+     "text": "You pay. The slinger takes the coins and the axeman takes his time, but they let you by."
+    },
+    {
+     "kind": "skill",
+     "skill": "speech",
+     "bonus": 10,
+     "label": "Talk",
+     "win": "You tell them what the Romans do to men like them, and what Brigodunon does to men who rob its people. They look at each other and let you pass.",
+     "lose": "They're not in a listening mood. The axeman starts toward you.",
+     "xp": 20
+    }
+   ]
   },
   {
    "id": "brigands",
@@ -434,7 +500,32 @@
     "brigand_slinger"
    ],
    "text": "A gang on the road with weapons and no village. In a war, that's a trade.",
-   "parley": [{"kind": "pay", "cost": 20, "label": "Pay them", "text": "It costs you, and the leader makes a show of counting it, but they step off the road."}, {"kind": "skill", "skill": "speech", "bonus": 0, "label": "Talk", "win": "Three men and no good answer for why you would be worth the trouble. The leader waves you on, and you walk away slowly.", "lose": "The leader smiles. The other two spread out.", "xp": 30}, {"kind": "skill", "skill": "sneak", "bonus": 10, "label": "Slip away", "win": "You back into the trees without turning your back on them, and keep going until the road is only a sound.", "lose": "A branch cracks under your foot. All three heads turn.", "xp": 25}]
+   "parley": [
+    {
+     "kind": "pay",
+     "cost": 20,
+     "label": "Pay them",
+     "text": "It costs you, and the leader makes a show of counting it, but they step off the road."
+    },
+    {
+     "kind": "skill",
+     "skill": "speech",
+     "bonus": 0,
+     "label": "Talk",
+     "win": "Three men and no good answer for why you would be worth the trouble. The leader waves you on, and you walk away slowly.",
+     "lose": "The leader smiles. The other two spread out.",
+     "xp": 30
+    },
+    {
+     "kind": "skill",
+     "skill": "sneak",
+     "bonus": 10,
+     "label": "Slip away",
+     "win": "You back into the trees without turning your back on them, and keep going until the road is only a sound.",
+     "lose": "A branch cracks under your foot. All three heads turn.",
+     "xp": 25
+    }
+   ]
   },
   {
    "id": "refugees",
@@ -491,7 +582,32 @@
     "auxiliary_slinger"
    ],
    "text": "A Roman soldier and an auxiliary slinger, a long way from their camp, stripping a farm. They see you.",
-   "parley": [{"kind": "pay", "cost": 15, "label": "Pay him off", "text": "The soldier weighs the silver, and what it's worth against a report. He has never seen you."}, {"kind": "skill", "skill": "latin", "bonus": 15, "label": "Speak Latin", "win": "You greet them in their own tongue and give a name that could be anyone's. The soldier waves you on as one more native who keeps out of the way.", "lose": "Your Latin runs out in the middle of a sentence. The soldier draws his gladius.", "xp": 30}, {"kind": "skill", "skill": "sneak", "bonus": 15, "label": "Slip away", "win": "You go to ground in a ditch and wait them out. They never look your way.", "lose": "A dog barks at you from the farmyard. The soldier turns.", "xp": 25}]
+   "parley": [
+    {
+     "kind": "pay",
+     "cost": 15,
+     "label": "Pay him off",
+     "text": "The soldier weighs the silver, and what it's worth against a report. He has never seen you."
+    },
+    {
+     "kind": "skill",
+     "skill": "latin",
+     "bonus": 15,
+     "label": "Speak Latin",
+     "win": "You greet them in their own tongue and give a name that could be anyone's. The soldier waves you on as one more native who keeps out of the way.",
+     "lose": "Your Latin runs out in the middle of a sentence. The soldier draws his gladius.",
+     "xp": 30
+    },
+    {
+     "kind": "skill",
+     "skill": "sneak",
+     "bonus": 15,
+     "label": "Slip away",
+     "win": "You go to ground in a ditch and wait them out. They never look your way.",
+     "lose": "A dog barks at you from the farmyard. The soldier turns.",
+     "xp": 25
+    }
+   ]
   },
   {
    "id": "foragers",
@@ -511,13 +627,152 @@
     "auxiliary_slinger"
    ],
    "text": "Roman foragers, a long way from their camp, stripping a farm. They see you.",
-   "parley": [{"kind": "pay", "cost": 30, "label": "Pay them off", "text": "It takes everything that can be spared, but they take it. None of them looks at you again."}, {"kind": "skill", "skill": "latin", "bonus": 5, "label": "Speak Latin", "win": "You speak slowly and politely, like a man with nothing to hide, and they lose interest.", "lose": "They don't believe a word. The sergeant calls an order.", "xp": 40}, {"kind": "skill", "skill": "sneak", "bonus": 10, "label": "Slip away", "win": "You stay low behind the wall until they've finished and gone. You don't breathe much.", "lose": "One of them sees the movement and shouts. They come over the wall.", "xp": 35}]
+   "parley": [
+    {
+     "kind": "pay",
+     "cost": 30,
+     "label": "Pay them off",
+     "text": "It takes everything that can be spared, but they take it. None of them looks at you again."
+    },
+    {
+     "kind": "skill",
+     "skill": "latin",
+     "bonus": 5,
+     "label": "Speak Latin",
+     "win": "You speak slowly and politely, like a man with nothing to hide, and they lose interest.",
+     "lose": "They don't believe a word. The sergeant calls an order.",
+     "xp": 40
+    },
+    {
+     "kind": "skill",
+     "skill": "sneak",
+     "bonus": 10,
+     "label": "Slip away",
+     "win": "You stay low behind the wall until they've finished and gone. You don't breathe much.",
+     "lose": "One of them sees the movement and shouts. They come over the wall.",
+     "xp": 35
+    }
+   ]
   },
-  {"id": "column", "forced": true, "days": [172, 175], "if": ["flag litaviccus_column", "!flag column_turned"], "near": [19, 19, 4], "map": "enc_open", "actors": ["litaviccus", "col_aeduan", "col_aeduan", "col_aeduan", "col_trader", "col_trader"], "dialogue": "enc_column", "button": "Go up to the column", "text": "The road ahead is full of men from one side to the other, halted: the Aeduan column, spears and shields and carts as far as you can see. The front of it is gathered round a man on a cart, and the sound coming off it isn't marching. It's the sound a crowd makes when it is being told something."},
-  {"id": "house_runner", "forced": true, "days": [150, 229], "if": ["flag house_due", "!flag house_met"], "map": "enc_open", "actors": ["brig_runner"], "dialogue": "enc_runner", "button": "Wait for him", "text": "Someone is running up the road behind you, calling your name."},
-  {"id": "house_road_epo", "forced": true, "days": [121, 9999], "if": ["flag house_waylay", "flag house_epo", "!flag house_road_done"], "map": "enc_wood", "actors": ["house_epomeduos", "house_spearman", "house_spearman"], "dialogue": "enc_house_road", "button": "Step into the road", "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and Epomeduos's voice complaining about the cold."},
-  {"id": "house_road_dio", "forced": true, "days": [121, 9999], "if": ["flag house_waylay", "flag house_dio", "!flag house_road_done"], "map": "enc_wood", "actors": ["diodotos", "house_spearman", "house_spearman"], "dialogue": "enc_house_road", "button": "Step into the road", "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and the freedman's careful voice asking how far it is to the next village."},
-  {"id": "house_paymaster", "forced": true, "days": [121, 9999], "if": ["flag wages_late", "!flag paymaster_done", "!quest wages done"], "near": [28, 13, 3], "map": "enc_wood", "actors": ["house_paymaster", "house_pay_guard", "house_pay_guard"], "dialogue": "enc_paymaster", "button": "Step into the road", "text": "On the forest road east of the Arar you hear a mule, and two men on foot, and the creak of a loaded saddle. Somebody is in a hurry not to be in a hurry."}
+  {
+   "id": "column",
+   "forced": true,
+   "days": [
+    172,
+    175
+   ],
+   "if": [
+    "flag litaviccus_column",
+    "!flag column_turned"
+   ],
+   "near": [
+    19,
+    19,
+    4
+   ],
+   "map": "enc_open",
+   "actors": [
+    "litaviccus",
+    "col_aeduan",
+    "col_aeduan",
+    "col_aeduan",
+    "col_trader",
+    "col_trader"
+   ],
+   "dialogue": "enc_column",
+   "button": "Go up to the column",
+   "text": "The road ahead is full of men from one side to the other, halted: the Aeduan column, spears and shields and carts as far as you can see. The front of it is gathered round a man on a cart, and the sound coming off it isn't marching. It's the sound a crowd makes when it is being told something."
+  },
+  {
+   "id": "house_runner",
+   "forced": true,
+   "days": [
+    150,
+    229
+   ],
+   "if": [
+    "flag house_due",
+    "!flag house_met"
+   ],
+   "map": "enc_open",
+   "actors": [
+    "brig_runner"
+   ],
+   "dialogue": "enc_runner",
+   "button": "Wait for him",
+   "text": "Someone is running up the road behind you, calling your name."
+  },
+  {
+   "id": "house_road_epo",
+   "forced": true,
+   "days": [
+    121,
+    9999
+   ],
+   "if": [
+    "flag house_waylay",
+    "flag house_epo",
+    "!flag house_road_done"
+   ],
+   "map": "enc_wood",
+   "actors": [
+    "house_epomeduos",
+    "house_spearman",
+    "house_spearman"
+   ],
+   "dialogue": "enc_house_road",
+   "button": "Step into the road",
+   "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and Epomeduos's voice complaining about the cold."
+  },
+  {
+   "id": "house_road_dio",
+   "forced": true,
+   "days": [
+    121,
+    9999
+   ],
+   "if": [
+    "flag house_waylay",
+    "flag house_dio",
+    "!flag house_road_done"
+   ],
+   "map": "enc_wood",
+   "actors": [
+    "diodotos",
+    "house_spearman",
+    "house_spearman"
+   ],
+   "dialogue": "enc_house_road",
+   "button": "Step into the road",
+   "text": "You're in the trees below the ford when you hear them: a mule, two men on foot, and the freedman's careful voice asking how far it is to the next village."
+  },
+  {
+   "id": "house_paymaster",
+   "forced": true,
+   "days": [
+    121,
+    9999
+   ],
+   "if": [
+    "flag wages_late",
+    "!flag paymaster_done",
+    "!quest wages done"
+   ],
+   "near": [
+    28,
+    13,
+    3
+   ],
+   "map": "enc_wood",
+   "actors": [
+    "house_paymaster",
+    "house_pay_guard",
+    "house_pay_guard"
+   ],
+   "dialogue": "enc_paymaster",
+   "button": "Step into the road",
+   "text": "On the forest road east of the Arar you hear a mule, and two men on foot, and the creak of a loaded saddle. Somebody is in a hurry not to be in a hurry."
+  }
  ],
  "reveal_radius": 1
 }

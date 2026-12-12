@@ -17,6 +17,7 @@ A man with a lyre is sitting at the pilgrims' fire, outside the ditch, singing u
 * "What do the druids do here?" -> druids
 * [quest judgment active, !flag judg_law_hint] "Do you know the law on pledges?" -> law
 * [quest judgment active] "How do I get Senouindos to hear me?" -> how
+* [flag roll_read, !flag bit_told] "I've read the roll of the hostages at Noviodunum. There's a song in it." -> told
 * "Goodbye." -> END
 
 === song
@@ -38,4 +39,13 @@ He plays a few bars, and then sings: about Cenabum, and a cry that went from fie
 
 === how
 "Give before you ask. Everyone does." He points with his chin at the pit inside the ditch. "Or sit the night in the oaks, alone, like the old heroes, and come to him in the morning with the dew on you. He likes that. It's very old-fashioned." He shrugs. "Or have something to show him. He's old, but he's not a fool, and he's tired of men who only have words."
+-> hub
+
+=== told
+~ set bit_told; xp 20
+He puts the lyre down. "Tell me."
+
+You tell him: the long house, the children of a dozen peoples, a girl with a Roman haircut writing their names, the Roman buyers in the margin, half paid, sold forward like grain. He listens without interrupting, which you haven't seen him do before.
+
+"Yes," he says when you've finished. "That's a song." He picks up the lyre again and finds a note, and then another. "I'm going to Bibracte at the end of the summer, for the council. Every people in Gaul will be there. I'll sing it to them."
 -> hub

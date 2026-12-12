@@ -1,0 +1,160 @@
+{
+ "id": "noviodunum_burned",
+ "name": "Noviodunum",
+ "default": "grass",
+ "weather": "rain",
+ "legend": {
+  ".": "grass",
+  "T": "tree",
+  "b": "bush",
+  ";": "meadow",
+  "q": "shallows",
+  "~": "water",
+  "_": "road",
+  "o": "dirt",
+  "m": "mud",
+  "r": "rubble",
+  "w": "wall_wood",
+  "n": "bones",
+  "E": {
+   "terrain": "road",
+   "mark": "exit"
+  },
+  "@": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "L": {
+   "terrain": "shallows",
+   "mark": "bank_exit"
+  },
+  "1": {
+   "terrain": "grass",
+   "mark": "l1"
+  },
+  "2": {
+   "terrain": "dirt",
+   "mark": "l2"
+  },
+  "3": {
+   "terrain": "dirt",
+   "mark": "l3"
+  },
+  "c": {
+   "terrain": "dirt",
+   "mark": "cintillus"
+  },
+  "O": {
+   "terrain": "rubble",
+   "mark": "orbius_ash"
+  },
+  "H": {
+   "terrain": "rubble",
+   "mark": "long_house"
+  },
+  "P": {
+   "terrain": "rubble",
+   "mark": "chest_ash"
+  },
+  "K": {
+   "terrain": "dirt",
+   "mark": "stable_ash"
+  }
+ },
+ "rows": [
+  "TTTTT.TTTTTTTTTT.TT..EEE....TTTT.TTT.TT..TTTT.",
+  "TT.TTo......o..o......@..o......o....o.T....TT",
+  "T...rwowwwwrwo.o......_....wowwwrroo.....T..TT",
+  "TT..roroororwo..ro...._...ooorroror.roroor..TT",
+  "TTo.wooooorro.o......o_____oooorooworrrroo...T",
+  "TT..ooooooooo__________....rooooorr.oororw..TT",
+  ".T..rrooororw....o...o_....ororrorw.roroow..TT",
+  "TT..rwowwwwrro........_o.o..........ooworr.oTT",
+  "T.T...oo...o.rrroor..._...o......o.oo....o..TT",
+  "TT......oor..rooooo.1._.......o......o...o..TT",
+  "T.To...o.....rrowwwoo._.o.r..o.............TTT",
+  "TT.mmmmmmmmmmmmmmmmmmm_mmmmmmmmmmmmmmmmmmmmTTT",
+  "..T.oorrrooorooooroooooooooooorrororroooor..TT",
+  "T.Tbroooooooooooororoo_oooowoowrrrrworwroobTTT",
+  "TTTboorwwoorowooooooooooooooooororocrooooob.TT",
+  "TT.ooorroooorooooooooo_oooowrrKororooorworb.TT",
+  "...brorooorooo_________ooooooorooorrooowoob.TT",
+  "TTTbroworOoorooooooooo_ooooorrooooorrrororbTTT",
+  "TTTboorrorororoooooooo_ooooowrwrooowrorooobTT.",
+  "TTTbrorwrrrrwroooooooo_ooooooo2ooooooooooob.TT",
+  "TTTbrooooooooooooooooo_ooooooooorooooooooroTT.",
+  "TT.brorwoooorrorororrworrwroooooooooooororbTT.",
+  ".TTbroooProoworoorrooooooooooooooooooroooobTTT",
+  "TT.booroorooooooooHorooooroooooroooooooroobTTT",
+  "TTTbroorowwo3ooroorooooorroorooooooorooooobTTT",
+  "..TbroooooooorrwrrrowrorowrooooooooooooooobTTT",
+  ".TTbooorroororoorrrrooooroorrorrroooroorrobTTT",
+  ";bb;bb;bb;bbobb;ob;ob;bb;bb;bb;bo;bb;qo;bb;bbb",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqL",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "arrive_text": "Noviodunum is ash. The town on the bluff is half burned and the depot below it all the way: the granaries are black stumps on their stilts, the stakes of the palisade are charcoal to the knee, and the long house by the river is a square of wet char that smokes when the rain stops. The ditch is full of what the Aedui didn't want, and some of it was people. A few townsfolk are picking through the ash with sticks.",
+ "actors": [
+  {
+   "uid": "nov_l1",
+   "template": "nov_looter",
+   "mark": "l1"
+  },
+  {
+   "uid": "nov_l2",
+   "template": "nov_looter_f",
+   "mark": "l2"
+  },
+  {
+   "uid": "nov_l3",
+   "template": "nov_looter",
+   "mark": "l3"
+  },
+  {
+   "uid": "cintillus",
+   "template": "cintillus",
+   "mark": "cintillus",
+   "if_flag": "cint_saved",
+   "dialogue": "nov_cintillus_after"
+  }
+ ],
+ "exits": [
+  {
+   "mark": "exit",
+   "to": "world",
+   "label": "The road up out of Noviodunum"
+  },
+  {
+   "mark": "bank_exit",
+   "to": "world",
+   "label": "Along the riverbank"
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "orbius_ash",
+   "id": "orbius_ash",
+   "once": false,
+   "unless_flag": "orbius_copy",
+   "dialogue": "nov_orbius_ash"
+  },
+  {
+   "mark": "long_house",
+   "id": "long_house",
+   "say": "The long house where the hostages slept is a rectangle of char and the stumps of its posts. Somebody has already been through it for nails. In the corner where the beds were there's a little wooden horse, burned black on one side, that nobody wanted."
+  },
+  {
+   "mark": "chest_ash",
+   "id": "chest_ash",
+   "say": "This was the paymaster's room. The floor has been dug up to the clay by people looking for coins the Aedui missed. Judging by the holes, they found some."
+  },
+  {
+   "mark": "stable_ash",
+   "id": "stable_ash",
+   "say": "The stable burned with nothing in it. The Aedui took every horse in the lines before they set the fire: the tall ones from Italy and Spain, worth a family each, gone east to Bibracte and the Aeduan horse."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+// The vergobret's man on the door of the hostage house at Bibracte, after
+// day 196. Kin may visit by day. Points at the routes: the council, the
+// druid, Dannotalos's claim, the vergobret.
+=== start
+[flag hguard_met] -> again
+~ set hguard_met
+The man on the stool by the door has a spear across his knees and the look of someone who has been told this is an honor.
+
+"Kin?" he says. "By day, kin can go in. No knives, no food they haven't seen me taste, and nobody comes out with you." He looks at the shutters. "Not my orders. The vergobret's."
+-> hub
+
+=== again
+The guard nods. "Kin, by day."
+-> hub
+
+=== hub
+* "How long will they keep them?" -> how_long
+* [flag brig_held] "Three of them are from Brigodunon, of the Cadurci." -> brig
+* [!night] "I'll go in." -> END
+* "Goodbye." -> END
+
+=== how_long
+"Until the council's done, at least. After that, until somebody gives the vergobret a reason." He shrugs. "They're the best cards he holds. Every people in Gaul has a child in that house, and every people in Gaul is coming here to vote." He looks at his own hands. "I've got two at home. I don't think about it."
+-> hub
+
+=== brig
+"Cadurci." He thinks. "The ones on Dannotalos's account. He came down with his tablet the first day and showed the vergobret his marks against their names: bought from Rome, half paid. The vergobret said he'd consider it." He lowers his voice. "If you want them out, you can ask Dannotalos his price, or ask the druid at the spring whether a sale like that is lawful, or wait for the council and shout. Or go to the vergobret. He likes to be asked things. He likes it better when you bring something."
+-> hub

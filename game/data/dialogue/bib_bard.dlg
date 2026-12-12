@@ -1,0 +1,118 @@
+// Bitugenos at Bibracte after the fall of Noviodunum: The Bard's Disgrace.
+// He came for the council, sang a satire on the Aedui who split Caesar's pay
+// chest at Noviodunum, and Eporedorix's riders beat him and threw him out of
+// the Rebout gate. Three ways to set him right (Speech, his debts, or a
+// better story); then he will follow the player. As a companion he can make
+// one satire an act (flag satire_a2) and the targets remember it.
+=== start
+[flag bit_joined, companion bitugenos] -> companion
+[flag bit_joined] -> rejoin
+[flag bard_seen] -> again
+~ set bard_seen; quest bard start
+There's a crowd inside the Rebout gate, and a noise, and then the crowd opens and three young Aedui with gold at their throats come out of it, laughing, rubbing their knuckles. Behind them a man is sitting in the road with his lyre in his lap and blood running out of his hair into his beard. It's Bitugenos, the bard from the forest of the Carnutes.
+
+He looks up at you with one eye. The other is shut. "Ah," he says. "An audience."
+-> told
+
+=== told
+"I came for the council. Every bard in Gaul has come for the council. The best singing in a generation, and the man who makes the best song of it eats at every fire in Gaul for twenty years." He wipes his face with his sleeve and looks at the blood. "So I made a song about Noviodunum. About the Aedui who were Rome's brothers for a hundred years, and then emptied Caesar's pay chest into their hats. It was a good song." He touches the lyre. "Eporedorix's men didn't like the second verse. They took my lodging, my credit, and my permission to sing inside the walls."
+-> hub
+
+=== again
+Bitugenos is sitting by the gate with his lyre, retuning it with the patience of a man with nothing else to do.
+[quest bard=start] "Still outside the walls," he says. "Still owing every wine seller in the lower town. Still the best bard in Bibracte."
+[!quest bard=start] "My patron." He means it about half as a joke.
+-> hub
+
+=== hub
+* [quest bard=start, roll speech -10] "Let me talk to the gate warden for you." -> speech_won | speech_lost
+* [quest bard=start, price bard_debts] Pay his debts in the lower town. ({price bard_debts}) -> debts ~ pay bard_debts
+* [quest bard=start, renown >= 15] "Forget the Aedui. Make a song about me." -> story
+* [quest bard=start, flag fall_gate] "I opened the water gate at Noviodunum. Make a song about that." -> story
+* [!quest bard=start, room] "Come with me. You'll see more of the war than you will from here." -> join
+* [!quest bard=start, !room] "I can't feed another mouth just now." -> full
+* "What happened to the hostages' song?" -> hostages
+* "Goodbye." -> END
+
+=== speech_won
+~ quest bard done_speech done; xp 60; standing bib_town 5
+You find the gate warden and talk to him for the length of a cup of wine: about the council, and bards, and how it will look when the best singer in Gaul tells every people at the council that the Aedui beat him for a verse. He sees it. He lets Bitugenos back in on condition that he sings nothing about anyone.
+
+"Nothing about anyone," Bitugenos says. "Then I'll sing about you. You're nobody." He bows, which can't be easy with those ribs.
+-> hub
+
+=== speech_lost
+~ set bard_speech_tried
+The gate warden listens to you all the way through and then tells you, kindly, that he doesn't care what bards say about the Aedui, and neither do the Aedui, and neither should you.
+-> hub
+
+=== debts
+~ quest bard done_debts done; xp 40
+It turns out he owes three wine sellers, a woman who sells sausages, and a boy who carries lyres. You pay all of them. By evening he has his lodging back and is singing in it, with the door open, about the honor of a Cadurcan who pays a bard's debts without being asked. Mostly the song is about him.
+-> hub
+
+=== story
+~ quest bard done_story done; renown 5; xp 50
+He listens. He makes you tell it twice, and stops you on the second telling to ask what the weather was, and what you were wearing, and what you were thinking when you did the worst thing in it.
+
+"Good," he says at last. "Better than the Aedui. Nobody cares about the Aedui." He picks up the lyre. "Don't worry. I'll leave out the parts you want me to leave out. I'll just sing them later."
+-> hub
+
+=== hostages
+[flag bit_told] "Oh, I'm singing it. Everyone in the lower town knows it by now. The children of Gaul sold forward like grain, half paid." He smiles with the side of his face that isn't swollen. "The Aedui haven't heard that one yet. That's the one I'm saving for the council."
+[!flag bit_told] "What song?" He looks at you, interested. "Is there a song about the hostages? There ought to be. Tell me, sometime, if you know one."
+-> hub
+
+=== full
+"Then I'll wait, and sing for my supper. I'm good at it." He settles back against the gate.
+-> END
+
+=== join
+~ set bit_joined; xp 25
+He gets up, slowly, and slings the lyre on his back. "A bard needs a patron, and a patron needs a bard, whether he knows it or not. When this war's over somebody will have to say what it was, and it might as well be me." He looks at you. "And you'll want to be in it. Everybody does."
+* "Let's go." -> END ~ join
+
+=== rejoin
+Bitugenos is sitting where you left him, making up verses to the rhythm of somebody's hammer. "Ah. The patron."
+* [room] "Come on." -> END ~ join
+* "Not yet." -> END
+
+=== companion
+Bitugenos tunes a string. "Patron?"
+-> chat
+
+=== chat
+* "Sing something." -> sing
+* [!flag satire_a2] "I've got a satire for you to make." -> satire
+* "Wait here for me." -> END ~ part
+* "Never mind." -> END
+
+=== sing
+[quest children=done_night] He sings about a back wall and a dog that didn't bark, and you notice he's got the dog wrong. It did bark.
+[flag dan_given_up] He sings about a man who bought Gaul's children forward from Rome and found out at Bibracte what a forward sale is worth.
+[!quest children=done_night, !flag dan_given_up] He sings about Noviodunum burning, with the river brown and the carts going east. It's a better song than the one about Cenabum. It doesn't leave out the families.
+-> chat
+
+=== satire
+A satire is a terrible thing in Gaul. A man who's been satirized well can't show his face at a feast for a year; a bad satire has driven men to fall on their swords. Bitugenos knows all this. He looks pleased.
+
+"Whom?"
+* [!flag dannotalos_dead, !flag dannotalos_interdicted] "Dannotalos. The man who buys children forward." -> sat_dan
+* [quest house_vettius active] "The house of Vettius at Cabillonum." -> sat_vettius
+* "The Aedui who took Caesar's pay chest at Noviodunum. Finish your song." -> sat_aedui
+* "Nobody yet." -> chat
+
+=== sat_dan
+~ set satire_a2; set dan_satirized; opinion bitugenos 5; xp 30
+He makes it in a night, and sings it in the lower town the next day, and by evening the children are singing it in the street: a fat man with a red cloak and a tablet, buying children by the pound like salt pork, half paid. Dannotalos's clients start going round the other halls.
+-> chat
+
+=== sat_vettius
+~ set satire_a2; set vettius_satirized; opinion bitugenos 5; xp 30
+He makes it about a Roman with a book that weighs more than he does, who counts people as if they were jars of wine and keeps a man at the Pens whose name is Profit. It goes down the river on the boats faster than you could carry it. The Gallic boatmen won't stop singing it.
+-> chat
+
+=== sat_aedui
+~ set satire_a2; set aedui_satirized; standing aedui -10; opinion bitugenos 10; xp 30
+He makes it with the second verse put back in, and a third verse added, and sings it at the well in the lower town, where every Aeduan in Bibracte can hear. Then he comes back to you, very cheerful. "Now they'll beat us both," he says. "That's what patrons are for."
+-> chat

@@ -1,0 +1,65 @@
+// Cintillus after the fall, saved: on the burned depot, waiting for the
+// player, and once he joins, his talk as a companion. He reacts to cruelty
+// and to selling people (his companion block), and he won't fight Gauls for
+// Rome again; he hasn't decided yet whether he'll fight Romans.
+=== start
+[flag cint_joined, companion cintillus] -> companion
+[flag cint_joined] -> rejoin
+[flag cint_waited] -> again
+~ set cint_waited
+A man is sitting on the stump of a burned stake by the river, out of his mail, in a borrowed tunic too short for him, with a sword across his knees that isn't Roman. It's Cintillus. He gets up when he sees you.
+
+"I said I'd find out who you are," he says. "I've been asking. A Cadurcan from the hills who came for three children, and stayed for the war." He looks at the ash. "I can't go back to the Province. A Helvian who lived through Noviodunum when the Roman garrison didn't is a Helvian with something to explain. I can't stay here. Every Aeduan for fifty miles wants my horse, and I haven't got a horse."
+-> offer
+
+=== again
+Cintillus is still sitting by the river. "Cadurcan."
+-> offer
+
+=== offer
+* [room] "Then come with me." -> join
+* [!room] "I've got more people than I can feed already." -> full
+* "Where will you go?" -> where
+* "Goodbye." -> END
+
+=== where
+"South, maybe. Along the hills, where nobody knows my face." He turns the sword over. "Or with somebody who has a use for a man who can ride, and fight, and read a Roman order, and doesn't much care any more whose orders they are." He looks at you without saying anything else.
+-> offer
+
+=== full
+"Then I'll wait." He sits back down on the stump. "I've got nowhere to be."
+-> END
+
+=== join
+~ set cint_joined; xp 25
+He stands, and sheathes the sword, and that's all the ceremony there is. "I owe you a life," he says. "I'll pay it back when I can. Until then I'll walk behind you and watch the road." He looks at the river once more. "I don't want to see one of these again."
+* "Let's go." -> END ~ join
+
+=== companion
+Cintillus falls in beside you. "Cadurcan?"
+-> chat
+
+=== chat
+* "Tell me about the Helvii." -> helvii
+* "What do you make of all this?" -> war
+* [opinion cintillus >= 15, !flag cint_told] "What happened to your family?" -> family
+* "Wait here for me." -> END ~ part
+* "Never mind." -> END
+
+=== helvii
+"Rich valleys, steep hills, and the Rhodanus at the bottom of them. We sell the Romans wool and cheese and take their wine in trade, and call that friendship." He smiles slightly. "The Arverni raid us every few years and Rome sends a tribune to tell them off. This year the king has sent the Gabali and the Arverni at us again. My brothers will be on the walls. I'll be here, with you, in the wrong part of Gaul."
+-> chat
+
+=== war
+"I think everyone in Gaul is going to end up having to choose, and most of them are going to choose wrong, and nobody will know which until it's over." He shrugs. "That's the soldier's answer. The Helvian answer is that I've eaten Roman bread for eight years and I still dream in Gallic."
+-> chat
+
+=== family
+~ set cint_told; opinion cintillus 5
+He's quiet for a while. "My mother is from the Allobroges. My father's Helvian. When Rome beat the Allobroges, my mother's brothers went into the hills and didn't come down. When the Helvii needed friends, my father sold Rome grain. I've got cousins on both sides of every quarrel between the Rhodanus and the Alps." He looks at you. "That's the Province. Everyone's somebody's cousin, and everyone's been paid off by somebody. You'll see, if this war goes south."
+-> chat
+
+=== rejoin
+Cintillus is where you left him, sitting with his back to something solid, watching the road. "Cadurcan. Moving on?"
+* [room] "Come on." -> END ~ join
+* "Not yet. Wait here." -> END

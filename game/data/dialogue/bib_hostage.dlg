@@ -1,0 +1,11 @@
+// The other hostages in the house at Bibracte: the children of a dozen
+// peoples, moved from Noviodunum after day 196.
+=== start
+[flag hostages_freed_gaul] -> home
+{choose bib_h_pick|"I'm Lemovices. My father sits on our council. I'm here so he stays in it." A careful shrug. "Now he'll vote at this one, and so will the Aedui, and so will I, sort of."|"Ruteni. My father sent men to the king when the Aedui asked him to. So I'm still here, and I'm still well." She says "well" as if it's a word in Latin.|"Are you from the council? Everyone who comes in is from the council, or wants to be."}
+~ add bib_h_pick 1
+-> END
+
+=== home
+"They say we're going home after the harvest. With the men from the council." They don't sound as if they believe it yet. "I'll believe it on the road."
+-> END

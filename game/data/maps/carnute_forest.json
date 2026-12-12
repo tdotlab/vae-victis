@@ -109,7 +109,10 @@
   {
    "uid": "bitugenos",
    "template": "bitugenos",
-   "mark": "bitugenos"
+   "mark": "bitugenos",
+   "unless_flag": [
+    "aedui_defected"
+   ]
   },
   {
    "uid": "for_p1",

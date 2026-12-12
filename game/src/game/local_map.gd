@@ -162,6 +162,11 @@ func _actor_by_uid(uid: String) -> Actor:
 func check_quiet() -> void:
 	if combat.active or modal_open or _leaving:
 		return
+	var end := {} if map.def.get("encounter", false) else act_end_due(Game.state)
+	if not end.is_empty():
+		Game.state.set_flag("actend_" + String(end["id"]))
+		open_dialogue(String(end["dialogue"]), null)
+		return
 	var uid := Companions.next_to_part(Game.state)
 	if uid == "":
 		_quiet_scene()
@@ -176,6 +181,17 @@ func check_quiet() -> void:
 	else:
 		Game.say(Companions.text("parts", "%s has had enough of you, and goes.") % a.display_name(), "bad")
 		part_companion(a)
+
+
+## An act ends at the first quiet moment after its conditions hold, on
+## whatever map the player is on (story.json "act_ends": [{"id", "if",
+## "dialogue"}], each once): the dialogue settles what has passed and shows
+## the slides. Never on a road encounter, which isn't a safe moment.
+static func act_end_due(gs: GameState) -> Dictionary:
+	for e in DB.story().get("act_ends", []):
+		if gs.flag("actend_" + String(e["id"])) == 0 and Dialogue.all_true(gs, e.get("if", [])):
+			return e
+	return {}
 
 
 ## A map can open a scene at the first quiet moment its conditions hold

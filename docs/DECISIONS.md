@@ -2,6 +2,20 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-12 (The reckoning, A2.7)
+
+- **The fall is one scene, not a playable battle.** A map deadline opens `nov_fall` on day 196 and every path ends by leaving the map. The night is a massacre the player can't stop (VII.55), so the choices are where to stand: the gate, one place in the depot, and the morning. Fighting the Aeduan horse in the dark would be a fight against history with a 0% arena number.
+- **One place in the depot, not all of them.** Orbius, Cintillus, the pay chest and the long house are mutually exclusive in the night. That is the cost of being there, and it makes the burned map's second ways in (the iron box, Cintillus waiting) worth having.
+- **All the hostages are in one house, the vergobret's.** The design had Dannotalos's on his own premises as property. One house is one guard, one back wall, one set of actors, and Dannotalos's claim becomes what he says it is: marks on a tablet he has to buy back in favours. That makes the ransom route a transaction with him rather than a second break-in.
+- **Freeing sets `children_freed`, not the Act I `*_out` flags.** Act I's flags say who came out of Noviodunum; Act III can tell the two rescues apart.
+- **The Children of Gaul starts only if one of Brigodunon's three is still held.** A player who got all three out in Act I still gets the council, where the hostages of Gaul are a matter, and the slides say what happened to Ateula's hundred names. A quest with nobody to rescue would have been a lie in the journal.
+- **The council's vote is fixed, the side matters aren't.** Vercingetorix is confirmed and the Aedui swallow it whatever the player does (VII.63). The hostages add up like the assembly at home: three points frees them, and the druid's verdict counts double because it is law, not argument. The historical default, the Aedui using the hostages to frighten the hesitant (VII.63), is what happens without the player.
+- **A faithless Brigodunon is left out even when the hostages go home.** With `brig_faith` and no redemption at the council, "the peoples in the revolt" doesn't include it. That keeps the vergobret's rising route and the name matter meaningful.
+- **The bard's satire is on the Aedui who took the pay chest, not on Dannotalos.** The satire on Dannotalos is the player's to order once Bitugenos follows. If he'd already sung it, the best use of the bard companion would have been spent before the player met him.
+- **The satire is once an act, by flag (`satire_a2`).** The design's "standing effect" turned out to need no engine: each target is a flag the council, the townsfolk and the slides already read, plus a standing hit for the Aedui.
+- **Act ends are a story.json list, checked at the quiet moment.** `act_ends: [{id, if, dialogue}]`, once each, before companions leaving and quiet scenes, never on a road encounter. The Alesia calendar event sets `act2_over`; wherever the player is, the next safe moment closes the act. Act III will add one line.
+- **Engine, small:** map actors take a `kill_flag` already; Orbius and Cintillus now set one so the night can close their places if the player killed them first. Negative `heal` isn't damage (it prints "You feel better"), so the night's beatings cost standing, not hit points.
+
 ## 2026-12-04 (The war arrives, A2.6)
 
 - **Cabillonum's three faces are three maps, one location.** `map_by_flag` sends the player to the road west of town from day 178 and to the after face from day 180. Map state is keyed by map id, so anything that must hold across faces (Vettius dead, the keeper freed, the strongroom open) is a global flag and every face reads it with `unless_flag`.

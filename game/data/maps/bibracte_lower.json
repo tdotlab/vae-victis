@@ -89,6 +89,14 @@
   "7": {
    "terrain": "dirt",
    "mark": "t7"
+  },
+  "J": {
+   "terrain": "road",
+   "mark": "bard"
+  },
+  "V": {
+   "terrain": "dirt",
+   "mark": "rider"
   }
  },
  "rows": [
@@ -104,10 +112,10 @@
   "..RRR.y...o...S......o...S......o.......RR..",
   "..RRR.....o...../....o.....S....o.....W.RR..",
   "e.RRRRRRRRR.........6o..........o......RRR..",
-  "e._________oooo1oooooooooooooooooo3ooogg___u",
+  "e._________oooV1oooooooooooooooooo3ooogg___u",
   "e@__________________________________b_gg___u",
   "e.____________________________________gg___u",
-  "e._________ooooooooooooooo2o7ooooooooogg___u",
+  "e._J_______ooooooooooooooo2o7ooooooooogg___u",
   "e.RRRRRRRRR...o....o...........oo......RRR..",
   "..RRR.....o...o....o......nnnnnzznnnnn..RR..",
   "..RRR..wwwdwwwo.wwwdwww...n..........n..RR..",
@@ -172,6 +180,22 @@
    "uid": "bib_youth",
    "template": "bib_youth",
    "mark": "youth"
+  },
+  {
+   "uid": "bitugenos",
+   "template": "bitugenos",
+   "mark": "bard",
+   "if_flag": "aedui_defected",
+   "dialogue": "bib_bard"
+  },
+  {
+   "uid": "epo_rider",
+   "template": "epo_rider",
+   "mark": "rider",
+   "if_flag": "pay_share",
+   "unless_flag": [
+    "pay_settled"
+   ]
   }
  ],
  "containers": [],
@@ -206,12 +230,40 @@
  ],
  "arrive_dialogues": [
   {
+   "id": "after196",
+   "dialogue": "bib_after",
+   "if": [
+    "flag aedui_defected",
+    "!flag bib_after_seen"
+   ]
+  },
+  {
    "id": "pens_bibracte",
    "dialogue": "bib_pens",
    "if": [
     "flag pens_at_bibracte"
    ],
    "speaker": "bib_druid"
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "bard_beaten",
+   "dialogue": "bib_bard",
+   "if": [
+    "flag aedui_defected",
+    "!flag bard_seen"
+   ],
+   "speaker": "bitugenos"
+  },
+  {
+   "id": "pay_hunt",
+   "dialogue": "bib_pay_hunt",
+   "if": [
+    "flag pay_share",
+    "!flag pay_settled"
+   ],
+   "speaker": "epo_rider"
   }
  ]
 }

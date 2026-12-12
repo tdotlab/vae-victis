@@ -1,0 +1,17 @@
+// The end of Act II, opened at the first quiet moment once act2_over is set
+// (the Alesia calendar event, day 230; see story.json act_ends). Settles
+// what the war left unfinished and shows the slides.
+@speaker Alesia
+=== start
+[quest children active] ~ quest children failed failed
+[quest council active] ~ quest council failed failed
+[quest errand active] ~ quest errand failed failed
+[quest bard active] ~ quest bard failed failed
+~ set act2_done
+The news comes down every road in Gaul at once, the way the news of Cenabum did, faster than a horse.
+
+Vercingetorix threw all his horse at Caesar on the march, and swore his riders not to sleep under a roof or see their families again until they had ridden through the Roman column twice. Caesar's Germans took the ridge. The horse broke. And now the king of all Gaul is inside Alesia, on its hill between two rivers, with eighty thousand men and thirty days of grain, and Caesar is digging.
+
+Every people in Gaul is being asked for its men again.
+~ ending endings/act2.json
+* Go on. -> END

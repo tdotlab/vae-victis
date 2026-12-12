@@ -22,6 +22,7 @@ Convictolitavis looks up from the men around his chair. "The Cadurcan. Again."
 * [flag aedui_wavering] "They say the Aedui are quarreling." -> wavering
 * [flag dan_met] "What do you make of Dannotalos?" -> dannotalos
 * [item hostage_roll, flag roll_read, !flag verg_roll] Show him the hostage roll. -> roll
+* [quest children active] "Brigodunon's children are in your hostage house." -> children
 * "Goodbye." -> END
 
 === rome
@@ -53,4 +54,38 @@ He nods slowly, as though you've confirmed a price. "Yes. That's what they say."
 He reads it, and goes on reading it after he's finished, the way a man looks at a road he doesn't want to take.
 
 "Put that away," he says quietly, "before anybody in this hall sees me read it. If that's what I think it is, it belongs to all Gaul, not to the Aedui, and certainly not to me. If the peoples ever meet on this hill in council, show it to them there." He gives it back. "Not before."
+-> hub
+
+=== children
+[flag brig_faith] "Brigodunon." He doesn't have to look it up. "The hill that kept faith with Rome. The Cadurci are in the revolt, and Brigodunon isn't, and I'm holding Brigodunon's children. I think that's what hostages are for." He spreads his hands. "When Brigodunon sends its men, they go home. Before that, bring me something I want more."
+[!flag brig_faith] "Brigodunon." He doesn't have to look it up. "On Dannotalos's account, he says. He's shown me his marks. I've told him I'll consider it." He spreads his hands. "Everything in that house is something somebody wants. Bring me something I want more than three children of a hill nobody on my council has heard of."
+* [flag brig_faith] "Brigodunon will send its men. I'll send word today." -> rise
+* [item master_book] Put the house of Vettius's master book on his table. -> trade_book
+* [item book_pages] Put the pages from Vettius's book on his table. -> trade_pages
+* [flag pens_dannotalos] "The Pens on the Arar hold a hundred people on Dannotalos's account. I can have them delivered here instead, as labor." -> trade_pens
+* [quest pens=done_overseer, !flag pens_dannotalos] "I keep the Pens on the Arar. A hundred people. I can deliver them to you instead of the boats." -> trade_pens
+* "I'll think about it." -> hub
+
+=== rise
+~ set brig_rose_late; set brig_rising; clear brig_faith; set children_freed; quest children done_rising done; standing aedui 10; xp 100
+"Today," he agrees, and calls a clerk, and dictates a letter to the elders of Brigodunon in your name: the Aedui and all Gaul expect, the king commands, et cetera. He doesn't ask whether you have the right. He hands you the stylus to make your mark.
+
+"They can walk out tomorrow," he says, while the wax is still soft. "Escorted. Your hill will be glad to see them. It may be less glad to see who comes to collect its men."
+-> hub
+
+=== trade_book
+~ take master_book; set children_freed; quest children done_traded done; standing aedui 10; xp 100
+He turns the pages slowly: every partner, every debt, every forward sale of the house of Vettius from the Liger to the Rhodanus, and half the Aeduan nobles on this hill in it somewhere. He closes it gently and puts his hand flat on the cover.
+
+"Three children," he says. "For this, I'd give you thirty." He calls a clerk. "Write the release."
+-> hub
+
+=== trade_pages
+~ take book_pages; set children_freed; quest children done_traded done; xp 80
+He reads the pages twice, and a third time, with his finger on one name. Then he folds them into his belt. "Enough," he says. "Brigodunon's three can walk out tomorrow. Don't tell me where you got these, and don't tell anyone you gave them to me."
+-> hub
+
+=== trade_pens
+~ set children_freed; set pens_to_aedui; quest children done_traded done; deed sold_captives; honor -10; xp 80
+He thinks about it, and smiles, and calls a clerk. "A hundred backs for the walls," he says. "For three children. The Aedui have always been good at sums." He doesn't ask who they are, the hundred, or where they were going, or where they'd rather go. Neither do you.
 -> hub

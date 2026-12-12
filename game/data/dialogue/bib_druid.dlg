@@ -26,6 +26,8 @@ Esugenos opens one eye. "Brigodunon."
 * [flag iron_tally, !flag dannotalos_dead, !flag dannotalos_interdicted] "I've brought you the iron out of the Bone Field, and the man who dug it." -> iron
 * [flag iron_tally, flag dannotalos_dead, !flag iron_judged] "I've brought you the iron out of the Bone Field, and the man who dug it." -> iron_dead
 * [item hostage_roll, flag roll_read, !flag druid_roll] Show him the hostage roll. -> roll
+* [quest children active, flag pledge_void, !flag druid_law_tried] "The grove held that a pledge to Rome that Rome has broken binds nobody. Brigodunon's children were given under that pledge." -> law_void
+* [quest children active, !flag pledge_void, !flag druid_law_tried] "Is it lawful to hold children given as pledges to a people that has broken with the people they were given to?" -> law_ask
 * "Goodbye." -> END
 
 === druids
@@ -84,4 +86,31 @@ He hears the robber out with his eyes closed. "Dannotalos is past our judging," 
 He reads it a long time. His lips move with the names.
 
 "This isn't for one priest at a spring," he says, and gives it back. "This is for all Gaul. If the council of all the peoples ever meets on this hill, and it may, the way things are going, show it to them. And make sure you're standing near the door when you do."
+-> hub
+
+=== law_void
+~ set druid_law_tried
+He hears you out with his eyes closed and his hand in the spring.
+
+"Senouindos at the grove," he says. "Yes. I heard what he held." He opens his eyes. "It's good law. A pledge given to Rome on Rome's terms, which Rome has broken, binds no one. And a child given as surety for such a pledge is surety for nothing." He takes his hand out of the water and dries it on his robe. "I'll say so to the vergobret. He won't like it. He'll do it."
+-> law_won
+
+=== law_ask
+~ set druid_law_tried
+"Lawful." He considers the water. "The children were given to Caesar, not to the Aedui. The Aedui took them from Caesar, as you take a horse from an enemy. Are they spoils, then? Or pledges still, for a promise nobody now remembers?" He looks at you. "Convince me."
+* [roll lore -20] Argue it from the law: a pledge follows the promise, not the man who holds it. -> law_argued | law_lost
+* [item hostage_roll, roll speech -10] Show him the roll again, and the Roman buyers in the margin. "Spoils already sold." -> law_argued | law_lost
+* "I can't." -> law_lost
+
+=== law_argued
+He's quiet for a long time. "A pledge follows the promise," he says at last. "Yes. And the promise was to Rome, and Rome is gone from here." He nods, once. "I'll tell the vergobret."
+-> law_won
+
+=== law_won
+~ set children_freed; quest children done_law done; xp 120
+Three days later the vergobret's man opens the door of the hostage house and calls out the names of Brigodunon's children, and they come out into the light blinking, and he gives them a loaf each and an escort to the Liger. The druids don't argue in public. They don't need to.
+-> hub
+
+=== law_lost
+He shakes his head. "Then they're the vergobret's guests, and the law has nothing to say to a host about his guests." He puts his hand back in the spring. "Bring it to the council, if you want. The council can say what the law can't."
 -> hub

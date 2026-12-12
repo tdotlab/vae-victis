@@ -1,0 +1,26 @@
+// Iccios, the smith's son, in the hostage house at Bibracte after the fall
+// of Noviodunum. Few words; he wants a hammer.
+=== start
+[flag bib_icc_met] -> again
+~ set bib_icc_met
+Iccios is sitting against the wall, too big for the room, with his scarred forearms on his knees. The Aedui took him off the forge at Noviodunum and he looks lost without it.
+
+"They won't let me work," he says. "There are four forges in the lower town. I can hear them. All day." He looks at his hands. "Tell my father I'm all right. Tell him they don't let me work."
+-> hub
+
+=== again
+Iccios nods to you. "Still no forge."
+-> hub
+
+=== hub
+* "I'm going to get you out." -> out
+* "Your father came north twice looking for you." -> father
+* "Goodbye." -> END
+
+=== out
+"Good." He doesn't ask how. "When you do, I'll carry the little Cadurcan girl. She can't walk far. Tell me when."
+-> hub
+
+=== father
+He's quiet for a long time. "He'd have come a third time," he says. "He's like that." He rubs a burn scar with his thumb. "Don't tell him about the forge. Tell him I'm all right."
+-> hub

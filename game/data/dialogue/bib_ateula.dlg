@@ -1,0 +1,63 @@
+// Ateula at Bibracte after the fall of Noviodunum. If she stayed to keep the
+// books (ateula_stays), the Aedui have put her in the vergobret's hall with
+// his rolls, and she knows the hostage house's watch; otherwise she is in
+// the house with the others. Either way she can set ateula_panel, which
+// makes the night route easier.
+=== start
+[flag ateula_stays] -> hall
+[flag bib_ate_met] -> house_again
+~ set bib_ate_met
+Ateula is sitting by the shuttered window with her back very straight, the way she sat at Orbius's table. She has a stylus she isn't supposed to have and a scrap of wax on her knee.
+
+"Cadurci." She doesn't stop writing. "I'm writing down the Aedui. Who comes in, who counts us, when. It's the only thing I know how to do in here."
+-> house_hub
+
+=== house_again
+Ateula looks up from her scrap of wax. "Still counting."
+-> house_hub
+
+=== house_hub
+* [!flag ateula_panel] "What have you written down?" -> house_watch
+* "Are you all right?" -> house_well
+* "Goodbye." -> END
+
+=== house_watch
+~ set ateula_panel
+She turns the wax so you can see it: a column of marks like a tally, with the hours down the side. "The guard changes at dusk and again at the third watch. The one at the third watch sleeps. The back wall by Iccios's pallet is wattle, and one of the panels was put in new and never daubed." She smooths the wax flat again with her thumb. "I didn't tell you that. I'm a hostage. Hostages don't tell anyone anything."
+-> house_hub
+
+=== house_well
+"I'm well treated." She says it in the voice of someone reading an entry back. "I'm fed. I'm counted. I can see the sky through the smoke hole." A pause. "I wanted to stay with the rolls at Noviodunum. They burned the rolls."
+-> house_hub
+
+=== hall
+[flag bib_ate_met] -> hall_again
+~ set bib_ate_met
+At a table at the back of the vergobret's hall, between two of his clerks, Ateula is copying a list onto a new tablet with her head down and her stylus moving fast. When she sees you she doesn't stop.
+
+"They found out I can read," she says, still writing. "The vergobret has rolls of every hostage the Aedui have ever held. Nobody here can keep them straight. So now I keep them." Her mouth moves, very slightly. "I'm the only hostage in Bibracte with her own lamp."
+-> hall_hub
+
+=== hall_again
+Ateula nods without looking up. "Cadurci."
+-> hall_hub
+
+=== hall_hub
+* [!flag ateula_panel] "You'd know how the hostage house is kept." -> hall_watch
+* "Will you come home, when this is over?" -> hall_home
+* [quest council active, !flag council_over] "The council. Can you get me in?" -> hall_council
+* "Goodbye." -> END
+
+=== hall_watch
+~ set ateula_panel
+She turns a tablet round and slides it an inch toward you, and goes on writing on the other one. The watch roll for the hostage house: names, hours. "The man on the third watch is the vergobret's wife's nephew. He sleeps." Her stylus doesn't stop. "And the back wall has a panel that was put in new last month and never daubed, because the man who was meant to daub it is at Gergovia. It's in the accounts. I keep the accounts."
+-> hall_hub
+
+=== hall_home
+She stops writing, for the first time. "Somebody has to know where everyone is," she says. "All hundred and six of them. When this is over, somebody will have to send them home, and he'll need a list." She starts writing again. "Ask me when it's over."
+-> hall_hub
+
+=== hall_council
+"The vergobret's clerks sit at the council with the rolls, behind him, in case anyone asks who owes whom." She doesn't look up. "I'm a clerk. A clerk can bring someone to carry the boxes." A pause. "On the first day, at the fence. Don't drop anything."
+~ set ateula_council
+-> hall_hub

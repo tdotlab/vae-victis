@@ -1,104 +1,437 @@
 {
-  "_comment": "The historical clock. Each event fires once, when its day arrives, and sets the flags listed. Text is the news as it reaches the Cadurci hills. Day 1 is the Cenabum massacre, about 9 January 52 BC; day numbers follow docs/research/chronology-52bc.md.",
-  "events": [
-    {"id": "cenabum", "day": 1, "silent": true, "flags": {"revolt_begun": 1}},
-    {"id": "gergovia_taken", "day": 7, "title": "News from the Arverni",
-     "text": "A potter coming down from the north says Vercingetorix, the young Arvernian noble whose own uncle threw him out of Gergovia, came back with an army of the poor and the desperate and drove out every elder who told him to wait. They call him king now. The potter says he's handsome. The potter is not a reliable witness.",
-     "flags": {"gergovia_taken": 1}},
-    {"id": "lucterius", "day": 12, "title": "A rider in the hills",
-     "text": "Lucterius of the Cadurci is riding from hall to hall, calling men to the revolt in Vercingetorix's name. Every hearth in the hills is arguing about it. Every hearth in Brigodunon is thinking about three hostages.",
-     "flags": {"lucterius_recruiting": 1}},
-    {"id": "verc_north", "day": 24, "title": "The king marches",
-     "text": "Vercingetorix has marched north into the country of the Bituriges with most of his army, to bring them into the war whether they like it or not. Behind him in Gergovia he left a garrison, his hostages, and a row of black stakes on the plateau where the men who said wait were burned.",
-     "flags": {"verc_north": 1, "pit_closed": 1}},
-    {"id": "cevennes", "day": 56, "title": "Caesar in the snow",
-     "text": "Caesar has crossed the Cevennes through snow six feet deep, where everyone agreed no army could go, and his horsemen are burning Arvernian farms. In his own account he will call this a demonstration of Roman diligence. The farmers have another word for it.",
-     "flags": {"caesar_crossed": 1}},
-    {"id": "vellaunodunum", "day": 94, "title": "Caesar on the Liger",
-     "text": "Caesar has come north with his legions faster than anyone thought an army could move in winter. He took Vellaunodunum of the Senones in three days and is marching on Cenabum, to punish the Carnutes for the massacre. Everyone between here and the Liger is packing.",
-     "flags": {"caesar_near_cenabum": 1}},
-    {"id": "cenabum_leaves", "day": 95, "title": "Cenabum empties",
-     "if": ["quest bridge=agreed"],
-     "text": "Word from the Liger: when the news of Vellaunodunum reached Cenabum, Senuacos didn't wait for dark. He stood in the market at noon with his staff and sent the town out by daylight, family by family, upstream and down and over the old ways, and by nightfall Cenabum was empty but for the dogs.",
-     "fx": ["quest bridge done_saved done", "set cenabum_saved"]},
-    {"id": "cenabum_burned_empty", "day": 100, "title": "Cenabum",
-     "if": ["flag cenabum_saved"],
-     "text": "Caesar reached Cenabum at nightfall and found the gates open and nobody to shut them. He burned it anyway, and gave what was left to his soldiers, and crossed the Liger into the country of the Bituriges.",
-     "flags": {"cenabum_burned": 1}},
-    {"id": "cenabum_burned", "day": 100, "unless_flag": "cenabum_saved", "title": "Cenabum",
-     "text": "Caesar reached Cenabum at nightfall. The townsmen tried to slip out over the bridge in the dark, all of them at once, and the bridge was narrow. The legions were waiting at the gate. Cenabum is burned, and the people who were in it are sold or dead.",
-     "flags": {"cenabum_burned": 1}},
-    {"id": "cenabum_bridge_fails", "day": 100, "silent": true,
-     "if": ["quest bridge active"],
-     "fx": ["quest bridge done_failed failed"]},
-    {"id": "cenabum_widow_dies", "day": 100, "silent": true,
-     "if": ["quest widow active"],
-     "fx": ["quest widow done_dead failed"]},
-    {"id": "scorched_earth", "day": 105, "title": "Smoke in the north",
-     "text": "The Bituriges have burned more than twenty of their own towns in a single day, so Caesar's army would find nothing to eat. They begged to spare Avaricum, the most beautiful city in Gaul, and the council let them.",
-     "flags": {"scorched_earth": 1}},
-    {"id": "avaricum_siege", "day": 108, "title": "Avaricum",
-     "text": "Caesar has come up against Avaricum and dug in on the south side, the one side the river and the marsh leave open. Vercingetorix is camped sixteen miles off in the marshes, and he has sent ten thousand picked men into the city. The roads into Avaricum are watched now, by one side or the other, and it has started to rain.",
-     "flags": {"avaricum_siege": 1}},
-    {"id": "assembly", "day": 120, "unless_flag": "act1_done", "title": "The assembly",
-     "text": "The roads have dried, and the Cadurci of Brigodunon have met in assembly without you. Lucterius's man spoke, and nobody who had been to Noviodunum was there to answer him. Vellaunos will tell you how it went.",
-     "flags": {"assembly_met": 1}},
-    {"id": "house_due", "day": 121, "silent": true, "flags": {"house_due": 1}},
-    {"id": "terrace_fire", "day": 133, "silent": true, "flags": {"terrace_fire": 1}},
-    {"id": "breakout_stopped", "day": 136, "silent": true, "flags": {"breakout_stopped": 1}},
-    {"id": "avaricum_fallen", "day": 137, "title": "Avaricum",
-     "text": "Avaricum has fallen. Those who got out say the Romans spared no one: not the old, not the women, not the children. Of about forty thousand people, some eight hundred reached Vercingetorix's camp.",
-     "flags": {"avaricum_fallen": 1}},
-    {"id": "aedui_wavering", "day": 144, "title": "Talk among the Aedui",
-     "text": "A trader up from the Liger says the Aedui are quarrelling. Two men claimed the chief magistracy and Caesar had to come to Decetia to settle it, and the young men of the losing side talk about the Arverni a great deal more than they used to.",
-     "flags": {"aedui_wavering": 1}},
-    {"id": "caesar_gergovia", "day": 161, "title": "Caesar at Gergovia",
-     "text": "Caesar has crossed the Elaver by a trick, rebuilding one of the broken bridges on its old piles while the men watching the river followed the rest of his army downstream, and come up to Gergovia in five marches. He has camped under the mountain. Vercingetorix holds the slopes behind a wall of stone six feet high, and the camps of every people in the revolt are spread along the heights like washing.",
-     "flags": {"gergovia_besieged": 1, "siege_on": 1}},
-    {"id": "litaviccus", "day": 172, "title": "The Aeduan column",
-     "text": "Ten thousand Aeduan foot are on the road to join Caesar at Gergovia under a young noble named Litaviccus, with a train of grain wagons and the Roman traders who travel under the column's protection. Convictolitavis, the Aedui's chief magistrate, has been taking Arvernian silver, they say. Nobody says yet what he bought with it.",
-     "flags": {"litaviccus_column": 1}},
-    {"id": "column_turned", "day": 176, "if": ["!flag column_saved"], "title": "The column turns",
-     "text": "Thirty miles from Gergovia, Litaviccus stopped the Aeduan column and wept, and told it Caesar had murdered Eporedorix and Viridomarus and the Aeduan horse. He had witnesses. The witnesses had been paid. The Roman citizens in the column were tortured to death and the grain taken. Then Caesar came up the road with four legions and all his horse, and showed the column Eporedorix and Viridomarus, alive. The Aedui threw down their arms and begged for their lives. Litaviccus got away to Gergovia with his own men.",
-     "flags": {"column_turned": 1}},
-    {"id": "column_turned_saved", "day": 176, "if": ["flag column_saved"], "title": "The column turns",
-     "text": "Thirty miles from Gergovia, Litaviccus stopped the Aeduan column and told it Caesar had murdered Eporedorix and Viridomarus and the Aeduan horse. The Roman traders in it got away down the road before the killing could start, and took the story to Caesar. He came up with four legions and all his horse and showed the column Eporedorix and Viridomarus, alive. The Aedui threw down their arms and begged for their lives. Litaviccus got away to Gergovia with his own men.",
-     "flags": {"column_turned": 1}},
-    {"id": "cabillonum_riot", "day": 178, "title": "Riot at Cabillonum",
-     "text": "The rumor from the column reached the Aeduan towns before the truth did. At Cabillonum on the Arar they plundered the Roman traders, then promised the tribune Aristius and the merchants safe conduct out of town and fell on them on the road. The Romans held out for a day and a night. Then the truth arrived, and the same men who had done it went to Caesar to say how sorry they were.",
-     "flags": {"cabillonum_riot": 1}},
-    {"id": "riot_over", "day": 180, "silent": true, "flags": {"riot_over": 1}},
-    {"id": "tribune_aside", "day": 180, "silent": true, "if": ["quest tribune active"],
-     "flags": {"tribune_over": 1}, "fx": ["quest tribune failed_aside failed"]},
-    {"id": "sutler_surety", "day": 186, "if": ["quest sutler active", "flag sut_epp", "flag verc_surety"], "title": "The new moon",
-     "text": "The new moon has come to Gergovia, and nobody found the man who sells the grain. Eppillos, Ategnatos's son, was burned on the plateau for it. The king said before it was done that a Cadurcan had stood surety for him, and asked where the Cadurcan was.",
-     "flags": {"surety_broken": 1, "sutler_over": 1, "sut_dead": 1}, "fx": ["quest sutler failed_surety failed", "clear sut_held", "standing arverni -25", "honor -10"]},
-    {"id": "sutler_epp", "day": 186, "if": ["quest sutler active", "flag sut_epp"], "title": "The new moon",
-     "text": "The new moon has come to Gergovia, and nobody found the man who sells the grain. Eppillos, Ategnatos's son, was burned on the plateau for it, as he would have been in the spring.",
-     "flags": {"sutler_over": 1, "sut_dead": 1}, "fx": ["quest sutler failed_sentenced failed", "clear sut_held"]},
-    {"id": "sutler_ateg", "day": 186, "if": ["quest sutler active", "flag sut_ateg"], "title": "The new moon",
-     "text": "The new moon has come to Gergovia, and nobody found the man who sells the grain. Ategnatos of the old uncle's party was burned on the plateau for it. Nobody of his party was there to watch.",
-     "flags": {"sutler_over": 1, "sut_dead": 1, "ategnatos_taken": 1}, "fx": ["quest sutler failed_sentenced failed", "clear sut_held"]},
-    {"id": "sutler_carter", "day": 186, "if": ["quest sutler active", "flag sut_carter"], "title": "The new moon",
-     "text": "The new moon has come to Gergovia, and nobody found the man who sells the grain. Ulatos the carter, who drove the mules, lost his ears for it, and his eyes, and was sent home to the lower town so that everyone could see him.",
-     "flags": {"sutler_over": 1}, "fx": ["quest sutler failed_sentenced failed", "clear sut_held"]},
-    {"id": "wall_day", "day": 190, "silent": true, "flags": {"wall_day": 1}},
-    {"id": "gergovia_victory", "day": 191, "title": "Caesar beaten",
-     "text": "Caesar has been beaten under the walls of Gergovia. His legions came over the stone wall at noon and into the camps, and up to the town's own gate, and were thrown back down the hill with forty-six centurions dead. For the first time in six years, the legions are the ones retreating.",
-     "flags": {"caesar_beaten": 1}},
-    {"id": "wall_missed", "day": 191, "silent": true, "if": ["quest wall active"], "fx": ["quest wall failed_missed failed"]},
-    {"id": "gergovia_lifted", "day": 193, "silent": true, "flags": {"gergovia_lifted": 1}, "fx": ["clear siege_on"]},
-    {"id": "noviodunum", "day": 196, "title": "The Aedui turn",
-     "text": "The Aedui, Rome's oldest friends in Gaul, have thrown over Caesar. They seized his depot at Noviodunum, killed the garrison, and took the hostages, the grain and the pay chest to Bibracte. Somewhere in that baggage are the children of half the peoples of Gaul.",
-     "flags": {"aedui_defected": 1}},
-    {"id": "volcae_raid", "day": 205, "title": "Horsemen from over the Rhine",
-     "text": "Caesar has sent across the Rhine for German horsemen and light foot, and finding their ponies poor, mounted them on the horses of his own officers. Vercingetorix answers by sending the Cadurci and the Ruteni south to raid the Volcae Arecomici in the Province. Lucterius's riders are in the hills again, counting young men.",
-     "flags": {"volcae_raid": 1, "german_horse": 1}},
-    {"id": "council", "day": 215, "title": "The council of all Gaul",
-     "text": "Every people in the revolt has sent its men to Bibracte, and the Aedui, who called the council because they wanted the command, have watched the whole of Gaul vote it to Vercingetorix instead. They submitted. Nobody who was there thinks they liked it.",
-     "flags": {"council_of_gaul": 1}},
-    {"id": "alesia", "day": 230, "title": "Alesia",
-     "text": "Vercingetorix threw his horse at Caesar's column on the march and swore his riders not to come home unless they had ridden through it twice. The Germans took the ridge, and the horse broke. He has fallen back into Alesia of the Mandubii, on its hill between two rivers, and Caesar has started to dig.",
-     "flags": {"alesia_begun": 1, "act2_over": 1}}
-  ]
+ "_comment": "The historical clock. Each event fires once, when its day arrives, and sets the flags listed. Text is the news as it reaches the Cadurci hills. Day 1 is the Cenabum massacre, about 9 January 52 BC; day numbers follow docs/research/chronology-52bc.md.",
+ "events": [
+  {
+   "id": "cenabum",
+   "day": 1,
+   "silent": true,
+   "flags": {
+    "revolt_begun": 1
+   }
+  },
+  {
+   "id": "gergovia_taken",
+   "day": 7,
+   "title": "News from the Arverni",
+   "text": "A potter coming down from the north says Vercingetorix, the young Arvernian noble whose own uncle threw him out of Gergovia, came back with an army of the poor and the desperate and drove out every elder who told him to wait. They call him king now. The potter says he's handsome. The potter is not a reliable witness.",
+   "flags": {
+    "gergovia_taken": 1
+   }
+  },
+  {
+   "id": "lucterius",
+   "day": 12,
+   "title": "A rider in the hills",
+   "text": "Lucterius of the Cadurci is riding from hall to hall, calling men to the revolt in Vercingetorix's name. Every hearth in the hills is arguing about it. Every hearth in Brigodunon is thinking about three hostages.",
+   "flags": {
+    "lucterius_recruiting": 1
+   }
+  },
+  {
+   "id": "verc_north",
+   "day": 24,
+   "title": "The king marches",
+   "text": "Vercingetorix has marched north into the country of the Bituriges with most of his army, to bring them into the war whether they like it or not. Behind him in Gergovia he left a garrison, his hostages, and a row of black stakes on the plateau where the men who said wait were burned.",
+   "flags": {
+    "verc_north": 1,
+    "pit_closed": 1
+   }
+  },
+  {
+   "id": "cevennes",
+   "day": 56,
+   "title": "Caesar in the snow",
+   "text": "Caesar has crossed the Cevennes through snow six feet deep, where everyone agreed no army could go, and his horsemen are burning Arvernian farms. In his own account he will call this a demonstration of Roman diligence. The farmers have another word for it.",
+   "flags": {
+    "caesar_crossed": 1
+   }
+  },
+  {
+   "id": "vellaunodunum",
+   "day": 94,
+   "title": "Caesar on the Liger",
+   "text": "Caesar has come north with his legions faster than anyone thought an army could move in winter. He took Vellaunodunum of the Senones in three days and is marching on Cenabum, to punish the Carnutes for the massacre. Everyone between here and the Liger is packing.",
+   "flags": {
+    "caesar_near_cenabum": 1
+   }
+  },
+  {
+   "id": "cenabum_leaves",
+   "day": 95,
+   "title": "Cenabum empties",
+   "if": [
+    "quest bridge=agreed"
+   ],
+   "text": "Word from the Liger: when the news of Vellaunodunum reached Cenabum, Senuacos didn't wait for dark. He stood in the market at noon with his staff and sent the town out by daylight, family by family, upstream and down and over the old ways, and by nightfall Cenabum was empty but for the dogs.",
+   "fx": [
+    "quest bridge done_saved done",
+    "set cenabum_saved"
+   ]
+  },
+  {
+   "id": "cenabum_burned_empty",
+   "day": 100,
+   "title": "Cenabum",
+   "if": [
+    "flag cenabum_saved"
+   ],
+   "text": "Caesar reached Cenabum at nightfall and found the gates open and nobody to shut them. He burned it anyway, and gave what was left to his soldiers, and crossed the Liger into the country of the Bituriges.",
+   "flags": {
+    "cenabum_burned": 1
+   }
+  },
+  {
+   "id": "cenabum_burned",
+   "day": 100,
+   "unless_flag": "cenabum_saved",
+   "title": "Cenabum",
+   "text": "Caesar reached Cenabum at nightfall. The townsmen tried to slip out over the bridge in the dark, all of them at once, and the bridge was narrow. The legions were waiting at the gate. Cenabum is burned, and the people who were in it are sold or dead.",
+   "flags": {
+    "cenabum_burned": 1
+   }
+  },
+  {
+   "id": "cenabum_bridge_fails",
+   "day": 100,
+   "silent": true,
+   "if": [
+    "quest bridge active"
+   ],
+   "fx": [
+    "quest bridge done_failed failed"
+   ]
+  },
+  {
+   "id": "cenabum_widow_dies",
+   "day": 100,
+   "silent": true,
+   "if": [
+    "quest widow active"
+   ],
+   "fx": [
+    "quest widow done_dead failed"
+   ]
+  },
+  {
+   "id": "scorched_earth",
+   "day": 105,
+   "title": "Smoke in the north",
+   "text": "The Bituriges have burned more than twenty of their own towns in a single day, so Caesar's army would find nothing to eat. They begged to spare Avaricum, the most beautiful city in Gaul, and the council let them.",
+   "flags": {
+    "scorched_earth": 1
+   }
+  },
+  {
+   "id": "avaricum_siege",
+   "day": 108,
+   "title": "Avaricum",
+   "text": "Caesar has come up against Avaricum and dug in on the south side, the one side the river and the marsh leave open. Vercingetorix is camped sixteen miles off in the marshes, and he has sent ten thousand picked men into the city. The roads into Avaricum are watched now, by one side or the other, and it has started to rain.",
+   "flags": {
+    "avaricum_siege": 1
+   }
+  },
+  {
+   "id": "assembly",
+   "day": 120,
+   "unless_flag": "act1_done",
+   "title": "The assembly",
+   "text": "The roads have dried, and the Cadurci of Brigodunon have met in assembly without you. Lucterius's man spoke, and nobody who had been to Noviodunum was there to answer him. Vellaunos will tell you how it went.",
+   "flags": {
+    "assembly_met": 1
+   }
+  },
+  {
+   "id": "house_due",
+   "day": 121,
+   "silent": true,
+   "flags": {
+    "house_due": 1
+   }
+  },
+  {
+   "id": "terrace_fire",
+   "day": 133,
+   "silent": true,
+   "flags": {
+    "terrace_fire": 1
+   }
+  },
+  {
+   "id": "breakout_stopped",
+   "day": 136,
+   "silent": true,
+   "flags": {
+    "breakout_stopped": 1
+   }
+  },
+  {
+   "id": "avaricum_fallen",
+   "day": 137,
+   "title": "Avaricum",
+   "text": "Avaricum has fallen. Those who got out say the Romans spared no one: not the old, not the women, not the children. Of about forty thousand people, some eight hundred reached Vercingetorix's camp.",
+   "flags": {
+    "avaricum_fallen": 1
+   }
+  },
+  {
+   "id": "aedui_wavering",
+   "day": 144,
+   "title": "Talk among the Aedui",
+   "text": "A trader up from the Liger says the Aedui are quarrelling. Two men claimed the chief magistracy and Caesar had to come to Decetia to settle it, and the young men of the losing side talk about the Arverni a great deal more than they used to.",
+   "flags": {
+    "aedui_wavering": 1
+   }
+  },
+  {
+   "id": "caesar_gergovia",
+   "day": 161,
+   "title": "Caesar at Gergovia",
+   "text": "Caesar has crossed the Elaver by a trick, rebuilding one of the broken bridges on its old piles while the men watching the river followed the rest of his army downstream, and come up to Gergovia in five marches. He has camped under the mountain. Vercingetorix holds the slopes behind a wall of stone six feet high, and the camps of every people in the revolt are spread along the heights like washing.",
+   "flags": {
+    "gergovia_besieged": 1,
+    "siege_on": 1
+   }
+  },
+  {
+   "id": "litaviccus",
+   "day": 172,
+   "title": "The Aeduan column",
+   "text": "Ten thousand Aeduan foot are on the road to join Caesar at Gergovia under a young noble named Litaviccus, with a train of grain wagons and the Roman traders who travel under the column's protection. Convictolitavis, the Aedui's chief magistrate, has been taking Arvernian silver, they say. Nobody says yet what he bought with it.",
+   "flags": {
+    "litaviccus_column": 1
+   }
+  },
+  {
+   "id": "column_turned",
+   "day": 176,
+   "if": [
+    "!flag column_saved"
+   ],
+   "title": "The column turns",
+   "text": "Thirty miles from Gergovia, Litaviccus stopped the Aeduan column and wept, and told it Caesar had murdered Eporedorix and Viridomarus and the Aeduan horse. He had witnesses. The witnesses had been paid. The Roman citizens in the column were tortured to death and the grain taken. Then Caesar came up the road with four legions and all his horse, and showed the column Eporedorix and Viridomarus, alive. The Aedui threw down their arms and begged for their lives. Litaviccus got away to Gergovia with his own men.",
+   "flags": {
+    "column_turned": 1
+   }
+  },
+  {
+   "id": "column_turned_saved",
+   "day": 176,
+   "if": [
+    "flag column_saved"
+   ],
+   "title": "The column turns",
+   "text": "Thirty miles from Gergovia, Litaviccus stopped the Aeduan column and told it Caesar had murdered Eporedorix and Viridomarus and the Aeduan horse. The Roman traders in it got away down the road before the killing could start, and took the story to Caesar. He came up with four legions and all his horse and showed the column Eporedorix and Viridomarus, alive. The Aedui threw down their arms and begged for their lives. Litaviccus got away to Gergovia with his own men.",
+   "flags": {
+    "column_turned": 1
+   }
+  },
+  {
+   "id": "cabillonum_riot",
+   "day": 178,
+   "title": "Riot at Cabillonum",
+   "text": "The rumor from the column reached the Aeduan towns before the truth did. At Cabillonum on the Arar they plundered the Roman traders, then promised the tribune Aristius and the merchants safe conduct out of town and fell on them on the road. The Romans held out for a day and a night. Then the truth arrived, and the same men who had done it went to Caesar to say how sorry they were.",
+   "flags": {
+    "cabillonum_riot": 1
+   }
+  },
+  {
+   "id": "riot_over",
+   "day": 180,
+   "silent": true,
+   "flags": {
+    "riot_over": 1
+   }
+  },
+  {
+   "id": "tribune_aside",
+   "day": 180,
+   "silent": true,
+   "if": [
+    "quest tribune active"
+   ],
+   "flags": {
+    "tribune_over": 1
+   },
+   "fx": [
+    "quest tribune failed_aside failed"
+   ]
+  },
+  {
+   "id": "sutler_surety",
+   "day": 186,
+   "if": [
+    "quest sutler active",
+    "flag sut_epp",
+    "flag verc_surety"
+   ],
+   "title": "The new moon",
+   "text": "The new moon has come to Gergovia, and nobody found the man who sells the grain. Eppillos, Ategnatos's son, was burned on the plateau for it. The king said before it was done that a Cadurcan had stood surety for him, and asked where the Cadurcan was.",
+   "flags": {
+    "surety_broken": 1,
+    "sutler_over": 1,
+    "sut_dead": 1
+   },
+   "fx": [
+    "quest sutler failed_surety failed",
+    "clear sut_held",
+    "standing arverni -25",
+    "honor -10"
+   ]
+  },
+  {
+   "id": "sutler_epp",
+   "day": 186,
+   "if": [
+    "quest sutler active",
+    "flag sut_epp"
+   ],
+   "title": "The new moon",
+   "text": "The new moon has come to Gergovia, and nobody found the man who sells the grain. Eppillos, Ategnatos's son, was burned on the plateau for it, as he would have been in the spring.",
+   "flags": {
+    "sutler_over": 1,
+    "sut_dead": 1
+   },
+   "fx": [
+    "quest sutler failed_sentenced failed",
+    "clear sut_held"
+   ]
+  },
+  {
+   "id": "sutler_ateg",
+   "day": 186,
+   "if": [
+    "quest sutler active",
+    "flag sut_ateg"
+   ],
+   "title": "The new moon",
+   "text": "The new moon has come to Gergovia, and nobody found the man who sells the grain. Ategnatos of the old uncle's party was burned on the plateau for it. Nobody of his party was there to watch.",
+   "flags": {
+    "sutler_over": 1,
+    "sut_dead": 1,
+    "ategnatos_taken": 1
+   },
+   "fx": [
+    "quest sutler failed_sentenced failed",
+    "clear sut_held"
+   ]
+  },
+  {
+   "id": "sutler_carter",
+   "day": 186,
+   "if": [
+    "quest sutler active",
+    "flag sut_carter"
+   ],
+   "title": "The new moon",
+   "text": "The new moon has come to Gergovia, and nobody found the man who sells the grain. Ulatos the carter, who drove the mules, lost his ears for it, and his eyes, and was sent home to the lower town so that everyone could see him.",
+   "flags": {
+    "sutler_over": 1
+   },
+   "fx": [
+    "quest sutler failed_sentenced failed",
+    "clear sut_held"
+   ]
+  },
+  {
+   "id": "wall_day",
+   "day": 190,
+   "silent": true,
+   "flags": {
+    "wall_day": 1
+   }
+  },
+  {
+   "id": "gergovia_victory",
+   "day": 191,
+   "title": "Caesar beaten",
+   "text": "Caesar has been beaten under the walls of Gergovia. His legions came over the stone wall at noon and into the camps, and up to the town's own gate, and were thrown back down the hill with forty-six centurions dead. For the first time in six years, the legions are the ones retreating.",
+   "flags": {
+    "caesar_beaten": 1
+   }
+  },
+  {
+   "id": "wall_missed",
+   "day": 191,
+   "silent": true,
+   "if": [
+    "quest wall active"
+   ],
+   "fx": [
+    "quest wall failed_missed failed"
+   ]
+  },
+  {
+   "id": "gergovia_lifted",
+   "day": 193,
+   "silent": true,
+   "flags": {
+    "gergovia_lifted": 1
+   },
+   "fx": [
+    "clear siege_on"
+   ]
+  },
+  {
+   "id": "noviodunum",
+   "day": 196,
+   "title": "The Aedui turn",
+   "text": "The Aedui, Rome's oldest friends in Gaul, have thrown over Caesar. They seized his depot at Noviodunum, killed the garrison, and took the hostages, the grain and the pay chest to Bibracte. Somewhere in that baggage are the children of half the peoples of Gaul.",
+   "flags": {
+    "aedui_defected": 1
+   }
+  },
+  {
+   "id": "volcae_raid",
+   "day": 205,
+   "title": "Horsemen from over the Rhine",
+   "text": "Caesar has sent across the Rhine for German horsemen and light foot, and finding their ponies poor, mounted them on the horses of his own officers. Vercingetorix answers by sending the Cadurci and the Ruteni south to raid the Volcae Arecomici in the Province. Lucterius's riders are in the hills again, counting young men.",
+   "flags": {
+    "volcae_raid": 1,
+    "german_horse": 1
+   }
+  },
+  {
+   "id": "council",
+   "day": 215,
+   "title": "The council of all Gaul",
+   "text": "Every people in the revolt has sent its men to Bibracte, and the Aedui, who called the council because they wanted the command, have watched the whole of Gaul vote it to Vercingetorix instead. They submitted. Nobody who was there thinks they liked it.",
+   "flags": {
+    "council_of_gaul": 1
+   }
+  },
+  {
+   "id": "council_default",
+   "day": 217,
+   "silent": true,
+   "if": [
+    "!flag council_attended"
+   ],
+   "flags": {
+    "hostages_threats": 1
+   }
+  },
+  {
+   "id": "council_dan",
+   "day": 217,
+   "silent": true,
+   "if": [
+    "!flag council_attended",
+    "!flag dannotalos_dead",
+    "!flag dannotalos_interdicted"
+   ],
+   "flags": {
+    "dannotalos_rises": 1
+   }
+  },
+  {
+   "id": "alesia",
+   "day": 230,
+   "title": "Alesia",
+   "text": "Vercingetorix threw his horse at Caesar's column on the march and swore his riders not to come home unless they had ridden through it twice. The Germans took the ridge, and the horse broke. He has fallen back into Alesia of the Mandubii, on its hill between two rivers, and Caesar has started to dig.",
+   "flags": {
+    "alesia_begun": 1,
+    "act2_over": 1
+   }
+  }
+ ]
 }

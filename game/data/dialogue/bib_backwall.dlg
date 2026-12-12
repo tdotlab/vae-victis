@@ -1,0 +1,44 @@
+// The back wall of the hostage house at Bibracte, against the inner rampart.
+// The night route for The Children of Gaul: Sneak, easier if Ateula has told
+// you about the panel. Getting caught closes it for good and costs you with
+// the Aedui.
+@speaker The hostage house
+=== start
+[flag night_caught] -> caught_before
+[!quest children active] -> wall
+[!night] -> day
+The back wall of the hostage house is wattle and daub, twenty paces from the dark bank of the inner rampart. Up on the rampart a sentry walks, stops, and walks again. Inside, somebody small is coughing in their sleep.
+[flag ateula_panel] Ateula's panel is where she said: lighter than the rest, new withies under a skin of dust.
+* [flag ateula_panel, roll sneak 10] Ease the new panel out and bring them through, one at a time. -> out | caught
+* [!flag ateula_panel, roll sneak -15] Cut a way through the wattle and bring them through, one at a time. -> out | caught
+* Not tonight. -> END
+
+=== wall
+The back wall of the hostage house is wattle and daub, close up against the inner rampart. Nobody guards it. Nobody has to: the front door has a man on it, and the rampart has men on it, and the children in the house have nowhere to go.
+-> END
+
+=== day
+The back wall of the hostage house, against the inner rampart. In daylight there's a woman beating a rug on the rampart path, two boys throwing stones at a crow, and a sentry who has nothing to watch except you.
+-> END
+
+=== out
+~ set children_freed; quest children done_night done; standing aedui -10; xp 150
+It takes the whole of the third watch.
+[!flag iccios_out] Iccios comes through first, sideways, with his shoulders scraping, and then reaches back for the others.
+[!flag epo_out] {sibling} comes through without a sound and stands with her hand flat on the rampart bank, listening, the way you taught her when she was six.
+[!flag ateula_out, !flag ateula_stays] Ateula comes last, with her scrap of wax in her teeth.
+[flag ateula_stays] Ateula isn't with them. She's in the vergobret's hall with her rolls and her lamp, and she stays there. In the morning she'll be the one who writes down who's missing.
+
+You put the panel back. Down the back of the rampart in the dark, round the hill by the sheep path, out through a gap in the outer wall where a hundred years of sheep have kept the bank low. By dawn you're two hills away and the Aedui are counting the house.
+-> END
+
+=== caught
+~ set night_caught; standing aedui -15; xp 20
+A dog. You never see it. It sees you, and the sentry on the rampart sees where it's looking, and then there are torches and men with spears and the vergobret's man from the door, in his shirt, very angry.
+
+They don't kill you. You're a Gaul and a guest of the city, and the vergobret doesn't want blood on his hostage house. They beat you, competently, and throw you out into the lane, and the next night there are two men on the back wall and a new panel, well daubed.
+-> END
+
+=== caught_before
+The back wall of the hostage house has a new panel in it, well daubed, and two of the vergobret's men sitting against it with a jar between them. They watch you all the way past.
+-> END

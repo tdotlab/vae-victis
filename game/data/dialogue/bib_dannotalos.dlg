@@ -77,6 +77,8 @@ The thigh joint, the best of the pig, goes by right to the big man with the brok
 * [item master_book, !flag dan_partner, !flag dan_enemy, !flag partners_split] "I have the house's master book." -> join
 * [flag pens_dannotalos, !flag dan_partner, !flag dan_enemy, !flag partners_split] "Your overseer at the Pens holds the stock on your account now. Not Vettius's." -> join_pens
 * [!flag camp_heard] "Who does your catching?" -> catching
+* [quest children active, !flag dan_ransom_asked] "Brigodunon's children are in the vergobret's hostage house, with your marks against their names. What will you take for them?" -> ransom
+* [quest children active, flag dan_ransom_asked, !flag dan_enemy] "About Brigodunon's children." -> ransom_hub
 * [!flag dan_draw] Draw your knife. -> draw
 * "Goodbye." -> END
 
@@ -254,3 +256,26 @@ He's off the bench and behind the hearth before you're on him, quicker than you'
 === kill_guest
 ~ violate dannotalos; fight
 He's off the bench and behind the hearth before you're on him, quicker than you'd think, and his men come over the tables.
+
+=== ransom
+~ set dan_ransom_asked
+[flag dan_partner] He waves a hand. "Partner. Take them. I'll write the release. They were never worth the trouble the vergobret's been giving me over them."
+[flag dan_partner] -> ransom_free
+[flag dan_enemy] "From you?" He smiles. "Nothing you could carry." He goes back to his tablet.
+[flag dan_enemy] -> hub
+He finds the place on his tablet without looking. "Bought forward from Rome, half paid. The Romans won't be collecting the other half, so they're the cheapest thing I own." He taps the wax. "But the vergobret has them in his house, and I have to buy them back from him in favors, and favors are dear this summer. {price children_ransom}, and I write the release under my horse seal, and the vergobret honors it."
+-> ransom_hub
+
+=== ransom_hub
+* [price children_ransom] Pay him. ({price children_ransom}) -> ransom_paid ~ pay children_ransom
+* "Not yet." -> hub
+
+=== ransom_paid
+~ set children_freed; quest children done_ransom done; xp 80
+He counts it, writes the release in the slow square hand of a man who learned his letters late, and seals it with the horse. "Done," he says. "That's the first honest sale I've made this year." He looks almost pleased about it.
+-> hub
+
+=== ransom_free
+~ set children_freed; quest children done_ransom done; xp 80
+He writes it there and then, seals it with the horse, and hands it to you with the wax still warm. "Don't say I never gave you anything."
+-> hub

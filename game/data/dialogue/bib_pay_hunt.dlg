@@ -1,0 +1,45 @@
+// One of Eporedorix's riders has come to Bibracte for the silver the player
+// took out of the pay chest at Noviodunum while the Aedui were dividing it.
+// Give it back, bluff, stare him down, or pay him off; refuse and the Aedui
+// hear of it.
+=== start
+[flag pay_settled] -> END
+A young Aeduan with a gold torc and a rider's walk steps in front of you, not quite blocking the road, smiling. You've seen him before: in the paymaster's room at Noviodunum, in the firelight, telling the others how much was whose.
+
+"The Cadurcan with the cloak," he says. "Eporedorix divided Caesar's silver very fairly that night. Everyone had a share. And then some of the shares were short, and we wondered why, and someone remembered a Cadurcan with a heavy cloak." He holds out his hand. "Two hundred."
+* [silver 200] Give him two hundred. -> paid ~ silver -200
+* [roll speech -10] "I was in the stable all night, saving a Helvian from your friends. Ask them." -> bluffed | bluff_failed
+* [roll PRE -10] Look at his hand until he takes it back. -> stared | bluff_failed
+* [silver 60] "Sixty, and you never saw me." -> bought ~ silver -60
+* "No." -> refused
+
+=== paid
+~ set pay_settled; standing aedui 5
+He counts it in front of you, coin by coin, and then grins and claps you on the shoulder. "There. Now we're both thieves of Caesar's, and it's all very fair." He goes.
+-> END
+
+=== bluffed
+~ set pay_settled; xp 30
+He looks at you for a while. "The stable," he says. "Yes. Somebody did say something about a Helvian." He laughs. "Then I've been chasing the wrong cloak. Go on." He doesn't apologize. He's an Aeduan noble; it's not in his training.
+-> END
+
+=== stared
+~ set pay_settled; xp 30
+You look at his hand. He looks at your face, and then past you, at whoever's watching, and decides he doesn't want to be the man who fought a Cadurcan in the street over a few coins of Caesar's. "Keep it," he says. "Buy yourself a better cloak." He goes.
+-> END
+
+=== bluff_failed
+"No," he says, still pleasant. "Two hundred." He hasn't moved his hand.
+* [silver 200] Give him two hundred. -> paid ~ silver -200
+* [silver 60] "Sixty, and you never saw me." -> bought ~ silver -60
+* "No." -> refused
+
+=== bought
+~ set pay_settled
+He weighs it, and decides that sixty in the hand is better than two hundred in a quarrel. "Never saw you," he agrees, and drops it into his belt.
+-> END
+
+=== refused
+~ set pay_settled; standing aedui -15
+He shrugs. "Then the vergobret will hear that a Cadurcan thief of Caesar's is walking round Bibracte. He likes to hear things." He goes. By evening, the Aedui you pass in the street don't look at you, or look too long.
+-> END

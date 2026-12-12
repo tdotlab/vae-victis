@@ -140,6 +140,25 @@
      "x": 2
     }
    ]
+  },
+  "children_ransom": {
+   "_comment": "Buying Brigodunon's children off Dannotalos's account at Bibracte, after the Aedui take Noviodunum and the sale is real. Gone at Alesia.",
+   "base": 300,
+   "barter": true,
+   "steps": [
+    {
+     "if": [
+      "flag alesia_begun"
+     ],
+     "x": 0
+    }
+   ]
+  },
+  "bard_debts": {
+   "_comment": "What Bitugenos owes the wine sellers of Bibracte.",
+   "base": 45,
+   "barter": true,
+   "steps": []
   }
  },
  "markets": [

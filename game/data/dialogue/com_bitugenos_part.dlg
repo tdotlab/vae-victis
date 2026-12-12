@@ -1,0 +1,25 @@
+// Bitugenos has had enough of the player (opinion at or below his leave_at).
+// A bard can always find another patron.
+=== start
+[flag guest_murder] -> guest
+Bitugenos stops at a crossroads and sits down on the milestone, if it is one, with the lyre across his knees.
+
+"I've been composing your song," he says. "I've got to the part I'm at now, and I can't make it scan. Every verse I try comes out a satire." He looks up. "I don't want to be the man who sang that one."
+-> plead
+
+=== guest
+Bitugenos won't look at you. "A man killed under his own roof by his guest. Do you know how many songs there are about that? Hundreds. All the same. They all end the same way, too." He gets up. "I'll sing it. I won't be in it."
+* "Then go." -> goes
+
+=== plead
+* [speech 55] "Then sing what happens next. You don't know the ending yet. Neither do I." -> stays ~ opinion bitugenos 15; xp 25
+* [renown >= 25] "Half of Gaul knows my name because of you. Leave now and they'll learn the rest from someone else." -> stays ~ opinion bitugenos 12; xp 25
+* "Go on, then. Find a better patron." -> goes
+
+=== stays
+He plucks a string, listens to it die. "You're right, I don't. That's the trouble with singing about the living." He gets up. "All right. A while longer."
+-> END
+
+=== goes
+~ part
+He goes, singing something under his breath that you can't quite make out, and probably shouldn't try to.

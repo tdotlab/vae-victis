@@ -15,7 +15,13 @@
 [flag aedui_wavering, !flag gergovia_besieged] "Caesar came to Decetia and gave the magistracy to Convictolitavis, because the priests chose him. Cotus's family won't forget it. And now Caesar wants all our horse and ten thousand foot for his war, and the young men say the Arverni pay better."
 [flag gergovia_besieged, !flag litaviccus_column] "Caesar's in front of Gergovia with all his legions, and Eporedorix has gone to him with the horse. They're sending ten thousand foot after them under Litaviccus." A look. "Litaviccus. Of all people."
 [flag litaviccus_column, !flag cabillonum_riot] "They're saying Caesar killed our nobles at Gergovia, Eporedorix and Viridomarus and all the rest. Others say it's a lie. Nobody knows which."
-[flag cabillonum_riot] "They plundered the Roman traders at Cabillonum, and promised them safe conduct, and then killed them on the road. Now everyone's saying it was a misunderstanding." He laughs, not much. "Everyone's very sorry. Everyone's keeping what they took."
+[flag cabillonum_riot, !flag aedui_defected] "They plundered the Roman traders at Cabillonum, and promised them safe conduct, and then killed them on the road. Now everyone's saying it was a misunderstanding." He laughs, not much. "Everyone's very sorry. Everyone's keeping what they took."
+[flag aedui_defected, !flag council_of_gaul] "We've gone over. Eporedorix and Viridomarus took Noviodunum and burned it, and brought all the Romans' horses and the hostages back here." A look up the hill at the house with the barred shutters. "We've called all Gaul to a council on the hill. We'll have the command. We've always had the command."
+[flag aedui_defected, !flag council_of_gaul] "The bard that was beaten at the gate? He sang that the Aedui were Rome's brothers for a hundred years and Rome's thieves for one night. Eporedorix's boys didn't care for it." A shrug. "Good song, though."
+[flag council_of_gaul] "All Gaul voted for the Arvernian. The whole council, shouting. Our nobles had to stand there and listen to it." He spits. "We had the command of Gaul for a hundred years, under Rome, and we gave up Rome to get it, and now we haven't got either."
+[flag hostages_freed_gaul] "They're sending the children in the house home after the harvest. The council made the vergobret do it. He says it was his idea."
+[flag hostages_threats] "The children in the house on the hill stay till every people's sent its men. The vergobret sends their fathers a letter every month, to remind them." He doesn't smile. "Very polite letters."
+[flag dan_given_up] "Dannotalos's clients have all gone to other halls since the council. His tablets aren't worth the wax, they say. He's still got the horses, and nobody to sell them to."
 * "Where does Dannotalos live?" -> dan
 * "Goodbye." -> END
 

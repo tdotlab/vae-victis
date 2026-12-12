@@ -1,456 +1,509 @@
 {
-  "quests": [
-    {
-      "id": "hostages",
-      "name": "The Three Hostages",
-      "main": true,
-      "xp": 0,
-      "stages": {
-        "summoned": "Vellaunos has sent for me. Whatever it is, it has to do with the news from Cenabum.",
-        "find_tally": "Five years ago Brigodunon gave Rome three hostages: Ateula, Iccios, and my sibling Eponina. If the Cadurci join the revolt, Rome kills or sells them. Vellaunos wants them home before the spring assembly. First I need the Roman tally that says where they were sent. It was kept at the shrine, and it is gone. Cintugnatos the vates knows more.",
-        "read_tally": "I have the tally back. Nobody in Brigodunon reads Roman letters. Vellaunos says Sulicena, headwoman of Vindomagos, trades with everyone; she may know who can.",
-        "ask_riders": "Sulicena can't read the tally either. The horsemen holding the ford at the Oltis served in Caesar's cavalry and would know a Roman depot mark. So would Lugurix, the salt merchant in Vindomagos, for a price.",
-        "north": "The tally was cut at Noviodunum, Caesar's depot on the Liger, in Aedui country. Vellaunos should hear this.",
-        "reported": "Vellaunos knows. The road goes north, to Noviodunum, and I have to be back before the assembly meets in the spring.",
-        "inside": "I found them at Noviodunum, in the depot on the Liger: Eponina in the long house by the river, Iccios at the forge, Ateula copying the quartermaster's rolls. The quartermaster is Lucius Orbius, the man who cut our tally. Now to get them out.",
-        "freed": "All three are out of Noviodunum and on the road home. Now Vellaunos, and the assembly.",
-        "freed_some": "I got them out of Noviodunum, but not all of them. Ateula stayed. Vellaunos has to hear it from me before the assembly.",
-        "left": "I left them at Noviodunum. Vellaunos has to hear it from me before the assembly.",
-        "done_rising": "The assembly of Brigodunon voted to join the revolt. Whatever comes next, it comes for all of us.",
-        "done_faith": "The assembly of Brigodunon voted to keep faith with Rome, and to sit out the war if Rome and the king will let it.",
-        "done_split": "The assembly of Brigodunon could not agree. Those who want war will ride with Lucterius; the rest stay home and keep their heads down.",
-        "done_late": "The assembly met without me and voted to join the revolt. I was somewhere else."
-      }
-    },
-    {
-      "id": "grotto",
-      "name": "The Grotto of the Hanging Dead",
-      "xp": 100,
-      "stages": {
-        "start": "Someone broke into the shrine and took the offerings and the Roman tally. Cintugnatos thinks it was the outlaws living in the Grotto of the Hanging Dead, northeast of Brigodunon.",
-        "pardon_asked": "The outlaws are led by Dubnacos, exiled from Brigodunon three winters ago for a killing. He will give back the tally for sixty silver, or for Vellaunos's word that he can come home.",
-        "pardon_granted": "Vellaunos has agreed to let Dubnacos come home. I should tell him.",
-        "done": "I have the tally back.",
-        "done_pardon": "Dubnacos gave back the tally and is coming home. Vellaunos gave his word, and so, in a way, did I.",
-        "done_bought": "I bought the tally back from Dubnacos.",
-        "done_lied": "I told Dubnacos he was pardoned. He wasn't. He gave me the tally and left the grotto, heading for a home that won't take him.",
-        "done_scared": "The outlaws fled the grotto and left the tally behind."
-      }
-    },
-    {
-      "id": "ford",
-      "name": "The Ford at the Oltis",
-      "xp": 150,
-      "stages": {
-        "start": "Sulicena of Vindomagos has twenty sacks of grain promised to Brigodunon, but a band of Germanic horsemen, deserters from Caesar's cavalry, holds the ford at the Oltis and takes a toll from everything that crosses. Their leader is called Haldo.",
-        "toll_paid": "I paid Haldo's toll. Brigodunon's grain crosses this season. I should tell Sulicena.",
-        "riders_gone": "I convinced the riders that the Arverni were coming. They rode off. I should tell Sulicena, before anyone finds out there's no army.",
-        "riders_recalled": "I gave Haldo a forged Roman order promising pardon at Noviodunum. The riders went north to collect it. I should tell Sulicena.",
-        "riders_hired": "The riders have sworn to ride for Brigodunon when they are called, and have left the ford. I should tell Sulicena.",
-        "horses_stolen": "I ran off the riders' horses in the night. Men on foot are easier to talk to.",
-        "riders_walked": "The riders left the ford on foot. I should tell Sulicena.",
-        "riders_dead": "The riders are dead. I should tell Sulicena.",
-        "done": "The ford at the Oltis is open and Brigodunon's grain is crossing."
-      }
-    },
-    {
-      "id": "sandbox_spear",
-      "name": "The Grandson's Spear",
-      "xp": 50,
-      "stages": {
-        "get_spear": "Get Old Cottos's grandson's spear back from the bandits by the river."
-      }
-    },
-    {
-      "id": "vettius",
-      "name": "A Roman in Gergovia",
-      "main": true,
-      "xp": 200,
-      "stages": {
-        "rumor": "Vercingetorix's men are hunting a Roman who kept accounts for a trading house in Gergovia and didn't get out when the news came from Cenabum. Somebody in the lower town is hiding him.",
-        "found": "The Roman is Paconius, a freedman clerk, passing as Theron's Greek bookkeeper in the lower town. He has his master's tablets and won't let them out of his sight.",
-        "tablets": "I have the clerk's tablets: Roman accounts, written small and close in Latin. I need someone who can read them, or enough Latin of my own.",
-        "read": "The tablets are the accounts of the house of Aulus Vettius Calvus, who trades in wine and in people. Brigodunon's three hostages are entered as sold forward: bought from the depot at Noviodunum, to be handed over when the fighting season ends, on account of an Aeduan noble called Dannotalos. Avaricum is in there too, as a line with no number in it yet. Nobody has besieged Avaricum."
-      }
-    },
-    {
-      "id": "levy",
-      "name": "The King's Levy",
-      "xp": 150,
-      "stages": {
-        "start": "Ollognatos, the king's hostage-master, wants Brigodunon to send two children of its leading families to Gergovia as hostages, and ten spearmen with them. Rome already has three of ours.",
-        "done_pledged": "I promised Ollognatos that Brigodunon would send two children and ten spears. Vellaunos doesn't know yet.",
-        "done_self": "I gave Ollognatos myself as Brigodunon's pledge: my oath to the king in place of two children. If Brigodunon goes back on the revolt, I'm the one who pays.",
-        "done_lucterius": "I convinced Ollognatos that the Cadurci give hostages as a people, through Lucterius, not hill fort by hill fort. The demand goes to Lucterius. It will come back, but not this month.",
-        "done_iron": "I paid Brigodunon's levy in silver for iron, and Ollognatos wrote it down as spears. No children this time.",
-        "done_vindomagos": "I told Ollognatos that Vindomagos is richer than Brigodunon and closer to the road. He sent riders there instead.",
-        "done_refused": "I told Ollognatos that Brigodunon would give nothing. He cut a notch in a stick and put it behind his ear."
-      }
-    },
-    {
-      "id": "pit",
-      "name": "The Uncle's Man",
-      "xp": 150,
-      "stages": {
-        "start": "Ategnatos, an old noble of the uncle's party, says his son Eppillos is in the pit on the plateau, condemned to burn for sending word to Gobannitio. The king carries out his sentences before he marches. Ategnatos wants his son alive, whatever it costs.",
-        "guard_paid": "The pit guard will look the other way tonight. I need to be at the pit after dark.",
-        "done_spared": "The king spared Eppillos the fire. He serves in the front rank now, which may come to the same thing, slower.",
-        "done_ears": "Eppillos won't burn. He loses his ears instead, and lives, and everyone who sees him will know why.",
-        "done_freed": "I got Eppillos out of the pit at night. He ran for the hills and his great-uncle. Ategnatos owes me for the rest of his life, if the king doesn't find out how short that is.",
-        "done_betrayed": "I told Ollognatos that Ategnatos meant to get his son out of the pit. Now there are two of them in it.",
-        "failed": "The king marched north, and before he went he carried out his sentences. Eppillos burned."
-      }
-    },
-    {
-      "id": "theron",
-      "name": "The Greek",
-      "xp": 75,
-      "stages": {
-        "start": "Theron of Massilia wants out of Gergovia. A Greek isn't a Roman, but the men hunting Romans aren't good at telling the difference, and he has started to notice them looking. He would travel with someone who can use a spear, if the price were right.",
-        "done": "Theron travels with me. He reads Latin and Greek, keeps accounts, haggles like a man possessed, and will run at the first sign of a fight. He says this is a sign of intelligence."
-      }
-    },
-    {
-      "id": "factor",
-      "name": "The Empty Line",
-      "main": true,
-      "xp": 200,
-      "stages": {
-        "rumor": "Sumelis in the forum says there is an Aeduan in Avaricum who buys grain and never takes any away. He writes a great deal, she says. The line for Avaricum in the Vettius day book was empty.",
-        "found": "The Aeduan is Epomeduos, an agent of Dannotalos. He is listing Avaricum's households, and what each would fetch, for when the city falls. He also knows where Brigodunon's three are: at Noviodunum, until the autumn.",
-        "done_exposed": "I showed Senodonnos what Epomeduos was writing. They took him to the wall. Senodonnos gave me the letter they found on him, Dannotalos's own, for the gate at Noviodunum.",
-        "done_turned": "Epomeduos works for me now, or says he does. He wrote me into Dannotalos's letter for the gate at Noviodunum as his partner.",
-        "done_bought": "I bought Dannotalos's letter for the gate at Noviodunum from Epomeduos. He sold it the way he sells everything, without a flicker.",
-        "done_killed": "Epomeduos is dead. Dannotalos's letter for the gate at Noviodunum was on him.",
-        "done_stolen": "I have Dannotalos's letter for the gate at Noviodunum, and Epomeduos doesn't."
-      }
-    },
-    {
-      "id": "countermine",
-      "name": "Under the Terrace",
-      "xp": 150,
-      "stages": {
-        "start": "Andecamulos the ironmaster runs the countermines under Avaricum's wall. The Romans are building a terrace against the south wall, and his miners dig under it to bring it down or burn it. He needs hands, ears, pitch, or someone mad enough to go out at night with a torch.",
-        "done_dug": "I dug in Andecamulos's countermine until I couldn't stand. The drift reached under the terrace.",
-        "done_heard": "I heard the Roman sappers through the clay and showed the miners where to break in on them.",
-        "done_pitch": "I brought Andecamulos the pitch for the fire under the terrace.",
-        "done_fired": "I went out over the wall at night with the picked men and set fire to the Roman sheds. They put it out by morning. They always do.",
-        "failed": "Avaricum fell before I did anything for the countermine. Nobody is left to ask."
-      }
-    },
-    {
-      "id": "nertomara",
-      "name": "The Most Beautiful City",
-      "xp": 150,
-      "stages": {
-        "start": "Nertomara, a widow of Avaricum, wants her two children taken to her sister at Argentomagus before the Romans close the roads. She won't leave herself: the house was her husband's, and his people are buried by the wall.",
-        "boat_paid": "Vindos the boatman will take Nertomara's children through the marsh at night. I need to go to him after dark.",
-        "done_early": "Nertomara's children went south to Argentomagus with a carter, while the road was still open.",
-        "done_boat": "Vindos poled Nertomara's children through the marsh in the dark, past the Roman pickets. They are on their way to Argentomagus.",
-        "done_adit": "The miners took Nertomara's children out through their drift under the north wall. They came up in the reeds, and away.",
-        "done_runners": "The king's runners took Nertomara's children out through the marsh to the camp, and on to Argentomagus.",
-        "failed": "Avaricum fell, and Nertomara's children were still in it."
-      }
-    },
-    {
-      "id": "survivor",
-      "name": "What the Soldiers Left",
-      "xp": 100,
-      "stages": {
-        "start": "A girl is hiding in the last granary in the ruins of Avaricum. There is a legionary near the door, and a sentry on the only road out.",
-        "done_sneak": "I got the girl out of the granary in the dark and through the marsh. She ran toward the king's camp and didn't look back.",
-        "done_latin": "I told the sentry in Latin that the girl was mine, bought fair, and he waved us through without looking at her. She ran for the marsh as soon as we were past.",
-        "done_paid": "Thirty silver bought a legionary's back for long enough. The girl is out.",
-        "done_vouched": "Epomeduos wrote the girl into his book as Aeduan property and walked her past the sentry himself. He sent her toward the marsh. I didn't ask what he wanted for it.",
-        "done_fought": "I took the girl out of the granary and cut a way through. She's out. I may not be."
-      }
-    },
-    {
-      "id": "widow",
-      "name": "The Roman's Widow",
-      "xp": 200,
-      "stages": {
-        "start": "In Cenabum the townsmen have taken a widow and her small son. Her husband was a freedman of Cita, the Roman grain commissary they killed in the massacre, and somebody wants her dead too before the Romans come back.",
-        "done_saved": "I got Litumara and her boy out of Cenabum alive.",
-        "done_judged": "I argued for Litumara before the elder of Cenabum, and the town let her live.",
-        "done_bought": "I paid Atepomaros for Litumara and her boy: what the Romans had paid for his brother. He took the silver and let them go.",
-        "done_given": "I gave Litumara up. Her son, too.",
-        "done_dead": "Litumara is dead."
-      }
-    },
-    {
-      "id": "bridge",
-      "name": "The Narrow Bridge",
-      "xp": 200,
-      "stages": {
-        "start": "Caesar is coming to Cenabum. The town has one wooden bridge over the Liger, and when the legions arrive everyone in Cenabum will try to cross it in the same night. Somebody should get the people out before then.",
-        "agreed": "Senuacos has agreed: when the news comes that Caesar is near, Cenabum goes, by daylight and not by the bridge. I can only hope the news comes in time.",
-        "done_saved": "I got the people of Cenabum out before the legions came. The town burned anyway, but it burned empty.",
-        "done_failed": "Caesar came before Cenabum was empty. The bridge was too narrow."
-      }
-    },
-    {
-      "id": "judgment",
-      "name": "The Judgment",
-      "xp": 250,
-      "stages": {
-        "start": "The druids of the Carnutes hold Brigodunon's old oath to Rome, sworn when the hostages were given. Senouindos will judge whether Rome has broken it. If Rome has, Brigodunon is free of it.",
-        "done_void": "The druids have judged: Rome broke faith, and Brigodunon's oath is void. Whatever the assembly decides, it decides free.",
-        "done_bound": "The druids have judged that the oath still binds. Brigodunon gave its word; Rome has not yet broken its own."
-      }
-    },
-    {
-      "id": "house_collects",
-      "name": "The House Collects",
-      "main": true,
-      "xp": 150,
-      "stages": {
-        "runner": "A runner from Vellaunos found me on the road. A man from the house of Vettius has been sitting in the hall at Brigodunon as Vellaunos's guest, and he won't go until he has spoken to whoever brought the hostages home.",
-        "start": "The house of Vettius has sent a man to Brigodunon to collect. He sits at Vellaunos's fire as a guest, which means nobody may lift a hand to him under that roof, and he knows it.",
-        "redeemed": "I paid the house's man for the three still held at Noviodunum. He says they will be delivered after the harvest, on Dannotalos's word. I have his word that I have Dannotalos's word.",
-        "done_paid": "I paid the house. Brigodunon's line is struck, and the house has my silver to buy the next line with.",
-        "done_refused": "I showed the house's man the door. He went politely, and said the price would be higher next time, and that someone else would come to collect it.",
-        "done_followed": "I let the house's man go, and followed him east to Cabillonum on the Arar, where the house of Vettius keeps its book.",
-        "done_guest": "I killed the house's man at Vellaunos's fire, a guest under our roof. Nothing I do now will make Brigodunon forget it.",
-        "done_road": "I waited for the house's man on the road and settled it there. It was only murder. The house will know who did it.",
-        "done_struck": "Brigodunon's line was struck before the house's man had his answer. He packed his tablets and went back the way he came."
-      }
-    },
-    {
-      "id": "brig_line",
-      "name": "The Line for Brigodunon",
-      "main": true,
-      "xp": 300,
-      "stages": {
-        "start": "Brigodunon is a line in the book of the house of Vettius: not the three hostages, the hill itself, every hearth and every head, to be collected after the harvest on Dannotalos's account. I have to get it struck off. It is cheap now. Once the Aedui go over to the revolt it will cost ten times as much, and at the end it won't be for sale at all.",
-        "seat": "The house of Vettius keeps its book at Cabillonum, an Aeduan river port on the Arar, east of Bibracte. Vettius himself lives there.",
-        "done_bought": "I bought Brigodunon off the book. The line is struck.",
-        "done_factor": "I signed on as the house's factor for the Cadurci hills, and Vettius struck Brigodunon from the book as my wage. Factors' villages are kept off the book. It is bad for business to sell a man's mother.",
-        "done_forged": "Brigodunon's line is struck in the master book in a clerk's hand and closed with the house's seal. Nobody reads struck lines. The house will never know it didn't strike it.",
-        "done_taken": "I have the house's master book. Nobody can collect a line from a book they don't have.",
-        "done_burned": "The house's master book is ash and melted wax. Brigodunon's line, and every other line in it, went with it.",
-        "done_never": "Demarchos has called in what the house of Vettius owed him. When the Aedui go over and the war comes up for sale, the house won't have the coin to buy it forward, and Brigodunon's line will never be written down for real.",
-        "done_released": "Dannotalos has released Brigodunon from his account, in his own hand, under his horse seal. The house can't collect a line for a partner who won't take delivery.",
-        "done_void": "Vettius has closed Dannotalos's account. Every line on it is void, and Brigodunon's was on it.",
-        "done_partner": "I am Dannotalos's partner now, and partners' villages are kept off the book. Brigodunon is struck. So is my name, from anything decent the bards will sing.",
-        "done_barred": "The druids have barred Dannotalos from the sacrifices. Nobody in Gaul will deliver to a man the gods have refused, and Brigodunon's line was on his account."
-      }
-    },
-    {
-      "id": "house_vettius",
-      "name": "The House of Vettius",
-      "main": true,
-      "xp": 0,
-      "stages": {
-        "start": "The house of Vettius sells the war forward: people bought before they are taken, paid for on account. It stands on five things: a partner (Dannotalos of the Aedui), the paper (the master book at Cabillonum), the stock (whatever the house is holding for the boats), the muscle (whoever does its catching), and the credit (whoever lends it the coin). Nothing makes me break any of them.",
-        "paper_copied": "The paper: I copied the pages of the master book that matter, the lines and the names of the officers who signed for them. The house doesn't know.",
-        "paper_held": "The paper: I took the master book. The house will have to remember everything it was owed.",
-        "paper_burned": "The paper: the master book is burned.",
-        "factor": "I signed on as the house's factor for the Cadurci hills. I am part of the house now, whatever else I am.",
-        "credit_called": "The credit: Demarchos of Massilia has called in the house's loan.",
-        "credit_bought": "The credit: I own the house's debt to Demarchos. The house of Vettius owes me.",
-        "vettius_dead": "Vettius is dead. The house isn't: Hermeros the freedman inherits the book and the business, and the harvest goes on.",
-        "partner_cut": "The partner: Vettius has closed Dannotalos's account. The house and its partner are finished with each other, and every line on his account is void.",
-        "partner_dead": "The partner: Dannotalos is dead. His account passes to the house, which is bigger for it, not smaller.",
-        "partner_shamed": "The partner: I took the champion's portion at Dannotalos's own feast and beat his man for it. A lord who can't hold his own hall loses his clients, and a partner without clients is no use to the house.",
-        "partner_interdicted": "The partner: the druids have barred Dannotalos from the sacrifices. Nobody will speak to him, no court will hear him, and no one in Gaul will deliver to him.",
-        "partner_joined": "The partner: I gave Dannotalos the house's master book and became his partner. He means to cut Vettius out and own the trade himself, a Gallic house in place of a Roman one.",
-        "partner_joined_pens": "The partner: I gave Dannotalos the house's stock at the Pens and became his partner. He means to cut Vettius out and own the trade himself, a Gallic house in place of a Roman one.",
-        "stock_freed": "The stock: the Pens are empty, and the people who were in them are walking away from the boats.",
-        "stock_burned": "The stock: I burned the Pens. The house has nothing to fill its boats with this season.",
-        "stock_plundered": "The stock: Theudo's Germans emptied the Pens for their own wages. The house has lost its stock. The people in it have only changed owners.",
-        "stock_kept": "The stock: I keep the Pens for the house now. Whatever else I am, I'm that.",
-        "stock_dannotalos": "The stock: the overseer holds the Pens on Dannotalos's account, not the house's. The house's boats wait at the landing for a cargo that isn't coming."
-      }
-    },
-    {
-      "id": "partner",
-      "name": "The Partner",
-      "xp": 300,
-      "stages": {
-        "start": "Dannotalos of the Aedui is the house of Vettius's partner: the lines in its book are on his account, and he collects them. He lives at Bibracte, in the upper town.",
-        "met": "I've met Dannotalos at Bibracte. He was a hostage himself once, as a boy, and he buys people forward so that they're on his book rather than someone worse's. Sometimes that's even true.",
-        "struck": "Dannotalos has struck Brigodunon from his account to save himself something worse. He hasn't forgiven it, and he hasn't stopped being the house's partner.",
-        "done_split": "I set the partners on each other. Vettius has closed Dannotalos's account, and the house of Vettius has no partner among the Aedui.",
-        "done_shamed": "I took the champion's portion at Dannotalos's own feast and beat his man for it in front of his clients. He paid the forfeit. The clients are already drifting to other halls.",
-        "done_dead": "Dannotalos is dead. His account passes to the house of Vettius, which is bigger for it.",
-        "done_partner": "I have become Dannotalos's partner.",
-        "done_interdicted": "The druids have barred Dannotalos from the sacrifices, on the evidence of the gods' iron. He is finished, and nobody had to bleed for it."
-      }
-    },
-    {
-      "id": "countinghouse",
-      "name": "The Countinghouse",
-      "xp": 200,
-      "stages": {
-        "start": "The house's master book is in the strongroom of Vettius's house at Cabillonum, behind a door its own slaves keep. Brigodunon is in it, and much else.",
-        "found": "I've seen the master book. Brigodunon is in it, and Avaricum, and the hostages at Noviodunum, and a list of Roman officers with sums beside their names. Deliveries go to pens at a crossing below the town.",
-        "done_copied": "I copied the pages that matter out of the master book. The house doesn't know, and I hold the evidence.",
-        "done_taken": "I took the master book out of the strongroom.",
-        "done_burned": "I burned the master book."
-      }
-    },
-    {
-      "id": "theron_debt",
-      "name": "Theron's Debt",
-      "xp": 150,
-      "stages": {
-        "start": "Theron's elder brother Demarchos is a Massiliot banker at Cabillonum. He lends the house of Vettius the coin it lends to soldiers. Theron owes the family for a ship of wine he lost, and won't talk about it.",
-        "met": "I've met Demarchos. Polite, heavy, careful, and the house of Vettius owes him a great deal of money.",
-        "done_called": "Demarchos has called in the house's loan on my word and Theron's.",
-        "done_bought": "Theron and I bought the house's debt from Demarchos. The house of Vettius owes us now.",
-        "done_settled": "I paid what Theron owed his family for the lost ship. Demarchos embraced his brother in the doorway. It changes nothing for the house, and everything for Theron.",
-        "failed": "Theron went to his brother without me and told him, and the house, what I mean to do. Then he went home to his family."
-      }
-    },
-    {
-      "id": "god_iron",
-      "name": "The God's Iron",
-      "xp": 250,
-      "stages": {
-        "start": "On a bare ridge north-west of Bibracte there is an old square enclosure where the victors of a battle nobody remembers left the beaten army's dead and their arms for the god. Robbers are digging the iron out of the ditch and selling it by weight. The men who dig are dying of it.",
-        "buyer": "The iron goes to Bibracte, to an agent of Dannotalos, who sells it to the king's smiths to fill the arms quotas. The robbers keep their half of a split tally with his horse mark on it.",
-        "evidence": "I have the robbers' tally, with Dannotalos's mark, and a man who dug the iron has gone ahead to Bibracte to swear to it before Esugenos at the spring. Taking from the gods' heaps is the one crime nobody in Gaul forgives.",
-        "done_driven": "I drove the robbers off the Bone Field. Whatever iron they had dug is still in their sacks by the fire, and nobody is going to sell it this month.",
-        "done_scared": "I told the robbers whose iron it was, and they believed me. They ran, and left the iron and their sick behind them.",
-        "done_bought": "I bought the robbers' iron myself, for Brigodunon's spears. It's on its way to Cobnertos's forge. The gods' iron will arm my own people, and nobody needs to know where it came from.",
-        "done_judged": "Esugenos has heard the robber's oath and seen the tally. The druids will judge the man who bought the gods' iron, and the field is left to the gods."
-      }
-    },
-    {
-      "id": "keeper_dog",
-      "name": "The Keeper's Dog",
-      "xp": 75,
-      "stages": {
-        "start": "The old keeper of the Bone Field is dead in his hut, and has been for some days. His dog won't leave him, and won't let anyone near.",
-        "done_buried": "I buried the keeper by his hut, the way it should be done. His dog watched the whole time, and when I left, it came with me.",
-        "done_fed": "I fed the keeper's dog, a little at a time, until it would take bread from my hand. When I left the Bone Field, it came with me."
-      }
-    },
-    {
-      "id": "wages",
-      "name": "Wages",
-      "xp": 250,
-      "stages": {
-        "start": "In a forest clearing toward the Dubis, a band of Germanic horsemen who rode for Caesar now catch runaways and guard the Pens for the house of Vettius. They are the house's muscle, and the house pays them late.",
-        "late": "Theudo says the house's pay is late again. His men ride for whoever pays them, and the house has been slow to remember it. The paymaster comes up from Cabillonum on the road with an iron-bound box.",
-        "done_outbid": "I paid Theudo's band a month's wages out of my own purse. They'll ride for me once, when I call them, and the house can wait for its catching.",
-        "done_robbed": "I took the house's pay chest on the road. Theudo's men went unpaid, and men like that don't stay unpaid: they've turned on the house, and they mean to help themselves to its stock.",
-        "done_home": "I told Theudo what was coming: Caesar has sent across the Rhine for fresh horsemen and mounted them on his officers' horses, and men in his new pay will be set to hunting men who left it. The band has broken camp and gone home. The Pens have lost their guards.",
-        "done_aside": "I beat their champion, Agilo, one on one and fairly. Theudo's men will stand aside when someone comes for the Pens.",
-        "done_house": "I hired Theudo's band to the house myself, with my own word and the house's coin behind it. The muscle is mine now, and the house's."
-      }
-    },
-    {
-      "id": "haldo_debt",
-      "name": "Haldo's Debt",
-      "xp": 150,
-      "stages": {
-        "start_lied": "Haldo's riders are at the Germanic camp. They rode west from the Oltis because I told them the Arverni were coming. There were no Arverni, and Haldo knows it.",
-        "start_recalled": "One of Haldo's riders didn't go north to Noviodunum for the pardon in the Roman order I gave them. He knows what happened to the ones who did, and he knows whose order it was.",
-        "done_paid": "I paid what I owed for the lie, in silver. It settled the debt, if not the matter.",
-        "done_owned": "I owned what I did to their faces. Nobody was pleased, but the debt is square, and a straight word counts for something among men who live by their oaths.",
-        "done_fought": "It was settled one on one, the old way. We're square.",
-        "done_dead": "It was settled with iron, and one of us isn't walking away from it."
-      }
-    },
-    {
-      "id": "way_home",
-      "name": "The Way Home",
-      "xp": 0,
-      "stages": {
-        "start": "Gundo, a young rider from Theudo's band, wants to go home across the Rhine. Not in a Roman saddle with Caesar's new recruits riding the other way: on foot, through the forests, owing nobody. He'll come with me until he finds his road.",
-        "home_begun": "Theudo's band has broken up and gone home its own ways. Gundo says the hard way is the only one left that's his."
-      }
-    },
-    {
-      "id": "pens",
-      "name": "The Pens",
-      "xp": 300,
-      "stages": {
-        "start": "What the house of Vettius has bought waits in pens on the river flat at a crossing below Cabillonum, until the boats take it down the Arar and the Rhodanus to the Province. Sixty people, more or less, in iron gang-chains. An Aeduan overseer and his spearmen keep them by day, and Theudo's Germans sit by the gate at night, when they're paid.",
-        "seen": "I've seen the Pens: debtors sold by their own lords, runaways caught on the roads, a few from Avaricum, a Roman deserter. The overseer is one of Dannotalos's ambacti, doing a job. The hard part of getting sixty people out isn't the fence. It's where they go afterward.",
-        "turned": "The overseer at the Pens now holds the stock on Dannotalos's own account, not the house's. The boats will wait a long time. Dannotalos said that if I brought him the Pens, I could be his partner.",
-        "open": "The people of the Pens are outside the fence. Now somebody has to say where sixty people go.",
-        "escort": "I'm walking the people from the Pens to safety. Sixty barefoot people leave a trail even a Roman could follow, and the roads are full of men who know what a runaway is worth.",
-        "done_grove": "I brought the people from the Pens to the druids' grove in the Carnute forest. Senouindos took them in as suppliants of the gods. Nobody takes a suppliant from the grove, and from there they can go home by the druids' roads, a few at a time.",
-        "done_brig": "I brought the people from the Pens home to Brigodunon. The village has more mouths than it can easily feed, more hands than it has had since the young men went south, and a Roman house's stock living in its empty houses.",
-        "done_bibracte": "I brought the people from the Pens to Bibracte. The Aedui are at war with Rome now, and the vergobret's men wrote them down as free Gauls, which is a thing written down by the same men who wrote them down as stock a month ago.",
-        "done_scattered": "The people from the Pens scattered, each family its own road. Some of them will get home. Most of them won't: the roads are full of men who know what a runaway is worth.",
-        "done_lost": "I lost them on the road, all of them, a few each night. Freed from the house isn't the same as free.",
-        "done_burned": "I burned the Pens. The people in them got out in the fire and the dark, most of them, in their gangs, still chained. Not all of them got out.",
-        "done_plundered": "Theudo's Germans got to the Pens before I did. They killed the overseer's men and took the people in the fence for their wages, east, toward the Rhine. Freed from the house is not the same as freed.",
-        "done_overseer": "I took the overseer's job at the Pens. The stock is mine to keep, feed and deliver to the boats, on the house's account.",
-        "done_dannotalos": "I brought Dannotalos the Pens, and he made me his partner. The stock is his now, not the house's, which is a difference to Vettius and to nobody in the fence."
-      }
-    },
-    {
-      "id": "sutler",
-      "name": "The Sutler",
-      "xp": 250,
-      "stages": {
-        "start": "Someone in Gergovia is selling grain across the valley to the Roman camp, which is hungry and waiting for the Aeduan column. Ollognatos already has a man in the pit on the plateau for it. The king wants it settled by the new moon, about day 185. After that, it will be settled the king's way.",
-        "surety": "The man in the pit is Eppillos, whom I stood surety for before the king. If Eppillos sold grain to Rome, then as far as the king is concerned, so did I.",
-        "known": "The grain goes out at night on mules, down the slope past the stone wall to the Roman small camp. The man who sells it is Cassignatos, the house of Vettius's new man in the lower town, who buys it from the old uncle's party. Now somebody has to be told.",
-        "turned": "Cassignatos will send the Romans what Ollognatos wants them to hear, if he lives. Ollognatos has to be told before anyone burns.",
-        "done_exposed": "I gave Ollognatos the sutler: Cassignatos, the house's man, with his mules and his Roman silver. The man in the pit came out of it. Cassignatos went in.",
-        "done_turned": "I turned the sutler, and told Ollognatos in private. Cassignatos still sells grain to the Roman camp, a little, and with it whatever the king wants the Romans to believe. The man in the pit came out of it.",
-        "done_smuggled": "I got the accused out of the pit by night and down across the valley to the Roman lines. He is alive, and a deserter, and the king knows who did it.",
-        "done_surety": "I stood surety for Eppillos, and when he was accused the king called it in. I paid in his place: not the fire, because I sold nothing, but an ear. Everyone in Gergovia knows why.",
-        "done_convenient": "I told Ollognatos that the man in the pit was guilty. He wasn't. It was quicker.",
-        "failed_sentenced": "The new moon came and nobody had found the sutler, so the king's sentence was carried out on the man in the pit. The grain still goes down the slope at night.",
-        "failed_surety": "The new moon came and nobody had found the sutler, and Eppillos burned. The king remembers that I stood surety for him. The king remembers everything."
-      }
-    },
-    {
-      "id": "wall",
-      "name": "The Wall",
-      "xp": 300,
-      "stages": {
-        "start": "The Romans have been digging their ditch for a month. Sooner or later they will come up the slope. Senognatos says a spear is worth more in the camps behind the stone wall than anywhere else, and he'd like mine there when it happens.",
-        "done_held": "The legions came over the stone wall at noon and took three camps, and I was in the line that stopped them. They went back down the hill. I stood at Gergovia.",
-        "done_wounded": "The legions came over the stone wall at noon and took three camps. I spent the day carrying the wounded out of the fighting and up to the gate, theirs and ours. I stood at Gergovia.",
-        "done_gate": "The legions came over the stone wall at noon. I brought the old men and the boys of the lower town up to the gate and held it with them, with the women shouting from the wall. I stood at Gergovia.",
-        "done_watched": "I watched the assault on Gergovia from the Roman lines, as an interpreter. Afterward I heard what the Romans said about it, and the next day I heard what Caesar said about it.",
-        "failed_hid": "The legions came over the stone wall at noon, and I kept out of it.",
-        "failed_missed": "The legions came over the stone wall at Gergovia, and I wasn't there."
-      }
-    },
-    {
-      "id": "errand",
-      "name": "The King's Errand",
-      "xp": 200,
-      "stages": {
-        "start": "Vercingetorix gave me half of a bronze boar and sent me to Bibracte, to watch the Aedui. They will turn on Rome; he means them to turn to him, and they mean the command for themselves. When all Gaul meets in council, the half boar gets me in."
-      }
-    },
-    {
-      "id": "column",
-      "name": "The Aeduan Column",
-      "xp": 200,
-      "stages": {
-        "start": "On the road to Gergovia, Litaviccus has halted the Aeduan column and told it Caesar murdered its nobles. He has witnesses. The Roman citizens traveling with the column are about to find out what that means.",
-        "done_saved": "I got the Roman traders out of the Aeduan column before the killing started. They went down the road toward Caesar's camp as fast as fat men can run.",
-        "done_exposed": "I told the Aeduan column that Litaviccus was lying, and enough of the front ranks wavered for the Roman traders to run. Litaviccus will remember my face.",
-        "done_rode": "I rode with the Aeduan column. The Romans in it were tortured and killed. Two days later Caesar came up the road with four legions and showed the column its nobles, alive, and I ran for Gergovia with Litaviccus.",
-        "done_papers": "In the confusion on the Aeduan road I took a dead trader's satchel: grain contracts, closed with the house of Vettius's boar.",
-        "failed_left": "I left the Aeduan column on the road and went on my way. I know what happened to the Romans in it.",
-        "failed_shouted": "I told the Aeduan column that Litaviccus was lying. They threw me off the road, and then they killed the Romans in it."
-      }
-    },
-    {
-      "id": "tribune",
-      "name": "The Tribune's Road",
-      "xp": 250,
-      "stages": {
-        "start": "Cabillonum has risen against its Romans. The tribune Marcus Aristius and the traders were promised safe conduct out of town, and attacked on the road west. They're behind a ring of carts, and the town is all round them.",
-        "asked": "Gavius, a Roman trader in the ring of carts, has an Aeduan wife and two children still in the town, in a warehouse by the quay. To the town today, a Roman's wife is a Roman.",
-        "done_held": "I held the road with Aristius and the traders until the town's men gave it up. The next day the magistrates came out to Aristius to say it had been the mob.",
-        "done_river": "I got Gavius's wife and children out of Cabillonum by the river, past the mob, to a boat going downstream. Whatever happens on the road, they aren't in the town.",
-        "done_parley": "I told the men of Cabillonum on the road what had happened to the column: their nobles alive, Litaviccus fled. They didn't believe me, and then they did, and went home in ones and twos. Aristius and the traders walked away west with their lives and not much else.",
-        "done_plunder": "I joined the plunder of the Romans at Cabillonum. The next day the magistrates said it had been the mob. They were right: I was in it.",
-        "failed_aside": "The Romans on the road west of Cabillonum held out for a day and a night without me. Then the truth about the column came, and the town went to Aristius to say how sorry it was."
-      }
-    }
-  ]
+ "quests": [
+  {
+   "id": "hostages",
+   "name": "The Three Hostages",
+   "main": true,
+   "xp": 0,
+   "stages": {
+    "summoned": "Vellaunos has sent for me. Whatever it is, it has to do with the news from Cenabum.",
+    "find_tally": "Five years ago Brigodunon gave Rome three hostages: Ateula, Iccios, and my sibling Eponina. If the Cadurci join the revolt, Rome kills or sells them. Vellaunos wants them home before the spring assembly. First I need the Roman tally that says where they were sent. It was kept at the shrine, and it is gone. Cintugnatos the vates knows more.",
+    "read_tally": "I have the tally back. Nobody in Brigodunon reads Roman letters. Vellaunos says Sulicena, headwoman of Vindomagos, trades with everyone; she may know who can.",
+    "ask_riders": "Sulicena can't read the tally either. The horsemen holding the ford at the Oltis served in Caesar's cavalry and would know a Roman depot mark. So would Lugurix, the salt merchant in Vindomagos, for a price.",
+    "north": "The tally was cut at Noviodunum, Caesar's depot on the Liger, in Aedui country. Vellaunos should hear this.",
+    "reported": "Vellaunos knows. The road goes north, to Noviodunum, and I have to be back before the assembly meets in the spring.",
+    "inside": "I found them at Noviodunum, in the depot on the Liger: Eponina in the long house by the river, Iccios at the forge, Ateula copying the quartermaster's rolls. The quartermaster is Lucius Orbius, the man who cut our tally. Now to get them out.",
+    "freed": "All three are out of Noviodunum and on the road home. Now Vellaunos, and the assembly.",
+    "freed_some": "I got them out of Noviodunum, but not all of them. Ateula stayed. Vellaunos has to hear it from me before the assembly.",
+    "left": "I left them at Noviodunum. Vellaunos has to hear it from me before the assembly.",
+    "done_rising": "The assembly of Brigodunon voted to join the revolt. Whatever comes next, it comes for all of us.",
+    "done_faith": "The assembly of Brigodunon voted to keep faith with Rome, and to sit out the war if Rome and the king will let it.",
+    "done_split": "The assembly of Brigodunon could not agree. Those who want war will ride with Lucterius; the rest stay home and keep their heads down.",
+    "done_late": "The assembly met without me and voted to join the revolt. I was somewhere else."
+   }
+  },
+  {
+   "id": "grotto",
+   "name": "The Grotto of the Hanging Dead",
+   "xp": 100,
+   "stages": {
+    "start": "Someone broke into the shrine and took the offerings and the Roman tally. Cintugnatos thinks it was the outlaws living in the Grotto of the Hanging Dead, northeast of Brigodunon.",
+    "pardon_asked": "The outlaws are led by Dubnacos, exiled from Brigodunon three winters ago for a killing. He will give back the tally for sixty silver, or for Vellaunos's word that he can come home.",
+    "pardon_granted": "Vellaunos has agreed to let Dubnacos come home. I should tell him.",
+    "done": "I have the tally back.",
+    "done_pardon": "Dubnacos gave back the tally and is coming home. Vellaunos gave his word, and so, in a way, did I.",
+    "done_bought": "I bought the tally back from Dubnacos.",
+    "done_lied": "I told Dubnacos he was pardoned. He wasn't. He gave me the tally and left the grotto, heading for a home that won't take him.",
+    "done_scared": "The outlaws fled the grotto and left the tally behind."
+   }
+  },
+  {
+   "id": "ford",
+   "name": "The Ford at the Oltis",
+   "xp": 150,
+   "stages": {
+    "start": "Sulicena of Vindomagos has twenty sacks of grain promised to Brigodunon, but a band of Germanic horsemen, deserters from Caesar's cavalry, holds the ford at the Oltis and takes a toll from everything that crosses. Their leader is called Haldo.",
+    "toll_paid": "I paid Haldo's toll. Brigodunon's grain crosses this season. I should tell Sulicena.",
+    "riders_gone": "I convinced the riders that the Arverni were coming. They rode off. I should tell Sulicena, before anyone finds out there's no army.",
+    "riders_recalled": "I gave Haldo a forged Roman order promising pardon at Noviodunum. The riders went north to collect it. I should tell Sulicena.",
+    "riders_hired": "The riders have sworn to ride for Brigodunon when they are called, and have left the ford. I should tell Sulicena.",
+    "horses_stolen": "I ran off the riders' horses in the night. Men on foot are easier to talk to.",
+    "riders_walked": "The riders left the ford on foot. I should tell Sulicena.",
+    "riders_dead": "The riders are dead. I should tell Sulicena.",
+    "done": "The ford at the Oltis is open and Brigodunon's grain is crossing."
+   }
+  },
+  {
+   "id": "sandbox_spear",
+   "name": "The Grandson's Spear",
+   "xp": 50,
+   "stages": {
+    "get_spear": "Get Old Cottos's grandson's spear back from the bandits by the river."
+   }
+  },
+  {
+   "id": "vettius",
+   "name": "A Roman in Gergovia",
+   "main": true,
+   "xp": 200,
+   "stages": {
+    "rumor": "Vercingetorix's men are hunting a Roman who kept accounts for a trading house in Gergovia and didn't get out when the news came from Cenabum. Somebody in the lower town is hiding him.",
+    "found": "The Roman is Paconius, a freedman clerk, passing as Theron's Greek bookkeeper in the lower town. He has his master's tablets and won't let them out of his sight.",
+    "tablets": "I have the clerk's tablets: Roman accounts, written small and close in Latin. I need someone who can read them, or enough Latin of my own.",
+    "read": "The tablets are the accounts of the house of Aulus Vettius Calvus, who trades in wine and in people. Brigodunon's three hostages are entered as sold forward: bought from the depot at Noviodunum, to be handed over when the fighting season ends, on account of an Aeduan noble called Dannotalos. Avaricum is in there too, as a line with no number in it yet. Nobody has besieged Avaricum."
+   }
+  },
+  {
+   "id": "levy",
+   "name": "The King's Levy",
+   "xp": 150,
+   "stages": {
+    "start": "Ollognatos, the king's hostage-master, wants Brigodunon to send two children of its leading families to Gergovia as hostages, and ten spearmen with them. Rome already has three of ours.",
+    "done_pledged": "I promised Ollognatos that Brigodunon would send two children and ten spears. Vellaunos doesn't know yet.",
+    "done_self": "I gave Ollognatos myself as Brigodunon's pledge: my oath to the king in place of two children. If Brigodunon goes back on the revolt, I'm the one who pays.",
+    "done_lucterius": "I convinced Ollognatos that the Cadurci give hostages as a people, through Lucterius, not hill fort by hill fort. The demand goes to Lucterius. It will come back, but not this month.",
+    "done_iron": "I paid Brigodunon's levy in silver for iron, and Ollognatos wrote it down as spears. No children this time.",
+    "done_vindomagos": "I told Ollognatos that Vindomagos is richer than Brigodunon and closer to the road. He sent riders there instead.",
+    "done_refused": "I told Ollognatos that Brigodunon would give nothing. He cut a notch in a stick and put it behind his ear."
+   }
+  },
+  {
+   "id": "pit",
+   "name": "The Uncle's Man",
+   "xp": 150,
+   "stages": {
+    "start": "Ategnatos, an old noble of the uncle's party, says his son Eppillos is in the pit on the plateau, condemned to burn for sending word to Gobannitio. The king carries out his sentences before he marches. Ategnatos wants his son alive, whatever it costs.",
+    "guard_paid": "The pit guard will look the other way tonight. I need to be at the pit after dark.",
+    "done_spared": "The king spared Eppillos the fire. He serves in the front rank now, which may come to the same thing, slower.",
+    "done_ears": "Eppillos won't burn. He loses his ears instead, and lives, and everyone who sees him will know why.",
+    "done_freed": "I got Eppillos out of the pit at night. He ran for the hills and his great-uncle. Ategnatos owes me for the rest of his life, if the king doesn't find out how short that is.",
+    "done_betrayed": "I told Ollognatos that Ategnatos meant to get his son out of the pit. Now there are two of them in it.",
+    "failed": "The king marched north, and before he went he carried out his sentences. Eppillos burned."
+   }
+  },
+  {
+   "id": "theron",
+   "name": "The Greek",
+   "xp": 75,
+   "stages": {
+    "start": "Theron of Massilia wants out of Gergovia. A Greek isn't a Roman, but the men hunting Romans aren't good at telling the difference, and he has started to notice them looking. He would travel with someone who can use a spear, if the price were right.",
+    "done": "Theron travels with me. He reads Latin and Greek, keeps accounts, haggles like a man possessed, and will run at the first sign of a fight. He says this is a sign of intelligence."
+   }
+  },
+  {
+   "id": "factor",
+   "name": "The Empty Line",
+   "main": true,
+   "xp": 200,
+   "stages": {
+    "rumor": "Sumelis in the forum says there is an Aeduan in Avaricum who buys grain and never takes any away. He writes a great deal, she says. The line for Avaricum in the Vettius day book was empty.",
+    "found": "The Aeduan is Epomeduos, an agent of Dannotalos. He is listing Avaricum's households, and what each would fetch, for when the city falls. He also knows where Brigodunon's three are: at Noviodunum, until the autumn.",
+    "done_exposed": "I showed Senodonnos what Epomeduos was writing. They took him to the wall. Senodonnos gave me the letter they found on him, Dannotalos's own, for the gate at Noviodunum.",
+    "done_turned": "Epomeduos works for me now, or says he does. He wrote me into Dannotalos's letter for the gate at Noviodunum as his partner.",
+    "done_bought": "I bought Dannotalos's letter for the gate at Noviodunum from Epomeduos. He sold it the way he sells everything, without a flicker.",
+    "done_killed": "Epomeduos is dead. Dannotalos's letter for the gate at Noviodunum was on him.",
+    "done_stolen": "I have Dannotalos's letter for the gate at Noviodunum, and Epomeduos doesn't."
+   }
+  },
+  {
+   "id": "countermine",
+   "name": "Under the Terrace",
+   "xp": 150,
+   "stages": {
+    "start": "Andecamulos the ironmaster runs the countermines under Avaricum's wall. The Romans are building a terrace against the south wall, and his miners dig under it to bring it down or burn it. He needs hands, ears, pitch, or someone mad enough to go out at night with a torch.",
+    "done_dug": "I dug in Andecamulos's countermine until I couldn't stand. The drift reached under the terrace.",
+    "done_heard": "I heard the Roman sappers through the clay and showed the miners where to break in on them.",
+    "done_pitch": "I brought Andecamulos the pitch for the fire under the terrace.",
+    "done_fired": "I went out over the wall at night with the picked men and set fire to the Roman sheds. They put it out by morning. They always do.",
+    "failed": "Avaricum fell before I did anything for the countermine. Nobody is left to ask."
+   }
+  },
+  {
+   "id": "nertomara",
+   "name": "The Most Beautiful City",
+   "xp": 150,
+   "stages": {
+    "start": "Nertomara, a widow of Avaricum, wants her two children taken to her sister at Argentomagus before the Romans close the roads. She won't leave herself: the house was her husband's, and his people are buried by the wall.",
+    "boat_paid": "Vindos the boatman will take Nertomara's children through the marsh at night. I need to go to him after dark.",
+    "done_early": "Nertomara's children went south to Argentomagus with a carter, while the road was still open.",
+    "done_boat": "Vindos poled Nertomara's children through the marsh in the dark, past the Roman pickets. They are on their way to Argentomagus.",
+    "done_adit": "The miners took Nertomara's children out through their drift under the north wall. They came up in the reeds, and away.",
+    "done_runners": "The king's runners took Nertomara's children out through the marsh to the camp, and on to Argentomagus.",
+    "failed": "Avaricum fell, and Nertomara's children were still in it."
+   }
+  },
+  {
+   "id": "survivor",
+   "name": "What the Soldiers Left",
+   "xp": 100,
+   "stages": {
+    "start": "A girl is hiding in the last granary in the ruins of Avaricum. There is a legionary near the door, and a sentry on the only road out.",
+    "done_sneak": "I got the girl out of the granary in the dark and through the marsh. She ran toward the king's camp and didn't look back.",
+    "done_latin": "I told the sentry in Latin that the girl was mine, bought fair, and he waved us through without looking at her. She ran for the marsh as soon as we were past.",
+    "done_paid": "Thirty silver bought a legionary's back for long enough. The girl is out.",
+    "done_vouched": "Epomeduos wrote the girl into his book as Aeduan property and walked her past the sentry himself. He sent her toward the marsh. I didn't ask what he wanted for it.",
+    "done_fought": "I took the girl out of the granary and cut a way through. She's out. I may not be."
+   }
+  },
+  {
+   "id": "widow",
+   "name": "The Roman's Widow",
+   "xp": 200,
+   "stages": {
+    "start": "In Cenabum the townsmen have taken a widow and her small son. Her husband was a freedman of Cita, the Roman grain commissary they killed in the massacre, and somebody wants her dead too before the Romans come back.",
+    "done_saved": "I got Litumara and her boy out of Cenabum alive.",
+    "done_judged": "I argued for Litumara before the elder of Cenabum, and the town let her live.",
+    "done_bought": "I paid Atepomaros for Litumara and her boy: what the Romans had paid for his brother. He took the silver and let them go.",
+    "done_given": "I gave Litumara up. Her son, too.",
+    "done_dead": "Litumara is dead."
+   }
+  },
+  {
+   "id": "bridge",
+   "name": "The Narrow Bridge",
+   "xp": 200,
+   "stages": {
+    "start": "Caesar is coming to Cenabum. The town has one wooden bridge over the Liger, and when the legions arrive everyone in Cenabum will try to cross it in the same night. Somebody should get the people out before then.",
+    "agreed": "Senuacos has agreed: when the news comes that Caesar is near, Cenabum goes, by daylight and not by the bridge. I can only hope the news comes in time.",
+    "done_saved": "I got the people of Cenabum out before the legions came. The town burned anyway, but it burned empty.",
+    "done_failed": "Caesar came before Cenabum was empty. The bridge was too narrow."
+   }
+  },
+  {
+   "id": "judgment",
+   "name": "The Judgment",
+   "xp": 250,
+   "stages": {
+    "start": "The druids of the Carnutes hold Brigodunon's old oath to Rome, sworn when the hostages were given. Senouindos will judge whether Rome has broken it. If Rome has, Brigodunon is free of it.",
+    "done_void": "The druids have judged: Rome broke faith, and Brigodunon's oath is void. Whatever the assembly decides, it decides free.",
+    "done_bound": "The druids have judged that the oath still binds. Brigodunon gave its word; Rome has not yet broken its own."
+   }
+  },
+  {
+   "id": "house_collects",
+   "name": "The House Collects",
+   "main": true,
+   "xp": 150,
+   "stages": {
+    "runner": "A runner from Vellaunos found me on the road. A man from the house of Vettius has been sitting in the hall at Brigodunon as Vellaunos's guest, and he won't go until he has spoken to whoever brought the hostages home.",
+    "start": "The house of Vettius has sent a man to Brigodunon to collect. He sits at Vellaunos's fire as a guest, which means nobody may lift a hand to him under that roof, and he knows it.",
+    "redeemed": "I paid the house's man for the three still held at Noviodunum. He says they will be delivered after the harvest, on Dannotalos's word. I have his word that I have Dannotalos's word.",
+    "done_paid": "I paid the house. Brigodunon's line is struck, and the house has my silver to buy the next line with.",
+    "done_refused": "I showed the house's man the door. He went politely, and said the price would be higher next time, and that someone else would come to collect it.",
+    "done_followed": "I let the house's man go, and followed him east to Cabillonum on the Arar, where the house of Vettius keeps its book.",
+    "done_guest": "I killed the house's man at Vellaunos's fire, a guest under our roof. Nothing I do now will make Brigodunon forget it.",
+    "done_road": "I waited for the house's man on the road and settled it there. It was only murder. The house will know who did it.",
+    "done_struck": "Brigodunon's line was struck before the house's man had his answer. He packed his tablets and went back the way he came."
+   }
+  },
+  {
+   "id": "brig_line",
+   "name": "The Line for Brigodunon",
+   "main": true,
+   "xp": 300,
+   "stages": {
+    "start": "Brigodunon is a line in the book of the house of Vettius: not the three hostages, the hill itself, every hearth and every head, to be collected after the harvest on Dannotalos's account. I have to get it struck off. It is cheap now. Once the Aedui go over to the revolt it will cost ten times as much, and at the end it won't be for sale at all.",
+    "seat": "The house of Vettius keeps its book at Cabillonum, an Aeduan river port on the Arar, east of Bibracte. Vettius himself lives there.",
+    "done_bought": "I bought Brigodunon off the book. The line is struck.",
+    "done_factor": "I signed on as the house's factor for the Cadurci hills, and Vettius struck Brigodunon from the book as my wage. Factors' villages are kept off the book. It is bad for business to sell a man's mother.",
+    "done_forged": "Brigodunon's line is struck in the master book in a clerk's hand and closed with the house's seal. Nobody reads struck lines. The house will never know it didn't strike it.",
+    "done_taken": "I have the house's master book. Nobody can collect a line from a book they don't have.",
+    "done_burned": "The house's master book is ash and melted wax. Brigodunon's line, and every other line in it, went with it.",
+    "done_never": "Demarchos has called in what the house of Vettius owed him. When the Aedui go over and the war comes up for sale, the house won't have the coin to buy it forward, and Brigodunon's line will never be written down for real.",
+    "done_released": "Dannotalos has released Brigodunon from his account, in his own hand, under his horse seal. The house can't collect a line for a partner who won't take delivery.",
+    "done_void": "Vettius has closed Dannotalos's account. Every line on it is void, and Brigodunon's was on it.",
+    "done_partner": "I am Dannotalos's partner now, and partners' villages are kept off the book. Brigodunon is struck. So is my name, from anything decent the bards will sing.",
+    "done_barred": "The druids have barred Dannotalos from the sacrifices. Nobody in Gaul will deliver to a man the gods have refused, and Brigodunon's line was on his account.",
+    "done_council": "The Aedui gave Dannotalos up at the council of all Gaul, and nobody in Gaul will collect a line that was on his account. Brigodunon's was."
+   }
+  },
+  {
+   "id": "house_vettius",
+   "name": "The House of Vettius",
+   "main": true,
+   "xp": 0,
+   "stages": {
+    "start": "The house of Vettius sells the war forward: people bought before they are taken, paid for on account. It stands on five things: a partner (Dannotalos of the Aedui), the paper (the master book at Cabillonum), the stock (whatever the house is holding for the boats), the muscle (whoever does its catching), and the credit (whoever lends it the coin). Nothing makes me break any of them.",
+    "paper_copied": "The paper: I copied the pages of the master book that matter, the lines and the names of the officers who signed for them. The house doesn't know.",
+    "paper_held": "The paper: I took the master book. The house will have to remember everything it was owed.",
+    "paper_burned": "The paper: the master book is burned.",
+    "factor": "I signed on as the house's factor for the Cadurci hills. I am part of the house now, whatever else I am.",
+    "credit_called": "The credit: Demarchos of Massilia has called in the house's loan.",
+    "credit_bought": "The credit: I own the house's debt to Demarchos. The house of Vettius owes me.",
+    "vettius_dead": "Vettius is dead. The house isn't: Hermeros the freedman inherits the book and the business, and the harvest goes on.",
+    "partner_cut": "The partner: Vettius has closed Dannotalos's account. The house and its partner are finished with each other, and every line on his account is void.",
+    "partner_dead": "The partner: Dannotalos is dead. His account passes to the house, which is bigger for it, not smaller.",
+    "partner_shamed": "The partner: I took the champion's portion at Dannotalos's own feast and beat his man for it. A lord who can't hold his own hall loses his clients, and a partner without clients is no use to the house.",
+    "partner_interdicted": "The partner: the druids have barred Dannotalos from the sacrifices. Nobody will speak to him, no court will hear him, and no one in Gaul will deliver to him.",
+    "partner_joined": "The partner: I gave Dannotalos the house's master book and became his partner. He means to cut Vettius out and own the trade himself, a Gallic house in place of a Roman one.",
+    "partner_joined_pens": "The partner: I gave Dannotalos the house's stock at the Pens and became his partner. He means to cut Vettius out and own the trade himself, a Gallic house in place of a Roman one.",
+    "stock_freed": "The stock: the Pens are empty, and the people who were in them are walking away from the boats.",
+    "stock_burned": "The stock: I burned the Pens. The house has nothing to fill its boats with this season.",
+    "stock_plundered": "The stock: Theudo's Germans emptied the Pens for their own wages. The house has lost its stock. The people in it have only changed owners.",
+    "stock_kept": "The stock: I keep the Pens for the house now. Whatever else I am, I'm that.",
+    "stock_dannotalos": "The stock: the overseer holds the Pens on Dannotalos's account, not the house's. The house's boats wait at the landing for a cargo that isn't coming.",
+    "partner_council": "The partner: the Aedui gave Dannotalos up at the council of all Gaul. The house has no partner among the Aedui, and no friends at Bibracte."
+   }
+  },
+  {
+   "id": "partner",
+   "name": "The Partner",
+   "xp": 300,
+   "stages": {
+    "start": "Dannotalos of the Aedui is the house of Vettius's partner: the lines in its book are on his account, and he collects them. He lives at Bibracte, in the upper town.",
+    "met": "I've met Dannotalos at Bibracte. He was a hostage himself once, as a boy, and he buys people forward so that they're on his book rather than someone worse's. Sometimes that's even true.",
+    "struck": "Dannotalos has struck Brigodunon from his account to save himself something worse. He hasn't forgiven it, and he hasn't stopped being the house's partner.",
+    "done_split": "I set the partners on each other. Vettius has closed Dannotalos's account, and the house of Vettius has no partner among the Aedui.",
+    "done_shamed": "I took the champion's portion at Dannotalos's own feast and beat his man for it in front of his clients. He paid the forfeit. The clients are already drifting to other halls.",
+    "done_dead": "Dannotalos is dead. His account passes to the house of Vettius, which is bigger for it.",
+    "done_partner": "I have become Dannotalos's partner.",
+    "done_interdicted": "The druids have barred Dannotalos from the sacrifices, on the evidence of the gods' iron. He is finished, and nobody had to bleed for it.",
+    "done_council": "At the council of all Gaul I named Dannotalos as the Aeduan who bought Gaul's hostages forward from Rome. The Aedui wanted the command more than they wanted him. They gave him up."
+   }
+  },
+  {
+   "id": "countinghouse",
+   "name": "The Countinghouse",
+   "xp": 200,
+   "stages": {
+    "start": "The house's master book is in the strongroom of Vettius's house at Cabillonum, behind a door its own slaves keep. Brigodunon is in it, and much else.",
+    "found": "I've seen the master book. Brigodunon is in it, and Avaricum, and the hostages at Noviodunum, and a list of Roman officers with sums beside their names. Deliveries go to pens at a crossing below the town.",
+    "done_copied": "I copied the pages that matter out of the master book. The house doesn't know, and I hold the evidence.",
+    "done_taken": "I took the master book out of the strongroom.",
+    "done_burned": "I burned the master book."
+   }
+  },
+  {
+   "id": "theron_debt",
+   "name": "Theron's Debt",
+   "xp": 150,
+   "stages": {
+    "start": "Theron's elder brother Demarchos is a Massiliot banker at Cabillonum. He lends the house of Vettius the coin it lends to soldiers. Theron owes the family for a ship of wine he lost, and won't talk about it.",
+    "met": "I've met Demarchos. Polite, heavy, careful, and the house of Vettius owes him a great deal of money.",
+    "done_called": "Demarchos has called in the house's loan on my word and Theron's.",
+    "done_bought": "Theron and I bought the house's debt from Demarchos. The house of Vettius owes us now.",
+    "done_settled": "I paid what Theron owed his family for the lost ship. Demarchos embraced his brother in the doorway. It changes nothing for the house, and everything for Theron.",
+    "failed": "Theron went to his brother without me and told him, and the house, what I mean to do. Then he went home to his family."
+   }
+  },
+  {
+   "id": "god_iron",
+   "name": "The God's Iron",
+   "xp": 250,
+   "stages": {
+    "start": "On a bare ridge north-west of Bibracte there is an old square enclosure where the victors of a battle nobody remembers left the beaten army's dead and their arms for the god. Robbers are digging the iron out of the ditch and selling it by weight. The men who dig are dying of it.",
+    "buyer": "The iron goes to Bibracte, to an agent of Dannotalos, who sells it to the king's smiths to fill the arms quotas. The robbers keep their half of a split tally with his horse mark on it.",
+    "evidence": "I have the robbers' tally, with Dannotalos's mark, and a man who dug the iron has gone ahead to Bibracte to swear to it before Esugenos at the spring. Taking from the gods' heaps is the one crime nobody in Gaul forgives.",
+    "done_driven": "I drove the robbers off the Bone Field. Whatever iron they had dug is still in their sacks by the fire, and nobody is going to sell it this month.",
+    "done_scared": "I told the robbers whose iron it was, and they believed me. They ran, and left the iron and their sick behind them.",
+    "done_bought": "I bought the robbers' iron myself, for Brigodunon's spears. It's on its way to Cobnertos's forge. The gods' iron will arm my own people, and nobody needs to know where it came from.",
+    "done_judged": "Esugenos has heard the robber's oath and seen the tally. The druids will judge the man who bought the gods' iron, and the field is left to the gods."
+   }
+  },
+  {
+   "id": "keeper_dog",
+   "name": "The Keeper's Dog",
+   "xp": 75,
+   "stages": {
+    "start": "The old keeper of the Bone Field is dead in his hut, and has been for some days. His dog won't leave him, and won't let anyone near.",
+    "done_buried": "I buried the keeper by his hut, the way it should be done. His dog watched the whole time, and when I left, it came with me.",
+    "done_fed": "I fed the keeper's dog, a little at a time, until it would take bread from my hand. When I left the Bone Field, it came with me."
+   }
+  },
+  {
+   "id": "wages",
+   "name": "Wages",
+   "xp": 250,
+   "stages": {
+    "start": "In a forest clearing toward the Dubis, a band of Germanic horsemen who rode for Caesar now catch runaways and guard the Pens for the house of Vettius. They are the house's muscle, and the house pays them late.",
+    "late": "Theudo says the house's pay is late again. His men ride for whoever pays them, and the house has been slow to remember it. The paymaster comes up from Cabillonum on the road with an iron-bound box.",
+    "done_outbid": "I paid Theudo's band a month's wages out of my own purse. They'll ride for me once, when I call them, and the house can wait for its catching.",
+    "done_robbed": "I took the house's pay chest on the road. Theudo's men went unpaid, and men like that don't stay unpaid: they've turned on the house, and they mean to help themselves to its stock.",
+    "done_home": "I told Theudo what was coming: Caesar has sent across the Rhine for fresh horsemen and mounted them on his officers' horses, and men in his new pay will be set to hunting men who left it. The band has broken camp and gone home. The Pens have lost their guards.",
+    "done_aside": "I beat their champion, Agilo, one on one and fairly. Theudo's men will stand aside when someone comes for the Pens.",
+    "done_house": "I hired Theudo's band to the house myself, with my own word and the house's coin behind it. The muscle is mine now, and the house's."
+   }
+  },
+  {
+   "id": "haldo_debt",
+   "name": "Haldo's Debt",
+   "xp": 150,
+   "stages": {
+    "start_lied": "Haldo's riders are at the Germanic camp. They rode west from the Oltis because I told them the Arverni were coming. There were no Arverni, and Haldo knows it.",
+    "start_recalled": "One of Haldo's riders didn't go north to Noviodunum for the pardon in the Roman order I gave them. He knows what happened to the ones who did, and he knows whose order it was.",
+    "done_paid": "I paid what I owed for the lie, in silver. It settled the debt, if not the matter.",
+    "done_owned": "I owned what I did to their faces. Nobody was pleased, but the debt is square, and a straight word counts for something among men who live by their oaths.",
+    "done_fought": "It was settled one on one, the old way. We're square.",
+    "done_dead": "It was settled with iron, and one of us isn't walking away from it."
+   }
+  },
+  {
+   "id": "way_home",
+   "name": "The Way Home",
+   "xp": 0,
+   "stages": {
+    "start": "Gundo, a young rider from Theudo's band, wants to go home across the Rhine. Not in a Roman saddle with Caesar's new recruits riding the other way: on foot, through the forests, owing nobody. He'll come with me until he finds his road.",
+    "home_begun": "Theudo's band has broken up and gone home its own ways. Gundo says the hard way is the only one left that's his."
+   }
+  },
+  {
+   "id": "pens",
+   "name": "The Pens",
+   "xp": 300,
+   "stages": {
+    "start": "What the house of Vettius has bought waits in pens on the river flat at a crossing below Cabillonum, until the boats take it down the Arar and the Rhodanus to the Province. Sixty people, more or less, in iron gang-chains. An Aeduan overseer and his spearmen keep them by day, and Theudo's Germans sit by the gate at night, when they're paid.",
+    "seen": "I've seen the Pens: debtors sold by their own lords, runaways caught on the roads, a few from Avaricum, a Roman deserter. The overseer is one of Dannotalos's ambacti, doing a job. The hard part of getting sixty people out isn't the fence. It's where they go afterward.",
+    "turned": "The overseer at the Pens now holds the stock on Dannotalos's own account, not the house's. The boats will wait a long time. Dannotalos said that if I brought him the Pens, I could be his partner.",
+    "open": "The people of the Pens are outside the fence. Now somebody has to say where sixty people go.",
+    "escort": "I'm walking the people from the Pens to safety. Sixty barefoot people leave a trail even a Roman could follow, and the roads are full of men who know what a runaway is worth.",
+    "done_grove": "I brought the people from the Pens to the druids' grove in the Carnute forest. Senouindos took them in as suppliants of the gods. Nobody takes a suppliant from the grove, and from there they can go home by the druids' roads, a few at a time.",
+    "done_brig": "I brought the people from the Pens home to Brigodunon. The village has more mouths than it can easily feed, more hands than it has had since the young men went south, and a Roman house's stock living in its empty houses.",
+    "done_bibracte": "I brought the people from the Pens to Bibracte. The Aedui are at war with Rome now, and the vergobret's men wrote them down as free Gauls, which is a thing written down by the same men who wrote them down as stock a month ago.",
+    "done_scattered": "The people from the Pens scattered, each family its own road. Some of them will get home. Most of them won't: the roads are full of men who know what a runaway is worth.",
+    "done_lost": "I lost them on the road, all of them, a few each night. Freed from the house isn't the same as free.",
+    "done_burned": "I burned the Pens. The people in them got out in the fire and the dark, most of them, in their gangs, still chained. Not all of them got out.",
+    "done_plundered": "Theudo's Germans got to the Pens before I did. They killed the overseer's men and took the people in the fence for their wages, east, toward the Rhine. Freed from the house is not the same as freed.",
+    "done_overseer": "I took the overseer's job at the Pens. The stock is mine to keep, feed and deliver to the boats, on the house's account.",
+    "done_dannotalos": "I brought Dannotalos the Pens, and he made me his partner. The stock is his now, not the house's, which is a difference to Vettius and to nobody in the fence."
+   }
+  },
+  {
+   "id": "sutler",
+   "name": "The Sutler",
+   "xp": 250,
+   "stages": {
+    "start": "Someone in Gergovia is selling grain across the valley to the Roman camp, which is hungry and waiting for the Aeduan column. Ollognatos already has a man in the pit on the plateau for it. The king wants it settled by the new moon, about day 185. After that, it will be settled the king's way.",
+    "surety": "The man in the pit is Eppillos, whom I stood surety for before the king. If Eppillos sold grain to Rome, then as far as the king is concerned, so did I.",
+    "known": "The grain goes out at night on mules, down the slope past the stone wall to the Roman small camp. The man who sells it is Cassignatos, the house of Vettius's new man in the lower town, who buys it from the old uncle's party. Now somebody has to be told.",
+    "turned": "Cassignatos will send the Romans what Ollognatos wants them to hear, if he lives. Ollognatos has to be told before anyone burns.",
+    "done_exposed": "I gave Ollognatos the sutler: Cassignatos, the house's man, with his mules and his Roman silver. The man in the pit came out of it. Cassignatos went in.",
+    "done_turned": "I turned the sutler, and told Ollognatos in private. Cassignatos still sells grain to the Roman camp, a little, and with it whatever the king wants the Romans to believe. The man in the pit came out of it.",
+    "done_smuggled": "I got the accused out of the pit by night and down across the valley to the Roman lines. He is alive, and a deserter, and the king knows who did it.",
+    "done_surety": "I stood surety for Eppillos, and when he was accused the king called it in. I paid in his place: not the fire, because I sold nothing, but an ear. Everyone in Gergovia knows why.",
+    "done_convenient": "I told Ollognatos that the man in the pit was guilty. He wasn't. It was quicker.",
+    "failed_sentenced": "The new moon came and nobody had found the sutler, so the king's sentence was carried out on the man in the pit. The grain still goes down the slope at night.",
+    "failed_surety": "The new moon came and nobody had found the sutler, and Eppillos burned. The king remembers that I stood surety for him. The king remembers everything."
+   }
+  },
+  {
+   "id": "wall",
+   "name": "The Wall",
+   "xp": 300,
+   "stages": {
+    "start": "The Romans have been digging their ditch for a month. Sooner or later they will come up the slope. Senognatos says a spear is worth more in the camps behind the stone wall than anywhere else, and he'd like mine there when it happens.",
+    "done_held": "The legions came over the stone wall at noon and took three camps, and I was in the line that stopped them. They went back down the hill. I stood at Gergovia.",
+    "done_wounded": "The legions came over the stone wall at noon and took three camps. I spent the day carrying the wounded out of the fighting and up to the gate, theirs and ours. I stood at Gergovia.",
+    "done_gate": "The legions came over the stone wall at noon. I brought the old men and the boys of the lower town up to the gate and held it with them, with the women shouting from the wall. I stood at Gergovia.",
+    "done_watched": "I watched the assault on Gergovia from the Roman lines, as an interpreter. Afterward I heard what the Romans said about it, and the next day I heard what Caesar said about it.",
+    "failed_hid": "The legions came over the stone wall at noon, and I kept out of it.",
+    "failed_missed": "The legions came over the stone wall at Gergovia, and I wasn't there."
+   }
+  },
+  {
+   "id": "errand",
+   "name": "The King's Errand",
+   "xp": 200,
+   "stages": {
+    "start": "Vercingetorix gave me half of a bronze boar and sent me to Bibracte, to watch the Aedui. They will turn on Rome; he means them to turn to him, and they mean the command for themselves. When all Gaul meets in council, the half boar gets me in.",
+    "done_council": "I sat at the council of all Gaul with the king's half of a bronze boar at my belt, and told his man afterward who the Aedui talked to, and how. The king will hear it before the war goes north.",
+    "failed": "The council of all Gaul met at Bibracte without the king's eyes in it. Whatever the Aedui said to each other there, he will hear it from someone else."
+   }
+  },
+  {
+   "id": "column",
+   "name": "The Aeduan Column",
+   "xp": 200,
+   "stages": {
+    "start": "On the road to Gergovia, Litaviccus has halted the Aeduan column and told it Caesar murdered its nobles. He has witnesses. The Roman citizens traveling with the column are about to find out what that means.",
+    "done_saved": "I got the Roman traders out of the Aeduan column before the killing started. They went down the road toward Caesar's camp as fast as fat men can run.",
+    "done_exposed": "I told the Aeduan column that Litaviccus was lying, and enough of the front ranks wavered for the Roman traders to run. Litaviccus will remember my face.",
+    "done_rode": "I rode with the Aeduan column. The Romans in it were tortured and killed. Two days later Caesar came up the road with four legions and showed the column its nobles, alive, and I ran for Gergovia with Litaviccus.",
+    "done_papers": "In the confusion on the Aeduan road I took a dead trader's satchel: grain contracts, closed with the house of Vettius's boar.",
+    "failed_left": "I left the Aeduan column on the road and went on my way. I know what happened to the Romans in it.",
+    "failed_shouted": "I told the Aeduan column that Litaviccus was lying. They threw me off the road, and then they killed the Romans in it."
+   }
+  },
+  {
+   "id": "tribune",
+   "name": "The Tribune's Road",
+   "xp": 250,
+   "stages": {
+    "start": "Cabillonum has risen against its Romans. The tribune Marcus Aristius and the traders were promised safe conduct out of town, and attacked on the road west. They're behind a ring of carts, and the town is all round them.",
+    "asked": "Gavius, a Roman trader in the ring of carts, has an Aeduan wife and two children still in the town, in a warehouse by the quay. To the town today, a Roman's wife is a Roman.",
+    "done_held": "I held the road with Aristius and the traders until the town's men gave it up. The next day the magistrates came out to Aristius to say it had been the mob.",
+    "done_river": "I got Gavius's wife and children out of Cabillonum by the river, past the mob, to a boat going downstream. Whatever happens on the road, they aren't in the town.",
+    "done_parley": "I told the men of Cabillonum on the road what had happened to the column: their nobles alive, Litaviccus fled. They didn't believe me, and then they did, and went home in ones and twos. Aristius and the traders walked away west with their lives and not much else.",
+    "done_plunder": "I joined the plunder of the Romans at Cabillonum. The next day the magistrates said it had been the mob. They were right: I was in it.",
+    "failed_aside": "The Romans on the road west of Cabillonum held out for a day and a night without me. Then the truth about the column came, and the town went to Aristius to say how sorry it was."
+   }
+  },
+  {
+   "id": "fall",
+   "name": "The Fall of Noviodunum",
+   "xp": 250,
+   "stages": {
+    "start": "The Aedui came for Noviodunum in the night, and I was inside it. Eporedorix and Viridomarus brought the horse, and Dagolitos opened the gate.",
+    "done_column": "Noviodunum burned. In the morning I went east with the carts that took the hostages of Gaul to Bibracte, to be bargained with by the Aedui.",
+    "done_left": "Noviodunum burned. In the morning I walked away from it by the road, and the carts with the hostages of Gaul went east to Bibracte without me."
+   }
+  },
+  {
+   "id": "children",
+   "name": "The Children of Gaul",
+   "xp": 300,
+   "stages": {
+    "start": "The Aedui hold the hostages of every people in Gaul in a house in the upper town at Bibracte, and Brigodunon's are among them. The vergobret keeps them as a hand of cards. The ones on Dannotalos's account are his to sell.",
+    "done_council": "The council of all Gaul ordered the hostages of the peoples in the revolt sent home, and Brigodunon's went with them.",
+    "done_law": "The druid at the spring held that hostages given under a pledge Rome broke must go home. The vergobret didn't like it, and couldn't argue with it. Brigodunon's children are on the road south.",
+    "done_night": "I got Brigodunon's children out of Bibracte by night. The Aedui will have counted the house by morning.",
+    "done_ransom": "I bought Brigodunon's children off Dannotalos's account. He wrote the release under his horse seal, and they walked out of the hostage house in daylight.",
+    "done_traded": "I gave the vergobret something he wanted more than three children of a hill nobody on his council has heard of, and he let them go.",
+    "done_rising": "I sent word home: Brigodunon is to rise. The vergobret has his men, and Brigodunon has its children back. Whether that was a good trade, the war will say.",
+    "failed": "The war moved on to Alesia, and Brigodunon's children are still in the hostage house at Bibracte."
+   }
+  },
+  {
+   "id": "council",
+   "name": "The Council of All Gaul",
+   "xp": 250,
+   "stages": {
+    "start": "The Aedui have called a council of all Gaul at Bibracte, because they want the command of the war. It will sit on the council ground in the upper town. Getting in will take a patron.",
+    "done_attended": "I sat at the council of all Gaul at Bibracte and was heard. The multitude gave the command to Vercingetorix, and the Aedui sat and swallowed it.",
+    "done_outside": "I stood at the fence of the council ground while all Gaul argued inside it, and nobody asked me anything.",
+    "failed": "The council of all Gaul met at Bibracte without me."
+   }
+  },
+  {
+   "id": "bard",
+   "name": "The Bard's Disgrace",
+   "xp": 150,
+   "stages": {
+    "start": "Bitugenos the bard came to Bibracte to sing at the council, sang a satire on the wrong Aeduan, and was beaten and thrown out of the Rebout gate.",
+    "done_speech": "I spoke for Bitugenos before the vergobret's man, and he's been let back in on condition that he sings nothing about anyone. He is writing a song about me instead.",
+    "done_debts": "I paid Bitugenos's debts in Bibracte, which were mostly to wine sellers. He is writing a song about me, to pay me back.",
+    "done_story": "I gave Bitugenos a better story than the one that got him beaten: mine. He is writing it down in his head, all of it, including the parts I'd rather he didn't.",
+    "failed": "The war moved on to Alesia, and I left Bitugenos outside the Rebout gate, singing for his supper."
+   }
+  }
+ ]
 }

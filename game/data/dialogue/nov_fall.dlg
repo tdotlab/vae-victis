@@ -1,0 +1,179 @@
+// The map deadline for Noviodunum: a player still in the town or the depot
+// on day 196 lives through the night the Aedui take it (Caesar BG VII.55:
+// Eporedorix and Viridomarus kill the garrison and the traders, divide the
+// money and the horses, send the hostages to the magistrate at Bibracte, and
+// burn the town). Three choices in one night: the river gate, one thing in
+// the depot, and where to go in the morning. Every path leaves the map.
+@speaker Noviodunum
+=== start
+~ quest fall start
+[flag depot_pass] It starts in the second watch. You're awake in the depot, for no reason you can name, when the dogs in the town on the bluff begin to bark, all of them at once, and then stop.
+[!flag depot_pass] It starts in the second watch. You're awake in the town on the bluff, for no reason you can name, when the dogs begin to bark, all of them at once, and then stop.
+
+Horses on the east road, a great many, walking. Torches. The Aeduan horse is back from Caesar's camp at Gergovia, with Eporedorix and Viridomarus at the head of it, and nobody in the depot has been told to expect them.
+
+At the gate in the stakes, Dagolitos is standing with a torch, as he has stood every night all winter. He lifts the bar himself. Behind the first riders come men on foot in Dannotalos's colors, who know exactly where they are going.
+
+[flag dago_warned] He told you to finish your business this week and not to sleep here. You stayed.
+-> gate
+
+=== gate
+Down at the river end of the depot there's a water gate for the grain boats, barred on the inside. A handful of Aeduan townsmen are crouched in the reeds beside it with a pole and a rope, waiting for someone on the inside to lift the bar, and nobody inside is going to.
+[flag depot_pass] You're on the inside.
+[!flag depot_pass] You could be on the inside: the gap in the stakes by the reeds is wide enough tonight, and no one is watching it.
+* Go to the water gate and lift the bar for them. -> gate_open
+* Shout for the watch. -> shout
+* Stay out of it. -> inside
+
+=== gate_open
+~ set fall_gate; standing aedui 15; honor -5; xp 40
+The bar is heavier than it looks and wet with river mist. You get your shoulder under it. On the other side someone says "Now," in Aeduan, and the gate swings, and they come past you without a word, one of them touching your arm as he goes, the way you'd touch a horse that has done well.
+
+By the time the watch hears it, there's no watch.
+-> inside
+
+=== shout
+~ set fall_shouted; honor 5; xp 20
+You shout. Somebody at the forge shouts back, and a trumpet goes, thin and late, and the Aeduan levymen the Romans hired to walk the stakes at night look at each other and walk away into the dark. They're Aedui. Whatever is happening tonight, it's happening to somebody else.
+
+It changes nothing. It may have given Orbius time to get his sword off the peg.
+-> inside
+
+=== inside
+The rest of the night happens in pieces.
+
+The Aedui come over the stakes and through the gate at once. The garrison is small, and most of it is asleep, and the Roman traders who sleep in the depot for its safety come out of their tents into the firelight and find out how safe it is. Nobody is taking prisoners. Somewhere in the dark the paymaster's room is being emptied by men who have been told it's theirs, and at the stable the riders are already leading the Italian horses out of the lines.
+
+In the time it takes for any of it to be over, you can be in one place.
+* [!flag orbius_dead] Go to Orbius's house. -> orbius
+* [!flag cint_killed] Go to the stable. Someone there is shouting in Gallic, with a southern accent. -> stable
+* Go to the paymaster's room. -> chest
+* Go to the long house where the hostages sleep, and stay with them. -> children
+
+=== orbius
+Orbius is in his room with the lamp lit and the door shut. He's dressed. He has his gladius on the table beside the tablets and doesn't look as though he knows which end to hold. He's coughing.
+
+"The Cadurcan." He doesn't seem surprised. "I wondered whether anyone would come who wanted to talk rather than kill me. You'll do."
+
+He pushes four wax tablets across the table, bound with a thong. "Copies. Every child in this depot sold forward, the buyer, the price, and the officer who signed for the sale." He coughs. "I keep copies of everything. It's a habit. They'll burn the originals tonight with the rest. Somebody should have the copies who isn't going to burn."
+* Take the tablets. "Come with me. There's a gap in the stakes by the river." -> orbius_go
+* Take the tablets and stay with him. -> orbius_stay
+* "Keep them. I didn't come for you." -> orbius_none
+
+=== orbius_go
+~ give orbius_sales; set orbius_copy; xp 60
+He laughs, which turns into coughing. "And go where? Every road from here to the Province is Aeduan tonight, and I'm fifty, and I wheeze." He puts the gladius in your other hand, hilt first. "Sell that. It's better than mine was."
+
+You hear them in the street outside. He sits down at his table and picks up a stylus out of habit, and you go out of the back while he's still looking for something to write on.
+-> morning
+
+=== orbius_stay
+~ give orbius_sales; set orbius_copy; set orbius_last; honor 5; xp 60
+You sit down on the other stool. He looks at you for a while.
+
+"I was a clerk in Placentia," he says. "My father was a clerk in Placentia. I came to Gaul because the money was better." He turns the stylus over. "I wrote down three children of the Cadurci as dead of fever, once. Did you know that? Nobody ever asked. It was the only entry I ever made that I was proud of."
+
+They come in a little before dawn. He stands up to meet them, which is more than you expected. You're a Gaul, and they let you go out past them into the smoke. Nobody asks what you were doing there.
+-> morning
+
+=== orbius_none
+~ set orbius_refused
+He nods, as if you've confirmed a figure. "No. Of course." He puts the tablets back on the pile with the others. "Then go. There's a gap in the stakes by the river."
+
+In the morning the tablets are ash with the rest.
+-> morning
+
+=== stable
+At the stable three Aedui have a man up against the wall of the horse lines with a spear at his throat. He's in Roman kit, mail and a Roman helmet, but he's arguing with them in Gallic, with an accent from the south, and he isn't begging. "I'm Helvian, you fools. I'm a Gaul. I was born a day's walk from the Rhodanus."
+
+"You're paid by Rome," says the one with the spear. "That makes you Roman tonight."
+[flag cint_met] It's Cintillus, the auxiliary who talks to the horses.
+* [roll speech -10] "He's my cousin. My mother's sister married south. Put it down, or answer to the Cadurci." -> cint_kin | cint_lost
+* [roll PRE -10] Step between him and the spear and say nothing at all. -> cint_kin | cint_lost
+* [roll sneak 0] Make a noise at the far end of the lines, and pull him down among the straw when they turn. -> cint_hid | cint_lost
+* Leave him. -> cint_left
+
+=== cint_kin
+~ set cint_saved; xp 75
+They look at you, and at him, and the one with the spear laughs and lowers it. "Cadurci," he says, as if that explains everything foolish in the world. "Take your cousin, then. Get him out of that tin before someone less friendly sees it."
+
+Cintillus has his helmet off before they've turned away. His hands are shaking, and he hides them under his arms. "I don't know who you are," he says. "I'll find out. I owe you." Then he's gone into the dark, toward the river, out of his mail as he goes.
+-> morning
+
+=== cint_hid
+~ set cint_saved; xp 75
+The noise works. They go to look, and you have him by the belt and down in the straw under a horse that doesn't care, and the horse stands over the two of you while they come back and swear and go away again with the rest of the lines.
+
+"I owe you," he whispers. "I don't know who you are. I'll find out." When it's quiet he goes on his belly toward the river, leaving his mail in the straw.
+-> morning
+
+=== cint_lost
+~ set cint_dead
+It doesn't work. The one with the spear doesn't even argue. He shoves you off with the butt, hard, into the wall, and when you're up again it's over. They don't look at you. They go down the lines for the horses.
+
+The auxiliary is lying where he was standing, in his Roman mail, with his Gaulish name still in his mouth.
+-> morning
+
+=== cint_left
+~ set cint_dead
+You leave him. Behind you he's still arguing when the argument stops.
+-> morning
+
+=== chest
+The paymaster's clerk is dead in the doorway with his gladius still across his knees. Inside, the chest is open and the Aedui are scooping coins into cloaks and helmets and their own hats, laughing, counting nothing. Riders, mostly, young nobles with gold at their throats. One of them is Eporedorix's man, and he's the one telling the others how much is whose.
+* [flag fall_gate] Hold out your hands with theirs. You opened the water gate. -> chest_given
+* [roll steal 0] Fill your cloak while they argue and walk out with it. -> chest_stolen | chest_seen
+* Leave it to them. -> chest_left
+
+=== chest_given
+~ silver 150; set pay_given; standing aedui 5; xp 30
+"The water gate," somebody says, and the man dividing it looks up at you and grins and pours a helmetful into your hands. "The Cadurcan who lifted the bar. Here. It's Caesar's. He won't need it."
+
+It's a fair share, for one night's work, and everybody saw you take it.
+-> morning
+
+=== chest_stolen
+~ silver 350; set pay_share; xp 40
+Nobody sees. Or nobody says. You walk out heavy, through the smoke, with three hundred and fifty of Caesar's silver in a fold of wool against your ribs, and it's only later, when your hands stop moving, that you think about the man dividing it, who was counting after all.
+-> morning
+
+=== chest_seen
+~ silver 50; set pay_share; xp 15
+Somebody sees. "Cadurcan!" You run, and most of it goes on the floor and in the street and in the ditch, and what's left in your cloak when you stop is about fifty, and a face that a young Aeduan with a gold torc will remember.
+-> morning
+
+=== chest_left
+You leave it to them. Caesar's silver, going into Aeduan hats. It was always going to be someone's.
+-> morning
+
+=== children
+~ set fall_long_house; honor 3; xp 30
+The long house by the river has a guard on its door, and the guard has gone. Inside the hostages are awake, all of them, sitting up on their pallets in the dark, listening. The older ones have the younger ones by the hand. Nobody is crying. They've been hostages long enough to know that crying is for when it's over.
+[!flag epo_out] {sibling} sees you, and doesn't say anything, and comes and sits by you, close.
+[flag epo_out, !flag iccios_out] Iccios sees you, and gets up, and comes to stand by the door with you, like a door himself.
+
+You sit by the door all night. The Aedui come in once, with torches, and count them, and go out again. Nobody touches a child. They're worth too much.
+-> morning
+
+=== morning
+~ set aedui_defected; time 300
+At dawn Noviodunum is burning: the granaries, the stable, the tents, the long houses, the town on the bluff where the Romans lodged. The Aedui load what grain they can carry into the boats and drag the rest into the river or the fire. Whatever is happening at Gergovia, nobody here is going to hold this place against Caesar, so nobody here will leave him anything.
+
+In the yard the Aedui are loading the hostages into ox carts for Bibracte: a hundred children of a dozen peoples, sitting in rows with their bundles on their knees, to be given to the vergobret and bargained with.
+[!flag epo_out] {sibling} is in the second cart.
+[flag epo_out, !flag iccios_out] Iccios is in the third cart, with his knees up to his chin.
+[flag ateula_stays] Ateula is walking beside the first cart with a box of the depot's rolls in her arms. The Aedui have already found out that she can read.
+* Walk east with the carts to Bibracte. -> column
+* Let them go. Leave by the road. -> leave
+
+=== column
+~ quest fall done_column done; set with_hostages; set bib_upper; time 5760; xp 50
+Nobody stops you. A Cadurcan walking with the hostage carts is just a Cadurcan walking with the hostage carts; half the escort are townsmen from the bluff, and the other half are too pleased with themselves to look.
+
+It takes four days. On the fourth, the mountain of Bibracte comes up out of the haze with its walls and smoke, and the carts go in at the Rebout gate and up through the town to the houses on the hill.
+* Go on. -> END ~ travel bibracte_upper start
+
+=== leave
+~ quest fall done_left done; xp 30
+You take the road up and away. From the top of the bluff you look back once: the smoke going straight up in the still air, the river brown, and the carts in a line on the east road, very small, going to Bibracte.
+* Go on. -> END ~ travel noviodunum_burned start

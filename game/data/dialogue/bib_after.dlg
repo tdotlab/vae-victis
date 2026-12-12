@@ -1,0 +1,22 @@
+// Bibracte after the Aedui go over (day 196): said once, on the first map of
+// Bibracte the player reaches. Works out whether any of Brigodunon's three
+// are among the hostages (brig_held) and starts The Children of Gaul and
+// The Council of All Gaul.
+@speaker Bibracte
+=== start
+~ set bib_after_seen
+[!flag epo_out] ~ set brig_held
+[!flag iccios_out] ~ set brig_held
+[!flag ateula_out] ~ set brig_held
+[flag with_hostages] The carts stop in the upper town, in front of a long timber house with new bars on its shutters, and the children climb down and are counted again and go in. The vergobret's men count them a third time at the door.
+[!flag with_hostages] Bibracte has gone over. You can feel it at the Rebout gate: the guards are drunk at noon, the smiths are working by lamplight on spearheads, and every Roman trader in the town has vanished overnight, along with his stock, in ways nobody wants to discuss.
+
+The Aedui, Rome's brothers and kinsmen for a hundred years, have killed Caesar's garrison at Noviodunum and taken his horses, his grain and his money. And they've taken the hostages: the children every people in Gaul gave Caesar to keep its word, a hundred of them, in a house in the upper town, under the vergobret's eye. Nobody calls them prisoners. The Aedui call them guests.
+
+Everyone in Bibracte is talking about the same thing. The Aedui mean to have the command of the war, and they've called a council of all Gaul on this hill to give it to them. Every people in the revolt is sending its men.
+[flag brig_held] Somewhere in that house are children of Brigodunon.
+[flag brig_held, flag brig_faith] And Brigodunon kept faith with Rome at the assembly. Among the Aedui that makes it a people that hesitates. There's a word for what the Aedui do to the hostages of peoples that hesitate, and it isn't "guests."
+[!flag brig_held] None of them are Brigodunon's, this time. All three are home. But Ateula once wrote down a hundred names in a long house by the Liger, and every one of them is in that house now.
+[flag brig_held] ~ quest children start
+~ quest council start
+-> END

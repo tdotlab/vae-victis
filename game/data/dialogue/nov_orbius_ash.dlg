@@ -1,0 +1,36 @@
+// The ash of Orbius's house in the burned depot: his iron box survived the
+// fire, with his copies of the forward sales inside. For a player who wasn't
+// there on the night, or didn't take them. Locks, strength, or the
+// scavengers' trick of fire and water.
+@speaker The quartermaster's house
+=== start
+[flag box_open] -> empty
+This was Orbius's house. You can tell by the shape of the hearth stones and the slag of melted wax under the ash: tablets by the hundred, all gone. Somebody has dug a hole in the clay floor where the table stood, and in the hole is an iron box with bands on it, black from the fire, its lock the size of a fist.
+[!flag box_known] It looks as though the townspeople found it, couldn't open it, and gave up.
+[flag box_known, !flag box_bought] The scavengers want twenty silver for it. They didn't say how they meant to stop you.
+* [roll locks -10] Work the lock. -> open | jammed
+* [STR 7] Get a stake under the lid and lean on it. -> open
+* [flag box_bought] Build a fire on it, then throw river water over the iron, the way the scavengers said. -> cracked
+* [!flag box_bought, flag box_known] Build a fire on it and throw river water over the iron, the way the scavengers didn't quite tell you. -> cracked
+* Leave it. -> END
+
+=== jammed
+The lock is full of melted lead from the roof. You get your picks in, and they stop.
+-> END
+
+=== cracked
+~ time 120
+It takes two hours. The iron goes from black to dull red, and the river water goes up in a shout of steam, and a band splits.
+-> open
+
+=== open
+~ set box_open; give orbius_sales; xp 50
+The box is dry inside. There are a few coins, a ring with a cracked seal, and four wax tablets bound with a thong, softened by the heat but whole. Orbius's small square Latin: every hostage in the depot sold forward, the buyer, the price, and the name of the officer who signed for the sale.
+
+He kept copies of everything. It was a habit.
+~ silver 15
+-> END
+
+=== empty
+The iron box is open and empty in its hole. Rain has started to fill it.
+-> END

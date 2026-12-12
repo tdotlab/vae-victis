@@ -1,0 +1,193 @@
+// The council of all Gaul at Bibracte (Caesar BG VII.63): the gate in the
+// fence of the council ground. It sits days 214-216. The vote is fixed
+// history: the multitude confirms Vercingetorix, the Aedui swallow it, the
+// Remi, Lingones and Treveri stay away. What the player can move is the side
+// matters: the hostages the Aedui hold (VII.63: they threaten the hesitant
+// with them), Dannotalos, and the name of Brigodunon. Getting in needs a
+// patron; without one the player listens at the fence.
+@speaker The council ground
+=== start
+[flag council_over] -> END
+[day < 214] -> early
+[day >= 217] -> missed
+The council ground is full from the fence to the altar: men of every people in the revolt, in their cloaks and their best gold, standing by peoples, armed, as the law is. The Arverni by the altar. The Aedui on their own side, a great many of them, looking like hosts who have just found out whose feast it is.
+
+A man of the vergobret's stands at the gap in the fence with a staff, letting in the men of each people as they're called.
+* [flag brig_rising] Go in with the men from the Cadurci. Brigodunon sent its spears; you are one of them. -> in_cadurci
+* [item king_token] Show the man at the gap the king's half of the bronze boar. -> in_king
+* [item druid_token] Show him the druid's token. -> in_druid
+* [flag ateula_council] Pick up a box of the vergobret's rolls and walk in behind Ateula. -> in_ateula
+* [quest partner=done_partner] Tell him you're Dannotalos's partner. -> in_dan
+* [companion bitugenos] Bitugenos goes up to the gap ahead of you and says something to the man that makes him laugh. -> in_bard
+* Stand at the fence and listen. -> outside
+* Not yet. -> END
+
+=== early
+[day < 205] The council ground is empty except for sheep. Nobody in Bibracte talks about anything else, though: the Aedui have sent riders to every people in the revolt, and the council will sit on this ground at the end of summer, a little after midsummer's second moon.
+[day >= 205] Men are coming in from every people in Gaul, and camping outside the walls, and drinking in the lower town. The vergobret's men are building a fence round the council ground. Everyone says it'll sit in a few days.
+-> END
+
+=== missed
+~ set council_over; quest council failed failed
+[quest errand active] ~ quest errand failed failed
+The council ground is trampled bare and empty, the fence half taken down for firewood. The council of all Gaul has met and gone. Vercingetorix has the command, the Aedui have their grievance, and every people has gone home to raise its levy.
+-> END
+
+=== in_cadurci
+~ set council_patron_brig
+The Cadurci have a place near the Arverni, which is an honor and a warning. Lucterius's man looks you over and makes room.
+-> inside
+
+=== in_king
+~ set council_patron_king
+The man at the gap looks at the boar for a long time. Then he steps aside without a word and, a little later, you see him say something to one of the Arverni, who looks round for you.
+-> inside
+
+=== in_druid
+~ set council_patron_druid
+The man at the gap touches his forehead to the token and lets you in, and the men inside make room for you without being asked. A druid's man goes where he likes.
+-> inside
+
+=== in_ateula
+~ set council_patron_ateula
+You carry the box. Ateula walks ahead of you, small and straight, and sits down on a stool behind the vergobret with the rolls on her knees, and nobody looks at you twice. You're a man with a box.
+-> inside
+
+=== in_dan
+~ set council_patron_dan
+"Dannotalos's." He looks at you sideways and lets you in. Inside, Dannotalos sees you over the heads of the Aedui and lifts two fingers, a partner's greeting, and doesn't come over.
+-> inside
+
+=== in_bard
+~ set council_patron_bard
+You're in. "I told him you were my patron," Bitugenos says. "You'd better act like it." He finds you both a place by the Arverni, where the best singing will be.
+-> inside
+
+=== outside
+~ set council_over; quest council done_outside done; xp 40
+[quest errand active] ~ quest errand failed failed
+You stand at the fence with the boys and the townsmen and the men of peoples nobody invited, and hear most of it.
+
+The Aedui speak first, and long, and well: their wealth, their horse, their hundred years of friendship with Rome, now nobly thrown away for Gaul. They ask for the command. Then the vote is put to the multitude, and the multitude shouts for Vercingetorix, all of it, and keeps shouting. The Aedui stand and take it. Eporedorix and Viridomarus, young and furious, stand with them.
+
+There are no Remi here, no Lingones, no Treveri. People notice.
+
+Afterward there's business: hostages, levies, horse. You can't hear most of it. You hear the vergobret's man say, at the end, that the hostages in the house on the hill will stay there "until every people has sent what it promised." Then the council breaks up and goes to drink.
+-> END
+
+=== inside
+~ set council_attended; xp 60
+You hear it all from the inside, standing, armed, with the men of a dozen peoples around you breathing garlic and wine.
+
+The Aedui speak first, and long, and well: their wealth, their horse, their hundred years of friendship with Rome, now nobly thrown away for Gaul. They ask for the command. Then Vercingetorix stands up by the altar, a big man in a plain cloak, and doesn't ask for anything, and the vote is put to the multitude, and the multitude shouts for him with one voice, and keeps shouting.
+
+The Aedui stand and take it. Eporedorix and Viridomarus, the young men who took Noviodunum, stand with them, white in the face. There are no Remi here, no Lingones, no Treveri. People notice that too.
+
+Then there's business: the levy, the horse, fifteen thousand riders by a day fixed. And the other matters, which anyone may speak to.
+-> name
+
+=== name
+[!flag brig_faith, !flag brig_rising] -> hostages
+[flag brig_rising, !flag brig_faith] -> name_honored
+The vergobret's man reads out the peoples who have not yet sent what they promised, and the hill forts among them, and you hear the name of Brigodunon of the Cadurci, which kept faith with Rome at its assembly this spring. Lucterius's men turn and look at you.
+* [roll speech -10] "Brigodunon kept faith because it had three of its children in a Roman depot. Any of you would have done the same." -> name_kept | name_lost
+* [roll PRE 0] Stand up and say nothing, and let them look, until they stop. -> name_kept | name_lost
+* [honor >= 30] "I'm Brigodunon. Ask anyone in this ground whether I've kept faith with Gaul." -> name_kept
+* [flag pledge_bound] "The druids at the grove held that Brigodunon's pledge binds it. Brigodunon is keeping the law." -> name_kept
+* Keep your head down. -> name_lost
+
+=== name_kept
+~ set brig_name_kept; xp 50
+There's a silence, and then an old man of the Lemovices laughs and says that a hill fort that keeps faith with Rome while its children are in Roman hands will keep faith with Gaul too, once they're out, and that's worth more than a hill that swears to everyone. Lucterius's men stop looking at you. Nobody writes down the name of Brigodunon again.
+-> hostages
+
+=== name_lost
+~ set brig_named_faithless
+The name of Brigodunon is written down among the peoples who hesitate, and the vergobret's man looks up the hill, toward the house with the barred shutters, and doesn't need to say anything.
+-> hostages
+
+=== name_honored
+[!renown >= 20] -> hostages
+~ set brig_name_honored; xp 30
+The vergobret's man reads out the peoples who have sent their men, and the Cadurci among them, and somebody at the back shouts the name of Brigodunon, and somebody else shouts yours. You didn't know anybody here knew it.
+-> hostages
+
+=== hostages
+[flag brig_faith, !flag brig_rose_late, !flag brig_name_kept] ~ set brig_excluded
+Then the hostages. The Aedui hold the children Caesar left at Noviodunum, a hundred and six of them, and the vergobret means to keep them until every people has sent what it promised. Somebody has to stand up and say that a people in the revolt shouldn't have its children held by its allies.
+[item hostage_roll] ~ add council_h 1
+[item orbius_sales] ~ add council_h 1
+[flag pledge_void] ~ add council_h 2
+[flag bit_told] ~ add council_h 1
+[companion bitugenos] ~ add council_h 1
+[renown >= 20] ~ add council_h 1
+* [roll speech 0] Stand up and say it. -> h_spoke | h_flat
+* Leave it to someone else. -> h_count
+
+=== h_spoke
+~ add council_h 1
+You say it. You hold up what you have.
+[item hostage_roll] Ateula's roll from Noviodunum: every child by name, with Roman buyers in the margin against half of them.
+[item orbius_sales] Orbius's tablets: the sales, and the officers who signed them.
+[flag pledge_void] The druid's judgment from the grove: a pledge given under Roman terms that Rome has broken binds nobody.
+[flag bit_told] Bitugenos has been singing about the roll in the lower town all week, and half the council knows the song.
+[companion bitugenos] Bitugenos, beside you, sings two lines of it into the silence afterwards.
+-> h_count
+
+=== h_flat
+You say it, and it comes out wrong, too fast and too hot, and the Aedui smile at each other.
+-> h_count
+
+=== h_count
+[flag council_h >= 3] -> h_won
+-> h_lost
+
+=== h_won
+~ set hostages_freed_gaul; xp 75
+The Arverni take it up first, because they have children in that house too. Then the Ruteni, then everybody. In the end the vergobret stands and says, very graciously, that of course the children of peoples who have sent their men will go home after the harvest, with the men themselves. He never meant otherwise. He smiles at you on the way down.
+[flag brig_excluded] And Brigodunon's? "Brigodunon," he says, "hasn't sent its men." The Lemovices don't laugh this time.
+[quest children active, !flag brig_excluded] ~ set children_freed; quest children done_council done
+-> dannotalos
+
+=== h_lost
+~ set hostages_threats
+The vergobret thanks you. He says the children are guests of the Aedui and are treated as guests, and will go home when every people has done what it promised. Nobody argues. Everybody understands him.
+-> dannotalos
+
+=== dannotalos
+[flag dannotalos_dead] -> close
+[flag dannotalos_interdicted] -> close
+Last, there's Dannotalos, sitting among the Aedui in a red cloak, wearing more gold than the vergobret. Half the peoples in this ground have children on his account, bought forward from Rome. Everyone knows it. Nobody has said it out loud on this ground.
+* [item hostage_roll] Say it out loud. Hold up the roll, with his name in the margin. -> dan_named
+* [item orbius_sales] Read out Orbius's tablets: his purchases, and the officers who sold to him. -> dan_named
+* [item dannotalos_tally] Hold up his own tally stick. -> dan_named
+* [flag dan_satirized] Let Bitugenos's satire do it. Everyone's heard it. Just say his name. -> dan_named
+* [flag dan_partner] Say nothing. He's your partner. -> dan_kept
+* Say nothing. -> dan_rises
+
+=== dan_named
+~ set dan_given_up; xp 100
+[quest partner active] ~ quest partner done_council done
+[quest brig_line active] ~ quest brig_line done_council done
+[quest house_vettius active] ~ quest house_vettius partner_council
+[flag dan_partner] ~ set dan_enemy; clear dan_partner; set partners_split
+There's a noise from the peoples like a wave going over shingle. Dannotalos doesn't move. He looks across the ground at the vergobret, and the vergobret, who wanted the command of all Gaul this morning and didn't get it, looks back at him, and does a sum.
+
+The Aedui give him up. Not to anyone; nobody here has the right. They simply stop standing near him. By the time the council breaks up there's a space round Dannotalos you could drive a cart through, and every bought-forward claim in his tablets is worth what the paper's worth, which is nothing.
+-> close
+
+=== dan_kept
+~ set dannotalos_rises
+You say nothing, and Dannotalos, who knows you'll say nothing, sits through the whole council with his hands folded. Afterward he stops beside you in the crowd. "Partner," he says, very pleasantly. "The Aedui have lost the command. They'll want something else. I'll be selling it."
+-> close
+
+=== dan_rises
+~ set dannotalos_rises
+Nobody says it. Dannotalos sits through the council with his hands folded on his belly, and afterward he's the first of the Aedui to go and give Vercingetorix his hand.
+-> close
+
+=== close
+~ set council_over; quest council done_attended done; xp 50
+[quest errand active] ~ quest errand done_council done
+Then the council breaks up and goes to drink. By nightfall the riders are going out of every gate, to every people, with the day fixed for the horse.
+-> END

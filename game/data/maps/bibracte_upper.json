@@ -97,18 +97,54 @@
   "3": {
    "terrain": "dirt",
    "mark": "u3"
+  },
+  "P": {
+   "terrain": "floor_earth",
+   "mark": "eponina_h"
+  },
+  "Q": {
+   "terrain": "floor_earth",
+   "mark": "iccios_h"
+  },
+  "U": {
+   "terrain": "floor_earth",
+   "mark": "h1"
+  },
+  "X": {
+   "terrain": "floor_earth",
+   "mark": "h2"
+  },
+  "W": {
+   "terrain": "floor_earth",
+   "mark": "ateula_house"
+  },
+  "S": {
+   "terrain": "floor_earth",
+   "mark": "ateula_hall"
+  },
+  "g": {
+   "terrain": "dirt",
+   "mark": "hguard"
+  },
+  "b": {
+   "terrain": "grass",
+   "mark": "back_wall"
+  },
+  "K": {
+   "terrain": "dirt",
+   "mark": "council_gate"
   }
  },
  "rows": [
   "..RR........................................",
-  "..RR...................wwwwwwwwwwwwwwwwwww..",
+  "..RR.....b.............wwwwwwwwwwwwwwwwwww..",
   "..RR..wwwwwwww.wwwwwww.waHHHHHHHHHHHawcccw..",
   "..RR..whffffBw.wafffBw.wHHttHHHHHttHHwcBcwT.",
-  "..RR..wffffffw.wfffffw.wHHHHHHHNCHHHHwcccw..",
-  "..RR..wffffffw.wfffffw.wHAHHHHhHHHHHHDcccw..",
-  "..RR..wffffflw.whffffw.wHHHHHHHHHHHHHwcccw..",
+  "..RR..wfPffUfw.wfffffw.wHHHHHHHNCHHHHwcccw..",
+  "..RR..wfWfQffw.wfffffw.wHAHHHHhHHHHHHDcccw..",
+  "..RR..wffXfflw.whffffw.wHHHHHHHHHHHHHwcccw..",
   "..RR..wwwdwwww.wwwdwww.wHHttHHHHHttHHwcccw..",
-  "..RR.....o........o....waHHHHHHHHHHZHwclkw..",
+  "..RR.....og.......o....waHHHHHHHHHHZHwclkw..",
   "..RR.T...o........o....wHHHHHHJHHHHHHwcccw..",
   "..RR.....o........o....wwwwwww+wwwwwwwwwww..",
   "..RR.....o........o...........o.............",
@@ -117,11 +153,11 @@
   "e__________________________________.......T.",
   "e___ooooooo3oooooooooooo2oooooooooo.........",
   "..RR..........o.................oo..........",
-  "..RR...wwwwwwwdwwwwww....nnnnnnnoonnnnnnn...",
+  "..RR...wwwwwwwdwwwwww....nnnnnnnKnnnnnnnn...",
   "..RR...wffffffffffffw....n..............n...",
   "..RR...wfttMfffffttfw....n......GG......n...",
   "..RR...wfffffVffffffw....n..............n...",
-  "..RR...wffffffffYfffw....n..............n...",
+  "..RR...wfSffffffYfffw....n..............n...",
   "..RR...wftffffhffftfw....n......L.......n...",
   "..RR...waffffffffffaw....n..............n...",
   "..RR...wwwwwwwwwwwwww....n..............n...",
@@ -220,6 +256,81 @@
    "uid": "bib_u3",
    "template": "bib_youth",
    "mark": "u3"
+  },
+  {
+   "uid": "bib_hguard",
+   "template": "bib_hguard",
+   "mark": "hguard",
+   "if_flag": "aedui_defected"
+  },
+  {
+   "uid": "eponina",
+   "template": "eponina",
+   "mark": "eponina_h",
+   "if_flag": "aedui_defected",
+   "unless_flag": [
+    "epo_out",
+    "children_freed"
+   ],
+   "dialogue": "bib_eponina"
+  },
+  {
+   "uid": "iccios",
+   "template": "iccios",
+   "mark": "iccios_h",
+   "if_flag": "aedui_defected",
+   "unless_flag": [
+    "iccios_out",
+    "children_freed"
+   ],
+   "dialogue": "bib_iccios"
+  },
+  {
+   "uid": "ateula",
+   "template": "ateula",
+   "mark": "ateula_hall",
+   "if_flag": [
+    "aedui_defected",
+    "ateula_stays"
+   ],
+   "unless_flag": [
+    "children_freed"
+   ],
+   "dialogue": "bib_ateula"
+  },
+  {
+   "uid": "ateula",
+   "template": "ateula",
+   "mark": "ateula_house",
+   "if_flag": "aedui_defected",
+   "unless_flag": [
+    "ateula_out",
+    "ateula_stays",
+    "children_freed"
+   ],
+   "dialogue": "bib_ateula"
+  },
+  {
+   "uid": "bib_h1",
+   "template": "nov_hostage",
+   "mark": "h1",
+   "if_flag": "aedui_defected",
+   "unless_flag": [
+    "hostages_freed_gaul"
+   ],
+   "dialogue": "bib_hostage",
+   "ai": "idle"
+  },
+  {
+   "uid": "bib_h2",
+   "template": "nov_hostage_f",
+   "mark": "h2",
+   "if_flag": "aedui_defected",
+   "unless_flag": [
+    "hostages_freed_gaul"
+   ],
+   "dialogue": "bib_hostage",
+   "ai": "idle"
   }
  ],
  "containers": [
@@ -276,6 +387,32 @@
    "mark": "council_altar",
    "id": "council_view",
    "say": "The council ground is a square of beaten earth inside a ditch and a fence, with an altar in the middle of it, black from old fires. This is where the Aedui choose their vergobret, through the priests, and where they'll decide, sooner or later, whose war this is."
+  },
+  {
+   "mark": "council_gate",
+   "id": "council_gate",
+   "once": false,
+   "if_flag": "aedui_defected",
+   "unless_flag": "council_over",
+   "dialogue": "bib_council"
+  },
+  {
+   "mark": "back_wall",
+   "id": "back_wall",
+   "once": false,
+   "if_flag": "aedui_defected",
+   "unless_flag": "children_freed",
+   "dialogue": "bib_backwall"
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "after196",
+   "dialogue": "bib_after",
+   "if": [
+    "flag aedui_defected",
+    "!flag bib_after_seen"
+   ]
   }
  ]
 }

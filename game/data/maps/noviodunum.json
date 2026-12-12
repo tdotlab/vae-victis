@@ -152,6 +152,10 @@
   "v": {
    "terrain": "floor_earth",
    "mark": "h3"
+  },
+  "C": {
+   "terrain": "floor_earth",
+   "mark": "cintillus"
   }
  },
  "rows": [
@@ -170,7 +174,7 @@
   "TTT.pppppppppppppppppGGGpppppppppppppppppp.TTT",
   "TTTbpooooooooooyoyoyoo_oooowwwwwwwwwwwwwopbTTT",
   "TTTbpowwwwwwwwooooooooIoooowFKKKKKKKKKFwopbTTT",
-  "TTTbpowBffffxwoooooooo_oooowKKKKKKKKKKKwopbTTT",
+  "TTTbpowBffffxwoooooooo_oooowCKKKKKKKKKKwopbTTT",
   "TTTbpowffttffd_________oooodKKKKKKKKKKKwopbTTT",
   "TTTbpowfAfOffwoooooooo_oooowFKKKKKKKKKFwopbTTT",
   "TTTbpowafffffwoooooooo_oooowwwwwwdwwwwwwopbTTT",
@@ -229,7 +233,8 @@
   {
    "uid": "orbius",
    "template": "orbius",
-   "mark": "orbius"
+   "mark": "orbius",
+   "kill_flag": "orbius_dead"
   },
   {
    "uid": "ateula",
@@ -295,6 +300,12 @@
    "uid": "nov_h3",
    "template": "nov_hostage",
    "mark": "h3"
+  },
+  {
+   "uid": "cintillus",
+   "template": "cintillus",
+   "mark": "cintillus",
+   "kill_flag": "cint_killed"
   }
  ],
  "containers": [
@@ -391,5 +402,9 @@
    "id": "inside_view",
    "say": "Inside, the depot is a town that only counts things. Granaries on stilts, a stable longer than Brigodunon's hall, wagons lined up by size, a forge, tents for the guard. Everything has a number painted on it. Down by the river is a long low house with a guard at the door and small tunics drying under the eaves."
   }
- ]
+ ],
+ "deadline": {
+  "day": 196,
+  "dialogue": "nov_fall"
+ }
 }

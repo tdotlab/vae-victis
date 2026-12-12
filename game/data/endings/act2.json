@@ -1,0 +1,403 @@
+{
+ "_comment": "Act II end slides: the first slide in each group whose conditions hold is shown (src/core/endings.gd). Opened by act2_end.dlg.",
+ "title": "End of Act Two",
+ "button": "Keep playing",
+ "slides": [
+  {
+   "group": "line",
+   "if": [
+    "quest brig_line=done_council"
+   ],
+   "title": "The book",
+   "text": "Brigodunon's line was on Dannotalos's account, and after the council of all Gaul nobody in Gaul would collect a line on Dannotalos's account. The house of Vettius wrote it off in the autumn, in a clerk's hand, with a note in the margin: bad debt, Aeduan."
+  },
+  {
+   "group": "line",
+   "if": [
+    "quest brig_line=done_partner"
+   ],
+   "title": "The book",
+   "text": "Brigodunon is off every book there is, because the man who keeps it is Dannotalos's partner. Partners' villages aren't sold. Other villages are, and some of them are sold by you."
+  },
+  {
+   "group": "line",
+   "if": [
+    "quest brig_line=done_factor"
+   ],
+   "title": "The book",
+   "text": "Brigodunon is off the book because its son is the house of Vettius's factor in the Cadurci hills. The house keeps its word to its factors. It is the only promise it keeps, and it keeps it because factors are cheaper than soldiers."
+  },
+  {
+   "group": "line",
+   "if": [
+    "quest brig_line done"
+   ],
+   "title": "The book",
+   "text": "Brigodunon's line is struck. Somewhere in the house of Vettius a clerk drew a line through a hill fort in the Cadurci country, and forty families went on with their lives without ever knowing they had been sold."
+  },
+  {
+   "group": "line",
+   "if": [],
+   "title": "The book",
+   "text": "Brigodunon is still in the master book of the house of Vettius, sold forward, half paid, waiting for the end of the war like everything else in Gaul."
+  },
+  {
+   "group": "dannotalos",
+   "if": [
+    "flag dannotalos_dead"
+   ],
+   "title": "Dannotalos",
+   "text": "Dannotalos was burned on his own land, with his horses killed beside him, as a great man is. His clients went to other halls within the month. Nobody sang about him. A man who buys everything leaves nobody who owes him a song."
+  },
+  {
+   "group": "dannotalos",
+   "if": [
+    "flag dannotalos_interdicted"
+   ],
+   "title": "Dannotalos",
+   "text": "Dannotalos lived on in his hall on the hill, barred from the sacrifices, rich and alone. Nobody would eat with him or sell to him. In the autumn his horses were still standing outside, with nobody to feed them."
+  },
+  {
+   "group": "dannotalos",
+   "if": [
+    "flag dan_given_up"
+   ],
+   "title": "Dannotalos",
+   "text": "The Aedui gave Dannotalos up at the council, and after that his tablets were worth the wax. He kept his hall and his gold and lost everything else: the clients, the credit, the name. He is still alive. It is not clear to anyone, including him, what for."
+  },
+  {
+   "group": "dannotalos",
+   "if": [
+    "flag dan_partner"
+   ],
+   "title": "Dannotalos",
+   "text": "Dannotalos came out of the summer richer than he went in, which is what he always does. He has a partner now, a Cadurcan, whose name the bards say with a particular face."
+  },
+  {
+   "group": "dannotalos",
+   "if": [
+    "flag dannotalos_rises"
+   ],
+   "title": "Dannotalos",
+   "text": "Nobody named Dannotalos at the council, and afterward he was the first of the Aedui to give Vercingetorix his hand. He sells iron to the king's smiths and grain to the king's army, and buys whatever is left over. Whoever wins this war, he will have been on their side."
+  },
+  {
+   "group": "house",
+   "if": [
+    "quest house_vettius=vettius_dead"
+   ],
+   "title": "The house of Vettius",
+   "text": "The house of Vettius died with Vettius. His heirs in Italy sold what was left to a house in Massilia, which did the same business, from further away."
+  },
+  {
+   "group": "house",
+   "if": [
+    "flag vettius_satirized"
+   ],
+   "title": "The house of Vettius",
+   "text": "The boatmen of the Arar sing about the house of Vettius now, about the Roman with a book heavier than himself. The house still trades. It pays its boatmen more, so they'll sing it more quietly."
+  },
+  {
+   "group": "house",
+   "if": [
+    "quest house_vettius=credit_called"
+   ],
+   "title": "The house of Vettius",
+   "text": "Demarchos called in what the house owed him, and when the Aedui went over and the war came up for sale, the house of Vettius had no coin to buy it. Somebody else bought it. Somebody always does."
+  },
+  {
+   "group": "house",
+   "if": [
+    "quest house_vettius active"
+   ],
+   "title": "The house of Vettius",
+   "text": "The house of Vettius came through the summer as such houses do: smaller, quieter, and already writing down the prices for after the war."
+  },
+  {
+   "group": "pens",
+   "if": [
+    "quest pens=done_brig"
+   ],
+   "title": "The Pens",
+   "text": "The people from the Pens stayed at Brigodunon through the summer, more mouths than the hill could feed and more hands than it had had for years. Some of them married into it. The children grew up thinking it had always been home."
+  },
+  {
+   "group": "pens",
+   "if": [
+    "quest pens=done_grove"
+   ],
+   "title": "The Pens",
+   "text": "The people from the Pens lived in the Carnute forest as suppliants of the gods, under the druids' hand. Nobody came for them. Nobody takes a suppliant out of a sacred grove, not even Rome, not yet."
+  },
+  {
+   "group": "pens",
+   "if": [
+    "flag pens_to_aedui"
+   ],
+   "title": "The Pens",
+   "text": "The hundred from the Pens went to Bibracte instead of the boats, and built the vergobret's walls, and were fed, and were not free. They were the price of three children of Brigodunon. Nobody asked them whether it was a fair one."
+  },
+  {
+   "group": "pens",
+   "if": [
+    "quest pens=done_overseer"
+   ],
+   "title": "The Pens",
+   "text": "The Pens on the Arar are still full. The overseer is a Cadurcan now, and keeps them well, and the boats come every month."
+  },
+  {
+   "group": "pens",
+   "if": [
+    "quest pens done"
+   ],
+   "title": "The Pens",
+   "text": "The Pens on the Arar stand empty, the fence half pulled down for firewood. The house of Vettius has built new ones further downriver."
+  },
+  {
+   "group": "god_iron",
+   "if": [
+    "quest god_iron=done_judged"
+   ],
+   "title": "The Bone Field",
+   "text": "The druids judged the man who bought the gods' iron, and the Bone Field was left to the gods. The weapons of the dead lie in the earth where the victors put them, rusting slowly into the hill, as they were meant to."
+  },
+  {
+   "group": "god_iron",
+   "if": [
+    "quest god_iron=done_bought"
+   ],
+   "title": "The Bone Field",
+   "text": "The gods' iron was beaten into Brigodunon's spearheads. Whether the gods minded, nobody could say. The spears held."
+  },
+  {
+   "group": "gergovia",
+   "if": [
+    "quest wall=done_held"
+   ],
+   "title": "Gergovia",
+   "text": "Caesar lost forty-six centurions and seven hundred men under the wall at Gergovia, and went away. You were in the line that sent them back down the hill. It was the only time in the war that anyone did."
+  },
+  {
+   "group": "gergovia",
+   "if": [
+    "quest column=done_saved"
+   ],
+   "title": "The Aeduan road",
+   "text": "The Roman traders you got out of the Aeduan column reached Caesar's camp alive. One of them wrote to his brother in Placentia about the Gaul who saved him, and got your name wrong."
+  },
+  {
+   "group": "gergovia",
+   "if": [
+    "quest column=done_rode"
+   ],
+   "title": "The Aeduan road",
+   "text": "You rode with Litaviccus's column, and the Romans in it died on the road, and then Caesar came up with four legions and the column threw down its arms and begged. Litaviccus ran to Gergovia. You remember the traders' faces more than you'd like."
+  },
+  {
+   "group": "cabillonum",
+   "if": [
+    "quest tribune=done_river"
+   ],
+   "title": "Cabillonum",
+   "text": "Gavius's wife and children went down the Arar on a grain boat and were in the Province by midsummer. They don't know your name. Somebody in Cabillonum does."
+  },
+  {
+   "group": "cabillonum",
+   "if": [
+    "quest tribune=done_plunder"
+   ],
+   "title": "Cabillonum",
+   "text": "The magistrates of Cabillonum said the plunder of the Romans was the work of the mob. You were the mob. You still have some of it."
+  },
+  {
+   "group": "noviodunum",
+   "if": [
+    "flag fall_gate"
+   ],
+   "title": "Noviodunum",
+   "text": "You lifted the bar of the water gate at Noviodunum and let the Aedui in, and Caesar's depot burned. It was the greatest blow anyone struck at him that summer, and you were the one with your shoulder under it."
+  },
+  {
+   "group": "noviodunum",
+   "if": [
+    "flag orbius_last"
+   ],
+   "title": "Noviodunum",
+   "text": "Orbius died at Noviodunum, standing up, in his own room with his own lamp lit, and you were there. He was a clerk from Placentia who sold children by the column. He also once wrote three of them down as dead of fever."
+  },
+  {
+   "group": "noviodunum",
+   "if": [
+    "quest fall active"
+   ],
+   "title": "Noviodunum",
+   "text": "Noviodunum burned with Caesar's grain, horses and pay chest, and the garrison and the traders in it. Caesar had to march around it to get anywhere. It cost him a month."
+  },
+  {
+   "group": "noviodunum",
+   "if": [
+    "quest fall done"
+   ],
+   "title": "Noviodunum",
+   "text": "Noviodunum burned with Caesar's grain, horses and pay chest, and the garrison and the traders in it. Caesar had to march around it to get anywhere. It cost him a month."
+  },
+  {
+   "group": "noviodunum",
+   "if": [
+    "flag aedui_defected"
+   ],
+   "title": "Noviodunum",
+   "text": "Noviodunum burned without you, with Caesar's grain, horses and pay chest, and the garrison and the traders in it. You heard it on the road, like everyone else."
+  },
+  {
+   "group": "children",
+   "if": [
+    "quest children=done_night"
+   ],
+   "title": "The children",
+   "text": "Brigodunon's children went out of Bibracte through the back wall of the hostage house, by night, and walked home over the hills. The Aedui never forgave it. {sibling} never told anyone how she got out. She didn't have to."
+  },
+  {
+   "group": "children",
+   "if": [
+    "quest children=done_council"
+   ],
+   "title": "The children",
+   "text": "The council of all Gaul sent the hostages home, and Brigodunon's went with them, walking south with the Cadurci levy as it went north. They passed each other on the road."
+  },
+  {
+   "group": "children",
+   "if": [
+    "quest children=done_law"
+   ],
+   "title": "The children",
+   "text": "The druid at the spring held that a pledge follows its promise, and Brigodunon's children walked out of the hostage house in daylight with a loaf each and an escort to the Liger."
+  },
+  {
+   "group": "children",
+   "if": [
+    "quest children=done_ransom"
+   ],
+   "title": "The children",
+   "text": "Brigodunon's children were bought off Dannotalos's book, under his horse seal, and walked home. The first honest sale he ever made, he said. Nobody at Brigodunon has ever wanted to know what it cost."
+  },
+  {
+   "group": "children",
+   "if": [
+    "quest children=done_traded"
+   ],
+   "title": "The children",
+   "text": "Brigodunon's children came home because the vergobret wanted something else more. They don't know what. You know."
+  },
+  {
+   "group": "children",
+   "if": [
+    "quest children=done_rising"
+   ],
+   "title": "The children",
+   "text": "Brigodunon's children came home, and Brigodunon's men went north to Alesia in their place. It was a fair trade, by the vergobret's sums."
+  },
+  {
+   "group": "children",
+   "if": [
+    "quest children failed"
+   ],
+   "title": "The children",
+   "text": "Brigodunon's children are still in the hostage house at Bibracte. The vergobret writes their fathers a letter every month. Very polite letters."
+  },
+  {
+   "group": "children",
+   "if": [
+    "flag hostages_freed_gaul"
+   ],
+   "title": "The children of Gaul",
+   "text": "The hostages of the peoples in the revolt went home from Bibracte after the harvest, all of them, because the council of all Gaul said so. The children of Brigodunon were home already."
+  },
+  {
+   "group": "council",
+   "if": [
+    "flag brig_named_faithless"
+   ],
+   "title": "The council",
+   "text": "At the council of all Gaul the name of Brigodunon was written down among the peoples who hesitate. It stays written down. The Aedui have long memories, and Lucterius's are longer."
+  },
+  {
+   "group": "council",
+   "if": [
+    "flag brig_name_kept"
+   ],
+   "title": "The council",
+   "text": "At the council of all Gaul you stood up for Brigodunon's faith, and an old man of the Lemovices laughed, and nobody wrote down its name again."
+  },
+  {
+   "group": "council",
+   "if": [
+    "quest council=done_attended"
+   ],
+   "title": "The council",
+   "text": "You sat at the council of all Gaul and watched the multitude give the command to Vercingetorix. Afterward you couldn't remember the speeches, only the shouting, and the faces of the Aedui."
+  },
+  {
+   "group": "cintillus",
+   "if": [
+    "companion cintillus"
+   ],
+   "title": "Cintillus",
+   "text": "Cintillus walks behind you and watches the road. He's stopped cutting his hair Roman. He hasn't decided yet whether he'll fight Romans, and you haven't asked."
+  },
+  {
+   "group": "cintillus",
+   "if": [
+    "flag cint_dead"
+   ],
+   "title": "Cintillus",
+   "text": "The Helvian auxiliary died in the stable at Noviodunum, in Roman mail, telling the Aedui he was a Gaul. They had no reason to believe him. They had no reason not to."
+  },
+  {
+   "group": "bitugenos",
+   "if": [
+    "companion bitugenos"
+   ],
+   "title": "Bitugenos",
+   "text": "Bitugenos is making a song about you. It's very long. He sings bits of it at night, and changes them, and won't tell you how it ends."
+  },
+  {
+   "group": "bitugenos",
+   "if": [
+    "quest bard done"
+   ],
+   "title": "Bitugenos",
+   "text": "Bitugenos sang at the council of all Gaul after all. Half of Gaul went home humming it."
+  },
+  {
+   "group": "theron",
+   "if": [
+    "companion theron"
+   ],
+   "title": "Theron",
+   "text": "Theron is still with you, and still counting what you owe him, in Greek, under his breath."
+  },
+  {
+   "group": "gundo",
+   "if": [
+    "companion gundo"
+   ],
+   "title": "Gundo",
+   "text": "Gundo still walks behind you, the only German in Gaul who isn't paid by somebody."
+  },
+  {
+   "group": "dog",
+   "if": [
+    "companion keeper_dog"
+   ],
+   "title": "Cunos",
+   "text": "The dog from the Bone Field sleeps across your feet at night, and growls at the Aedui."
+  },
+  {
+   "group": "next",
+   "if": [],
+   "title": "Alesia",
+   "text": "Every people in Gaul is sending its men to Alesia, to break Caesar's lines from the outside. Two hundred and forty thousand foot, the bards say, and eight thousand horse. The Cadurci are going, counted with the Arverni. So are you."
+  }
+ ]
+}

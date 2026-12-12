@@ -1,0 +1,34 @@
+// Cintillus (placeholder), a Helvian auxiliary horseman at the depot, before
+// the fall: a Gaul from the Province with a Roman name. Meeting him first
+// only changes how the fall reads; he can be saved either way.
+=== start
+[flag cint_met] -> again
+~ set cint_met
+A man in Roman mail is grooming one of the tall Italian horses, talking to it in Gallic the whole time, with an accent from somewhere a long way south. He looks round.
+
+"You're not a horse dealer." He goes on brushing. "Cintillus. Of the Helvii, from the Province, which makes me a Roman ally, which makes me a man who brushes Caesar's horses for Caesar's pay." He shrugs. "My grandfather fought the Romans. My father sold them grain. I ride for them. You see how a family improves."
+-> hub
+
+=== again
+Cintillus nods to you over the horse's back. "Cadurcan."
+-> hub
+
+=== hub
+* "Why does a Gaul ride for Rome?" -> why
+* "What do you think of the hostages?" -> hostages
+* [flag gergovia_lifted, !flag aedui_defected] "The Aedui in the town are very cheerful this week." -> aedui
+* "Goodbye." -> END
+
+=== why
+"Because the Helvii were beaten before I was born, and the Province is Rome's, and the pay is in silver." He combs a knot out of the mane with his fingers. "And because the Allobroges next door would like our grazing, and Rome stops them taking it. Everyone in Gaul rides for somebody. I just know who."
+-> hub
+
+=== hostages
+He stops brushing. "I don't think about them," he says. "That's the arrangement I've made with myself. I bring the horses in and out past the long house twice a day, and I don't think about them." He starts brushing again, harder. "Ask me something else."
+-> hub
+
+=== aedui
+He looks up the slope at the town on the bluff, where a lot of young men with gold at their throats have come in on good horses over the last few days and are drinking in the yards.
+
+"Yes," he says. "I noticed. So did the horses." He says nothing else, but he goes on looking for a long time.
+-> hub

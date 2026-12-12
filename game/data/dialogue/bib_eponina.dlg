@@ -1,0 +1,34 @@
+// The player's sibling Eponina in the hostage house at Bibracte, after the
+// fall of Noviodunum. Short; the routes are elsewhere (the back wall by
+// night, the council, the druid, Dannotalos, the vergobret).
+=== start
+[flag bib_epo_met] -> again
+~ set bib_epo_met
+[flag with_hostages] {sibling} is sitting on a pallet by the wall with her knees drawn up. She's been waiting for you to come in since the carts stopped.
+[!flag with_hostages] {sibling} looks up from a pallet by the wall, and for a moment she doesn't move at all, and then she does.
+
+"You came to Noviodunum and went away again," she says. "And now this is Bibracte, and you came again." She's taller. Her hair is still cut like a Roman girl's. "I counted. The Aedui counted us four times on the road, and I counted them back. There are a hundred and six of us. Ateula wrote us all down once. I could recite it."
+-> hub
+
+=== again
+{sibling} gets up when you come in. "Still a hundred and six," she says.
+-> hub
+
+=== hub
+* "Are they treating you well?" -> treat
+* "I'm going to get you out." -> out
+* [flag brig_faith] "Brigodunon kept faith with Rome at the assembly." -> faith
+* "Goodbye." -> END
+
+=== treat
+"Better than the Romans did. They feed us. They don't count us at night." She shrugs. "They want us to know we're guests. The little ones believe it. I'm fourteen."
+-> hub
+
+=== out
+She looks at the door, where the guard is, and the shutters, which have new bars. "The back wall is wattle," she says, very low. "Wattle and daub, and the rampart's twenty paces behind it. I'm not saying anything. I'm only saying what it's made of."
+[flag ateula_stays] "And Ateula is in the vergobret's hall every day with his rolls. She knows when the watch changes. She knows everything; it's very annoying."
+-> hub
+
+=== faith
+Her face doesn't change. "I know. The guard told us. He was kind about it, which is how I knew it was bad." She looks at the small ones asleep on the pallets. "If Brigodunon won't send men, the Aedui will send the vergobret's regrets, and then the vergobret will send something else. That's what they told the Ruteni boy's father. He sent men."
+-> hub

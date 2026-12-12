@@ -1,0 +1,44 @@
+// Townsfolk of Noviodunum picking through the burned depot after day 196.
+// News of the fall, and a second way to Orbius's tablets: one of them has
+// found his iron box and can't open it.
+=== start
+[flag looter_met] -> again
+~ set looter_met
+The scavenger straightens up from the ash with a stick in one hand and a bent Roman nail in the other, and looks at you the way people look at strangers in a place where a great many people have just been killed.
+
+"Nothing left," they say. "The riders took the horses and the silver, and the boats took the grain, and the fire took the rest. We're getting the nails. Nails are nails."
+-> hub
+
+=== again
+The scavenger nods and goes on poking at the ash. "Still nothing."
+-> hub
+
+=== hub
+* "What happened here?" -> what
+* "Where did the children go?" -> children
+* [!flag orbius_copy, !flag box_known] "Has anyone found anything from the quartermaster's house?" -> box
+* [flag box_known, !flag orbius_copy] "About that iron box." -> box_deal
+* "Goodbye." -> END
+
+=== what
+"Eporedorix and Viridomarus came back from Caesar's camp with the horse, and Dagolitos let them in, and in the morning there wasn't a Roman alive between here and the river." They say it flatly, the way you'd describe weather. "They said Caesar's beaten at Gergovia and the Aedui are with the king now. They said that's why. Maybe it is." They poke the ash. "They burned the town too, the half the Romans lodged in. My sister's house was in that half."
+-> hub
+
+=== children
+"East, to Bibracte, in carts, to the vergobret. A hundred of them. Every people in Gaul." They don't look up. "They'll be worth more there than they were here, I suppose. Everything's worth more at Bibracte."
+-> hub
+
+=== box
+~ set box_known
+They look at each other, then at you. "There's a box," one says. "Iron bands, a lock on it like a fist. We dug it out of the quartermaster's floor. The fire didn't get inside it, and we can't either." They point with their chin at the ash where Orbius's house was. "It's still in the hole. Too heavy to carry and too stubborn to break. If it's yours, it's twenty silver."
+-> box_deal
+
+=== box_deal
+* [silver 20] Pay them the twenty. -> paid ~ silver -20
+* [barter 40] "It's ash and iron. Five, and I'll carry it away for you." -> paid ~ silver -5
+* "I'll look at it myself." -> END
+
+=== paid
+~ set box_bought
+They shrug and point again. "In the hole where his floor was. Take your stick to it if you like. Better men than you have tried."
+-> END

@@ -18,6 +18,7 @@ The Aeduan by the fire doesn't get up. He's warming his hands, and his rings, of
 * "The Aedui are Rome's friends, then." -> friends
 * [flag letter_read] "Who is Dannotalos?" -> dannotalos
 * [!flag dago_hint] "Who runs things inside?" -> inside
+* [flag gergovia_lifted, !flag dago_warned] "You look like a man waiting for something." -> warned
 * "Goodbye." -> END
 
 === price
@@ -65,4 +66,11 @@ He shrugs. "Then Dannotalos will have made friends with whoever won. He's very g
 "The quartermaster. Lucius Orbius. A decent man for a Roman, which is to say he counts honestly and drinks alone." He nods at the depot. "His clerk is a Gaulish girl who writes Latin better than he does. The watch is Aeduan, hired, and they sleep at the forge from midnight on."
 
 He seems to realize he's said that last part out loud, and smiles at you. "But you won't need to know that."
+-> hub
+
+=== warned
+~ set dago_warned
+He doesn't look up from the fire for a while. Up on the bluff, young men who came in this week on good horses are drinking in the yards, loudly, and the Roman traders have started sleeping inside the stakes.
+
+"Everyone's waiting for something," he says at last. "The Romans are waiting for Caesar. Caesar's waiting at Gergovia, or he was." He turns one of his rings. "If you've business in the depot, friend, finish it this week. And if you've no business in it, don't sleep there."
 -> hub
