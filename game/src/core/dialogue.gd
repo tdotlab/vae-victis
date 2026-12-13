@@ -38,6 +38,11 @@ extends RefCounted
 ##   player fights that actor alone, by agreement; flag is set on a win)
 ##   stamp flag (set it to today's day) | escort key location (the people
 ##   counted in the flag <key>_out walk with you there; see Escort)
+##   capture map entry chest_map chest_mark (the player is taken: their gear
+##   goes into that chest, companions stay where they are, and the player
+##   wakes on that map; see Siege) | battle id (start the map's battle of that
+##   id: waves, a turn count, a goal; see CombatRunner) | final (the ending
+##   that follows closes the game)
 ## Text can show a price: {price brig_line}, the day: {day}, and a flag's number:
 ## {flag pens_saved}. {choose sut_acc|Eppillos|Ategnatos|the carter} picks the
 ## word by a flag's number, counting from 1 (the last word if out of range).
@@ -410,6 +415,12 @@ static func _apply_one(gs: GameState, e: String, out: Dictionary) -> void:
 			gs.set_flag(args[0], gs.day())
 		"escort":
 			out["messages"].append_array(Escort.start(gs, args[0], args[1]))
+		"capture":
+			Siege.strip(gs, args[2], args[3])
+			out["actions"].append("captured")
+			out["actions"].append("travel %s %s" % [args[0], args[1]])
+		"final":
+			gs.set_flag("game_over")
 		"time":
 			gs.advance(int(args[0]))
 		"wait_until":
@@ -433,7 +444,7 @@ static func _apply_one(gs: GameState, e: String, out: Dictionary) -> void:
 			if not gs.known_locations.has(rest):
 				gs.known_locations.append(rest)
 				out["messages"].append(["A new place is marked on your map.", "good"])
-		"fight", "barter", "join", "leave", "travel", "end", "heal_all", "rest", "leave_all", "fight_all", "ending", "ally", "ally_all", "part", "duel":
+		"fight", "barter", "join", "leave", "travel", "end", "heal_all", "rest", "leave_all", "fight_all", "ending", "ally", "ally_all", "part", "duel", "battle":
 			out["actions"].append(e)
 		_:
 			push_warning("Unknown dialogue effect: " + e)
@@ -445,7 +456,8 @@ const COND_HEADS := ["flag", "item", "silver", "honor", "renown", "day", "level"
 const FX_HEADS := ["set", "clear", "add", "xp", "quest", "give", "take", "silver", "honor", "renown",
 	"standing", "time", "wait_until", "wait_day", "attr", "heal", "say", "title", "known", "fight", "barter", "join", "leave",
 	"travel", "end", "heal_all", "rest", "leave_all", "fight_all", "ending",
-	"opinion", "deed", "violate", "pay", "ally", "ally_all", "part", "duel", "stamp", "escort"]
+	"opinion", "deed", "violate", "pay", "ally", "ally_all", "part", "duel", "stamp", "escort",
+	"capture", "battle", "final"]
 
 
 ## Problems in a parsed script: unknown conditions or effects, jumps to
@@ -489,6 +501,8 @@ static func validate(d: Dictionary) -> Array:
 					errs.append(where + "missing text file in " + e)
 				elif parts[0] == "pay" and Prices.named_def(parts[1]).is_empty():
 					errs.append(where + "unknown price in " + e)
+				elif parts[0] == "capture" and (parts.size() < 5 or not FileAccess.file_exists("res://data/maps/%s.json" % parts[1]) or not FileAccess.file_exists("res://data/maps/%s.json" % parts[3])):
+					errs.append(where + "bad capture " + e)
 				elif parts[0] == "opinion" and Companions.def(parts[1]).is_empty():
 					errs.append(where + "opinion of someone who isn't a companion in " + e)
 			if op.get("t", "") == "text":

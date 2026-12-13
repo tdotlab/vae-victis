@@ -102,5 +102,12 @@
    ],
    "dialogue": "act2_end"
   }
- ]
+ ],
+ "siege_text": {
+  "ate": "You eat the last of your %s, slowly, and the day goes by on it.",
+  "hungry": "There is nothing to eat today. You are weaker for it.",
+  "captured": "They strip you to your tunic, take everything you carried and tie your hands. Whoever was with you is left where you were taken.",
+  "trap_seen": "You see it just in time: %s.",
+  "filled": "You throw the %s down into the ditch and stamp it flat."
+ }
 }

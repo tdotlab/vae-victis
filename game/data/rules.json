@@ -59,6 +59,8 @@
   "ally_join_radius": 10,
   "_guest_bond": "Breaking the guest-bond: attacking host or guest under a roof the map declares, or a dialogue `violate`. Honor, and standing with the host's people.",
   "guest_bond": {"honor": -60, "standing": -40},
+  "_hunger_hp": "Max HP lost per point of hunger (a day without food in the besieged town).",
+  "hunger_hp": 2,
   "max_traits": 2,
   "traits": [
     {"id": "once_sold", "name": "Once Sold", "desc": "You were a slave and bought your freedom. +15 Latin, +10 Barter. Romans and slavers know the brand; Gallic nobles look down on you.", "mods": {"skills": {"latin": 15, "barter": 10}}, "flags": ["branded"]},

@@ -20,6 +20,8 @@ var unspent_skill_points := 0
 var perks_owed := 0
 var hp := 0
 var silver := 0
+## Days gone hungry in the besieged town (Siege): each costs max HP.
+var hunger := 0
 var inventory := Inventory.new()
 var equipment: Dictionary = {"weapon": "", "shield": "", "armor": "", "helmet": ""}
 ## Flat skill modifiers from story effects (e.g. a druid's teaching).
@@ -179,6 +181,8 @@ func max_hp() -> int:
 	var v := derived("max_hp") + (level - 1) * derived("hp_per_level")
 	for m in _mods():
 		v += int(m.get("derived_per_level", {}).get("max_hp", 0)) * level
+	if hunger > 0:
+		v = maxi(5, v - hunger * int(DB.rules().get("hunger_hp", 2)))
 	return v
 
 
@@ -317,7 +321,7 @@ func to_dict() -> Dictionary:
 		"name": name, "sex": sex, "attrs": attrs, "tags": tags,
 		"skill_invested": skill_invested, "traits": traits, "perks": perks,
 		"level": level, "xp": xp, "unspent_skill_points": unspent_skill_points,
-		"perks_owed": perks_owed, "hp": hp, "silver": silver,
+		"perks_owed": perks_owed, "hp": hp, "silver": silver, "hunger": hunger,
 		"inventory": inventory.to_array(), "equipment": equipment,
 		"skill_bonus": skill_bonus,
 	}
@@ -340,6 +344,7 @@ static func from_dict(d: Dictionary) -> CharacterSheet:
 	c.perks_owed = int(d.get("perks_owed", 0))
 	c.hp = int(d.get("hp", 1))
 	c.silver = int(d.get("silver", 0))
+	c.hunger = int(d.get("hunger", 0))
 	c.inventory = Inventory.from_array(d.get("inventory", []))
 	for s in SLOTS:
 		c.equipment[s] = d.get("equipment", {}).get(s, "")

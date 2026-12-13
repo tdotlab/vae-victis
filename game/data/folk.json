@@ -1,0 +1,62 @@
+{
+ "_comment": "Brigodunon's people in Act III (the journal's Who's Left, and the final slides). Each person's place is the number in flag folk_<id>; 0 means not in the story. Act III dialogue moves them. 'count' is how many people the entry stands for.",
+ "heading": "Who's left",
+ "states": {
+  "1": "in the king's hostage yard at Alesia",
+  "2": "inside Alesia",
+  "3": "with the war band in the south",
+  "4": "with the relief army",
+  "5": "held in the hostage house at Bibracte",
+  "6": "home at Brigodunon",
+  "7": "free, and on the road",
+  "8": "a captive of Rome",
+  "9": "sold south",
+  "10": "dead",
+  "11": "still a line in the house of Vettius's book",
+  "12": "struck from the book",
+  "13": "in the Roman lines",
+  "14": "held by the house of Vettius"
+ },
+ "people": [
+  {
+   "id": "levy",
+   "name": "The two levy children",
+   "count": 2
+  },
+  {
+   "id": "self",
+   "name": "You, the king's pledge",
+   "count": 0
+  },
+  {
+   "id": "band",
+   "name": "Brigodunon's war band",
+   "count": 10
+  },
+  {
+   "id": "dubnacos",
+   "name": "Dubnacos",
+   "count": 1
+  },
+  {
+   "id": "eponina",
+   "name": "Eponina, your sister",
+   "count": 1
+  },
+  {
+   "id": "iccios",
+   "name": "Iccios, the smith's boy",
+   "count": 1
+  },
+  {
+   "id": "ateula",
+   "name": "Ateula, Vellaunos's daughter",
+   "count": 1
+  },
+  {
+   "id": "line",
+   "name": "Brigodunon itself",
+   "count": 0
+  }
+ ]
+}

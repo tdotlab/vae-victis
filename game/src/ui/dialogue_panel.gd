@@ -215,6 +215,16 @@ func _finish() -> void:
 					speaker.ai = "idle"
 					Game.say("%s leaves." % speaker.display_name())
 					m.save_map_state()
+			"captured":
+				for a2 in m.actors.duplicate():
+					if a2.is_companion and a2.is_active():
+						m.part_companion(a2)
+				Game.say(DB.story().get("siege_text", {}).get("captured", "They take everything you have."), "bad")
+			"battle":
+				m.save_map_state()
+				hud.refresh()
+				m.combat.start_battle(parts[1])
+				return
 			"travel":
 				var dest := parts[1] if parts.size() > 1 else "world"
 				var entry := parts[2] if parts.size() > 2 else "start"
@@ -249,7 +259,7 @@ func _finish() -> void:
 				m.save_map_state()
 				if parts[1].ends_with(".json"):
 					var ed: Dictionary = DB.load_json(parts[1])
-					Game.goto("text", {"pages": Endings.pages(Game.state, parts[1]), "next": "map",
+					Game.goto("text", {"pages": Endings.pages(Game.state, parts[1]), "next": "title" if ed.get("final", false) else "map",
 						"button": ed.get("button", DB.story().get("ending_button", "Go on"))})
 				else:
 					Game.goto("text", {"title": DB.story().get("ending_title", ""), "text": DB.text_file(parts[1]), "next": "map", "button": DB.story().get("ending_button", "Go on")})

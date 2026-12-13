@@ -40,6 +40,8 @@ var _leaving := false
 var _post: CanvasLayer
 var _roofs: Array = []
 var _atmos: Atmos
+var _trap_cells: Array = []        # Caesar's traps on this map
+var _trap_rolled: Dictionary = {}  # traps already looked for this visit
 
 
 class _Layer extends Node2D:
@@ -51,6 +53,22 @@ class _Layer extends Node2D:
 func _ready() -> void:
 	var gs := Game.state
 	map = MapData.load_map(gs.map_id)
+	# A map can change with the calendar: cells under a mark become another
+	# terrain once a flag is set ("cells_by_flag": [{"flag", "mark", "terrain"}]),
+	# as the gaps in Caesar's lines close.
+	for cf in map.def.get("cells_by_flag", []):
+		if gs.flag(String(cf["flag"])) != 0:
+			for cc in map.mark_cells(String(cf["mark"])):
+				map.cells[cc] = String(cf["terrain"])
+	# Ditches filled, and the like, stay changed.
+	var changed := Siege.changed_cells(gs, map.id)
+	for k in changed:
+		var cc := Siege.from_key(k)
+		if map.cells.has(cc):
+			map.cells[cc] = String(changed[k])
+	for c in map.cells:
+		if Siege.is_trap(map.cells[c]):
+			_trap_cells.append(c)
 	_roofs = Roofs.build(map)
 	_night = CanvasModulate.new()
 	add_child(_night)
@@ -107,6 +125,7 @@ func _ready() -> void:
 		Game.say("%s. %s" % [ev.get("title", ""), ev.get("text", "")], "story")
 	for t in phases:
 		Game.say(t, "story")
+	_check_hunger()
 	Game.hint("hint_start")
 	_fired_triggers = gs.map_states.get(map.id, {}).get("triggers", {}).duplicate()
 	Game.place = map.name
@@ -555,6 +574,9 @@ func _explore_click(c: Vector2i) -> void:
 	if cont != "":
 		_approach_and(c, func(): open_container(cont))
 		return
+	if not map.is_walkable(c) and Siege.fill_to(map.cells.get(c, ""), Game.state) != "":
+		_approach_and(c, func(): try_fill(c))
+		return
 	if not map.is_walkable(c):
 		var dead := actor_at(c, true)
 		if dead == null:
@@ -595,6 +617,8 @@ func _walk_player(path: Array[Vector2i], then: Callable = Callable()) -> void:
 			break
 		await step_actor(player, c, STEP_TIME, path[mini(i + 2, path.size() - 1)])
 		_after_player_step()
+		if trap_step(player):
+			break
 		if combat.active or _leaving:
 			break
 	if token != _move_token:
@@ -608,8 +632,65 @@ func _walk_player(path: Array[Vector2i], then: Callable = Callable()) -> void:
 
 func _after_player_step() -> void:
 	Game.state.advance(0)
+	_look_for_traps()
 	_check_triggers(player.cell)
 	_check_detection()
+
+
+## Looks for hidden traps within two hexes, each once a visit.
+func _look_for_traps() -> void:
+	var gs := Game.state
+	for c in _trap_cells:
+		if _trap_rolled.has(c) or Hex.distance(c, player.cell) > 2 or Siege.trap_seen(gs, map.id, c):
+			continue
+		_trap_rolled[c] = true
+		if gs.dice.chance(Siege.notice_chance(player.sheet)):
+			Siege.mark_seen(gs, map.id, c)
+			Game.say(_siege_text("trap_seen", "You see it just in time: %s.") % String(map.terrain_at(c).get("name", "a trap")).to_lower(), "info")
+
+
+## A walker on a trap cell: a hidden trap wounds them and stops them dead;
+## a seen one they step round. True if it stopped them.
+func trap_step(a: Actor) -> bool:
+	if not a.is_player:
+		return false
+	var gs := Game.state
+	var tid: String = map.cells.get(a.cell, "")
+	if not Siege.is_trap(tid):
+		return false
+	var seen := Siege.trap_seen(gs, map.id, a.cell)
+	var dmg := Siege.trap_damage(gs, tid, seen)
+	if dmg <= 0:
+		return false
+	Siege.mark_seen(gs, map.id, a.cell)
+	a.sheet.hp -= dmg
+	float_text(a.cell, "-%d" % dmg, Color(1, 0.4, 0.3))
+	Game.say(String(DB.terrain()[tid]["trap"].get("text", "Something sharp in the grass.")) + " (%d)" % dmg, "bad")
+	hud.refresh()
+	if a.sheet.hp <= 0:
+		_move_token += 1
+		combat._player_died()
+	return true
+
+
+func _siege_text(key: String, fallback: String) -> String:
+	return String(DB.story().get("siege_text", {}).get(key, fallback))
+
+
+## Fills a ditch next to the player with what it takes (a hurdle). True if done.
+func try_fill(c: Vector2i) -> bool:
+	var gs := Game.state
+	var to := Siege.fill_to(map.cells.get(c, ""), gs)
+	if to == "" or Hex.distance(player.cell, c) > 1:
+		return false
+	var item := String(map.terrain_at(c)["fill"]["item"])
+	gs.player.inventory.remove(item, 1)
+	map.cells[c] = to
+	Siege.change_cell(gs, map.id, c, to)
+	Game.say(_siege_text("filled", "You throw the %s down into the ditch and stamp it flat.") % DB.item_name_lc(item), "good")
+	_floor.queue_redraw()
+	hud.refresh()
+	return true
 
 
 func _arrived(c: Vector2i) -> void:
@@ -753,11 +834,21 @@ func _process(delta: float) -> void:
 		_check_detection()
 		_update_night()
 		_check_deadline()
+		_check_hunger()
 
 
 ## A map can end on a day ("deadline": {"day", "dialogue"}): a player still
 ## on it when that day comes is shown the dialogue, which should take them off
 ## the map. Avaricum uses it, so waiting out the siege inside means the fall.
+## Inside the starving town a day without food costs max HP (Siege).
+func _check_hunger() -> void:
+	var gs := Game.state
+	var cond = map.def.get("hunger_if", null)
+	var hungry: bool = cond != null and Dialogue.all_true(gs, cond)
+	for m in Siege.hunger_tick(gs, hungry):
+		Game.say(m[0], m[1])
+
+
 func _check_deadline() -> void:
 	var d: Dictionary = map.def.get("deadline", {})
 	if d.is_empty() or busy or Game.state.day() < int(d["day"]):
@@ -1082,6 +1173,16 @@ func _draw_overlay(ci: CanvasItem) -> void:
 			if map.is_walkable(c):
 				Paint.grid_hex(ci, c, Color(0, 0, 0, 0.12))
 		combat.draw_overlay(ci)
+	if not _trap_cells.is_empty():
+		for c in _trap_cells:
+			if map.cells.get(c, "") != "" and Siege.is_trap(map.cells[c]) and Siege.trap_seen(Game.state, map.id, c):
+				var p := Hex.to_pixel(c, Paint.HEX)
+				var col := Color(0.95, 0.55, 0.25, 0.85)
+				ci.draw_line(p + Vector2(-7, -5), p + Vector2(7, 5), col, 2.0)
+				ci.draw_line(p + Vector2(-7, 5), p + Vector2(7, -5), col, 2.0)
+				Paint.grid_hex(ci, c, Color(0.95, 0.55, 0.25, 0.35))
+	if combat.active:
+		pass
 	elif not path_preview.is_empty() and not busy:
 		for c in path_preview:
 			ci.draw_circle(Hex.to_pixel(c, Paint.HEX), 2.5, Color(0.9, 0.8, 0.5, 0.6))

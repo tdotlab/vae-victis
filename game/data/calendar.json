@@ -432,6 +432,204 @@
     "alesia_begun": 1,
     "act2_over": 1
    }
+  },
+  {
+   "id": "folk_levy",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "flag levy_pledged"
+   ],
+   "flags": {
+    "folk_levy": 1
+   }
+  },
+  {
+   "id": "folk_self",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "flag levy_self"
+   ],
+   "flags": {
+    "folk_self": 2
+   }
+  },
+  {
+   "id": "folk_band",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "flag brig_rising"
+   ],
+   "flags": {
+    "folk_band": 3
+   }
+  },
+  {
+   "id": "folk_dubnacos",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "flag brig_rising",
+    "flag dubnacos_pardoned"
+   ],
+   "flags": {
+    "folk_dubnacos": 3
+   }
+  },
+  {
+   "id": "folk_eponina",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag epo_out"
+   ],
+   "flags": {
+    "folk_eponina": 5
+   }
+  },
+  {
+   "id": "folk_iccios",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag iccios_out"
+   ],
+   "flags": {
+    "folk_iccios": 5
+   }
+  },
+  {
+   "id": "folk_ateula",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag ateula_out"
+   ],
+   "flags": {
+    "folk_ateula": 5
+   }
+  },
+  {
+   "id": "folk_line",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!quest brig_line done"
+   ],
+   "flags": {
+    "folk_line": 11
+   }
+  },
+  {
+   "id": "lines_begun",
+   "day": 231,
+   "title": "The digging",
+   "text": "Caesar has ridden round Alesia and looked at it, and now the legions are digging. Camps on the hills around the town, forts between them, and a ditch across the plain of Les Laumes. Anyone can still walk in or out. Nobody thinks that will last.",
+   "flags": {
+    "lines_begun": 1
+   }
+  },
+  {
+   "id": "alesia_horse1",
+   "day": 235,
+   "title": "Horse in the plain",
+   "text": "A cavalry fight in the three-mile plain below Alesia, while the works go up. The Gauls had the better of it until Caesar sent in his Germans. They drove the Gallic horse back to the town so hard that the men jammed in their own narrow gates, and the king had the gates shut on his own riders.",
+   "flags": {
+    "alesia_horse1": 1
+   }
+  },
+  {
+   "id": "cavalry_out",
+   "day": 245,
+   "title": "The riders go",
+   "text": "At the second watch, through a gap in the Roman works that will not be a gap much longer, the king sent his whole cavalry out of Alesia. Every man rides to his own people, to bring everyone who can carry a weapon. There is grain for thirty days, he told them; more, with care. Inside, the cattle have been shared out and the grain is measured into hands.",
+   "flags": {
+    "cavalry_out": 1,
+    "rationed": 1
+   }
+  },
+  {
+   "id": "lines_closed",
+   "day": 255,
+   "title": "The ring is closed",
+   "text": "The Roman inner ring is finished: two ditches, the inner one flooded from the river, a rampart with a breastwork and towers every eighty feet, and in front of it pits, goads and the sharpened branches the soldiers call grave-markers. Now they are building a second ring facing outward, against whoever comes to help. Going in or out of Alesia is a night's work now, and a gamble.",
+   "flags": {
+    "lines_closed": 1
+   }
+  },
+  {
+   "id": "relief_muster",
+   "day": 265,
+   "title": "The muster",
+   "text": "The leaders of Gaul did not call out everyone who can bear arms; they set each people a number of men, so the army could be fed. The quotas are being counted in Aeduan country now. Commius the Atrebatian commands, with the Aeduans Viridomarus and Eporedorix and the king's cousin Vercassivellaunus. People say a quarter of a million. People always say that.",
+   "flags": {
+    "relief_muster": 1
+   }
+  },
+  {
+   "id": "mandubii_out",
+   "day": 277,
+   "title": "The Mandubii",
+   "text": "The day the relief was promised has come and gone, and the grain with it. The council in Alesia sat, and an Arvernian named Critognatus said something there nobody will repeat. The council voted for the other thing: everyone useless for war goes out. The Mandubii, whose town it is, have been driven out of their own gates with their wives and children. They are standing below the walls, in front of the Roman rampart, asking to be taken as slaves and fed.",
+   "flags": {
+    "mandubii_out": 1
+   }
+  },
+  {
+   "id": "relief_come",
+   "day": 278,
+   "title": "The relief",
+   "text": "The relief has come. Its camp covers the hill to the southwest of the plain, a mile from the Roman outer ring, and from the town walls you can see their fires. Inside Alesia people are shouting to each other from the walls as if it were already over.",
+   "flags": {
+    "relief_come": 1
+   }
+  },
+  {
+   "id": "alesia_horse2",
+   "day": 279,
+   "title": "The plain",
+   "text": "From noon to sunset the relief's cavalry fought Caesar's in the plain, with archers and light troops mixed in among the horses, and the whole of Gaul watching from the hills. At sunset the Germans charged in one body and broke them. The archers were cut down where they stood.",
+   "flags": {
+    "alesia_horse2": 1
+   }
+  },
+  {
+   "id": "night_assault",
+   "day": 280,
+   "title": "The night attack",
+   "text": "The relief spent a day making hurdles, ladders and grappling hooks, and at midnight it came at the plain's works with a shout that the town could hear. Vercingetorix brought the town out to meet it from the inside. They filled the ditches in places and were stopped at the rampart. By daylight they had gone back up their hills.",
+   "flags": {
+    "night_assault": 1
+   }
+  },
+  {
+   "id": "rea_assault",
+   "day": 283,
+   "title": "The northern camp",
+   "text": "Vercassivellaunus marched by night around the hill and came at the northern camp at noon, where the works could not close round the slope, while the whole relief came on against the plain and the town came out against the inner line. Caesar came himself at the end, they say, known by the colour of his cloak. Then the Roman cavalry came round behind the hill. Vercassivellaunus has been taken alive. The relief is running.",
+   "flags": {
+    "rea_assault": 1
+   }
+  },
+  {
+   "id": "alesia_fallen",
+   "day": 284,
+   "title": "Alesia",
+   "text": "The king called his council and offered himself to them, to be killed or handed over alive, whichever would buy the most. Envoys went to Caesar. The arms have been thrown down and the chiefs brought out. Caesar has given one captive to every soldier in his army, and kept back the Aedui and Arverni to win their peoples back.",
+   "flags": {
+    "alesia_fallen": 1
+   }
+  },
+  {
+   "id": "act3_winter",
+   "day": 300,
+   "title": "Winter",
+   "text": "Caesar has sent the legions to winter quarters among the Sequani, the Remi, the Aedui and the Bituriges, and gone himself to Bibracte. In Rome, when his letters were read, the Senate voted twenty days of thanksgiving.",
+   "flags": {
+    "act3_over": 1
+   }
   }
  ]
 }

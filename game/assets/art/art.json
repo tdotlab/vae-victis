@@ -698,7 +698,11 @@
   "bed": "floor_earth",
   "bush": "grass",
   "bones": "cave",
-  "ditch": "mud"
+  "ditch": "mud",
+  "lilia": "grass",
+  "stimuli": "grass",
+  "trench": "water",
+  "trench_filled": "mud"
  },
  "beasts": {
   "keeper_dog": {

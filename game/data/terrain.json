@@ -42,5 +42,9 @@
   "ditch":       {"name": "Ditch",        "color": "#4a3c28", "walk": true,  "cost": 3},
   "ossuary":     {"name": "Bone stack",   "color": "#b8ae92", "walk": false, "sight": true,  "height": 10},
   "rack":        {"name": "Arms rack",    "color": "#5a3a26", "walk": false, "sight": true,  "height": 16},
-  "shelter":     {"name": "Hide shelter", "color": "#5a4a38", "walk": false, "sight": false, "height": 20}
+  "shelter":     {"name": "Hide shelter", "color": "#5a4a38", "walk": false, "sight": false, "height": 20},
+  "lilia":       {"name": "Lilia, a staked pit", "color": "#56602f", "walk": true, "cost": 1, "trap": {"damage": [3, 7], "text": "The ground gives under you and a fire-hardened stake goes into your leg."}},
+  "stimuli":     {"name": "Stimuli, iron goads", "color": "#56602f", "walk": true, "cost": 1, "trap": {"damage": [2, 5], "text": "An iron barb, set in a buried log, goes through the sole of your shoe."}},
+  "trench":      {"name": "Ditch, deep and wet", "color": "#2c3a40", "walk": false, "sight": true, "fill": {"item": "hurdle", "to": "trench_filled"}},
+  "trench_filled": {"name": "Filled ditch", "color": "#5a4a30", "walk": true, "cost": 2}
 }

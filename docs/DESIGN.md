@@ -790,7 +790,10 @@ The final slides (`endings/act3.json`):
 
 Brigodunon's slide carries the epilogue: Uxellodunum in 51 BC, Lucterius, the spring, and the hands (VIII.32-44). Whether the line stood decides what Rome does with the Cadurci on the book. A player who stayed home is in that slide.
 
-#### What Act III needs from the engine (A3.1)
+#### What Act III needs from the engine (A3.1, built)
+
+Built in `src/core/siege.gd` and the map and combat screens. The map def carries `hunger_if` (conditions under which a day without food costs max HP), `cells_by_flag` (cells under a mark that change terrain once a flag is set, as the gaps in the lines close) and `battles` (turns, goal mark, win and fled flags, waves by turn). Dialogue gains `capture map entry chest_map chest_mark`, the `battle id` action and `final`. Brigodunon's people are in `data/folk.json`, one flag `folk_<id>` each, set on day 230 from Act II's flags.
+
 
 - The Act III clock in `calendar.json`, and the Alesia location's entries chosen by date and stand.
 - **Crossings**: triggers at map edges, gated by `lines_closed`, with routes.

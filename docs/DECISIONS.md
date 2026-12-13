@@ -2,6 +2,14 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-13 (Act III systems, A3.1)
+
+- **Hunger counts days, not meals.** One food item a day in the hungry zone, or a point of hunger that costs 2 max HP; outside the zone a point comes back each day. The siege is a few weeks long, so a per-meal system would be bookkeeping with no decisions in it; the choice is whether to carry bread in and whether to give it away.
+- **Capture is a dialogue effect, not a combat outcome.** A failed crossing check runs `capture`, which empties the player into a named chest on the other side and moves them. Companions are parted where the player was taken and can be rejoined. Getting the gear back is content, on each map.
+- **Traps are terrain that hides as grass.** A trap is a walkable cell that wounds and stops a mover unless seen; it's seen by a Perception roll once a visit within two hexes, or everywhere with the engineers' tablet (`trap_map`). Ditches (`trench`) block until a hurdle fills them, and the filled cell is saved per map.
+- **A battle is a fight with a clock.** It ends when the turns run out, the player reaches the goal mark, or every wave is down; leaving by an exit sets a fled flag. Waves enter at marks on set turns. The battle itself is told in news; the player only fights their corner.
+- **Brigodunon's people are flags, not objects.** `folk_<id>` holds a state number named in `folk.json`. Dialogue already moves flags, and the journal and slides only need to read them.
+
 ## 2026-12-13 (Act III designed)
 
 - **The water chip is people.** Act I was the hostages and Act II the line on the book; Act III is bringing Brigodunon's people home from Alesia, wherever the first two acts put them (the king's yard, the relief, Bibracte, the player). People, not paper, because the act is the payoff and the payoff has faces.

@@ -16,6 +16,14 @@ var _cached_hover := Vector2i(-9999, -9999)
 var _cached_path: Array[Vector2i] = []
 var duel_with: Actor = null        # a one-on-one: nobody else joins
 var duel_flag := ""                # set if the player wins it
+## A battle: the player's corner of a bigger fight (map def "battles": {id:
+## {"turns", "goal", "win_flag", "fled_flag", "after", "waves": [{"turn",
+## "template", "n", "mark", "ally"}]}}). Waves come in at their marks on their
+## turns; it is won by lasting the turns, reaching the goal mark, or seeing
+## off every wave; leaving by an exit sets fled_flag. "after" opens when it ends.
+var battle: Dictionary = {}
+var battle_id := ""
+var _battle_spawned: Array = []
 
 
 func dice() -> Dice:
@@ -80,6 +88,82 @@ func start_duel(champ: Actor, flag: String = "") -> void:
 	Game.say("Combat!", "bad")
 	map.hud.refresh()
 	_run.call_deferred()
+
+
+func start_battle(id: String) -> void:
+	if active:
+		return
+	var def: Dictionary = map.map.def.get("battles", {}).get(id, {})
+	if def.is_empty():
+		push_error("No battle " + id)
+		return
+	battle = def
+	battle_id = id
+	_battle_spawned = []
+	if def.has("say"):
+		Game.say(String(def["say"]), "story")
+	_spawn_waves(0)
+	start_combat(map.player)
+	for a in _battle_spawned:
+		if not order.has(a):
+			_join(a)
+			order.append(a)
+
+
+func _spawn_waves(turn: int) -> void:
+	var i := 0
+	for w in battle.get("waves", []):
+		i += 1
+		if int(w.get("turn", 0)) != turn:
+			continue
+		for k in range(int(w.get("n", 1))):
+			var uid := "%s_w%d_%d" % [battle_id, i, k]
+			var a := map.spawn_actor(String(w["template"]), uid, map.map.mark(String(w["mark"])))
+			if w.get("ally", false):
+				a.ally = true
+				a.hostile = false
+			else:
+				a.hostile = true
+			a.ai = "guard"
+			_battle_spawned.append(a)
+			if active:
+				_join(a)
+				order.append(a)
+		if w.has("say") and turn > 0:
+			Game.say(String(w["say"]), "story")
+
+
+func _waves_pending() -> bool:
+	for w in battle.get("waves", []):
+		if int(w.get("turn", 0)) > round_no:
+			return true
+	return false
+
+
+## Ends a battle: "won" (lasted, reached the goal, or saw them off) or
+## "fled". The wave fighters leave the map with it.
+func _battle_end(outcome: String) -> void:
+	var def := battle
+	battle = {}
+	battle_id = ""
+	var key := "win_flag" if outcome == "won" else "fled_flag"
+	if def.has(key):
+		Game.state.set_flag(String(def[key]))
+	for a in _battle_spawned:
+		if a.is_active():
+			a.fled = true
+			a.in_combat = false
+	_battle_spawned = []
+	if def.has("end_say_" + outcome):
+		Game.say(String(def["end_say_" + outcome]), "story")
+	if active:
+		_end_combat()
+	if def.has("after") and outcome == "won":
+		map.open_dialogue.call_deferred(String(def["after"]), null)
+
+
+func _at_goal() -> bool:
+	return battle.has("goal") and map.map.mark_cells(String(battle["goal"])).has(map.player.cell)
 
 
 func _aware(a: Actor) -> bool:
@@ -203,7 +287,9 @@ func can_escape() -> bool:
 func request_end() -> void:
 	if not active or current != map.player or acting:
 		return
-	if can_end_combat():
+	if not battle.is_empty():
+		Game.say(String(battle.get("no_end", "The fight goes on around you. Hold, or get out by the way you came.")), "bad")
+	elif can_end_combat():
 		_end_combat()
 		_player_done.emit()
 	else:
@@ -213,6 +299,8 @@ func request_end() -> void:
 func _fight_over() -> bool:
 	if not map.player.is_active():
 		return true
+	if not battle.is_empty() and _waves_pending():
+		return false
 	for a in order:
 		if a.hostile and a.is_active() and not a.has_meta("broken"):
 			return false
@@ -224,6 +312,11 @@ func _fight_over() -> bool:
 func _run() -> void:
 	while active:
 		round_no += 1
+		if not battle.is_empty():
+			if int(battle.get("turns", 0)) > 0 and round_no > int(battle["turns"]):
+				_battle_end("won")
+				return
+			_spawn_waves(round_no)
 		_recruit_newly_aware()
 		for a in order.duplicate():
 			if not active:
@@ -257,8 +350,14 @@ func _run() -> void:
 				else:
 					_player_died()
 				return
+			if not battle.is_empty() and a.is_player and _at_goal():
+				_battle_end("won")
+				return
 			if _fight_over():
-				_end_combat()
+				if not battle.is_empty():
+					_battle_end("won")
+				else:
+					_end_combat()
 				return
 		order = order.filter(func(x: Actor): return not x.fled)
 
@@ -304,6 +403,11 @@ func on_click(c: Vector2i, button: int) -> void:
 	if button == MOUSE_BUTTON_RIGHT:
 		map.examine(c)
 		return
+	if not map.is_walkable(c) and Hex.distance(map.player.cell, c) <= 1 and map.player.ap >= 4:
+		if map.try_fill(c):
+			map.player.ap -= 4
+			map.hud.refresh()
+			return
 	if not map.is_walkable_free(c):
 		return
 	var path := Pathfinder.find_path(map.map, map.player.cell, c, map.occupied(map.player))
@@ -317,11 +421,21 @@ func on_click(c: Vector2i, button: int) -> void:
 		map.player.ap -= cost
 		await map.step_actor(map.player, step, map.COMBAT_STEP_TIME)
 		map.hud.refresh()
+		if map.trap_step(map.player):
+			map.player.ap = 0
+			break
 	acting = false
 	_cached_hover = Vector2i(-9999, -9999)
+	if not battle.is_empty() and _at_goal():
+		_battle_end("won")
+		_player_done.emit()
+		return
 	if map.exit_at(map.player.cell).size() > 0 and can_escape():
 		Game.say("You slip away from the fight.")
-		_end_combat()
+		if not battle.is_empty():
+			_battle_end("fled")
+		else:
+			_end_combat()
 		_player_done.emit()
 		map.take_exit(map.exit_at(map.player.cell))
 

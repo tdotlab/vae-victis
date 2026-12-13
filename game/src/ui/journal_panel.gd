@@ -23,6 +23,14 @@ func _ready() -> void:
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 6)
 	scroll.add_child(list)
+	var folk := Siege.folk_lines(gs)
+	if not folk.is_empty():
+		list.add_child(UITheme.label(String(DB.load_json("folk.json").get("heading", "Who's left")), 17, UITheme.BRONZE))
+		for f in folk:
+			var fl := UITheme.label("%s: %s" % [f[0], f[1]], 14, UITheme.TEXT)
+			fl.autowrap_mode = TextServer.AUTOWRAP_WORD
+			fl.custom_minimum_size.x = 720
+			list.add_child(fl)
 	var order: Array = []
 	for status in ["active", "done", "failed"]:
 		for qid in gs.quests:
