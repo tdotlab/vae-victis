@@ -1,0 +1,274 @@
+{
+ "id": "relief_muster",
+ "name": "The muster below Bibracte",
+ "default": "meadow",
+ "legend": {
+  ";": "meadow",
+  ".": "grass",
+  ",": "dirt",
+  "_": "road",
+  "R": "rampart",
+  "K": "trench",
+  "T": "tent",
+  "W": "woodpile",
+  "h": "hearth",
+  "x": "crate",
+  "t": "table",
+  "A": "altar",
+  "p": "palisade",
+  "f": "fence",
+  "w": "wall_wood",
+  "b": "bush",
+  "Q": "tree",
+  "P": "pine",
+  "~": "water",
+  "s": "shallows",
+  "r": "rock",
+  "C": "cart",
+  "u": "mud",
+  "o": "bones",
+  "0": {
+   "terrain": "road",
+   "mark": "up"
+  },
+  "1": {
+   "terrain": "road",
+   "mark": "world"
+  },
+  "2": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "3": {
+   "terrain": "meadow",
+   "mark": "vercass"
+  },
+  "4": {
+   "terrain": "dirt",
+   "mark": "commius"
+  },
+  "5": {
+   "terrain": "meadow",
+   "mark": "eporedorix"
+  },
+  "6": {
+   "terrain": "meadow",
+   "mark": "counter"
+  },
+  "7": {
+   "terrain": "grass",
+   "mark": "lucterius"
+  },
+  "8": {
+   "terrain": "meadow",
+   "mark": "dannotalos"
+  },
+  "9": {
+   "terrain": "meadow",
+   "mark": "band1"
+  },
+  "!": {
+   "terrain": "meadow",
+   "mark": "band2"
+  },
+  "#": {
+   "terrain": "meadow",
+   "mark": "dubnacos"
+  },
+  "$": {
+   "terrain": "meadow",
+   "mark": "w1"
+  },
+  "%": {
+   "terrain": "meadow",
+   "mark": "w2"
+  },
+  "&": {
+   "terrain": "dirt",
+   "mark": "w3"
+  },
+  "*": {
+   "terrain": "meadow",
+   "mark": "w4"
+  }
+ },
+ "rows": [
+  ";;;;;;;;;;;,;;;;;.;;;00;;;;;;;;;;;;;;;;;;;;;",
+  ";,;;;;;;;,.;;;;;,;;;;A_;;.;;;;;;;;;;;;;;;;;.",
+  ";.;;;;;;;.;;;;;;.T;;;__;;.T;;;;;;;;;;;;;;,;;",
+  ";;;;;;;;;;;;;;;.;;;;;__;;;;;;;;;;;;;.;;;;;;;",
+  ";.;;;;;;.;,;t;;t;;t;;t_;t;;t;;t;;;.;.;;;;.;;",
+  ";;;.;;,;;;;;;;6;;;3;;__;4;.;;5;;.;;;;;;.;;,;",
+  ";;;;;;;;;;;;.;;;;;;,;__;;;.;;;;;;;;;;;;;;;;;",
+  ";;;T;,T;;;,;;;;;;;;;;__;;;.;.;;T;;T;;;;;;,.;",
+  ";;;;h;;;;.;;;;;;;;;;;__;;;;;;;;;h;;;;;;.;;;;",
+  ";;;;;;;;;;$;;;;;;;;;;__;,;;;;;8;.;;;;;;;,..;",
+  ";;;T;;T;;;.;.;;;;;;;;__;;;;;;;;T;;T;;;;;;;;;",
+  ".;;;;;;;;,;;.;;;;;;;;__;;;;.;;;.;;%;;;;;;;;;",
+  ",;;;.;7;;;.;;;;;;;;.;__;;;;;;,;;;;;;;;;,;;;;",
+  ";;;;;.;;;;,,;;;;;;;;;2_;;;;;;;;;;.;;;.;;;;;;",
+  "____________________________________________",
+  ".;.;;;;;;;;;.;,,;;;;,__;;.;;;;;.;;;;;;;;;;;;",
+  ";;;;;;;;;;;.;.;;;;;;;__;;;;;;;,;;;;;;;;.;;;;",
+  ";;;T;.T,;;.,;;;;;;;;;__;;.;;;;;T;;T;;;;;;;;;",
+  ";;;;h;;;;;;;;;,;;;;;;__;;;;.;;;,h;;;;;;;;;;;",
+  ";;;;;;;;;;;;T;;T;;;;;__;;,;;;;;;.,;.;;;;;;;;",
+  ";;;T;9T;,;;;;h;;;;;;;__;.;T;;T;T;;T;;;;,.;;,",
+  ";.;;.;;;!.;.;.;;,.;;,__;.;;h;;;;;;;;;;;;;;;;",
+  ";;;;;;#;;;,;T;.&;;;;;__;;;;;;;;;;.;;ffffffff",
+  ";;;;;;;;.;;;;;;;;;;;;__;;;T,;T;;;;;;f,,,,,,f",
+  ";;;;.;;;.;;;;;;;.;;;;__;;;;;;*;.;;;;,,,,,,,f",
+  ";;;;;;;.;.;;;,;;;;;;;__;;;;;..;;,;;,f,,,,,,f",
+  ";;;;.;;;;;;;;;;;;;;;.__.;;;;;;;;;.;,f,,,,,,f",
+  ";;;;;;.;;;;,;;;;;;;;;11;;;;;;;.;;;;;ffffffff"
+ ],
+ "arrive_text": "The fields under Bibracte's hill, trampled to mud and full of the peoples of Gaul, each camped around its own fires and its own standards: men from the sea, men from the mountains, men who can't understand each other and are trying. At the foot of the hill a row of tables, where the Aedui count them.",
+ "phase_texts": [
+  {
+   "id": "gone",
+   "flag": "relief_marched",
+   "covers": [
+    "muster"
+   ],
+   "text": "The fields under the hill are empty, trampled and grey with ash. The relief has gone north."
+  },
+  {
+   "id": "muster",
+   "text": "Every day another people comes down the road and is counted at the tables, and every day the camp is bigger and the fields are emptier of anything to eat."
+  }
+ ],
+ "actors": [
+  {
+   "uid": "mu_vercass",
+   "template": "vercassivellaunus",
+   "mark": "vercass",
+   "unless_flag": [
+    "relief_marched"
+   ],
+   "dialogue": "mu_vercass"
+  },
+  {
+   "uid": "mu_commius",
+   "template": "commius",
+   "mark": "commius",
+   "unless_flag": [
+    "relief_marched"
+   ]
+  },
+  {
+   "uid": "mu_eporedorix",
+   "template": "eporedorix",
+   "mark": "eporedorix",
+   "unless_flag": [
+    "relief_marched"
+   ]
+  },
+  {
+   "uid": "mu_lucterius",
+   "template": "lucterius",
+   "mark": "lucterius",
+   "unless_flag": [
+    "relief_marched"
+   ]
+  },
+  {
+   "uid": "mu_counter",
+   "template": "mu_counter",
+   "mark": "counter",
+   "unless_flag": [
+    "relief_marched"
+   ]
+  },
+  {
+   "uid": "mu_dannotalos",
+   "template": "dannotalos",
+   "mark": "dannotalos",
+   "if_flag": "dannotalos_rises",
+   "unless_flag": [
+    "relief_marched",
+    "dannotalos_dead"
+   ],
+   "dialogue": "mu_dannotalos"
+  },
+  {
+   "uid": "mu_band1",
+   "template": "brig_warrior",
+   "mark": "band1",
+   "if_flag": "band_relief",
+   "unless_flag": [
+    "relief_marched"
+   ],
+   "dialogue": "rel_band"
+  },
+  {
+   "uid": "mu_band2",
+   "template": "brig_warrior",
+   "mark": "band2",
+   "if_flag": "band_relief",
+   "unless_flag": [
+    "relief_marched"
+   ],
+   "dialogue": "rel_band"
+  },
+  {
+   "uid": "mu_dubnacos",
+   "template": "dubnacos",
+   "mark": "dubnacos",
+   "if_flag": [
+    "band_relief",
+    "dubnacos_pardoned"
+   ],
+   "unless_flag": [
+    "relief_marched"
+   ],
+   "dialogue": "rel_band"
+  },
+  {
+   "uid": "mu_w1",
+   "template": "relief_warrior",
+   "mark": "w1",
+   "unless_flag": [
+    "relief_marched"
+   ]
+  },
+  {
+   "uid": "mu_w2",
+   "template": "relief_warrior",
+   "mark": "w2",
+   "unless_flag": [
+    "relief_marched"
+   ]
+  },
+  {
+   "uid": "mu_w3",
+   "template": "relief_warrior",
+   "mark": "w3",
+   "unless_flag": [
+    "relief_marched"
+   ]
+  },
+  {
+   "uid": "mu_w4",
+   "template": "relief_warrior",
+   "mark": "w4",
+   "unless_flag": [
+    "relief_marched"
+   ]
+  }
+ ],
+ "containers": [],
+ "triggers": [],
+ "exits": [
+  {
+   "mark": "up",
+   "to": "map:bibracte_lower",
+   "entry": "start",
+   "label": "Up the hill to Bibracte"
+  },
+  {
+   "mark": "world",
+   "to": "world",
+   "label": "The road away"
+  }
+ ]
+}

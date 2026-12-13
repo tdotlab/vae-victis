@@ -1,0 +1,83 @@
+// The camp on the northern hill, day 283 (VII.83-88): the assault, Labienus's
+// cohorts, Caesar in his scarlet cloak, the cavalry round the back, and the
+// rout. If Brigodunon's men are in the column, The Rout: get them out by the
+// ford, through the woods, by surrender as Arverni, or with Gundo's word to
+// his cousin's riders; or run.
+@speaker The northern hill
+=== start
+~ set rea_done; xp 100
+All afternoon you're on the slope. The column goes up at the rampart in waves, each man with a hurdle or a basket of earth, filling the ditch, climbing, and the Romans on the rampart throw down everything they have. The ditch fills with earth and men. Then it's full, and the Gauls are on the rampart, and the Romans are going back. Somebody runs. Then everybody runs. You can hear Labienus's horns, and the cohorts coming over from the other forts, and they stop it.
+Then a man in scarlet on the slope above. Caesar. The whole hill sees the colour of his cloak, and the Romans on the rampart shout once, all of them, and come down the slope with their swords out. And behind the column, out of the hills where nobody was, the Roman cavalry, and the German horse, coming round.
+[!flag band_relief] -> alone
+~ quest rout start
+Sedullus of the Lemovices goes down in front of you with a spear in him. Vercassivellaunus is somewhere in the press with his standards, and you don't see him again.
+[flag band_placed] Brigodunon's men are on the left, where you asked, next to the stream. They're looking at you.
+[!flag band_placed] Brigodunon's men are in the middle of it, and they're looking for you.
+-> hub
+
+=== hub
+* [flag band_placed] Get them to the ford and hold the bank behind them. -> END ~ battle ford_near
+* [!flag band_placed] Get them across to the ford and hold the bank behind them. -> END ~ battle ford
+* [flag band_placed, roll survival 10] Take them east into the woods, by the deer paths. -> woods | woods_lost
+* [!flag band_placed, roll survival -10] Take them east into the woods, by the deer paths. -> woods | woods_lost
+* [companion gundo, quest way_home=relief] "Gundo. Those are your cousin's riders." -> gundo
+* [roll latin 0] Find a Roman officer before the cavalry gets to them, and give them up to him in Latin, as Arverni. -> surrender | surrender_failed
+* [roll speech -10] Find a Roman officer before the cavalry gets to them, and give them up to him with your hands up and your bad Latin. -> surrender | surrender_failed
+* Run. -> ran
+
+=== alone
+The column breaks. Everybody runs, everywhere, and the cavalry rides among them. Vercassivellaunus is taken alive. Sedullus of the Lemovices is killed in front of his people. You run with everyone else.
+~ travel alesia_relief start
+-> END
+
+=== woods
+~ quest rout done_woods done; xp 300; honor 5
+[flag folk_band=4] ~ set folk_band 7
+[flag folk_dubnacos=4] ~ set folk_dubnacos 7
+You don't go the way everyone else goes. You go sideways along the slope, east, with Brigodunon's men in a file behind you, and into the trees where the deer paths are, while the cavalry goes past below you after the crowd. Nobody talks. Behind you the noise goes on until dark.
+In the night you count them, under the trees. Every one.
+~ travel alesia_relief world
+-> END
+
+=== woods_lost
+~ quest rout failed failed
+[flag folk_band=4] ~ set folk_band 8
+[flag folk_dubnacos=4] ~ set folk_dubnacos 8
+You go east, into the trees, and the trees are full of German riders, who had the same idea. You get through. You don't know how. Brigodunon's men don't: the last you see of them they're standing in a clearing with their spears down and their hands up, and the riders are getting off their horses with cords.
+~ travel alesia_relief world
+-> END
+
+=== gundo
+~ quest rout done_gundo done; quest way_home done_rejoined done; set gundo_rejoined; opinion gundo 10; xp 300
+[flag folk_band=4] ~ set folk_band 7
+[flag folk_dubnacos=4] ~ set folk_dubnacos 7
+Gundo goes out in front of the riders with his spear held over his head crossways, shouting in his own tongue, and a big man on a Roman bay pulls up short and shouts back. Hrodmar. They shout at each other for what feels like a long time. Then Hrodmar laughs, enormously, and waves the riders on past, down the slope after the crowd, and leaves Brigodunon's men standing.
+Gundo comes back to you. "He says I can have the horse now," he says. "If I want it." He looks at you, and at Brigodunon's men, and then he grins with the broken tooth. "I'll look for you in the plain. And not hit you." He grips your arm, wrist to wrist, and goes.
+~ part gundo
+~ travel alesia_relief world
+-> END
+
+=== surrender
+~ quest rout done_surrendered done; set band_arverni; xp 200
+[flag folk_band=4] ~ set folk_band 8
+[flag folk_dubnacos=4] ~ set folk_dubnacos 8
+There's a centurion with a dozen men holding the slope above the ditch, letting nobody past and killing nobody who has his hands up. You walk Brigodunon's men up to him with their spears on the ground. "Arverni," you say. "All of them. Vercassivellaunus's own." You don't know if that'll mean anything. Somebody told you it might.
+He looks at them, and at you, and nods to his men, who tie them in a line. "Arverni," he says, and writes it on a tablet. Then he looks at you again. "Go on," he says. "Before I count you as well."
+~ travel alesia_relief world
+-> END
+
+=== surrender_failed
+~ quest rout failed failed
+[flag folk_band=4] ~ set folk_band 8
+[flag folk_dubnacos=4] ~ set folk_dubnacos 8
+You find a Roman officer. He doesn't listen. He's not there to listen; the riders are coming down behind him and they don't stop for anybody's hands. Brigodunon's men are taken with all the rest, in the rout, and you get away only because one more running man isn't worth a horse's time.
+~ travel alesia_relief world
+-> END
+
+=== ran
+~ quest rout done_alone done; honor -5
+[flag folk_band=4] ~ set folk_band 8
+[flag folk_dubnacos=4] ~ set folk_dubnacos 8
+You run. Everybody's running. You don't look back for Brigodunon's men, and when you do, much later, from a hill a long way off, you can't see anyone you know.
+~ travel alesia_relief world
+-> END

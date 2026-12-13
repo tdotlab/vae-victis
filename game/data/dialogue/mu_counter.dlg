@@ -1,0 +1,16 @@
+// The tally-keeper at the muster (A3.4): the quotas, told by the man who
+// writes them down (VII.75).
+@speaker The tally-keeper
+=== start
+The tally-keeper doesn't look up. "People?" he says.
+* "Cadurci." -> cadurci
+* "How does the counting work?" -> how
+* "Nobody. Just looking." -> END
+
+=== cadurci
+"Arverni's tables." He points with his pen. "The Cadurci are inside the Arverni's thirty-five thousand. The Arverni asked for that." He makes a mark on somebody else's tally. "The Cadurci didn't."
+-> END
+
+=== how
+He sighs, and puts the pen down. "The leaders didn't want everyone. Everyone would eat the country bare in a week and then go home. So each people owes a number. Aedui and their clients, thirty-five thousand. Arverni and theirs, the same. Twelve thousand for the Sequani, twelve for the Senones, ten for the Lemovices, eight for the Pictones." He picks the pen up again. "The Bellovaci said they'd fight Rome on their own account, when they liked, and sent nobody. Commius talked them into two thousand, for him. Everyone's a little short. Everyone says they're a little long."
+-> END

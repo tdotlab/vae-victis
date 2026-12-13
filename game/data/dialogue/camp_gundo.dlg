@@ -4,6 +4,8 @@
 // he travels with the player.
 === start
 [companion gundo] -> comp
+[flag gundo_rejoined] -> cousin_gone
+[flag gundo_east] -> cousin_gone
 [flag gundo_joined] -> rejoin
 [flag gundo_met] -> again
 ~ set gundo_met
@@ -49,6 +51,7 @@ Gundo gets up when he sees you. "Still going east?"
 === comp
 Gundo walks beside you with his spear on his shoulder, looking at the country as though he might have to walk back through it.
 * [flag alesia_fallen, quest way_home active] "It's over. The road east is open." -> east
+* [quest way_home=cousin, flag relief_come, !flag rea_assault] "Hrodmar's horse. Have you decided?" -> cousin
 * "How's your Gallic coming on?" -> gallic
 * "Wait here for me." -> END ~ part
 * "Nothing." -> END
@@ -87,4 +90,23 @@ He says the names back to you twice, the fords and the men at them, until he has
 
 === east_nothing
 You try to think of the fords, and the names, and all you can come up with is a river and a village that burned last year. Gundo listens politely. "I'll ask the way," he says. "Germans are good at asking." He doesn't go, yet.
+-> END
+
+=== cousin_gone
+Gundo has a Roman horse now, or a road. He nods to you, the way you nod to somebody from a winter a long time ago.
+-> END
+
+=== cousin
+Gundo looks down at the plain, where the German horse are, small and far off. "He said a Roman horse, and Roman pay, and home when it's over." He spits. "And I'd ride down Gauls for it. Your people." He looks at you. "What if I rode the other way? With the relief. Against them."
+* "Ride with the relief." -> relief
+* "Go to Hrodmar. It's your way home." -> go_cousin
+* "Think about it." -> END
+
+=== relief
+~ quest way_home relief active; set gundo_relief; opinion gundo 5; xp 50
+"Against my own cousin." He grins. "He'll be so angry." Then he doesn't grin. "If it goes wrong, I'll find him on the hill. He'll know me."
+-> END
+
+=== go_cousin
+"Maybe." He shoulders the spear. "When it's over. Not before." He means it, so far as you can tell.
 -> END

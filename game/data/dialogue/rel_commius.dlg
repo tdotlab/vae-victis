@@ -1,0 +1,32 @@
+// Commius the Atrebatian, in command of the relief (A3.4): at the muster and
+// in the relief camp. Caesar made him a king and sent him to Britain; now he
+// commands the army that has come to kill Caesar (VII.76).
+@speaker Commius the Atrebatian
+=== start
+[flag rea_assault] -> after
+[flag commius_met] -> again
+~ set commius_met
+Commius is a tall man from the far north, with a northerner's long face and a gold torc that was a gift. He knows exactly who gave it to him, and so does everyone who looks at it. "You're looking at the torc," he says. "Caesar's. For services. I took his men to Britain for him, and I talked the Britons into giving him hostages." He turns it a little on his neck. "He made me a king. I've come to thank him."
+-> hub
+
+=== again
+Commius looks up from a map he isn't reading. "The Cadurcan," he says.
+-> hub
+
+=== hub
+* "Why did you leave him?" -> why
+* "Can we win?" -> win
+* "Goodbye." -> END
+
+=== why
+"I didn't leave him. I stopped." He looks north. "A man gives you a kingdom, and you think, he's a generous man. Then he takes everyone else's, and you think: that's how he's paying for it. With mine, one day." He shrugs. "All Gaul said the same thing at once this summer. Even the Aedui. That's never happened before."
+-> hub
+
+=== win
+[!flag relief_come] "We're twice what he has, and he's in a ditch." He doesn't sound like a man who thinks that settles it. "He's been in ditches before."
+[flag relief_come] He looks at the rings on the plain for a long time. "He built a wall facing us," he says. "Before we came. He knew we were coming, and how many, and he dug for it." Then: "Yes. We can win. I wouldn't be here otherwise."
+-> hub
+
+=== after
+Commius is on his horse, with his northerners around him, and he isn't looking at the camp anymore, or at you. "Go home, Cadurcan," he says. "If you have one." He turns the horse north.
+-> END

@@ -1,0 +1,6 @@
+// Starts the relief's night assault on the outer line (A3.4), after the
+// player came down from the relief camp (rel_assault_call).
+@speaker The night
+=== start
+The plain in the dark, crowded with men carrying things. In front of you is grass with something in it, and then the ditch, and then the Roman rampart with its towers and its torches. Behind you, the hill. Somewhere on the far side of all of it, the king is coming down from the town.
+* Go. -> END ~ battle night_out

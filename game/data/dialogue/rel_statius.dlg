@@ -1,0 +1,47 @@
+// Statius at the relief camp (A3.4), if he got out of the house's pens:
+// a deserter of the Thirteenth selling what Romans know to the side that pays.
+// He has walked up to the northern camp in a Roman's voice and looked.
+@speaker Statius
+=== start
+[flag statius_sold] -> sold
+[flag rel_statius_met] -> again
+~ set rel_statius_met
+Statius has a Gaulish cloak over a Roman tunic and a place at a Lemovican fire, where nobody likes him and everybody listens to him. He grins when he sees you. "Bought by a Gaul," he says, "and now look. I'm in the army of all Gaul." He makes a face. "The pay's terrible."
+-> hub
+
+=== again
+Statius raises a hand from the fire. "My Gaul."
+-> hub
+
+=== hub
+* [quest weak_point active] "Vercassivellaunus wants to know how the northern camp lies." -> camp
+* "Why are you here?" -> why
+* "Goodbye." -> END
+
+=== why
+"Where else? Caesar crucifies deserters, the house sells them to mines, and the Gauls pay." He drinks. "Also I'd like to see Caesar lose once. Just once. I was at Gergovia. I'd like to see his face again."
+-> hub
+
+=== camp
+He looks pleased with himself. "I walked up to it two nights ago. Spoke to a picket in Latin, told him I was looking for the Eleventh's baggage, which I was very sorry to have lost. He told me all about his rampart. He was bored." He holds up a hand. "It cost me a lot of nerve."
+* [silver 40] Pay him. -> told ~ silver -40
+* [roll latin 0] Answer him in Latin, as one old soldier to another, and tell him what Caesar would do to him if the relief loses and somebody tells him who talked. -> told_latin | refused
+* "Later." -> hub
+
+=== refused
+He laughs, in Latin. "Friend," he says, "Caesar's going to do it anyway." He holds his hand out again.
+-> hub
+
+=== told_latin
+He goes a little grey, and then laughs, and then tells you, quickly.
+-> told
+
+=== told
+~ set statius_sold; xp 50
+"Two legions. Antistius Reginus and Caninius Rebilus have them, both legates, both very careful men, which is the problem. The camp's on the slope. Not on top. The rampart's low on the uphill side, because they thought nobody would come from up there. And there's dead ground in front of the eastern gate, where the towers can't see you until you're in the ditch."
+He drinks. "Don't tell your man it was me. Gauls don't like deserters either."
+-> END
+
+=== sold
+Statius looks into his fire, and doesn't look up. "I told you everything I knew," he says.
+-> END

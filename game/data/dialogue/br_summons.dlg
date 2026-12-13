@@ -1,0 +1,74 @@
+// The Summons (A3.4) at Brigodunon: the king's envoy asks for the village's
+// quota for the relief, from day 245 until the relief marches. Send the young
+// men, keep the village out (Speech, or the name the council kept), pay the
+// quota's worth in silver or the gods' iron, or go alone.
+@speaker Toutissos, the Cadurcan envoy
+=== start
+[quest summons none] ~ quest summons start
+[flag br_summons_met] -> again
+~ set br_summons_met
+There's a stranger's horse at the hall door, lathered, and a man in a good cloak beside it, talking at Vellaunos while the chief looks at the ground. He turns when he hears you.
+
+"Toutissos," he says. "I ride for Lucterius, and Lucterius rides for the king." He holds up a half-tally, notched. "The king is shut up in Alesia with eighty thousand men, and Caesar is digging round him. All Gaul is to meet in Aeduan country and go and dig him out. The Cadurci are counted with the Arverni." He taps the notches. "Brigodunon owes twelve men."
+[flag brig_rising] "Your war band went south with Lucterius in the spring. They're counted. These twelve are the ones you have left."
+-> hub
+
+=== again
+Toutissos is still at the hall door with his half-tally, and Vellaunos is still not looking at him.
+-> hub
+
+=== hub
+* "Send them." -> send
+* [flag brig_name_kept] "The council of all Gaul kept Brigodunon's name out of it. Ask them." -> kept_name
+* [!flag br_keep_tried, roll speech -10] "Look at this place. Twelve men is everyone who can hold a plough. Take the count from somebody with more." -> kept | kept_fail
+* [silver 80] "Brigodunon will pay its share in silver. Buy spears for men who have them to spare." -> paid ~ silver -80
+* [flag iron_bought] "Brigodunon has iron. The gods' iron. Take it to the muster instead of our sons." -> iron
+* "I'll go. Me, instead of them." -> alone
+* "I need to think." -> END
+
+=== send
+~ quest summons done_sent done; set summons_answered; set band_sent; set band_relief; set folk_band 4; xp 100
+[flag folk_dubnacos=3] ~ set folk_dubnacos 4
+Vellaunos looks up at you then, for the first time, and you can't tell what's in it. "Twelve," he says to the envoy. "You heard."
+
+They go the next morning: twelve young men with their fathers' spears, the smith's apprentice among them, singing because nobody has told them not to. Their mothers stand on the rampart until the road goes round the hill.
+[flag brig_rising] Toutissos notches the tally. "They'll find your war band at the muster," he says. "Lucterius is bringing them up from the south."
+-> END
+
+=== kept_name
+~ quest summons done_kept done; set summons_answered; set brig_kept_out; xp 150
+Toutissos looks at his tally for a long time. "Brigodunon," he says. "Brigodunon." He has heard it, then. "The council said a lot of things." But he puts the tally away. "I'll tell Lucterius it was your name, not mine, that said no."
+-> END
+
+=== kept
+~ quest summons done_kept done; set summons_answered; set brig_kept_out; set br_keep_tried; xp 150
+You walk him round the fort. You show him the fields nobody's harvested, the widows, the boys who are twelve. He looks at all of it as if he's seen a hundred forts like it this month, which he has.
+
+"Twelve men is twelve men," he says at the gate. Then he spits, and swings up on his horse. "But I'll write Brigodunon down as a place I couldn't find."
+-> END
+
+=== kept_fail
+~ set br_keep_tried
+He listens to all of it, politely, with the tally in his hand. "Everyone has a reason," he says. "Every fort from here to the Liger. The king has a reason too. It's eighty thousand men."
+-> hub
+
+=== paid
+~ quest summons done_paid done; set summons_answered; set brig_paid_quota; xp 100
+He weighs the silver in his hand, and sighs, and notches the tally anyway. "Spears for somebody else's sons," he says. "There are plenty of those." Brigodunon's sons stay where they are.
+-> END
+
+=== iron
+~ quest summons done_paid done; set summons_answered; set brig_paid_quota; set brig_iron_relief; xp 150
+The envoy looks at the iron the way men look at a thing they've only heard about: the black bars, the marks on them nobody can read now. He doesn't touch it. "That's the gods'," he says.
+
+"Then the gods can go to Alesia," Vellaunos says, and it's the first thing he's said.
+
+Toutissos takes the iron. Brigodunon's young men stay at home.
+-> END
+
+=== alone
+~ quest summons done_alone done; set summons_answered; set summons_alone; xp 100
+"You," Toutissos says. He looks you up and down. "One for twelve." Then he laughs, and notches the tally once. "Lucterius said there'd be one of you in every fort. Go to the muster below Bibracte. Ask for the Arverni's tables. Tell them the Cadurci sent you, and that the rest of Brigodunon is busy."
+
+Vellaunos doesn't say anything. Your mother, when you find her, says a great deal.
+-> END

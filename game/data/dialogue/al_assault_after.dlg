@@ -1,0 +1,9 @@
+// After the night assault (A3.4), if the player reached the outer ditch: the
+// relief falls back at dawn (VII.82).
+@speaker The night
+=== start
+~ xp 150; renown 1
+At first light the horns call everyone back. You go back up the hill with the rest, in the grey, past the men who walked into the traps in the dark: some of them still on the stakes, some of them in the pits, some of them on the goads in the grass. The Romans don't come out after you. They don't need to.
+[flag works_relief] Where your hurdles went down, the ground was clear. Somebody tells you that, later, as if you'd want to know.
+~ travel alesia_relief start
+-> END

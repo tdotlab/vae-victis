@@ -1,0 +1,295 @@
+{
+ "id": "alesia_rea",
+ "name": "The northern camp",
+ "default": "grass",
+ "legend": {
+  ";": "meadow",
+  ".": "grass",
+  ",": "dirt",
+  "_": "road",
+  "R": "rampart",
+  "K": "trench",
+  "T": "tent",
+  "W": "woodpile",
+  "h": "hearth",
+  "x": "crate",
+  "t": "table",
+  "A": "altar",
+  "p": "palisade",
+  "f": "fence",
+  "w": "wall_wood",
+  "b": "bush",
+  "Q": "tree",
+  "P": "pine",
+  "~": "water",
+  "s": "shallows",
+  "r": "rock",
+  "C": "cart",
+  "u": "mud",
+  "o": "bones",
+  "F": "trench_filled",
+  "0": {
+   "terrain": "grass",
+   "mark": "start"
+  },
+  "1": {
+   "terrain": "grass",
+   "mark": "south"
+  },
+  "2": {
+   "terrain": "grass",
+   "mark": "ford"
+  },
+  "3": {
+   "terrain": "grass",
+   "mark": "ford_out"
+  },
+  "4": {
+   "terrain": "grass",
+   "mark": "woods_out"
+  },
+  "5": {
+   "terrain": "grass",
+   "mark": "goal"
+  },
+  "6": {
+   "terrain": "grass",
+   "mark": "band1"
+  },
+  "7": {
+   "terrain": "grass",
+   "mark": "band2"
+  },
+  "8": {
+   "terrain": "grass",
+   "mark": "band3"
+  },
+  "9": {
+   "terrain": "grass",
+   "mark": "r_gate"
+  },
+  "!": {
+   "terrain": "grass",
+   "mark": "r1"
+  },
+  "#": {
+   "terrain": "dirt",
+   "mark": "r2"
+  },
+  "$": {
+   "terrain": "grass",
+   "mark": "horse1"
+  },
+  "%": {
+   "terrain": "grass",
+   "mark": "horse2"
+  },
+  "&": {
+   "terrain": "grass",
+   "mark": "horse3"
+  },
+  "*": {
+   "terrain": "mud",
+   "mark": "col1"
+  },
+  "+": {
+   "terrain": "grass",
+   "mark": "col2"
+  },
+  "<": {
+   "terrain": "grass",
+   "mark": "col3"
+  }
+ },
+ "rows": [
+  "..u~~.,.;...............................",
+  "...~~..,T...T...T.,uT...T..,T...,,......",
+  ".,u~~....,.................,..........,.",
+  "...~~.....,...,.......,.................",
+  "...~~...T.,.T...T,..T...T...T...........",
+  "...~~....;...u...;...,..................",
+  ";..~~...w......w.........w..,..w........",
+  "...~~.RRRRRRRRRRRRRwwRRRRRRRRRRRRR......",
+  ";..~~...u..........99.......,...,......,",
+  ".;.~~.KKKKFKKFKKFKKFKKFKKFKKFKKKKK,....u",
+  ".u.~~....,..!.............#,............",
+  "...~~.......o..........o....;...........",
+  "...~~.$..........o.,..u......W.......Q.Q",
+  "...~~..u..W...;.......W....o...,Q,Q,QQ..",
+  "...~~....u.u....,...o.........,QPQ,Q.QQ.",
+  "...~~...u.....o....;.......,....PQ,QQP..",
+  "...~~u...................o...,..Q.,Q.QuP",
+  "...~~.,.........;..............QQP,....Q",
+  "...~~....%....,,*.....+..........Q,QP.QQ",
+  "...~~.,..;.................,...P..,.QQ..",
+  ";.,~~....;.........0...........QQP,Q.Q.Q",
+  "...~~....................,........,P.QQQ",
+  "...~~...u...&,....<.............Q.,P....",
+  "...~~.,.....,.........;........Q.P,..Q..",
+  "..,~~..............;,u,.....,.;..Q,u.P..",
+  ".5.ss..6....,..........;.....,.P..,.P.Q,",
+  "35.ss2.;8..u......;............,..,QQ...",
+  ".5.ss..7......,........u.......u..,.....",
+  ";,.~~..........................Pu.,...Q.",
+  "...~~....;.................,....PP,.QQ..",
+  "...~~..........................QPQ,Q...4",
+  "...~~,,..,........................,.PQ.P",
+  "...~~...........................QQ,...PQ",
+  "...~~..........,...11.......;..P.P,....Q"
+ ],
+ "arrive_text": "The hill north of Alesia, too wide to wall in. The Romans built two legions' camp on its slope instead, and here the slope is the enemy: the relief comes at the rampart uphill, and the Romans throw everything down it.",
+ "phase_texts": [
+  {
+   "id": "after",
+   "flag": "rea_done",
+   "covers": [
+    "battle"
+   ],
+   "text": "The slope is quiet. The dead lie in the filled ditch and on the hurdles and all the way down to the stream, and the Roman cavalry is riding up and down among them, looking for anyone who isn't."
+  },
+  {
+   "id": "battle",
+   "text": "Noon. The column has been at the rampart since the sun was high, men coming up the slope in waves with hurdles and earth, filling the ditch, climbing. The noise is something you stand inside."
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "rea",
+   "dialogue": "al_rea",
+   "if": [
+    "flag rea_go",
+    "!flag rea_done"
+   ]
+  }
+ ],
+ "actors": [],
+ "containers": [],
+ "triggers": [],
+ "exits": [
+  {
+   "mark": "south",
+   "to": "map:alesia_relief",
+   "entry": "start",
+   "label": "Back over the hills to the camp"
+  },
+  {
+   "mark": "ford_out",
+   "to": "map:alesia_relief",
+   "entry": "world",
+   "label": "West, over the stream and away"
+  },
+  {
+   "mark": "woods_out",
+   "to": "map:alesia_relief",
+   "entry": "world",
+   "label": "East, through the woods and away"
+  }
+ ],
+ "battles": {
+  "ford": {
+   "turns": 8,
+   "win_flag": "rout_held",
+   "fled_flag": "rout_fled",
+   "after": "al_rea_after",
+   "say": "Brigodunon's men are at the stream, pushing each other into the water. Behind them the German horse are coming down the slope at a canter, killing as they come. Somebody has to stand on this bank until the last of them is over.",
+   "no_end": "There's no waiting this out. Hold the bank, or run.",
+   "end_say_won": "The last of them is over the ford and into the trees on the far side. The riders pull up at the water and look at you, and then they turn away for easier work.",
+   "end_say_fled": "You ran, and Brigodunon's men were still on the wrong side of the stream.",
+   "waves": [
+    {
+     "turn": 0,
+     "template": "brig_warrior",
+     "n": 1,
+     "mark": "band1",
+     "ally": true
+    },
+    {
+     "turn": 0,
+     "template": "brig_warrior",
+     "n": 1,
+     "mark": "band2",
+     "ally": true
+    },
+    {
+     "turn": 0,
+     "template": "brig_warrior",
+     "n": 1,
+     "mark": "band3",
+     "ally": true
+    },
+    {
+     "turn": 1,
+     "template": "lines_german",
+     "n": 2,
+     "mark": "horse1",
+     "say": "German riders, coming down along the stream."
+    },
+    {
+     "turn": 3,
+     "template": "lines_german",
+     "n": 2,
+     "mark": "horse2"
+    },
+    {
+     "turn": 5,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "horse3",
+     "say": "Labienus's cohorts are coming down the slope behind the horse."
+    },
+    {
+     "turn": 6,
+     "template": "lines_german",
+     "n": 2,
+     "mark": "horse1"
+    }
+   ]
+  },
+  "ford_near": {
+   "turns": 5,
+   "win_flag": "rout_held",
+   "fled_flag": "rout_fled",
+   "after": "al_rea_after",
+   "say": "You put Brigodunon's men next to the stream, the way you chose, and they are first to the ford. Behind them the German horse are coming down the slope. Somebody has to stand on this bank until the last of them is over.",
+   "no_end": "There's no waiting this out. Hold the bank, or run.",
+   "end_say_won": "The last of them is over the ford and into the trees on the far side. The riders pull up at the water and turn away for easier work.",
+   "end_say_fled": "You ran, and Brigodunon's men were still on the wrong side of the stream.",
+   "waves": [
+    {
+     "turn": 0,
+     "template": "brig_warrior",
+     "n": 1,
+     "mark": "band1",
+     "ally": true
+    },
+    {
+     "turn": 0,
+     "template": "brig_warrior",
+     "n": 1,
+     "mark": "band2",
+     "ally": true
+    },
+    {
+     "turn": 0,
+     "template": "brig_warrior",
+     "n": 1,
+     "mark": "band3",
+     "ally": true
+    },
+    {
+     "turn": 1,
+     "template": "lines_german",
+     "n": 2,
+     "mark": "horse1",
+     "say": "German riders, coming down along the stream."
+    },
+    {
+     "turn": 3,
+     "template": "lines_german",
+     "n": 2,
+     "mark": "horse2"
+    }
+   ]
+  }
+ }
+}

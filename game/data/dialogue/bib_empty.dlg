@@ -1,0 +1,10 @@
+// Empty Bibracte (A3.4): arriving in the upper town in Act III while
+// Brigodunon's children are still in the hostage house. Starts the quest; the
+// routes are the old man on the door (bib_oldguard) and the back wall
+// (bib_backwall).
+=== start
+~ quest empty_house start
+The upper town is quiet in a way it never was. The great houses have their doors shut. The vergobret's men, the young nobles with their horses, the smiths' boys, the ones who used to stand at every corner: gone to the muster below the hill, all of them, every man who could carry a spear. What's left is women at the wells, old men in the doorways, and dogs.
+
+The hostage house is still there. There's an old man on a stool at its door now, with a spear propped against the wall beside him.
+-> END

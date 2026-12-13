@@ -155,6 +155,18 @@
   "F": {
    "terrain": "grass",
    "mark": "dead3"
+  },
+  "Ā": {
+   "terrain": "grass",
+   "mark": "ditch_edge"
+  },
+  "ā": {
+   "terrain": "grass",
+   "mark": "a_rel"
+  },
+  "Ă": {
+   "terrain": "grass",
+   "mark": "r_side"
   }
  },
  "rows": [
@@ -180,7 +192,7 @@
   "KKKKKKKKKaaKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKaKKKKKKKKKK",
   "....;..................,.__..............;..........",
   "KKKKKKKKKeeKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKeKKKKKKKKKK",
-  ".........................55.......,.................",
+  "....ĀĀĀĀĀĀĀĀĀĀĀĀĀ...Ă....55....Ă..,ĀĀĀĀĀĀĀĀĀĀĀĀĀ....",
   ".l,.l..l..l..l..l..l,.l..__.l..l..l..l..l..l..l..l..",
   "l..l..l..l..l..l..l..l..l__l..l..l,.l..l..l..l..l..l",
   "..............;.....F....__...............;.........",
@@ -190,8 +202,8 @@
   "..............D..;.......__..,......................",
   "........;................__......E..................",
   ".....Q...................2_...............b.........",
-  ".......,.....;.Q.........__.............,......,,...",
-  "......;,b................__.........b..........b...,",
+  ".......,.....;.Q.......ā.__.ā...........,......,,...",
+  "......;,b...........ā....__.........b..........b...,",
   "...................;.....__..,......................",
   "......;.................;33.;;......................"
  ],
@@ -276,6 +288,16 @@
     "quest standards none",
     "!flag cint_deserted",
     "!flag alesia_fallen"
+   ]
+  },
+  {
+   "id": "assault",
+   "dialogue": "al_assault_start",
+   "if": [
+    "flag assault_go",
+    "!flag assault_won",
+    "!flag assault_fled",
+    "!flag rea_assault"
    ]
   }
  ],
@@ -441,5 +463,47 @@
    "to": "world",
    "label": "Out over the plain"
   }
- ]
+ ],
+ "battles": {
+  "night_out": {
+   "turns": 8,
+   "goal": "ditch_edge",
+   "win_flag": "assault_won",
+   "fled_flag": "assault_fled",
+   "after": "al_assault_after",
+   "say": "Midnight, and the shout. The whole relief goes down onto the plain at once with hurdles and ladders and hooks, and in front of you is the grass where the Romans laid their traps. Get a hurdle to the ditch.",
+   "no_end": "There's no waiting this out. Get to the ditch, or get back up the hill.",
+   "end_say_won": "You're at the ditch, and the hurdle goes in, and another on top of it. From the rampart the javelins come down out of the dark. Then the horns from your own hill, calling everyone back.",
+   "end_say_fled": "You got back up the hill. In the morning the traps are full.",
+   "waves": [
+    {
+     "turn": 0,
+     "template": "relief_warrior",
+     "n": 3,
+     "mark": "a_rel",
+     "ally": true
+    },
+    {
+     "turn": 1,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "r_side",
+     "say": "Soldiers come out of the gate with torches, along the ditch toward you."
+    },
+    {
+     "turn": 3,
+     "template": "auxiliary",
+     "n": 2,
+     "mark": "gate_in"
+    },
+    {
+     "turn": 5,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "r_side",
+     "say": "Antony's men, from the next fort along. More of them every moment."
+    }
+   ]
+  }
+ }
 }

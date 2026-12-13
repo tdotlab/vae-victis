@@ -292,7 +292,19 @@
    "desc": "The Aeduan capital. Rome's oldest friends in Gaul.",
    "map": "bibracte_lower",
    "entry": "start",
-   "size": 3
+   "size": 3,
+   "map_by_flag": [
+    {
+     "flag": "relief_marched",
+     "map": "bibracte_lower",
+     "entry": "start"
+    },
+    {
+     "flag": "relief_gathering",
+     "map": "relief_muster",
+     "entry": "world"
+    }
+   ]
   },
   {
    "id": "alesia",
@@ -305,7 +317,14 @@
    "size": 2,
    "hidden": true,
    "map": "alesia_lines",
-   "entry": "outside"
+   "entry": "outside",
+   "map_by_flag": [
+    {
+     "flag": "relief_come",
+     "map": "alesia_relief",
+     "entry": "world"
+    }
+   ]
   },
   {
    "id": "cabillonum",

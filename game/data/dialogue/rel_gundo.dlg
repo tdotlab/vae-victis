@@ -1,0 +1,6 @@
+// Gundo in the relief camp (A3.4), riding with the relief against his own
+// people in Caesar's pay.
+@speaker Gundo
+=== start
+Gundo looks at the plain from the crest, where Caesar's German horse are exercising in front of the works, small and far off. "My cousin is down there," he says. "Somewhere." He shrugs. "He'll be on the bay with the white blaze. I'll know him."
+-> END

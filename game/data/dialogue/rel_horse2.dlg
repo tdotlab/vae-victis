@@ -1,0 +1,27 @@
+// The second cavalry battle, day 279 (VII.80): the relief's horse and its
+// archers against Caesar's on the plain, all afternoon, until the Germans
+// charge. Watched from the hill, or ridden.
+@speaker The plain
+=== start
+From noon the relief's cavalry is out on the plain below the camp, all of it, with archers and light infantry scattered among the horses, and Caesar's horse comes out of the works to meet it. The whole army stands on the hills to watch. So does the town, on its walls: you can hear them from here, on the far side of the Roman rings, shouting.
+* Watch from the hill. -> watch
+* [roll AGI 0] Get a horse off a dead man's brother and ride down into it. -> rode | thrown
+
+=== watch
+~ time 240
+All afternoon it goes back and forth, and from the hill you can't tell who's winning; every time the Roman horse gives way there's a roar from the camp, and every time it comes on again there's a roar from the Roman works. Then toward sunset the German horse charges all at once, in a mass, on one side, and the relief's horse breaks. The archers who were running among the horses are left on the plain, and the Germans ride over them.
+In the camp nobody says anything for a long time.
+-> END
+
+=== rode
+~ time 240
+~ xp 150; renown 1
+You ride. For an hour it's dust and horses and a man screaming in your ear, and you hit someone with your sword who might have been a Roman, and somebody's horse goes down in front of yours and you get over it. Then the Germans come in on one side, all of them at once, and everybody's going back up the hill, and you're going too, and you get there.
+In the camp nobody says anything for a long time.
+-> END
+
+=== thrown
+~ time 240
+~ xp 50
+The horse doesn't like you and doesn't like the noise, and halfway down the hill it puts you in a thorn bush and goes on without you. You watch the rest of it from there. Toward sunset the German horse charges all at once on one side, and the relief's horse breaks, and the archers among them are left on the plain.
+-> END

@@ -1,0 +1,21 @@
+// Brigodunon's men at the muster and in the relief camp (A3.4): the war band
+// (brig_rising) or the young men the Summons sent, and Dubnacos with them if
+// he was pardoned.
+@speaker Brigodunon's men
+=== start
+[flag rea_assault] -> after
+[flag brig_rising] They're thinner than in the spring and brown as nuts, and they have Roman things now, a belt here, a helmet there, from the Volcae's country. They're very glad to see you, and pretending not to be.
+[!flag brig_rising] They're the twelve the summons took: boys you've known since they were born, carrying spears their fathers carried. They look at you as if you'll know what happens next.
+[flag brig_named_faithless] "We're in the front," one of them says. "Because of the council. Because the council said we were faithless." He tries to sound angry about it, and sounds proud.
+[flag brig_name_honored] "We're in the front," one of them says. "Because of the council. Because the council said we kept our word." He's proud of it, and a little scared.
+[flag band_placed] "And you got us put by the stream," another says. "Next to the ford. Why the stream?" You don't tell him.
+* "Stay together, whatever happens." -> together
+* "Goodbye." -> END
+
+=== together
+They nod, all of them, very seriously, the way you nod at something an older person says.
+-> END
+
+=== after
+There's nobody at Brigodunon's fire. The ash is cold.
+-> END

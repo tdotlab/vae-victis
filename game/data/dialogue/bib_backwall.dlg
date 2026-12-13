@@ -4,6 +4,7 @@
 // the Aedui.
 @speaker The hostage house
 === start
+[quest empty_house active] -> empty
 [flag night_caught] -> caught_before
 [!quest children active] -> wall
 [!night] -> day
@@ -41,4 +42,25 @@ They don't kill you. You're a Gaul and a guest of the city, and the vergobret do
 
 === caught_before
 The back wall of the hostage house has a new panel in it, well daubed, and two of the vergobret's men sitting against it with a jar between them. They watch you all the way past.
+-> END
+
+=== empty
+[!night] -> day
+The back wall of the hostage house, against the inner rampart. Up on the rampart nobody walks at all tonight: the men who walked it are at the muster.
+[flag ateula_panel] Ateula's panel is where she said, lighter than the rest.
+* [flag ateula_panel] Ease the new panel out and bring them through. -> empty_out
+* [!flag ateula_panel, roll sneak 15] Cut a way through the wattle and bring them through. -> empty_out | empty_noise
+* Not tonight. -> END
+
+=== empty_noise
+A dog, and then a light in a window up the lane, and an old woman's voice asking who's there. You wait in the dark against the wall until the light goes out. Not tonight, then.
+-> END
+
+=== empty_out
+~ quest empty_house done_night done; standing aedui -5; xp 150
+[flag folk_eponina=5] ~ set folk_eponina 7
+[flag folk_iccios=5] ~ set folk_iccios 7
+[flag folk_ateula=5, !flag ateula_stays] ~ set folk_ateula 7
+~ set children_freed
+It's easy, the way things are easy when everyone who'd stop you has gone somewhere else to die. They come through the wall one at a time, and down the back of the rampart, and round the hill by the sheep path. By dawn they're two hills away, on the road south.
 -> END

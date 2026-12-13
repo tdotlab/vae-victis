@@ -483,7 +483,8 @@
    "day": 230,
    "silent": true,
    "if": [
-    "!flag epo_out"
+    "!flag epo_out",
+    "!flag children_freed"
    ],
    "flags": {
     "folk_eponina": 5
@@ -494,7 +495,8 @@
    "day": 230,
    "silent": true,
    "if": [
-    "!flag iccios_out"
+    "!flag iccios_out",
+    "!flag children_freed"
    ],
    "flags": {
     "folk_iccios": 5
@@ -505,7 +507,8 @@
    "day": 230,
    "silent": true,
    "if": [
-    "!flag ateula_out"
+    "!flag ateula_out",
+    "!flag children_freed"
    ],
    "flags": {
     "folk_ateula": 5
@@ -520,6 +523,91 @@
    ],
    "flags": {
     "folk_line": 11
+   }
+  },
+  {
+   "id": "held_epo",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag epo_out",
+    "!flag children_freed"
+   ],
+   "flags": {
+    "bib_held_any": 1
+   }
+  },
+  {
+   "id": "held_iccios",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag iccios_out",
+    "!flag children_freed"
+   ],
+   "flags": {
+    "bib_held_any": 1
+   }
+  },
+  {
+   "id": "held_ateula",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag ateula_out",
+    "!flag children_freed"
+   ],
+   "flags": {
+    "bib_held_any": 1
+   }
+  },
+  {
+   "id": "folk_ateula_stays",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag ateula_out",
+    "flag ateula_stays"
+   ],
+   "flags": {
+    "folk_ateula": 5
+   }
+  },
+  {
+   "id": "folk_epo_home",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag epo_out",
+    "flag children_freed"
+   ],
+   "flags": {
+    "folk_eponina": 6
+   }
+  },
+  {
+   "id": "folk_iccios_home",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag iccios_out",
+    "flag children_freed"
+   ],
+   "flags": {
+    "folk_iccios": 6
+   }
+  },
+  {
+   "id": "folk_ateula_home",
+   "day": 230,
+   "silent": true,
+   "if": [
+    "!flag ateula_out",
+    "flag children_freed",
+    "!flag ateula_stays"
+   ],
+   "flags": {
+    "folk_ateula": 6
    }
   },
   {
@@ -560,6 +648,50 @@
    }
   },
   {
+   "id": "relief_gathers",
+   "day": 255,
+   "silent": true,
+   "flags": {
+    "relief_gathering": 1
+   }
+  },
+  {
+   "id": "statius_free1",
+   "day": 255,
+   "silent": true,
+   "if": [
+    "flag statius_met",
+    "flag deserter_bought"
+   ],
+   "flags": {
+    "statius_free": 1
+   }
+  },
+  {
+   "id": "statius_free2",
+   "day": 255,
+   "silent": true,
+   "if": [
+    "flag statius_met",
+    "flag pens_open"
+   ],
+   "flags": {
+    "statius_free": 1
+   }
+  },
+  {
+   "id": "statius_free3",
+   "day": 255,
+   "silent": true,
+   "if": [
+    "flag statius_met",
+    "flag pens_freed"
+   ],
+   "flags": {
+    "statius_free": 1
+   }
+  },
+  {
    "id": "relief_muster",
    "day": 265,
    "title": "The muster",
@@ -567,6 +699,60 @@
    "flags": {
     "relief_muster": 1
    }
+  },
+  {
+   "id": "band_to_muster",
+   "day": 265,
+   "silent": true,
+   "if": [
+    "flag folk_band=3"
+   ],
+   "flags": {
+    "folk_band": 4,
+    "band_relief": 1
+   }
+  },
+  {
+   "id": "dubnacos_to_muster",
+   "day": 265,
+   "silent": true,
+   "if": [
+    "flag folk_dubnacos=3"
+   ],
+   "flags": {
+    "folk_dubnacos": 4
+   }
+  },
+  {
+   "id": "relief_marches",
+   "day": 274,
+   "title": "The march",
+   "text": "The relief has marched from Aeduan country for Alesia: the whole of it on the one road, with its carts and its herds, and a dust you could see from Bibracte for two days. Behind it the towns of the Aedui are full of women, old men and dogs.",
+   "flags": {
+    "relief_marched": 1
+   }
+  },
+  {
+   "id": "summons_ends",
+   "day": 274,
+   "silent": true,
+   "if": [
+    "quest summons active"
+   ],
+   "fx": [
+    "quest summons failed failed"
+   ]
+  },
+  {
+   "id": "empty_house_ends",
+   "day": 274,
+   "silent": true,
+   "if": [
+    "quest empty_house active"
+   ],
+   "fx": [
+    "quest empty_house failed failed"
+   ]
   },
   {
    "id": "mandubii_out",
@@ -627,6 +813,14 @@
    ]
   },
   {
+   "id": "night_assault_over",
+   "day": 281,
+   "silent": true,
+   "flags": {
+    "night_assault_over": 1
+   }
+  },
+  {
    "id": "rea_assault",
    "day": 283,
    "title": "The northern camp",
@@ -634,6 +828,17 @@
    "flags": {
     "rea_assault": 1
    }
+  },
+  {
+   "id": "weak_point_ends",
+   "day": 283,
+   "silent": true,
+   "if": [
+    "quest weak_point active"
+   ],
+   "fx": [
+    "quest weak_point failed failed"
+   ]
   },
   {
    "id": "alesia_fallen",
@@ -720,6 +925,39 @@
    "fx": [
     "quest standards failed failed"
    ]
+  },
+  {
+   "id": "rout_ends",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "quest rout active"
+   ],
+   "fx": [
+    "quest rout failed failed"
+   ]
+  },
+  {
+   "id": "band_taken",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "flag folk_band=4"
+   ],
+   "flags": {
+    "folk_band": 8
+   }
+  },
+  {
+   "id": "dubnacos_taken",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "flag folk_dubnacos=4"
+   ],
+   "flags": {
+    "folk_dubnacos": 8
+   }
   },
   {
    "id": "act3_winter",

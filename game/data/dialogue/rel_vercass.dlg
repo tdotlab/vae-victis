@@ -1,0 +1,121 @@
+// Vercassivellaunus in the relief camp (A3.4). Joining the relief (if the
+// player didn't march from the muster); The Weak Point (VII.83: the camp on
+// the northern hill, which the works couldn't take in) by scouting it at
+// night, by what the player learned inside the lines, or bought from Statius;
+// and the plan of the traps from The Works. The reward for the weak point is a
+// say in where Brigodunon's men stand.
+@speaker Vercassivellaunus
+=== start
+[flag rel_vercass_met] -> again
+~ set rel_vercass_met
+Vercassivellaunus has a tent on the crest with the flap tied back so he can see the plain, and he stands in the opening of it with his arms folded, looking at the Roman rings. He looks at them the way a man looks at a wall he's going to have to climb.
+[flag relief_joined] "Cadurcan," he says. "You came, then. Look at it." He nods at the plain. "Eleven miles of it on the inside and fourteen on the outside, and the Romans are standing on every foot."
+[!flag relief_joined] "You're one of the king's," he says, looking at you. "Or one of Lucterius's. Either way you're one of mine. Find a fire."
+-> hub
+
+=== again
+Vercassivellaunus is in the opening of his tent, looking at the plain.
+-> hub
+
+=== hub
+* [!flag relief_joined] "I'll fight in your column." -> join
+* [quest weak_point none, flag relief_joined] "You're looking for something." -> weak
+* [quest weak_point active, flag lines_role] "I've been inside the Roman lines. I dug them." -> spy
+* [quest weak_point active, !flag lines_role, companion cintillus] "Cintillus. Tell him about the northern camp." -> spy_cintillus
+* [quest weak_point active, flag statius_sold] "A Roman told me how the northern camp lies." -> bought
+* [quest weak_point active, night] "I'll go round tonight and look at the northern camp." -> scout
+* [quest weak_point active, !night] "I'll go round and look at the northern camp." -> not_yet
+* [item trap_map, quest works=copied] "This is the plan of the Roman traps on the plain. All of them." -> traps
+* "What's the plan?" -> plan
+* "Goodbye." -> END
+
+=== join
+~ set relief_joined; xp 50
+"Good." He doesn't ask anything else about you. "We're in the plain the night after the horse tries again. Be at your fire when the horns go."
+-> hub
+
+=== plan
+[!flag night_assault] "We fill the ditches and walk over them." He says it as if it were simple. "On the plain, at night, all at once, and the king comes down from the other side at the same time. Caesar's men can't stand on both walls."
+[flag night_assault] He doesn't answer for a while. "They had the traps," he says. "In the dark we didn't see them. In the day they see us." He looks north. "There's another way. I'm looking at it."
+-> hub
+
+=== weak
+~ quest weak_point start
+He nods at the hills to the north, past the town. "That one. The herdsmen say it's too big for the works to go over the top of it, so the Romans built a camp on the slope and left it like that. Two legions on a slope, and the slope runs down toward us." He looks at you. "I want to know how it lies. Where the gates are. What the ditch is like. How far up the hill the rampart is. Before I put sixty thousand men against it."
+-> hub
+
+=== not_yet
+"In the day?" He laughs, not unkindly. "They'll see you from three towers. Go at night."
+-> hub
+
+=== scout
+~ time 120
+It's three hours round the hills in the dark, keeping off the skyline, with the Roman fires on your left all the way like a second row of stars.
+* [roll survival 0] Find the way round to the north hill without walking into a picket. -> scout_hill | scout_lost
+* "Not tonight." -> hub
+
+=== scout_lost
+~ time 180
+You get lost, and then found, by a Mandubian herdsman's dog, and the herdsman walks you back to the camp in the grey before dawn without saying anything about it. Tomorrow night, then.
+-> END
+
+=== scout_hill
+~ time 120
+The northern hill, and the camp on it: you can see the line of the rampart against the sky, partway up the slope, and the torches at the gates.
+* [roll sneak -10] Go down into the gully below it and look at the ditch close. -> scouted | scout_caught
+* Go back with what you've seen. -> scouted_far
+
+=== scout_caught
+A picket. Three men in a hollow with a fire you never saw, who see you before you see them, and then there's a spear at your throat and a voice asking you in Latin what you think you're doing.
+~ capture alesia_lines start alesia_lines l_chest
+-> END
+
+=== scouted_far
+~ time 180
+~ quest weak_point done_scouted done; set wp_known; xp 150
+You tell him what you saw: the rampart, the gates, the slope. He listens with his eyes closed. "Not close enough," he says. "But enough." He opens them. "I'll remember who went."
+-> reward
+
+=== scouted
+~ time 180
+~ quest weak_point done_scouted done; set wp_known; set wp_close; xp 250
+You tell him what you saw: the ditch that the slope runs down into, so that the Romans on the rampart are higher than anyone who comes at them, but only a little; the gate on the eastern side; the way the ground in front of it is dead ground from the towers. He makes you say it twice. Then he draws it in the dirt with his finger, and you put him right twice, and when you've finished he looks at it for a long time.
+"That's where," he says.
+-> reward
+
+=== spy
+~ quest weak_point done_spy done; set wp_known; set wp_close; xp 250
+You know it, as it turns out, from inside. The legions on the northern hill draw their tools from the same store as everyone else. You've heard the engineers complain about that slope. You tell him what they said: the rampart's lower than they'd like, and the ditch fills up with rain off the hill.
+He listens. "They told you this," he says.
+"They told each other. I was carrying their stakes."
+-> reward
+
+=== spy_cintillus
+~ quest weak_point done_spy done; set wp_known; set wp_close; xp 200
+Cintillus tells it in his own way, slowly, with his hands, the camp on the northern hill as it looks from inside it: which legion, where the gates are, what the engineers said about the slope. Vercassivellaunus listens to the Roman-sounding Gaul with a face like a closed door. At the end he says: "Why are you telling me this?"
+"I don't like ditches," Cintillus says.
+-> reward
+
+=== bought
+~ quest weak_point done_bought done; set wp_known; xp 200
+You tell him what the Roman told you: the two legions, their legates' names, the gate on the eastern side, the slope. Vercassivellaunus listens with his arms folded. "A deserter," he says. "Who'd sell us to Caesar for a pardon as soon as look at us." Then: "It matches what the herdsmen say. It's worth the silver."
+-> reward
+
+=== reward
+[!flag band_relief] He gives you a gold ring off his own hand. You can't think what else he could have given you that would mean as much here.
+[!flag band_relief] ~ renown 2; silver 30
+[!flag band_relief] -> END
+[flag band_relief] "Ask," he says.
+* [flag band_relief] "Brigodunon's men. Put them by the stream, on the left. Not in the middle." -> placed
+* [flag band_relief] "Nothing. Just win." -> END ~ renown 2
+
+=== placed
+~ set band_placed; xp 50
+He looks at you for a moment longer than he needs to. He knows what you're asking, and why: the stream is the way out. "The left," he says. "Next to the stream." He doesn't say anything else, and you don't either.
+-> END
+
+=== traps
+~ take trap_map; quest works done_relief done; set works_relief; renown 3; standing arverni 5; xp 200
+He unrolls it on the ground in his tent and weighs the corners with stones, and his captains come in one at a time and kneel and look at it. Nobody says anything. The lines of goads, the pits, the stakes in rows, each one where some Roman engineer decided a Gaul would put his foot.
+"The night we go," Vercassivellaunus says finally, "the hurdles go here. And here." He touches the parchment. "Not there."
+-> END

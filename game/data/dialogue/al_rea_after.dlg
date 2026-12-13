@@ -1,0 +1,10 @@
+// After holding the ford on the northern hill (A3.4): Brigodunon's men are
+// over the stream.
+@speaker The ford
+=== start
+~ quest rout done_ford done; xp 400; honor 5; renown 2
+[flag folk_band=4] ~ set folk_band 7
+[flag folk_dubnacos=4] ~ set folk_dubnacos 7
+You go over the stream last, with water to your waist, and on the far side Brigodunon's men are waiting for you in the trees, which you told them not to do. Somebody's laughing. Somebody's crying. You count them. Every one.
+They go home from here: west and south, by the herdsmen's paths. They'll be in Brigodunon before the news is.
+-> END

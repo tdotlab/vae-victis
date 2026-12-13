@@ -2,6 +2,15 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-13 (Act III, the relief, A3.4)
+
+- **The summons is answered at home.** The ride out with the horse is the king's errand; the choice about Brigodunon's young men is made in Brigodunon, in front of Vellaunos, so the village and the cost are on screen. A war band from Act II needs no summons and goes up on day 265.
+- **Brigodunon's men stand in the same place either way.** The council's verdict changes what Vercassivellaunus says, not where they stand. The design says so, and it keeps the rout one scene.
+- **The Weak Point pays in ground, not glory.** With the band in the relief, the reward is `band_placed`: a shorter ford fight and an easier woods roll on day 283. Without it, a ring and silver.
+- **The rout resolves in dialogue except the ford.** Holding the ford is the one fight; the woods, the surrender and Gundo are rolls or conditions. Everyone still in the column on day 284 becomes a captive by calendar, so a player who never went is not punished by a missing state.
+- **Freed in Act II means home.** The day-230 folk events now read `children_freed` as well as the per-child flags; before this, children got out through the back wall still showed as held at Bibracte.
+- **Statius comes north only if he left the Pens.** Bought, freed or scattered; a deserter still chained there is sold south.
+
 ## 2026-12-13 (Act III, the lines, A3.3)
 
 - **The road lands outside the outer ring.** Alesia's world location now enters `alesia_lines` from the plain; the walls map is north of the lines. Anyone coming from Gaul has the outer works to get through first, which is the relief's problem and now the player's, and it puts the Roman side between the player and the town, as it was.

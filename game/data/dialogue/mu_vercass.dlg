@@ -1,0 +1,49 @@
+// Vercassivellaunus at the muster below Bibracte (A3.4). The Cadurci are
+// counted with the Arverni, so Brigodunon's men are his. Where he posts them
+// depends on the council's verdict, and it comes to the same place. Marching
+// with the army puts the player at the relief camp on day 278.
+@speaker Vercassivellaunus
+=== start
+[flag mu_vercass_met] -> again
+~ set mu_vercass_met
+The king's cousin is at the Arverni's tables with a tally-keeper on either side of him, and a line of men waiting to be counted that goes back up the road out of sight. He has the king's face, wider, and none of the king's patience. "Cadurci," he says, before you've said anything. "Your accent. Lucterius's people." He looks past you. "How many?"
+[flag band_relief] -> posting
+[!flag band_relief] "One," you tell him. He laughs, once, and makes a mark.
+-> hub
+
+=== again
+Vercassivellaunus is still at his tables, counting. "Cadurci," he says, by way of greeting.
+-> hub
+
+=== posting
+[flag brig_named_faithless] He looks up at the name. "Brigodunon," he says. "The council of all Gaul called Brigodunon faithless. I was there." He makes a mark. "Your men will march in the front of my column, where I can see them."
+[flag brig_name_honored] He looks up at the name. "Brigodunon," he says. "The council of all Gaul spoke well of Brigodunon. I was there." He makes a mark. "Your men will march in the front of my column, where everyone can see them."
+[!flag brig_named_faithless, !flag brig_name_honored] "Brigodunon." He has never heard of it. "With the Cadurci, then, in my column. In the front. Everybody's in the front of something."
+-> hub
+
+=== hub
+* [!flag relief_joined] "I'll march with you." -> join
+* [flag brig_iron_relief] "Brigodunon sent iron instead of men." -> iron
+* "How many are you, really?" -> many
+* "Goodbye." -> END
+
+=== many
+He doesn't pretend. "The Aedui say a quarter of a million, because the Aedui count the boys holding the horses." He taps the tally. "Fewer. Enough. More than Caesar has, inside his ditches, with no food coming." He looks north, where the road goes. "If the king had waited for us at Gergovia instead of chasing Caesar's column, we'd all be home by now. Don't tell him I said that."
+-> hub
+
+=== iron
+"The gods' iron. I heard." He doesn't smile. "It's at the smiths' now, being made into spearheads for the Lemovices, who came with more men than spears. When it's over, somebody can ask the gods whose it was."
+-> hub
+
+=== join
+~ set relief_joined; xp 50
+"Good." He makes another mark, a small one, beside the others. "We march when the last of them are counted. Eat while there's something to eat."
+* March north with the army. -> march
+* "Not yet. I'll find you." -> END
+
+=== march
+~ wait_day 278 15
+~ xp 100
+Five days on the one road, the whole of Gaul strung out along it with its carts and its herds and its dust. Men from the sea, men from the mountains. On the sixth day you come over the last hill, and there's the plain, and the two rings round it like the marks of a thumbnail, and the town on its hill in the middle, and on its walls, very small, people waving.
+~ travel alesia_relief start
+-> END

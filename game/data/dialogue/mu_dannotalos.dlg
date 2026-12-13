@@ -1,0 +1,23 @@
+// Dannotalos at the muster (A3.4), if he rose at the council: an Aeduan
+// officer now, and already thinking about the field of the distribution.
+// With dan_partner, he is the player's fraud to use (A3.5).
+@speaker Dannotalos
+=== start
+[flag dan_mu_met] -> again
+~ set dan_mu_met
+Dannotalos has a horse with a red saddle-cloth and forty Aeduan spearmen who answer to him, and he's sitting at a camp table in a good cloak, writing. "You," he says, without much surprise. "I wondered."
+[flag dan_partner] He lowers his voice, though nobody's near. "Partner. When this is over, one way or the other, there'll be a field full of people with no names, and a Roman with a list. A man who can say 'these are Aedui' in good Latin will do very well." He goes back to writing. "Think about it."
+[!flag dan_partner] "An officer of the Aedui," he says, and spreads his hands at the table, the horse, the spearmen. "The council was very kind." He goes back to writing.
+-> hub
+
+=== again
+Dannotalos looks up from his writing. "Still here."
+-> hub
+
+=== hub
+* "What are you writing?" -> writing
+* "Goodbye." -> END
+
+=== writing
+He turns the tablet so you can see it: names, Aeduan names, a long column of them, with marks against some. "My men," he says. "Every one of them, and their fathers' names, and their villages." He turns it back. "Somebody will want to know, one day, who was an Aeduan at Alesia. I'm the man who'll know."
+-> hub

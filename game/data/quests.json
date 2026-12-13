@@ -617,7 +617,7 @@
     "start": "I have a place in the Roman lines. Between the ditches the engineers are laying out pits and goads where nobody will see them. The surveyor keeps the plan on a tally.",
     "copied": "I have the plan of the traps on a wax tablet. It could take the relief through the lines with fewer dead, or the king's men out of them. The house would pay for it too.",
     "done_king": "I gave the plan of the traps to the king.",
-    "done_relief": "I carried the plan of the traps out to the relief's leaders.",
+    "done_relief": "I gave the plan of the Roman traps to Vercassivellaunus. The relief will know where to put its feet.",
     "done_house": "I sold the plan of the traps to the house, which wants the relief beaten.",
     "failed": "The night the relief came over the plain, the plan of the traps was still in my pack."
    }
@@ -635,6 +635,57 @@
     "done_caught": "I tried to take a group of the Mandubii out through the rings, and the army caught us.",
     "done_refused": "I wouldn't tell them. Somebody else did, and the army has no more use for me.",
     "failed": "The town fell with the Mandubii still between the walls."
+   }
+  },
+  {
+   "id": "summons",
+   "name": "The Summons",
+   "xp": 200,
+   "stages": {
+    "start": "The king has sent his horse out through the Roman works to raise all Gaul. The Cadurci are counted with the Arverni, and Brigodunon owes its share of men to a muster in Aeduan country.",
+    "done_sent": "Brigodunon sent its young men to the muster.",
+    "done_kept": "Brigodunon sent nobody. Its men are not at Alesia, and its name isn't on anyone's tally.",
+    "done_paid": "Brigodunon paid its quota in other coin than men: arms for somebody else's sons.",
+    "done_alone": "I told the envoy I'd go myself, instead of Brigodunon's young men.",
+    "failed": "The relief marched from Aeduan country before Brigodunon answered the summons."
+   }
+  },
+  {
+   "id": "weak_point",
+   "name": "The Weak Point",
+   "xp": 300,
+   "stages": {
+    "start": "Vercassivellaunus has heard from men who know the ground of a Roman camp on the north hill, which the works couldn't wall in because the hill is too big. He wants to know how it lies before he puts sixty thousand men against it.",
+    "done_scouted": "I went round the hills by night and looked at the northern camp myself.",
+    "done_spy": "I told Vercassivellaunus how the northern camp lies from inside the Roman lines.",
+    "done_bought": "I bought the lie of the northern camp from a Roman deserter.",
+    "failed": "The relief's leaders found out about the northern camp from the herdsmen. Nobody needed me for it."
+   }
+  },
+  {
+   "id": "rout",
+   "name": "The Rout",
+   "xp": 400,
+   "stages": {
+    "start": "The northern camp. Brigodunon's men are in Vercassivellaunus's column, and the column is breaking. Get them out.",
+    "done_ford": "I held the ford over the stream while Brigodunon's men got across it.",
+    "done_woods": "I led Brigodunon's men out of the rout through the woods.",
+    "done_gundo": "Gundo called to his cousin's riders in their own tongue, and they let Brigodunon's men go.",
+    "done_surrendered": "I gave Brigodunon's men up to a Roman officer as Arverni, before the cavalry came. They're captives, on the right side of the line.",
+    "done_alone": "I ran. Brigodunon's men didn't.",
+    "failed": "The cavalry came round the hill, and Brigodunon's men didn't get away from it."
+   }
+  },
+  {
+   "id": "empty_house",
+   "name": "Empty Bibracte",
+   "xp": 300,
+   "stages": {
+    "start": "The Aedui have gone to the muster, and Bibracte is a town of old men and women. Brigodunon's children are still in the hostage house, with fewer men to watch it.",
+    "done_night": "I got Brigodunon's children out of the hostage house through the back wall, while the town was empty.",
+    "done_talked": "The old man on the hostage house door let Brigodunon's children go.",
+    "done_ransom": "I paid for Brigodunon's children, and they walked out of the hostage house in daylight.",
+    "failed": "The relief marched, and Brigodunon's children are still in the hostage house at Bibracte."
    }
   }
  ]

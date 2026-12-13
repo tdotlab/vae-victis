@@ -26,6 +26,7 @@ He looks up when you come, and you can see him place you. "Cadurci."
 
 === hub
 * [quest yard active, !flag cavalry_out, !flag levy_gone, !flag al_verc_asked] "Brigodunon's two children are in your yard. Let them go home." -> ask
+* [flag al_verc_ok, !flag lines_closed, quest summons none] "Lord. Let me ride with the summons. The Cadurci are mine to raise." -> summons
 * [item trap_map, quest works=copied] "Lord. The plan of the Roman traps, from inside their lines." -> trap_map
 * "What happens now?" -> now
 * "Nothing, lord." -> END
@@ -65,3 +66,16 @@ He looks at you a while, and then at the yard, and then he laughs, once, without
 ~ take trap_map; quest works done_king done; standing arverni 10; set works_king; renown 3; xp 150
 The king takes the tablet and turns it to the light, and reads it the way he reads everything, all at once. "Pits, and goads, and branches, and the paths between." He hands it to one of his men without looking. "Copy it. Ten times. Every captain of a hundred." Then he looks at you. "When the relief comes, we'll come out to meet it. Now we'll know where to put our feet."
 -> hub
+
+=== summons
+~ quest summons start; set summons_rider
+[!flag cavalry_out] He looks at you for a moment, weighing something. "The Cadurci are Lucterius's," he says. "But Lucterius is a long way south, and the summons has to go to every hill." He nods. "The night the horse goes, be at the north gap at the second watch. Ride when they ride. Don't stop for anything."
+[!flag cavalry_out] ~ wait_day 245 22
+[flag cavalry_out] "The horse has gone," he says. "But there are gaps in the works for a few nights more, and a man on his own goes where two thousand can't." He nods. "Go to the Cadurci. Tell them what they owe."
+* Go. -> ride
+
+=== ride
+~ xp 100
+You go out through the gap in the dark, among the last of them. Nobody speaks. The Roman fires are close enough to smell. Then you're out on the plain, and over the hill, and the horse in front of you breaks into a gallop, and everyone else does the same.
+~ travel world
+-> END

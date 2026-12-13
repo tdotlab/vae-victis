@@ -1,0 +1,323 @@
+{
+ "id": "alesia_relief",
+ "name": "The relief camp",
+ "default": "grass",
+ "legend": {
+  ";": "meadow",
+  ".": "grass",
+  ",": "dirt",
+  "_": "road",
+  "R": "rampart",
+  "K": "trench",
+  "T": "tent",
+  "W": "woodpile",
+  "h": "hearth",
+  "x": "crate",
+  "t": "table",
+  "A": "altar",
+  "p": "palisade",
+  "f": "fence",
+  "w": "wall_wood",
+  "b": "bush",
+  "Q": "tree",
+  "P": "pine",
+  "~": "water",
+  "s": "shallows",
+  "r": "rock",
+  "C": "cart",
+  "u": "mud",
+  "o": "bones",
+  "0": {
+   "terrain": "road",
+   "mark": "plain"
+  },
+  "1": {
+   "terrain": "road",
+   "mark": "world"
+  },
+  "2": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "3": {
+   "terrain": "grass",
+   "mark": "vercass"
+  },
+  "4": {
+   "terrain": "meadow",
+   "mark": "commius"
+  },
+  "5": {
+   "terrain": "grass",
+   "mark": "herdsman"
+  },
+  "6": {
+   "terrain": "grass",
+   "mark": "statius"
+  },
+  "7": {
+   "terrain": "grass",
+   "mark": "band_fire"
+  },
+  "8": {
+   "terrain": "road",
+   "mark": "band1"
+  },
+  "9": {
+   "terrain": "grass",
+   "mark": "band2"
+  },
+  "!": {
+   "terrain": "road",
+   "mark": "dubnacos"
+  },
+  "#": {
+   "terrain": "grass",
+   "mark": "w1"
+  },
+  "$": {
+   "terrain": "grass",
+   "mark": "w2"
+  },
+  "%": {
+   "terrain": "grass",
+   "mark": "w3"
+  },
+  "&": {
+   "terrain": "grass",
+   "mark": "w4"
+  },
+  "*": {
+   "terrain": "grass",
+   "mark": "w5"
+  },
+  "+": {
+   "terrain": "grass",
+   "mark": "w6"
+  }
+ },
+ "rows": [
+  "......,......;.......00.....................",
+  "b....b....b....b....b__..b.,..b....b,,..b...",
+  "......;.......;,,...;__.....................",
+  ".......;.............__..;........,....;.,..",
+  ";,.........;....T.T.;__..T.T;..;............",
+  ".....;.;...........3.__...4................;",
+  "...;..........,....t.__.A.;...;....,....;...",
+  ".......,.....;.......__.......;.......;.....",
+  ";.........;;........,__.5..........;....;...",
+  "...T...T...T.,.T.....__....T,..T...T...T....",
+  ";,....h.......h......__.,...,.h.......h.....",
+  ".....#.........$.....__......%....,...;.....",
+  "...T...T.,.T...T.....__..;.T...T;..T...T....",
+  ".....................__.........W,W.W.W.....",
+  "..................,..2_...........+.........",
+  "________8__!________________________________",
+  "......;..h7.....;....__..;..,....C.C.C.....,",
+  "........W,9..........__..;........,.........",
+  "...T.,,T...T...T.....__....T.;.T;..T6..T.;..",
+  "......h..............__.......h.,...........",
+  ".............*.....;.__..............&......",
+  "...T.;;T.,.T...T.....__....T.,;T;..T...T....",
+  ".........;;.;.h...;..__...............h.....",
+  ".,.;..;..............__.................;...",
+  "...T...T...T...T.....__.;..T...T...T...T....",
+  ".;...;...............__....;................",
+  "..,.....;......;.....__........,.......,....",
+  ".....................__....;................",
+  ".....................__..;...,...;..........",
+  "...;.....;...........11.......;............."
+ ],
+ "arrive_text": "The outer hill, a mile from the Roman works: the army of all Gaul in its tents, more fires than you can count, and every man of it looking north, where the plain is and the two rings and the town on its hill beyond them.",
+ "phase_texts": [
+  {
+   "id": "broken",
+   "flag": "rea_assault",
+   "covers": [
+    "camp"
+   ],
+   "text": "The camp is breaking up. Nobody gave the order. The peoples are going home the way they came, each on its own road, and leaving what they can't carry: the hurdles, the ladders, the carts with broken axles, the sick."
+  },
+  {
+   "id": "camp",
+   "text": "The camp of the relief. Hurdles being woven, ladders being lashed, spears being sharpened, and the noise of a quarter of a million people, or however many it really is, all of them talking about the same thing."
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "gundo_relief",
+   "dialogue": "rel_gundo",
+   "speaker": "gundo",
+   "if": [
+    "companion gundo",
+    "quest way_home=relief",
+    "!flag rea_assault"
+   ]
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "horse2",
+   "dialogue": "rel_horse2",
+   "if": [
+    "flag alesia_horse2",
+    "!flag night_assault",
+    "!flag rea_assault"
+   ]
+  },
+  {
+   "id": "assault_call",
+   "dialogue": "rel_assault_call",
+   "if": [
+    "flag relief_joined",
+    "flag night_assault",
+    "night",
+    "!flag night_assault_over",
+    "!flag rea_assault",
+    "!flag assault_won",
+    "!flag assault_fled"
+   ]
+  },
+  {
+   "id": "rea_call",
+   "dialogue": "rel_rea_call",
+   "if": [
+    "flag relief_joined",
+    "flag rea_assault",
+    "!flag alesia_fallen"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "uid": "rel_vercass",
+   "template": "vercassivellaunus",
+   "mark": "vercass",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  },
+  {
+   "uid": "rel_commius",
+   "template": "commius",
+   "mark": "commius",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  },
+  {
+   "uid": "rel_herdsman",
+   "template": "rel_herdsman",
+   "mark": "herdsman",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  },
+  {
+   "uid": "rel_statius",
+   "template": "pens_deserter",
+   "mark": "statius",
+   "if_flag": "statius_free",
+   "unless_flag": [
+    "rea_assault"
+   ],
+   "dialogue": "rel_statius"
+  },
+  {
+   "uid": "rel_band1",
+   "template": "brig_warrior",
+   "mark": "band1",
+   "if_flag": "band_relief",
+   "unless_flag": [
+    "rea_assault"
+   ],
+   "dialogue": "rel_band"
+  },
+  {
+   "uid": "rel_band2",
+   "template": "brig_warrior",
+   "mark": "band2",
+   "if_flag": "band_relief",
+   "unless_flag": [
+    "rea_assault"
+   ],
+   "dialogue": "rel_band"
+  },
+  {
+   "uid": "rel_dubnacos",
+   "template": "dubnacos",
+   "mark": "dubnacos",
+   "if_flag": [
+    "band_relief",
+    "dubnacos_pardoned"
+   ],
+   "unless_flag": [
+    "rea_assault"
+   ],
+   "dialogue": "rel_band"
+  },
+  {
+   "uid": "rel_w1",
+   "template": "relief_warrior",
+   "mark": "w1",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  },
+  {
+   "uid": "rel_w2",
+   "template": "relief_warrior",
+   "mark": "w2",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  },
+  {
+   "uid": "rel_w3",
+   "template": "relief_warrior",
+   "mark": "w3",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  },
+  {
+   "uid": "rel_w4",
+   "template": "relief_warrior",
+   "mark": "w4",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  },
+  {
+   "uid": "rel_w5",
+   "template": "relief_warrior",
+   "mark": "w5",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  },
+  {
+   "uid": "rel_w6",
+   "template": "relief_warrior",
+   "mark": "w6",
+   "unless_flag": [
+    "rea_assault"
+   ]
+  }
+ ],
+ "containers": [],
+ "triggers": [],
+ "exits": [
+  {
+   "mark": "plain",
+   "to": "map:alesia_lines",
+   "entry": "outside",
+   "label": "Down to the plain and the Roman works"
+  },
+  {
+   "mark": "world",
+   "to": "world",
+   "label": "The road away"
+  }
+ ]
+}

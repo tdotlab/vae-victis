@@ -1,370 +1,394 @@
 {
-  "id": "brigodunon",
-  "name": "Brigodunon",
-  "default": "grass",
-  "legend": {
-    ".": "grass",
-    ",": "field",
-    ";": "meadow",
-    "_": "road",
-    "P": "pine",
-    "T": "tree",
-    "b": "bush",
-    "r": "rock",
-    "R": "rampart",
-    "w": "wall_wood",
-    "s": "wall_stone",
-    "n": "fence",
-    "f": "floor_earth",
-    "h": "hearth",
-    "B": "bed",
-    "t": "table",
-    "d": "door",
-    "A": {
-      "terrain": "altar",
-      "mark": "altar"
-    },
-    "x": {
-      "terrain": "crate",
-      "mark": "smith_crate"
-    },
-    "X": "cave_wall",
-    "o": "cave",
-    "z": "bones",
-    "~": "water",
-    "=": "shallows",
-    "m": "mud",
-    "C": "cliff",
-    "@": {
-      "terrain": "floor_earth",
-      "mark": "start"
-    },
-    "M": {
-      "terrain": "floor_earth",
-      "mark": "mother"
-    },
-    "k": {
-      "terrain": "crate",
-      "mark": "home_chest"
-    },
-    "V": {
-      "terrain": "floor_earth",
-      "mark": "vellaunos"
-    },
-    "S": {
-      "terrain": "floor_earth",
-      "mark": "smith"
-    },
-    "v": {
-      "terrain": "grass",
-      "mark": "vates"
-    },
-    "G": {
-      "terrain": "road",
-      "mark": "gate_guard"
-    },
-    "W": {
-      "terrain": "road",
-      "mark": "world"
-    },
-    "1": {
-      "terrain": "road",
-      "mark": "v1"
-    },
-    "2": {
-      "terrain": "grass",
-      "mark": "v2"
-    },
-    "3": {
-      "terrain": "grass",
-      "mark": "v3"
-    },
-    "4": {
-      "terrain": "road",
-      "mark": "v4"
-    },
-    "D": {
-      "terrain": "floor_earth",
-      "mark": "dubnacos_home"
-    },
-    "e": {
-      "terrain": "grass",
-      "mark": "exit"
-    },
-    "E": {
-      "terrain": "road",
-      "mark": "exit"
-    },
-    "l": "loom",
-    "y": "granary",
-    "<": "smithy",
-    "/": "cart",
-    "Q": "quern",
-    "F": "woodpile",
-    "a": "amphorae",
-    "p": {
-      "terrain": "floor_earth",
-      "mark": "eponina"
-    },
-    "i": {
-      "terrain": "grass",
-      "mark": "iccios"
-    },
-    "u": {
-      "terrain": "floor_earth",
-      "mark": "ateula"
-    },
-    "H": {
-      "terrain": "floor_earth",
-      "mark": "hall"
-    },
-    "J": {
-      "terrain": "floor_earth",
-      "mark": "house_man"
-    }
+ "id": "brigodunon",
+ "name": "Brigodunon",
+ "default": "grass",
+ "legend": {
+  ".": "grass",
+  ",": "field",
+  ";": "meadow",
+  "_": "road",
+  "P": "pine",
+  "T": "tree",
+  "b": "bush",
+  "r": "rock",
+  "R": "rampart",
+  "w": "wall_wood",
+  "s": "wall_stone",
+  "n": "fence",
+  "f": "floor_earth",
+  "h": "hearth",
+  "B": "bed",
+  "t": "table",
+  "d": "door",
+  "A": {
+   "terrain": "altar",
+   "mark": "altar"
   },
-  "rows": [
-    "PPPPPPPPPPPPPPP....TTTTTT.....PPPPPPPPPPPPPP",
-    "PPPPPPPPPP......T..T.A..T...........PPPPPPPP",
-    "PPPPPPP.........T....v...T.............PPPPP",
-    "PPPP......RRRRRRRRRRRR_RRRRRRRRRRR........PP",
-    "PP.......RR.........._...........RR.......PP",
-    "P.......RR..wwwwwww.._.y.wwwww....RR.......P",
-    "........R...wfffBfw.._...wQhfw.....R........",
-    "........R.F.wf@hfpw.._...wfMfd.....R........",
-    "........R...wfkfffw.._...wwwww.....R........",
-    "........R...wwwdwww.._.............R........",
-    "........R......_______________1....R........",
-    "........R..........._wwwwwwwwwwwww.R........",
-    "........R..2........_wHHHHHHHHHHHw.R........",
-    "........R...........dHHHttHHHHHHHw.R........",
-    "........R...........wHHhHHHVHuHHHw.R........",
-    "........R...........wHJHttHHHHHHHw.R........",
-    "........R...........wHaHHHHHHHHlHw.R........",
-    "........R...........wwwwwwwwwwwwww.R........",
-    "........R..wwwww.....3.............R........",
-    "........R..wfSfd____________.......R........",
-    "........R..wfhxw.<i..____...wwwww..R........",
-    "........R..wwwww.......4_...wfDfd..R........",
-    "........RR...F......../..__.wwwww.RR........",
-    ".........RR...............__.....RR.........",
-    "..........RRRRRRRRRRRRRRRR_GRRRRRR..........",
-    ",,,,,,,,,,,,,,,,,,,,,,,,,,_W,,,,,,,,,,,,,,,,",
-    ",,,,,,,,,,,,,,,,,,,,,,,,,_,,,,,,,,,,,,,,,,,,",
-    ";;;;b;;;;;;;;;;;;;;;;;;;_;;;;;;;;b;;;;;;;;;;",
-    ";;;;;;;;;;;;;;;;;;;;;;;;_;;;;;;;;;;;;;;;;;;;",
-    "eeeeeeeeeeeeeeeeeeeeeeeeEeeeeeeeeeeeeeeeeeee"
-  ],
-  "arrive_text": "Brigodunon: forty houses behind a rampart of timber and limestone, on a hill above the river. Everyone you have ever known is here, and this morning they are all talking at once.",
-  "arrive_dialogue": "brig_wake",
-  "actors": [
-    {
-      "uid": "matugenta",
-      "template": "matugenta",
-      "mark": "mother"
-    },
-    {
-      "uid": "vellaunos",
-      "template": "vellaunos",
-      "mark": "vellaunos"
-    },
-    {
-      "uid": "cobnertos",
-      "template": "cobnertos",
-      "mark": "smith"
-    },
-    {
-      "uid": "cintugnatos",
-      "template": "cintugnatos",
-      "mark": "vates"
-    },
-    {
-      "uid": "moccos",
-      "template": "moccos",
-      "mark": "gate_guard"
-    },
-    {
-      "uid": "brig_v1",
-      "template": "brig_villager",
-      "mark": "v1"
-    },
-    {
-      "uid": "brig_v2",
-      "template": "brig_villager_f",
-      "mark": "v2"
-    },
-    {
-      "uid": "brig_v3",
-      "template": "brig_warrior",
-      "mark": "v3"
-    },
-    {
-      "uid": "brig_v4",
-      "template": "brig_villager_f",
-      "mark": "v4"
-    },
-    {
-      "uid": "dubnacos_home",
-      "template": "dubnacos_home",
-      "mark": "dubnacos_home",
-      "if_flag": "dubnacos_pardoned"
-    },
-    {
-      "uid": "eponina_home",
-      "template": "eponina_home",
-      "mark": "eponina",
-      "if_flag": "epo_out"
-    },
-    {
-      "uid": "iccios_home",
-      "template": "iccios_home",
-      "mark": "iccios",
-      "if_flag": "iccios_out"
-    },
-    {
-      "uid": "ateula_home",
-      "template": "ateula_home",
-      "mark": "ateula",
-      "if_flag": "ateula_out"
-    },
-    {
-      "uid": "house_epo",
-      "template": "house_epomeduos",
-      "mark": "house_man",
-      "if_flag": "epo_at_brig",
-      "unless_flag": [
-        "house_left",
-        "factor_gone"
-      ],
-      "kill_flag": "house_man_dead"
-    },
-    {
-      "uid": "house_dio",
-      "template": "diodotos",
-      "mark": "house_man",
-      "if_flag": [
-        "house_due",
-        "house_dio"
-      ],
-      "unless_flag": [
-        "house_left",
-        "house_man_dead"
-      ]
-    }
-  ],
-  "containers": [
-    {
-      "mark": "home_chest",
-      "name": "Your family's chest",
-      "items": [
-        [
-          "bread",
-          2
-        ],
-        [
-          "bandage",
-          2
-        ],
-        [
-          "sling",
-          1
-        ],
-        [
-          "sling_stone",
-          12
-        ]
-      ],
-      "silver": 5
-    },
-    {
-      "mark": "smith_crate",
-      "name": "Smith's crate",
-      "items": [
-        [
-          "javelin",
-          3
-        ],
-        [
-          "leather_cap",
-          1
-        ]
-      ],
-      "silver": 30,
-      "lock": 30,
-      "owner": "cobnertos"
-    }
-  ],
-  "exits": [
-    {
-      "mark": "exit",
-      "to": "world",
-      "label": "The road out"
-    }
-  ],
-  "triggers": [
-    {
-      "mark": "altar",
-      "id": "shrine_seen",
-      "say": "The shrine's offering box lies open on the altar stone, its lid split. Whatever was in it is gone."
-    }
-  ],
-  "arrive_dialogues": [
-    {
-      "id": "house_arrives",
-      "dialogue": "brig_house_arrive",
-      "if": [
-        "flag house_due",
-        "!flag house_met"
-      ],
-      "speaker": "vellaunos"
-    },
-    {
-      "id": "house_talk_epo",
-      "dialogue": "brig_house",
-      "if": [
-        "flag epo_at_brig",
-        "!flag house_talked"
-      ],
-      "speaker": "house_epo"
-    },
-    {
-      "id": "house_talk_dio",
-      "dialogue": "brig_house",
-      "if": [
-        "flag house_dio",
-        "!flag house_talked",
-        "!flag house_left"
-      ],
-      "speaker": "house_dio"
-    },
-    {
-      "id": "house_reminder",
-      "dialogue": "brig_house_reminder",
-      "if": [
-        "flag house_refused",
-        "day >= 150"
-      ],
-      "speaker": "vellaunos"
-    },
-    {
-      "id": "pens_home",
-      "dialogue": "brig_pens",
-      "if": [
-        "flag pens_at_brigodunon"
-      ],
-      "speaker": "vellaunos"
-    }
-  ],
-  "hospitality": [
-    {
-      "host": "brigodunon",
-      "mark": [
-        "hall",
-        "vellaunos",
-        "ateula",
-        "house_man"
-      ],
-      "if_flag": "house_met"
-    }
-  ]
+  "x": {
+   "terrain": "crate",
+   "mark": "smith_crate"
+  },
+  "X": "cave_wall",
+  "o": "cave",
+  "z": "bones",
+  "~": "water",
+  "=": "shallows",
+  "m": "mud",
+  "C": "cliff",
+  "@": {
+   "terrain": "floor_earth",
+   "mark": "start"
+  },
+  "M": {
+   "terrain": "floor_earth",
+   "mark": "mother"
+  },
+  "k": {
+   "terrain": "crate",
+   "mark": "home_chest"
+  },
+  "V": {
+   "terrain": "floor_earth",
+   "mark": "vellaunos"
+  },
+  "S": {
+   "terrain": "floor_earth",
+   "mark": "smith"
+  },
+  "v": {
+   "terrain": "grass",
+   "mark": "vates"
+  },
+  "G": {
+   "terrain": "road",
+   "mark": "gate_guard"
+  },
+  "W": {
+   "terrain": "road",
+   "mark": "world"
+  },
+  "1": {
+   "terrain": "road",
+   "mark": "v1"
+  },
+  "2": {
+   "terrain": "grass",
+   "mark": "v2"
+  },
+  "3": {
+   "terrain": "grass",
+   "mark": "v3"
+  },
+  "4": {
+   "terrain": "road",
+   "mark": "v4"
+  },
+  "D": {
+   "terrain": "floor_earth",
+   "mark": "dubnacos_home"
+  },
+  "e": {
+   "terrain": "grass",
+   "mark": "exit"
+  },
+  "E": {
+   "terrain": "road",
+   "mark": "exit"
+  },
+  "l": "loom",
+  "y": "granary",
+  "<": "smithy",
+  "/": "cart",
+  "Q": "quern",
+  "F": "woodpile",
+  "a": "amphorae",
+  "p": {
+   "terrain": "floor_earth",
+   "mark": "eponina"
+  },
+  "i": {
+   "terrain": "grass",
+   "mark": "iccios"
+  },
+  "u": {
+   "terrain": "floor_earth",
+   "mark": "ateula"
+  },
+  "H": {
+   "terrain": "floor_earth",
+   "mark": "hall"
+  },
+  "J": {
+   "terrain": "floor_earth",
+   "mark": "house_man"
+  },
+  "Ā": {
+   "terrain": "grass",
+   "mark": "envoy"
+  }
+ },
+ "rows": [
+  "PPPPPPPPPPPPPPP....TTTTTT.....PPPPPPPPPPPPPP",
+  "PPPPPPPPPP......T..T.A..T...........PPPPPPPP",
+  "PPPPPPP.........T....v...T.............PPPPP",
+  "PPPP......RRRRRRRRRRRR_RRRRRRRRRRR........PP",
+  "PP.......RR.........._...........RR.......PP",
+  "P.......RR..wwwwwww.._.y.wwwww....RR.......P",
+  "........R...wfffBfw.._...wQhfw.....R........",
+  "........R.F.wf@hfpw.._...wfMfd.....R........",
+  "........R...wfkfffw.._...wwwww.....R........",
+  "........R...wwwdwww.._.............R........",
+  "........R......_______________1....R........",
+  "........R..........._wwwwwwwwwwwww.R........",
+  "........R..2.......Ā_wHHHHHHHHHHHw.R........",
+  "........R...........dHHHttHHHHHHHw.R........",
+  "........R...........wHHhHHHVHuHHHw.R........",
+  "........R...........wHJHttHHHHHHHw.R........",
+  "........R...........wHaHHHHHHHHlHw.R........",
+  "........R...........wwwwwwwwwwwwww.R........",
+  "........R..wwwww.....3.............R........",
+  "........R..wfSfd____________.......R........",
+  "........R..wfhxw.<i..____...wwwww..R........",
+  "........R..wwwww.......4_...wfDfd..R........",
+  "........RR...F......../..__.wwwww.RR........",
+  ".........RR...............__.....RR.........",
+  "..........RRRRRRRRRRRRRRRR_GRRRRRR..........",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,_W,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,_,,,,,,,,,,,,,,,,,,",
+  ";;;;b;;;;;;;;;;;;;;;;;;;_;;;;;;;;b;;;;;;;;;;",
+  ";;;;;;;;;;;;;;;;;;;;;;;;_;;;;;;;;;;;;;;;;;;;",
+  "eeeeeeeeeeeeeeeeeeeeeeeeEeeeeeeeeeeeeeeeeeee"
+ ],
+ "arrive_text": "Brigodunon: forty houses behind a rampart of timber and limestone, on a hill above the river. Everyone you have ever known is here, and this morning they are all talking at once.",
+ "arrive_dialogue": "brig_wake",
+ "actors": [
+  {
+   "uid": "matugenta",
+   "template": "matugenta",
+   "mark": "mother"
+  },
+  {
+   "uid": "vellaunos",
+   "template": "vellaunos",
+   "mark": "vellaunos"
+  },
+  {
+   "uid": "cobnertos",
+   "template": "cobnertos",
+   "mark": "smith"
+  },
+  {
+   "uid": "cintugnatos",
+   "template": "cintugnatos",
+   "mark": "vates"
+  },
+  {
+   "uid": "moccos",
+   "template": "moccos",
+   "mark": "gate_guard"
+  },
+  {
+   "uid": "brig_v1",
+   "template": "brig_villager",
+   "mark": "v1"
+  },
+  {
+   "uid": "brig_v2",
+   "template": "brig_villager_f",
+   "mark": "v2"
+  },
+  {
+   "uid": "brig_v3",
+   "template": "brig_warrior",
+   "mark": "v3"
+  },
+  {
+   "uid": "brig_v4",
+   "template": "brig_villager_f",
+   "mark": "v4"
+  },
+  {
+   "uid": "dubnacos_home",
+   "template": "dubnacos_home",
+   "mark": "dubnacos_home",
+   "if_flag": "dubnacos_pardoned"
+  },
+  {
+   "uid": "eponina_home",
+   "template": "eponina_home",
+   "mark": "eponina",
+   "if_flag": "epo_out"
+  },
+  {
+   "uid": "iccios_home",
+   "template": "iccios_home",
+   "mark": "iccios",
+   "if_flag": "iccios_out"
+  },
+  {
+   "uid": "ateula_home",
+   "template": "ateula_home",
+   "mark": "ateula",
+   "if_flag": "ateula_out"
+  },
+  {
+   "uid": "house_epo",
+   "template": "house_epomeduos",
+   "mark": "house_man",
+   "if_flag": "epo_at_brig",
+   "unless_flag": [
+    "house_left",
+    "factor_gone"
+   ],
+   "kill_flag": "house_man_dead"
+  },
+  {
+   "uid": "house_dio",
+   "template": "diodotos",
+   "mark": "house_man",
+   "if_flag": [
+    "house_due",
+    "house_dio"
+   ],
+   "unless_flag": [
+    "house_left",
+    "house_man_dead"
+   ]
+  },
+  {
+   "uid": "br_envoy",
+   "template": "br_envoy",
+   "mark": "envoy",
+   "if_flag": "cavalry_out",
+   "unless_flag": [
+    "relief_marched",
+    "summons_answered"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "mark": "home_chest",
+   "name": "Your family's chest",
+   "items": [
+    [
+     "bread",
+     2
+    ],
+    [
+     "bandage",
+     2
+    ],
+    [
+     "sling",
+     1
+    ],
+    [
+     "sling_stone",
+     12
+    ]
+   ],
+   "silver": 5
+  },
+  {
+   "mark": "smith_crate",
+   "name": "Smith's crate",
+   "items": [
+    [
+     "javelin",
+     3
+    ],
+    [
+     "leather_cap",
+     1
+    ]
+   ],
+   "silver": 30,
+   "lock": 30,
+   "owner": "cobnertos"
+  }
+ ],
+ "exits": [
+  {
+   "mark": "exit",
+   "to": "world",
+   "label": "The road out"
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "altar",
+   "id": "shrine_seen",
+   "say": "The shrine's offering box lies open on the altar stone, its lid split. Whatever was in it is gone."
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "house_arrives",
+   "dialogue": "brig_house_arrive",
+   "if": [
+    "flag house_due",
+    "!flag house_met"
+   ],
+   "speaker": "vellaunos"
+  },
+  {
+   "id": "house_talk_epo",
+   "dialogue": "brig_house",
+   "if": [
+    "flag epo_at_brig",
+    "!flag house_talked"
+   ],
+   "speaker": "house_epo"
+  },
+  {
+   "id": "house_talk_dio",
+   "dialogue": "brig_house",
+   "if": [
+    "flag house_dio",
+    "!flag house_talked",
+    "!flag house_left"
+   ],
+   "speaker": "house_dio"
+  },
+  {
+   "id": "house_reminder",
+   "dialogue": "brig_house_reminder",
+   "if": [
+    "flag house_refused",
+    "day >= 150"
+   ],
+   "speaker": "vellaunos"
+  },
+  {
+   "id": "pens_home",
+   "dialogue": "brig_pens",
+   "if": [
+    "flag pens_at_brigodunon"
+   ],
+   "speaker": "vellaunos"
+  },
+  {
+   "id": "summons",
+   "dialogue": "br_summons",
+   "speaker": "br_envoy",
+   "if": [
+    "flag cavalry_out",
+    "!flag relief_marched",
+    "!flag summons_answered"
+   ]
+  }
+ ],
+ "hospitality": [
+  {
+   "host": "brigodunon",
+   "mark": [
+    "hall",
+    "vellaunos",
+    "ateula",
+    "house_man"
+   ],
+   "if_flag": "house_met"
+  }
+ ]
 }

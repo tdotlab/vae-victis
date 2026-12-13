@@ -1,0 +1,24 @@
+// Day 283 (VII.83-85): Vercassivellaunus takes sixty thousand picked men round
+// the hills in the night and attacks the camp on the northern hill at noon. A
+// quiet scene in the relief camp; going sends the player to the northern camp
+// (alesia_rea), where the rout plays out (al_rea).
+@speaker The relief
+=== start
+In the night the column went: sixty thousand of the best, the peoples with the best names, all of them gone round behind the hills in the dark with Vercassivellaunus at their head. The camp is half empty. Everyone left is looking north, waiting for noon.
+[flag band_relief] Brigodunon's men went with them. Their fire is cold.
+* Go after the column. -> go
+* Stay on the hill with the rest. -> stay
+
+=== go
+~ set rea_go
+~ time 180
+You go round by the herdsmen's paths, fast, and you get to the back of the column as it goes in.
+~ travel alesia_rea start
+-> END
+
+=== stay
+~ set rea_stayed
+At noon there's a noise from the north like the sea, and the relief's cavalry goes down onto the plain, and the rest of the army goes down after it toward the works with its hurdles. From the hill you can see the king's men coming down from the town on the other side.
+
+Toward evening the noise from the north changes. Then the riders come back over the hills, Roman riders, and they're carrying standards that aren't Roman, and they ride along in front of the works so that the town can see them.
+-> END

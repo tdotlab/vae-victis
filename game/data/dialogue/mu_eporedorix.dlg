@@ -1,0 +1,22 @@
+// Eporedorix at the muster (A3.4): the Aeduan who rode for Caesar until
+// midsummer and now commands the relief with Viridomarus (VII.76). A player
+// who exposed Litaviccus on the Aeduan column is known to him.
+@speaker Eporedorix
+=== start
+[flag epo_r_met] -> again
+~ set epo_r_met
+[quest column=done_exposed] Eporedorix looks at you once, and then again, the way a horseman looks at a horse he's sure he has seen somewhere. "The road to Gergovia," he says. "You stood up in front of Litaviccus's column and told it I was alive." He almost smiles. "I was. Thank you. It made things very difficult for a while."
+[!quest column=done_exposed] Eporedorix looks at you as if he's counting you, which, at the moment, everyone here is doing to everyone else. "Cadurci," he says. "Arverni's tables. That way."
+-> hub
+
+=== again
+Eporedorix nods to you from his table.
+-> hub
+
+=== hub
+* "You rode for Caesar." -> caesar
+* "Goodbye." -> END
+
+=== caesar
+"Until midsummer. So did Viridomarus." He nods along the tables to the other Aeduan, a big man arguing with three tally-keepers at once. "And then the Aedui went over, and we went with them, and now we command the army that's come to kill him." He looks at his hands. "He was good to us. That's what nobody understands. He was very good to us, and the price of it was everything."
+-> hub

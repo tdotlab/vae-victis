@@ -1,0 +1,68 @@
+// Empty Bibracte (A3.4): the old man on the hostage house door, while the
+// Aedui are at the muster. Talk him round (Speech, easier than the Act II
+// guard), pay him (the vergobret's steward's price, cheaper with Barter), or
+// he tells you about the back wall's new panel if Ateula once did.
+@speaker Old man on the door
+=== start
+[!quest empty_house active] -> quiet
+[flag oldguard_met] -> again
+~ set oldguard_met
+The old man looks up at you without getting off his stool. "Nobody goes in," he says, "and nobody comes out. That's what I'm told." He scratches his knee. "I was told it by a boy of twenty who's gone to the war. So."
+-> hub
+
+=== again
+The old man nods to you. "Still nobody," he says.
+-> hub
+
+=== quiet
+The old man on the door nods to you, and goes back to watching the street.
+-> END
+
+=== hub
+* [!flag oldguard_tried, roll speech 10] "Three children from a hill in the south. Their people are dying at Alesia for the Aedui's war. Let them go home." -> talked | talked_fail
+* [silver 40] "The vergobret's steward will want something for the trouble. Give him this." -> paid ~ silver -40
+* [!flag oldguard_haggled, roll barter 0] "How much would the steward want? Roughly." -> haggle | haggle_fail
+* "How many are still in there?" -> how
+* "Goodbye." -> END
+
+=== how
+"Fewer than there were." He counts on his fingers, gives up. "The council sent some home. The vergobret sold some, they say. The rest are waiting for whichever side wins, so somebody can decide what they're worth." He looks at the door. "Children. They play in there."
+-> hub
+
+=== talked
+~ quest empty_house done_talked done; xp 150
+He looks at you a long time. Then he gets up, which takes a while, and takes the key off his belt, and props his spear back against the wall. "My grandson's at the muster," he says. "Twenty. Thinks it's a feast." He unlocks the door. "I'm going to go and have a piss. It'll be a long one."
+-> freed
+
+=== talked_fail
+~ set oldguard_tried
+"Everybody's people are dying somewhere," he says. "Mine too." He doesn't move.
+-> hub
+
+=== haggle
+~ set oldguard_haggled; set oldguard_cheap
+He names a number, and then a smaller one, because you look at him. "Twenty," he says. "The steward won't know. The steward's at the muster too."
+* [silver 20] Pay him twenty. -> paid ~ silver -20
+* "Later." -> hub
+
+=== haggle_fail
+~ set oldguard_haggled
+"Forty," he says, "and it's not my number, it's the steward's."
+-> hub
+
+=== paid
+~ quest empty_house done_ransom done; standing aedui -2; xp 100
+He counts it twice, and puts it away, and unlocks the door without getting up. "You bought them off the vergobret's account," he says. "I'll tell him so. If he comes back."
+-> freed
+
+=== freed
+[flag folk_eponina=5] ~ set folk_eponina 7
+[flag folk_iccios=5] ~ set folk_iccios 7
+[flag folk_ateula=5, !flag ateula_stays] ~ set folk_ateula 7
+~ set children_freed
+They come out blinking into the street.
+[flag folk_eponina=7] {sibling} first, with her hand up against the light, and then she sees you and stops, and then she doesn't.
+[flag folk_iccios=7] Iccios, taller, with the smith's shoulders already.
+[flag ateula_stays] Ateula isn't with them. She's in the vergobret's hall, writing down who's gone.
+You tell them the road south, and the villages where they'll be fed, and they go, three children on a road full of women and old men, which is the safest road in Gaul this month.
+-> END

@@ -5714,6 +5714,276 @@
     "face": "beard",
     "hide": "#5a4a38"
    }
+  },
+  {
+   "id": "vercassivellaunus",
+   "name": "Vercassivellaunus",
+   "faction": "relief_gauls",
+   "ai": "idle",
+   "essential": true,
+   "leader": true,
+   "dialogue": "rel_vercass",
+   "attrs": {
+    "STR": 8,
+    "END": 8,
+    "AGI": 6,
+    "PER": 6,
+    "WIT": 6,
+    "PRE": 8
+   },
+   "level": 7,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gallic_sword",
+    "gallic_shield",
+    "chief_mail"
+   ],
+   "silver": 0,
+   "xp": 0,
+   "desc": "The king's cousin, one of the four who command the relief: an Arvernian with the family face, broader than the king and less patient. He has the Arverni's thirty-five thousand, and the Cadurci are counted among them.",
+   "look": {
+    "tunic": "#7a2a2a",
+    "cloak": "#3a2a1a",
+    "hair": "#5a3a20",
+    "hair_style": "long",
+    "face": "moustache",
+    "torc": "gold"
+   }
+  },
+  {
+   "id": "commius",
+   "name": "Commius the Atrebatian",
+   "faction": "relief_gauls",
+   "ai": "idle",
+   "essential": true,
+   "dialogue": "rel_commius",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "WIT": 8,
+    "PRE": 8
+   },
+   "level": 7,
+   "tags": [
+    "blades"
+   ],
+   "equip": [
+    "gallic_sword",
+    "chief_mail"
+   ],
+   "silver": 0,
+   "xp": 0,
+   "desc": "A king from the far north whom Caesar made a king, and trusted, and sent to Britain on his business. Now he commands the army that has come to kill Caesar. Nobody here quite trusts him either, and he knows it.",
+   "look": {
+    "tunic": "#3a4a6a",
+    "cloak": "#5a2a2a",
+    "hair": "#b0a070",
+    "hair_style": "long",
+    "face": "beard",
+    "torc": "gold"
+   }
+  },
+  {
+   "id": "eporedorix",
+   "name": "Eporedorix",
+   "faction": "relief_gauls",
+   "ai": "idle",
+   "essential": true,
+   "dialogue": "mu_eporedorix",
+   "attrs": {
+    "STR": 7,
+    "AGI": 8,
+    "PRE": 7
+   },
+   "level": 6,
+   "tags": [
+    "spears"
+   ],
+   "equip": [
+    "spear",
+    "gallic_shield",
+    "mail_shirt"
+   ],
+   "silver": 0,
+   "xp": 0,
+   "desc": "The best horseman of the Aedui, who rode for Caesar until midsummer. He commands the relief with Viridomarus, the other Aeduan who rode for Caesar, and the two of them have the look of men who have counted how many people are watching them.",
+   "look": {
+    "tunic": "#3a5a6a",
+    "cloak": "#6a8a9a",
+    "hair": "#2a1a10",
+    "hair_style": "short",
+    "face": "moustache",
+    "torc": "gold"
+   }
+  },
+  {
+   "id": "lucterius",
+   "name": "Lucterius",
+   "faction": "relief_gauls",
+   "ai": "idle",
+   "essential": true,
+   "dialogue": "mu_lucterius",
+   "attrs": {
+    "STR": 7,
+    "AGI": 7,
+    "WIT": 7,
+    "PRE": 8
+   },
+   "level": 6,
+   "tags": [
+    "blades"
+   ],
+   "equip": [
+    "gallic_sword",
+    "gallic_shield",
+    "mail_shirt"
+   ],
+   "silver": 0,
+   "xp": 0,
+   "desc": "The Cadurcan the king sent south in the spring to raise the Ruteni and fall on the Province. A Cadurcan noble with a quick laugh and very still eyes.",
+   "look": {
+    "tunic": "#4a6a8a",
+    "cloak": "#2a3a4a",
+    "hair": "#3a2a18",
+    "hair_style": "long",
+    "face": "moustache",
+    "torc": "gold"
+   }
+  },
+  {
+   "id": "relief_warrior",
+   "name": "Warrior of the relief",
+   "faction": "relief_gauls",
+   "ai": "idle",
+   "dialogue": "rel_warrior",
+   "attrs": {
+    "STR": 6,
+    "END": 6,
+    "AGI": 6
+   },
+   "level": 3,
+   "tags": [
+    "spears",
+    "shield"
+   ],
+   "equip": [
+    "spear",
+    "gallic_shield"
+   ],
+   "silver": 3,
+   "xp": 50,
+   "desc": "One of the quota: a farmer with his grandfather's spear and a shield his people painted for him before he left.",
+   "look": {
+    "tunic": "#6a5a3a",
+    "hair": "#8a6a3a",
+    "hair_style": "long",
+    "face": "moustache"
+   }
+  },
+  {
+   "id": "mu_counter",
+   "name": "The tally-keeper",
+   "faction": "relief_gauls",
+   "ai": "idle",
+   "dialogue": "mu_counter",
+   "attrs": {
+    "WIT": 7
+   },
+   "level": 1,
+   "tags": [],
+   "equip": [],
+   "silver": 2,
+   "xp": 0,
+   "desc": "An Aeduan with an ink-stained thumb, at a table with a stack of tallies and a Greek tablet. Every people that comes down the road is written down here.",
+   "look": {
+    "tunic": "#5a6a7a",
+    "hair": "#6a6a6a",
+    "hair_style": "short",
+    "face": "beard"
+   }
+  },
+  {
+   "id": "rel_herdsman",
+   "name": "Mandubian herdsman",
+   "faction": "relief_gauls",
+   "ai": "idle",
+   "dialogue": "rel_herdsman",
+   "attrs": {
+    "PER": 7
+   },
+   "level": 1,
+   "tags": [],
+   "equip": [],
+   "silver": 0,
+   "xp": 0,
+   "desc": "A Mandubian who was outside with the cattle when Caesar came, and has been outside ever since. He knows every hill around Alesia by the grass on it.",
+   "look": {
+    "tunic": "#6a5a40",
+    "hair": "#5a4a30",
+    "hair_style": "short",
+    "face": "beard",
+    "hide": "#5a4a38"
+   }
+  },
+  {
+   "id": "br_envoy",
+   "name": "Toutissos, the Cadurcan envoy",
+   "faction": "brigodunon",
+   "ai": "idle",
+   "dialogue": "br_summons",
+   "attrs": {
+    "WIT": 6,
+    "PRE": 7
+   },
+   "level": 3,
+   "tags": [
+    "blades"
+   ],
+   "equip": [
+    "gallic_sword"
+   ],
+   "silver": 10,
+   "xp": 0,
+   "desc": "(Placeholder name.) A Cadurcan noble's man with the king's summons, riding from hill to hill. He has been told how many men each fort owes, and he has been told what to say to a fort that sends none.",
+   "look": {
+    "tunic": "#4a6a8a",
+    "cloak": "#3a3a2a",
+    "hair": "#6a4a2a",
+    "hair_style": "long",
+    "face": "moustache",
+    "torc": "bronze"
+   }
+  },
+  {
+   "id": "bib_oldguard",
+   "name": "Old man on the door",
+   "faction": "bib_town",
+   "ai": "idle",
+   "dialogue": "bib_oldguard",
+   "attrs": {
+    "STR": 4,
+    "END": 4,
+    "PER": 5
+   },
+   "level": 1,
+   "tags": [
+    "spears"
+   ],
+   "equip": [
+    "spear"
+   ],
+   "silver": 3,
+   "xp": 20,
+   "desc": "The vergobret's men have gone to the muster, and the door of the hostage house has an old man on it, on a stool, with a spear he props against the wall when he thinks nobody is looking.",
+   "look": {
+    "tunic": "#3a5a6a",
+    "hair": "#c8c8c0",
+    "hair_style": "short",
+    "face": "beard"
+   }
   }
  ]
 }

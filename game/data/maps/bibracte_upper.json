@@ -261,7 +261,10 @@
    "uid": "bib_hguard",
    "template": "bib_hguard",
    "mark": "hguard",
-   "if_flag": "aedui_defected"
+   "if_flag": "aedui_defected",
+   "unless_flag": [
+    "act2_over"
+   ]
   },
   {
    "uid": "eponina",
@@ -331,6 +334,18 @@
    ],
    "dialogue": "bib_hostage",
    "ai": "idle"
+  },
+  {
+   "uid": "bib_oldguard",
+   "template": "bib_oldguard",
+   "mark": "hguard",
+   "if_flag": [
+    "act2_over",
+    "bib_held_any"
+   ],
+   "unless_flag": [
+    "children_freed"
+   ]
   }
  ],
  "containers": [
@@ -412,6 +427,17 @@
    "if": [
     "flag aedui_defected",
     "!flag bib_after_seen"
+   ]
+  },
+  {
+   "id": "empty",
+   "dialogue": "bib_empty",
+   "if": [
+    "flag act2_over",
+    "flag bib_held_any",
+    "!flag children_freed",
+    "!flag relief_marched",
+    "quest empty_house none"
    ]
   }
  ]

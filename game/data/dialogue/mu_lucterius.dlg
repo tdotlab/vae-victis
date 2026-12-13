@@ -1,0 +1,23 @@
+// Lucterius at the muster below Bibracte (A3.4). Seen once: in the game he is
+// at the muster and not at the end (whether he came to Alesia at all is
+// uncertain, VIII.34).
+@speaker Lucterius
+=== start
+[flag luct_met] -> again
+~ set luct_met
+Lucterius is sitting on a cart tail eating an apple, with Cadurcan horsemen all round him, and when he hears your accent he looks up and grins. "A Cadurcan who walked," he says. "There are three of you. Where from?"
+[flag brig_rising] When you tell him, he laughs. "Brigodunon! Your boys came south to me in the spring. Good boys. They burned half the Volcae's barns before the Romans noticed we were there." He throws the apple core at a dog. "They're here. I brought them up. They'll get their fill of Romans now."
+[!flag brig_rising] When you tell him, he nods slowly. "Brigodunon. The fort that kept faith." He doesn't say it nastily. He says it the way you'd say the name of a hill. "Well. You're here."
+-> hub
+
+=== again
+Lucterius waves the apple at you. "Brigodunon."
+-> hub
+
+=== hub
+* "Will you be at Alesia?" -> alesia
+* "Goodbye." -> END
+
+=== alesia
+He looks north, up the road, for a long moment. "Somebody has to watch the south," he says. "When this is over, one way or the other, somebody has to be where Caesar isn't." He bites the apple. "There's a hill above the Oltis, on the Cadurci's side, with a spring at the bottom of it. Uxellodunum. You know it? A man could hold it for a year."
+-> hub

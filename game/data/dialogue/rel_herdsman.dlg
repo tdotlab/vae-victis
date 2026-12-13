@@ -1,0 +1,18 @@
+// A Mandubian herdsman in the relief camp (A3.4): outside since the siege
+// began, and knows the hills.
+@speaker Mandubian herdsman
+=== start
+He's sitting on his heels a little way from the fires, with three thin cows and a dog. He looks at the town on its hill as if he's counting something on it.
+* "You're Mandubian?" -> mandubii
+* [quest weak_point active] "Do you know the northern hill?" -> hill
+* "Goodbye." -> END
+
+=== mandubii
+"I was outside with the cows when they came." He doesn't look away from the town. "My wife was inside. My mother. The children." He's quiet. "They put the Mandubii out of the gate, I heard. Between the walls."
+[flag mandubii_out] "Is it true?"
+[flag mandubii_out] You tell him it's true. He nods, and goes on looking.
+-> END
+
+=== hill
+"Every hill." He points without looking. "That one, the big one, the Romans never got the wall over the top. I've grazed that slope since I was six. There's a gully runs down it on the east, deep enough for a cow." He shrugs. "Or a man. I told the Arverni. They gave me bread."
+-> END

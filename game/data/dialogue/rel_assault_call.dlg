@@ -1,0 +1,17 @@
+// The relief's night assault on the outer line, day 280 (VII.81): a quiet
+// scene in the relief camp at night. Going sends the player down to the lines
+// map, where the battle starts (al_assault_start).
+@speaker The night
+=== start
+At midnight the horns go, all along the hills, and a shout from the whole army at once, and the hill under you is moving: men going down onto the plain in the dark with hurdles on their backs, and ladders, and long poles with hooks. Down on the plain the Roman works light up, torch after torch, as far as you can see both ways.
+* Go down with them. -> go
+* Stay at the fire. -> stay
+
+=== go
+~ set assault_go
+~ travel alesia_lines outside
+-> END
+
+=== stay
+You stay. All night you hear it from the hill, and in the morning you see it.
+-> END

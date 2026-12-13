@@ -1,0 +1,7 @@
+// A warrior of the relief (A3.4): one line, by the clock.
+@speaker Warrior of the relief
+=== start
+[flag rea_assault] He's tying everything he owns into his cloak. "Home," he says. "If it's still there." -> END
+[flag night_assault] He has a burn on one arm and a hole in his shield you could put your fist through. "The ditches," he says. "Nobody said how many ditches." -> END
+[flag relief_come] He's weaving a hurdle out of hazel, badly. "For the ditches," he says. "We're going to fill the ditches with these, and walk across." -> END
+He's sharpening a spear on a stone, and singing. He stops when you come near, and starts again when you go. -> END
