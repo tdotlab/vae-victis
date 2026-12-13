@@ -5502,7 +5502,7 @@
   {
    "id": "aux_centurion",
    "name": "Valgius, centurion",
-   "faction": "alesia_romans",
+   "faction": "alesia_aux",
    "ai": "idle",
    "leader": true,
    "dialogue": "al_valgius",
@@ -5539,7 +5539,7 @@
   {
    "id": "auxiliary",
    "name": "Auxiliary",
-   "faction": "alesia_romans",
+   "faction": "alesia_aux",
    "ai": "guard",
    "dialogue": "al_auxiliary",
    "attrs": {
@@ -5622,7 +5622,7 @@
   {
    "id": "eng_slave",
    "name": "Kallias",
-   "faction": "alesia_romans",
+   "faction": "lines_slaves",
    "ai": "idle",
    "dialogue": "al_kallias",
    "attrs": {

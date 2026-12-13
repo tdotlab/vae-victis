@@ -346,6 +346,10 @@ func test_arrested_and_every_way_out() -> void:
 	_pick(gs, st, "Tell him yourself")
 	_pick(gs, st, "go through you")
 	check(st["page"].get("actions", []).has("fight_all alesia_aux"), "only the cohort fights")
+	var cohort: Array = []
+	for uid in ["aux_centurion", "auxiliary", "lines_clerk", "eng_slave"]:
+		cohort.append(String(DB.npc_template(uid).get("faction", "")))
+	eq(cohort, ["alesia_aux", "alesia_aux", "alesia_romans", "lines_slaves"], "the cohort is its own faction")
 	eq(gs.flag("lines_wanted"), 1)
 
 
