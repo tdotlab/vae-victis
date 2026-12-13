@@ -22,7 +22,7 @@ The target is the full game described in [DESIGN.md](DESIGN.md), roughly Fallout
 
 ## Phase 3: The rest of Gaul
 
-One milestone per location or pair of locations, in roughly the order a player meets them: Gergovia (built 2026-11-18); Avaricum (timed; built 2026-11-18); Cenabum and the Carnute forest (built 2026-11-20); Noviodunum and the assembly at home, closing Act I (built 2026-11-20). Then Act II (designed 2026-11-20), then Alesia. Companions are added as their home locations arrive.
+One milestone per location or pair of locations, in roughly the order a player meets them: Gergovia (built 2026-11-18); Avaricum (timed; built 2026-11-18); Cenabum and the Carnute forest (built 2026-11-20); Noviodunum and the assembly at home, closing Act I (built 2026-11-20). Then Act II (designed 2026-11-20, built by 2026-12-12), then Act III, Alesia (designed 2026-12-13). Companions are added as their home locations arrive.
 
 Act II, in build order:
 
@@ -35,6 +35,17 @@ Act II, in build order:
 | **A2.5 The Pens** (done 2026-12-01) | The compound, its captives, every route, and where freed people go. |
 | **A2.6 The war arrives** (done 2026-12-04) | Gergovia besieged (the Sutler, the Wall, the King's Errand), the Aeduan column, and Cabillonum's riot and after (the Tribune's Road). The first to cut if Act II has to shrink. |
 | **A2.7 The reckoning** (done 2026-12-12) | Noviodunum's fall on day 196 and its burned map, Bibracte after 196 (the Children of Gaul, the Bard's Disgrace), the council, and the Act II slides. Act II playable start to finish. |
+
+Act III, in build order (designed 2026-12-13):
+
+| Milestone | Done when |
+|---|---|
+| **A3.1 Systems** | The Act III clock; crossings gated by `lines_closed`; capture (gear to a chest, the player moved); hunger in the town; traps (lilia, stimuli, ditches and hurdles); battle fights that end on a turn count or a goal cell, with waves; per-person captive state for Brigodunon's people. Covered by tests and the arena. |
+| **A3.2 The town** | The town (four faces) and Under the Walls; the King's Yard, Thirty Days, the Council of the Hungry, Between the Walls from inside, the Sorties, the Last Council. |
+| **A3.3 The lines** | The lines map (three faces); getting in and crossing; the Standards, the Works and the trap map, the Wall of the Hungry from the Roman side, Gundo's Way Home. |
+| **A3.4 The relief** | The Summons, the muster below Bibracte and Empty Bibracte, the relief camp, the Weak Point, the three days and the northern camp, the rout. |
+| **A3.5 The harvest** | The traders' camp, the house at Alesia, the surrender, the distribution and every way out of it, the player as captive. |
+| **A3.6 The end** | The home-coming at Brigodunon, the final slides and the Uxellodunum epilogue, companion endings, a true end screen. The whole game playable start to finish. |
 
 ## Phase 4: Finish
 

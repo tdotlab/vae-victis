@@ -55,7 +55,7 @@ These events happen on schedule. The player can witness them, take part in them,
 | ~205 | Caesar sends across the Rhine for German horse and light infantry and mounts them on his officers' horses (VII.65). Vercingetorix sends the Cadurci and Ruteni to raid the Volcae Arecomici (VII.64). | Brigodunon's young men go south; the Germanic camp's choice gets urgent. |
 | ~215 | Vercingetorix is confirmed supreme commander at a council of all Gaul at Bibracte. The Aedui, who wanted the command, submit unwillingly (VII.63). | Act II's set piece. |
 | ~230 | Vercingetorix's cavalry attacks Caesar's column and is routed when the Germans take the ridge (VII.67). He falls back into Alesia. | Act II ends. |
-| ~231–284 | Siege of Alesia. The Mandubii expel their women and children, and Caesar refuses to take them in (that they starved between the lines is Cassius Dio's detail, not Caesar's). A relief army fails. Vercingetorix surrenders. Caesar gives one captive to each of his soldiers, except the Aedui and Arverni, whose men he sends home. | Act III. The game ends here. |
+| ~231–284 | Siege of Alesia. The Mandubii expel their women and children, and Caesar refuses to take them in (that they starved between the lines is Cassius Dio's detail, not Caesar's). A relief army fails. Vercingetorix surrenders. Caesar gives one captive to each of his soldiers, except the Aedui and Arverni, whose men he sends home. | Act III; the day-by-day clock is in "Act III: Alesia" under Quests. The game ends here. |
 | Epilogue | Next year, at Uxellodunum in Cadurci country, Caesar cuts off the town's water by tunneling into its spring, then cuts off the hands of every defender who bore arms, and spares their lives. | The final ending slide for the player's home region. |
 
 ### Tone
@@ -111,15 +111,28 @@ The player can't stop the harvest at Alesia. What they break decides what Vettiu
 
 ### Act III: Alesia (days ~230 to ~284)
 
-Everyone converges on Alesia. The player chooses where to stand: inside the town with Vercingetorix, with the relief army, inside Caesar's siege lines as a spy or a collaborator, or in the slavers' camp waiting for the harvest. The historical outcome is fixed. The player's goal is what can be saved from it: the hostages, a town's people, the ledger's buyers, or only themselves.
+Everyone converges on Alesia, the hill town of the Mandubii between two rivers. Vercingetorix has shut himself inside with about eighty thousand men (VII.71), and Caesar digs two rings around him, one facing in and one facing out (VII.72-74). The historical outcome is fixed: the relief army fails, the town starves, the king gives himself up, and Caesar pays his army one captive a man (VII.89).
 
-The confrontation with Vettius happens at the captive distribution after the surrender, or earlier if the player has broken his network. The best outcomes are hard to reach and partial. That is the point.
+**The water chip.** Act I was about the hostages and Act II about the line on the house's book. Act III's goal is the plainest of the three: **bring Brigodunon's people home from Alesia.** Who they are depends on the first two acts. They can be the levy's two children in the king's hostage yard inside the town, the war band in the relief army, the player's sister if she is still a hostage, and the player. The house of Vettius holds paper on some of them, and the harvest is the day it means to collect.
+
+**Where to stand.** The player chooses where to be: inside the town with Vercingetorix, with the relief army, inside Caesar's lines as an interpreter, spy or collaborator, or in the traders' camp behind the lines with the house. Until about day 255 the works are still going up, and the player can move between all four. After that, crossing takes a night and a skill, and getting caught puts the player on another side. No single game shows all of Act III.
+
+**The harvest.** Caesar gives one captive to every soldier. The Aedui and the Arverni are the exception: he sends them home to win back their peoples (VII.89-90). Soldiers paid in people sell them on the spot to whoever has coin. That breaks the house's forward sale, which it bought from quartermasters who expected a quaestor's auction (invented). Now the house has to buy captive by captive, for cash, in a market drowning in supply. The distribution also opens a door. The Cadurci were counted inside the Arverni's quota for the relief (VII.75), so on the field of the distribution, whether a Cadurcan counts as an Arvernian is the last argument of the game.
+
+The player meets Vettius at the harvest, or earlier if they have broken his network, because a ruined house comes to Alesia early and desperate. The best outcomes are hard to reach and only partial. That is the point. The full design is under Quests, in "Act III: Alesia".
 
 ### Endings
 
-Ending slides, Fallout-style: one per location the player affected, one per surviving companion, one for Vettius's house, one for the player, and a final one for Brigodunon. That last slide also carries the epilogue: Uxellodunum, the next summer, and what the village's choices led to.
+Ending slides in Fallout's style:
+- one for each location the player affected;
+- one for each surviving companion;
+- one for Vettius's house;
+- one for the player;
+- a final one for Brigodunon.
 
-The home-coming beat mirrors Fallout's: whatever the player achieved, the village that sent them out may not want back what came home.
+That last slide carries the epilogue: Uxellodunum, the next summer, and what the village's choices led to.
+
+The home-coming mirrors Fallout's: whatever the player achieved, the village that sent them out may not want back what came home. As designed, the game ends at Brigodunon's gate after Alesia, in a scene and not a cutscene (see "How the game ends").
 
 ### Optional idea for later
 
@@ -129,7 +142,7 @@ A secret ahistorical path, very hard to reach, in which the revolt holds a littl
 
 ### Map
 
-A world map of central Gaul on a grid, like Fallout's, traveled in days. Travel time depends on terrain (Roman roads don't exist yet, but Gallic roads do), season, and the player's Survival skill. Snow in the Cevennes in Act I; mud in spring; dust and heat at Alesia. Rivers are crossed at fords and bridges, and some crossings are held by someone who wants a toll.
+A world map of central Gaul on a grid, like Fallout's, traveled in days. Travel time depends on terrain (Roman roads don't exist yet, but Gallic roads do), season, and the player's Survival skill. Snow in the Cevennes in Act I; mud in spring; dust and heat at Gergovia in summer; rain, valley fog and cold nights at Alesia in the autumn. Rivers are crossed at fords and bridges, and some crossings are held by someone who wants a toll.
 
 ### Locations (full game, about a dozen like Fallout 1)
 
@@ -148,7 +161,7 @@ A world map of central Gaul on a grid, like Fallout's, traveled in days. Travel 
 | **The Germanic camp** | Mounted mercenaries in Caesar's pay, and deserters from them. Raiders, horse thieves. | The Khans |
 | **The Bone Field** | An old battlefield shrine where the victors displayed the dead. Robbers selling the gods' iron to arm the revolt, and a sickness they call a curse. | The Glow |
 | **The Pens** | Vettius's captive depot at a river crossing below Cabillonum. Hidden until found. | Mariposa: the place where people are turned into product |
-| **Alesia** | The siege. Several areas: the town, the Roman lines, the relief camp. | The Master's lair |
+| **Alesia** | The siege, in six maps: the town, under the walls, the lines, the northern camp, the relief camp, the traders' camp. | The Master's lair |
 
 Plus random encounters: refugees, patrols, foragers, deserters, wolves, bandits, a traveling bard, a Greek merchant from Massilia, and occasional strange ones, as in Fallout.
 
@@ -567,6 +580,227 @@ What Act III reads: the line (struck or standing), Dannotalos (interdicted, disg
 | `verc_surety` | The accused in The Sutler |
 | `dubnacos_pardoned` | Rides with the war band |
 
+### Act III: Alesia (designed)
+
+Act III covers about fifty-five days of one siege. It isn't a tour of Gaul. Act II's world stays open, but everything that matters is within a few days of Alesia, and the clock is tighter than ever. Three rules bind the act.
+
+- **History doesn't wait.** Every beat below happens on its day whether the player is there or not. A quest whose moment passes fails.
+- **The lines close.** Before `lines_closed` (about day 255), the player can walk between the town, the Roman works, the relief's gathering and the traders' camp, with no more than a sentry to talk past. After it, each crossing is a night's work with a skill check, and failing one makes the player a prisoner on the side they were trying to leave.
+- **Nobody beats Caesar.** The player can change only who is standing where when it ends, and that is the whole of their power. The fights are the player's corner of a battle: a ditch, a gate, a ford. Nobody refights the battle itself. A big battle is told in news and narration, with the player's fight inside it.
+
+Historical facts here follow [research/alesia.md](research/alesia.md) and [research/chronology-52bc.md](research/chronology-52bc.md).
+
+#### The clock
+
+| Day | Event (source) | Flag |
+|---|---|---|
+| 230 | The cavalry breaks on the march, and Vercingetorix falls back into Alesia (VII.67-68). Act II ends. | `alesia_begun`, `act2_over` (built) |
+| 231 | Caesar surveys the ground and begins the works (VII.69). | `lines_begun` |
+| ~235 | A cavalry fight in the plain of Les Laumes while the works begin. The Germans drive the Gauls back to their own narrow gates (VII.70). | `alesia_horse1` |
+| ~245 | Vercingetorix sends all his cavalry away at the second watch through a gap in the works, each man to his own people, to raise everyone of fighting age. There is grain for thirty days, longer with care. The cattle are shared out and the grain is doled out a little at a time (VII.71). | `cavalry_out`, `rationed` |
+| ~255 | The inner works are closed; the outer ring goes on being built until about day 260 (VII.72-74; Caesar gives no date). | `lines_closed` |
+| ~265 | The relief army is counted in Aeduan country (VII.76). | `relief_muster` |
+| ~277 | The day the relief was expected passes, and the grain is gone. Critognatus speaks, and the Mandubii are driven out of their own town with their wives and children. Caesar refuses to take them in (VII.77-78). | `mandubii_out` |
+| ~278 | The relief arrives and camps on a hill a mile from the lines (VII.79). | `relief_come` |
+| ~279 | A cavalry battle in the plain, from noon to sunset. The Germans break it (VII.80). | `alesia_horse2` |
+| ~280 | A day making hurdles; then the relief attacks the plain at midnight with hurdles, ladders and hooks, and Vercingetorix comes out to meet it (VII.81-82). | `night_assault` |
+| ~283 | After a night's march, Vercassivellaunus attacks the upper camp at noon with sixty thousand men, while the town comes out against the inner line. Caesar comes, known by the colour of his cloak, and the relief breaks (VII.83-88). | `rea_assault` |
+| ~284 | The surrender. Caesar distributes the captives (VII.89-90). | `alesia_fallen` |
+| ~284-300 | The harvest. The coffles go south. The game ends at home or on the road (see "How the game ends"). | `act3_over` |
+
+Days follow Raaflaub and Ramsey's reconstruction in [research/alesia.md](research/alesia.md) (Brunaux puts everything about 22 days earlier). Caesar gives none of them.
+
+#### The maps
+
+There are six new maps, several with faces by flag. Two existing maps also get new faces.
+
+- **The town** (`alesia_town`). The plateau inside the walls, packed with an army and the Mandubii it moved in on, and the king's hostage yard. It has four faces: crowded (before `cavalry_out`, day 245), rationed, hungry (after `mandubii_out`), and surrendered.
+- **Under the walls** (`alesia_walls`). The slope below the town, Vercingetorix's ditch and his six-foot dry wall on the east side (VII.69), and the ground down to the Roman inner line. After day 277 the Mandubii are there.
+- **The lines** (`alesia_lines`). A slice of the plain of Les Laumes cut across both Roman rings: the trench, the moats, the rampart and towers, the traps. It has three faces: digging (before `lines_closed`), closed, and the night assault.
+- **The northern camp** (`alesia_rea`). The camp on Mont Réa, the hill too wide to wall in, set on a slope (VII.83; never securely found by the excavations, so the map is free to invent its plan), where Vercassivellaunus attacks on day 283.
+- **The relief camp** (`alesia_relief`). The relief army's camp on the outer hill, from day 279.
+- **The traders' camp** (`alesia_harvest`). Sutlers, dealers and the house between the rings near Caesar's camp. After day 284 it is the field of the distribution.
+- **Bibracte**, emptied of its fighting men while the relief gathers, and the relief's muster below it (days ~255-275).
+- **Brigodunon**, for the home-coming.
+
+#### The main line
+
+- **Who's Left** (main, placeholder title). The journal lists Brigodunon's people who are still out and where each one is:
+  - the levy's children (`levy_pledged`), in the king's hostage yard;
+  - the war band (`brig_rising`, and Dubnacos with it if pardoned), in the relief army;
+  - the player's sister, if she's still held;
+  - the player, if the king holds their pledge (`levy_self`);
+  - the line on the house's book, if it still stands.
+
+  Each entry closes as home, free, captive, dead or sold. The slides read them one by one. Nothing makes the player choose one over another until the lines close and the people are on different sides of them.
+
+- **Getting in.** The Alesia location opens on the world map when Act II ends. Where the player lands depends on the date and on what they hold:
+  - **The town.** The player walks in openly before day 245. After that, until the lines close, the way in is by night through the unfinished works (Sneak). After `lines_closed` the way is up the west slope by the Mandubian runaway's pig path if she was freed in Act II (`runaway_freed`), and otherwise only as a captive. With `levy_self`, the king sends for the player, because their pledge is due.
+  - **The Roman lines.** Ways in: Latin plus papers (Orbius's tablets, the house's seal, a quartermaster's pass); Cintillus to his cohort; as an interpreter, since the army needs men who speak to the Mandubii and to deserters; as Theron's clerk; or caught crossing.
+  - **The relief.** Ways in: riding out with the cavalry on day 245 (The Summons), joining the muster below Bibracte, or arriving with it on day 279.
+  - **The traders' camp.** Ways in: as the house's partner or factor, as a trader with goods and Theron, or through the Roman lines.
+
+  Crossing after `lines_closed` is a trigger at the edge of each map with routes: Sneak at night (the trap map from The Works helps), Latin and a pass, a bribe to a tower's watch, Cintillus, or the Mandubian path. A failed check captures the player. They wake on the other side with their gear in someone else's chest, and getting it back is a small quest of its own.
+
+#### The town
+
+The town is Fallout's besieged-city setting turned inside out: the player is inside with the people being besieged. It is the stand closest to the king and furthest from any way out.
+
+- **The King's Yard.** Ollognatos keeps the king's hostages, the children of half of Gaul, as he did at Gergovia (VII.64: Vercingetorix took hostages of his own). With `levy_pledged`, Brigodunon's two children are among them. With `levy_self`, the player is. Routes:
+  - Ask the king for them before the cavalry leaves. It takes the half bronze boar, Arvernian standing, or renown, plus Presence, and he lets them ride out with the cavalry as messengers' boys (`yard_released`).
+  - Argue with Ollognatos (Speech): children eat, and the yard's ration is a soldier's.
+  - Get them out with the cavalry on the night of day 245 (Sneak). Before `lines_closed` it is a night walk; after it, the runaway's path.
+  - Stay with them. Hostages of the king are Arverni's wards, and that makes them part of the exemption argument at the harvest.
+  - Leave them. They come out at the surrender with everyone else.
+- **Thirty Days.** A Mandubian magistrate (placeholder) and the king's officers count the grain. The great houses hide grain from the count, and the poor eat the ration. Routes:
+  - Find the hidden grain (Perception or the runaway) and expose it. The town lasts longer, which saves Mandubii (`grain_found`).
+  - Steal it. The player's people eat (Sneak).
+  - Sell it to the soldiers at siege prices (Barter; a `cruelty` deed if the player is caught).
+  - Take the great house's bribe and keep quiet.
+- **The Council of the Hungry.** On day ~277 the leaders sit. Critognatus, an Arvernian noble, proposes what their fathers did against the Cimbri: to live on the bodies of those too old or young to fight, rather than surrender (VII.77). The council refuses that, and decides first to send out everyone useless for war. The Mandubii, who took the army into their town, are driven out of it with their wives and children (VII.78). The player can speak if they're inside and have a patron (the king's trust, Arvernian standing, or renown). The outcome is fixed. What the player can change is the edges of it:
+  - Argue that the Mandubian craftsmen, smiths and grain-carriers are useful for war (Speech; better with `grain_found`). Some families are kept inside (`mandubii_kept`, a count).
+  - Argue for the king's yard (Presence). The hostage children aren't Mandubii and stay, but the player makes sure they eat.
+  - Say nothing.
+  - Back Critognatus. That is a `cruelty` deed, and Bitugenos will sing it.
+
+  Critognatus's speech is reported in his own words, briefly. The game never shows what he proposes. The council refuses it, as it did.
+- **Between the Walls** (from day 277). The Mandubii stand between the town's wall and the Roman inner line, begging the Romans to take them as slaves and feed them. Caesar sets guards on the rampart and refuses (VII.78). Caesar never says what became of them; Cassius Dio says they starved there (XL.40). The Mandubian runaway is with them if she came home. It is the moral center of the act. Routes:
+  - Feed them. Bring food from the town, by stealing from the ration or by `grain_found`, and treat the sick (Healing). There is only a week. It keeps a number alive until the surrender, and then they are captives like everyone else.
+  - Slaves, as they begged. A centurion at one tower (placeholder) will take a few families in as his own property for silver, or for Latin and a bribe. They live, and they are sold. If the house is buying, he sells to the house.
+  - Out through both rings by night with a group (Sneak and Survival): the stream bed under the works, the runaway's path, and the trap map from The Works. This is small numbers at high risk. If it fails, the Romans catch the group, and the player too.
+  - Through the Roman side. A player in the lines can do the same from the other side, which is easier to arrange and harder to hide.
+  - Leave them.
+
+  The number saved goes into the Mandubii slide, and so does what saved them: free, sold, or kept alive for the surrender.
+- **The Sorties.** On the night of day 280 and on day 283 Vercingetorix leads the town out against the inner line with hurdles, poles and hooks, to meet the relief halfway (VII.82, 84-86). The player fights in the town's corner of it: fill the trench with hurdles, cover the ladder men, bring the wounded back. The fight ends on a turn count or when the player retreats to the town. It can't be won. It can only be survived, with people brought back.
+- **The Last Council** (day 284). The king calls the council and says he made this war for the freedom of all and not for his own needs, and since they must yield to fortune, he offers himself to them, to kill him or hand him over alive (VII.89). Caesar's own account of the surrender is a single flat sentence. Plutarch, Dio and Florus later add the horse and the armor, the circle around the tribunal, and the silence. A player with the king's trust is in the room, and the king gives them a last errand (his ring, a word to the Arverni, or a child out of the yard). After that the arms are thrown down. A player still inside walks out with the army into the distribution, as a captive.
+
+#### The relief
+
+- **The Summons** (day ~245). The king sends his cavalry out to raise Gaul. A player on horseback, or with the king's trust, can ride with them, carrying the summons to the Cadurci. The Cadurci are counted inside the Arverni's thirty-five thousand (VII.75). This is the way out of the town before it closes, and the way to the war band. With `brig_rising`, the band is in the south with Lucterius, back from the raid on the Volcae. With `brig_faith`, Brigodunon is asked for its quota. Routes:
+  - Send the young men: the band goes to the muster (`band_sent`).
+  - Keep the village out: Speech with Vellaunos and the Cadurcan envoy, or `brig_name_kept`. Its men are not at Alesia, and its name isn't on any field.
+  - Pay the quota's worth in silver or iron (the gods' iron if the player bought it). Arms instead of men.
+  - Go alone.
+
+  Going home means two weeks of road there and back. Missing the muster puts the band and the player at Alesia on day 278, and no earlier.
+- **The Muster** (days ~255-272, below Bibracte). The leaders don't call out everyone who can bear arms; they set each people a quota, so the army stays fed and in hand (VII.75). They count about 8,000 horse and 250,000 foot, and give the command to Commius the Atrebatian, the Aeduans Viridomarus and Eporedorix, and Vercassivellaunus the Arvernian, the king's cousin (VII.76). Caesar's numbers are a boast. The relief was big, not that big. The council's verdict from Act II decides where Brigodunon's men are posted:
+  - `brig_named_faithless`: the worst place, under suspicion.
+  - `brig_name_honored`: the place of honor.
+  - Both turn out to be the same place, Vercassivellaunus's column on day 283.
+
+  A player who met Eporedorix alive on the Aeduan column is known to him. Dannotalos, if he rose, is an Aeduan officer here. Lucterius may be seen once. Whether he came to Alesia is uncertain (VIII.34); in the game he is at the muster and not at the end.
+- **The Weak Point.** The relief's leaders learn from men who know the ground about the northern camp, the one the works couldn't take in because of the hill's size, set on a slope (VII.83). That happens anyway. Routes:
+  - Scout it at night (Survival and Sneak).
+  - Bring it from inside the Roman lines (the spy).
+  - Buy it from the Roman deserter (Statius, if alive from the Pens).
+
+  Bringing it wins the player and the band a place they choose in the column. That means a place to stand in the rout, near the ford, which matters more than glory.
+- **The Three Days.**
+  - The cavalry battle in the plain on day 279: a short mounted fight on the plain's edge, or watched from the hill.
+  - The night assault on the night of day 280, on the lines map's outer face. Cross the traps in the dark (the trap map and Perception show them), fill the ditch with hurdles, and get back. Mark Antony and Trebonius hold the Roman side (VII.81).
+  - Mont Rea on day 283, on its own map. The column hits the rampart at noon. Labienus brings cohorts in (VII.86-87). Caesar comes, known by the colour of his cloak (VII.88; the general's cloak was scarlet), and that is the moment the player sees him. Cavalry falls on the rear, Sedullus of the Lemovices is killed, and Vercassivellaunus is taken alive (VII.88).
+
+  On day 283 the player's job is to get Brigodunon's men out of the rout. Routes:
+  - Hold the ford (a fight to a turn count while the band runs).
+  - Lead them out through the woods (Survival).
+  - Surrender them to a Roman officer as Arverni before the cavalry arrives (Latin or Speech). They are captives, but already on the exemption's side of the line.
+  - Run alone.
+
+#### The Roman lines
+
+- **The Standards** (Cintillus's quest). His old cohort is in the lines, and it lists him dead at Noviodunum. Routes:
+  - Go back to the standards. Latin makes a survivor's story stick. He becomes a soldier again, leaves the player's company, and at the harvest he gets one captive like every soldier, whom the player names.
+  - Desert for good. A deserter seen in the lines is hanged, so he stays outside the rings.
+  - He is recognized by his centurion and arrested. The player can talk (Speech), pay, or fight their way out with him.
+- **The Works.** As an interpreter or a laborer before `lines_closed`, the player sees the rings built: Caesar's trench, moats, rampart, towers and traps (VII.72-73). The excavations found every kind of trap but never all together, and one to three ditches depending on the ground, so each map's slice can differ and still be true. Copy the layout of the traps (Perception and Wits, or Latin to read the engineers' tally) into a trap map. On the night of day 280 the trap map lets the relief cross with fewer dead, and makes every crossing easier. Carrying it out is the spy's errand. Selling it to the house, which wants the relief beaten, is the collaborator's.
+- **The Wall of the Hungry.** From the Roman side of the inner line, from day 277, the player is a guard or the interpreter who tells the Mandubii no. The routes of Between the Walls, from this side: the centurion's bargain is easier, smuggling them out is harder, and obeying the order is simplest.
+- **Gundo's Way Home.** Caesar's new Germans from across the Rhine (VII.65) win both cavalry battles. Gundo finds a cousin among them (placeholder). Routes:
+  - Rejoin them. That is Roman pay and Roman horses, and home when the war ends: the easy way. Gundo leaves the company.
+  - The hard way: east on foot through the Sequani after the surrender. The player gives a horse, silver or a word.
+  - He rides with the relief, against his own people, and may die in the plain.
+  - With his opinion low, he sells the player to the German horse for the bounty on deserters' friends.
+
+#### The harvest
+
+- **The House at Alesia.** Vettius comes to the traders' camp with whatever Act II left him. Intact, he has a camp of buyers, Germans on the gate, Massiliot coin, and paper on half of Gaul. Broken, he has a tent and two freedmen. If he died in Act II, Hermeros runs it, the freedman from Avaricum, with no illusions about what he's buying. Vettius isn't a cartoon. He believes he is the humane option ("better my book than the arena"), and he has borrowed so much that he has to collect. A player whose network-breaking left him ruined meets him before day 284: he comes to them to buy back their copy of the book, to sell out an enemy, or to beg. Before the surrender the routes are about the house's strength. At the distribution they are about the people.
+- **The Distribution** (day 284 and after). Every soldier takes one captive (VII.89): probably forty to sixty thousand people. The Aedui and Arverni are set aside to go home; about twenty thousand were returned to them (VII.90). The Aedui and Arverni are set aside to go home (VII.90). Soldiers sell what they were given on the spot, as buyers had taken the Aduatuci as a single lot (II.33) and traders camped under the rampart (VI.37). No price survives; in the game prices crash. The house buys if it has coin. Brigodunon's people are wherever Acts I to III left them. Routes for each of them:
+  - **The exemption.** The Cadurci were counted with the Arverni (VII.75), so claim Brigodunon's people as Arverni before the tribune who sorts them. The evidence adds up the way it did at the council:
+    - the muster's quota (if the player was at the muster);
+    - the king's half boar or his last errand;
+    - Arvernian standing;
+    - Lucterius's word;
+    - the levy children's place in the king's yard;
+    - Speech, Latin and Lore.
+
+    A standing line on the house's book counts against it, because the house claims them under its contract. This is the best route, and it is never free.
+  - **Buy them.** Soldiers want coin and not a mouth to march to Italy. Theron haggles (Barter), and silver buys anyone off a soldier before the house does.
+  - **Cintillus's one captive.** If he went back to the standards, he takes the one person the player names. There is one, and only one.
+  - **Steal them back.** At night, one soldier guards one captive (Sneak, or a fight a soldier loses alone). Done in the Roman camp, it is a hanging matter if the player is seen.
+  - **Dannotalos's fraud.** If he rose, or is the player's partner, he claims "Aedui" by the dozen and takes them home as his own. As his partner, the player can have Brigodunon's people claimed as Aedui: free of Rome, owned by him.
+  - **The law against the house.** With the book held or copied, the player shows the quaestor that the quartermasters sold the general's booty forward, the captives Caesar has just given to his men. The house's contracts are void, the officers named in the book answer for it, and the house's claim on Brigodunon dies (`house_void`). It frees nobody else. It's the paper that dies.
+  - **The money.** With the credit called, Demarchos is at the harvest for the bankers. He shuts Vettius's purse in front of the soldiers, and the house can't buy.
+  - **Force.** Raid the house's pen the night after the distribution. How strong it is depends on the muscle, the Germans, from Act II. Kill Vettius, or take his book and his purse.
+  - **Join.** As his partner the player stands at his side and buys. Betraying him at the last moment is easier from there: every other route gets a bonus.
+- **The player as captive.** A player inside the town at the surrender, or caught at the end, is distributed with the rest. They get out by the exemption, by Cintillus, by Theron buying them, by escape at night, or by the house buying them to sell back to Brigodunon, which is the original con come full circle. If every route fails, the game ends on the road south in a coffle, and the slides tell the rest. It is Fallout's bad ending, and it is earned.
+
+#### Empty Bibracte
+
+If the sister (or Iccios, or Ateula) is still held when Act II ends, she is at Bibracte, and while the relief gathers, Bibracte is a town of old men and women. Days 230 to ~272 give the player one last try at the hostage house. The routes are Act II's, a little easier: fewer guards on the door, Ateula's undaubed panel, druid law, and ransom. The cost is time. Bibracte is four days from Alesia, and the war doesn't wait. If the player doesn't go, the slide says what the Aedui did with Gaul's hostages when they went back to Caesar (VII.90).
+
+#### What Act III reads
+
+| From Acts I and II | In Act III |
+|---|---|
+| The line standing or struck (`brig_line`) | Standing: the house claims Brigodunon's people by name at the distribution, and the exemption costs more. Struck: no claim. |
+| Dannotalos (`dannotalos_rises`, `dan_partner`, interdicted, given up, dead) | Risen: an Aeduan officer at the muster and a fraudulent claimer of "Aedui" at the distribution. Partner: the player's fraud to use. Otherwise absent. |
+| The book (`countinghouse` burned, taken, copied) | Held or copied: the law route at the distribution. Burned: the house can't prove its paper. Standing: its claims hold. |
+| The credit (`credit_called`, `credit_bought`) | Called early: there was no forward sale, and the house is small. Called late: Demarchos at the harvest. Intact: the house buys at scale. |
+| The Pens (`pens` done states) | Freed or burned: the house has nowhere to keep what it buys, and the coffles go south thinly guarded, which gives a last road encounter to free one. Taken by the Germans: they are rival buyers at the harvest. Standing: the house's camp is full. |
+| The camp (`germans_home`, `germans_hired`, `germans_house`, `germans_aside`, `germans_turned`) | Home: the house's guards are hired Gauls. The player's: they ride for the player once (the ford, the raid). The house's: they guard the house's pen. |
+| Vettius alive or dead | Alive: the confrontation. Dead: Hermeros. |
+| The hostages of Gaul (`hostages_freed_gaul`, `children` done states) | Freed: home. Still held: Empty Bibracte. |
+| The war band (`brig_rising`, `dubnacos_pardoned`) | In the relief with the Arverni, and the rout on day 283. |
+| The levy (`levy_pledged`, `levy_self`) | The King's Yard, or the player's own pledge called in. |
+| The council (`brig_name_kept`, `brig_named_faithless`, `brig_name_honored`) | Where the band is posted, and the envoy's patience at The Summons. |
+| The Mandubian runaway (`runaway_freed`) | Home inside the town. She knows the west path, the hidden grain, and the people between the walls. |
+| The king's errand (half bronze boar), `wall` held | The king's trust: the Last Council, the yard, the exemption. |
+| The gods' iron bought | The relief carries it, and the slide says so. |
+| Statius alive (the Pens) | The Weak Point bought. |
+| Companions | Cintillus: The Standards and his one captive. Gundo: The Way Home. Theron: the buying. Bitugenos: the satire once an act, and which surrender he sings. Cunos: the dog finds who's hidden. |
+
+#### How the game ends
+
+After the distribution the player is free (or not), and the road home is open. Walking it is the last journey. The final dialogue at Alesia also offers to go home straight away, playing the road as a single slide. Either way, the game ends at Brigodunon's gate. If the player hasn't come home by about day 300, the winter brings the slides wherever they are.
+
+**The home-coming** is a scene at the gate and the hall. Vellaunos, Matugenta and the village see what comes back and who comes with it. The verdict:
+- **Barred.** The house's partner, a guest-murderer, or the one who sold the levy's children. Fallout's exile, earned.
+- **Sent away.** Anyone famous for Alesia: Rome will come looking for the men who stood there, and a known face brings it to the gate. This is the default for a hero, and it is Fallout's ending made honest.
+- **Taken in.** A player who brought people home quietly, without renown. They choose to stay or go.
+
+The final slides (`endings/act3.json`):
+- the Mandubii;
+- the King's Yard;
+- the relief and Brigodunon's band;
+- the distribution;
+- the house;
+- each companion;
+- the player;
+- Brigodunon.
+
+Brigodunon's slide carries the epilogue: Uxellodunum in 51 BC, Lucterius, the spring, and the hands (VIII.32-44). Whether the line stood decides what Rome does with the Cadurci on the book. A player who stayed home is in that slide.
+
+#### What Act III needs from the engine (A3.1)
+
+- The Act III clock in `calendar.json`, and the Alesia location's entries chosen by date and stand.
+- **Crossings**: triggers at map edges, gated by `lines_closed`, with routes.
+- **Capture**: the player's gear goes into a chest on another map, the player is moved, and companions wait or act.
+- **Hunger**: inside the town after `mandubii_out`, a small max-HP loss each day without food.
+- **Traps**: lilia and stimuli as cells that wound and stop a mover, hidden unless seen (Perception, the trap map), and ditches that block until hurdles fill them.
+- **Battle fights**: they end on a turn count or a goal cell, with waves entering at map edges on set turns.
+- **Per-person captive state** for Brigodunon's people (where each is and who holds them), set by dialogue.
+- **The final slides**, the home-coming, and a true end screen.
+
 ## Items and economy
 
 - **Weapons:** daggers, swords (Gallic long swords and Roman short swords), axes, spears, javelins and pila, slings, bows, clubs. Quality tiers: crude, common, fine, masterwork.
@@ -584,7 +818,7 @@ Fallout 1 has four or five companions. We aim for five, each with a personal que
 - **Theron**, a Greek trader from Massilia: interpreter, coward, bookkeeper, the funniest person in the game. Joins at Gergovia (Act I); his personal quest is Theron's Debt at Cabillonum.
 - **Bitugenos** (placeholder), a disgraced bard who will make you famous for a price, and who is writing your story whether you like it or not. Joins at Bibracte after The Bard's Disgrace; once an act he can sing a satire that ruins someone's standing.
 - **Gundo** (placeholder), a Germanic deserter who wants to go home across the Rhine, the hard way. Joins at the Germanic camp; The Way Home resolves in Act III.
-- **Cintillus** (placeholder), a Roman auxiliary of Gallic birth from the Province, with a Roman name, a conscience problem and a good sword arm. Joins if saved at the fall of Noviodunum.
+- **Cintillus** (placeholder), a Roman auxiliary of Gallic birth from the Province, with a Roman name, a conscience problem and a good sword arm. Joins if saved at the fall of Noviodunum. His personal quest, The Standards, is at Alesia.
 
 Act II has the player traveling with several of them at once, so the companion rules (`src/core/companions.gd`, the `"companion"` block on an NPC template) are:
 
@@ -630,6 +864,10 @@ Length, by Fallout 1's HowLongToBeat figures (T's reference): about 16 hours for
 - Real names for Brigodunon, Vindomagos, Vettius, Dannotalos, and the companions. Placeholders are in use until then. The demo adds more placeholders: Vellaunos (chief elder), Matugenta (the player's mother), Cintugnatos (vates), Cobnertos (smith), Moccos (gate guard), Dubnacos (the exile), Sulicena (headwoman of Vindomagos), Lugurix (salt merchant), Banna (healer), Haldo (the deserters' leader), and the hostages Ateula and Iccios. The player's sister is Eponina. Gergovia adds: Theron (the Greek), Paconius (the Vettius clerk), Ollognatos (hostage-master), Ategnatos and his son Eppillos, Senognatos (levy captain), Excingos (smith), Nammia (food seller) and Uxellos (potter). Avaricum adds: Senodonnos (Biturigan magistrate), Epomeduos (the Aeduan factor), Nertomara (weaver), Andecamulos (master of the mines), Vindos (boatman), Sumelis (market woman) and Hermeros (Vettius's freedman). Act II's design adds: Bitugenos (the bard), Gundo (the German rider), Cintillus (the auxiliary), Diodotos (the house's freedman), Demarchos (Theron's elder brother), Felix (Vettius's slave clerk), and at Bibracte Cingetos (Dannotalos's champion), Moricos (his steward), Esugenos (the druid of the spring) and Gobannos (smith); the road east adds Tasgillos (the robbers' chief), Vepos and Litugenos (robbers), Cunos (the keeper's dog), Theudo (the band's leader), Agilo (its champion), Wido (Haldo's last rider) and Eburos (the house's paymaster); the Pens add Bodocnos (the overseer), Ritumaros (the Cadurcan), Mageta (the Senone woman who counts) and Statius (the Roman deserter); and the war adds Cassignatos (the sutler at Gergovia), Ulatos (the carter), Gavius (the trader on the Tribune's Road) and Cottia (his wife); and still-unnamed roles: the Mandubian captive at the camp and the Biturigan boy in the Pens.
 - Act II's scope: about eight new or changed maps (Cabillonum in three faces, the Pens, the Germanic camp, the Bone Field, Gergovia's slope, Noviodunum burned, Bibracte's two maps) and about seventeen quests. If it has to shrink, Gergovia besieged and the Aeduan column are the first to cut, since the act's spine (the line, the house, the council) doesn't depend on them.
 - Facts to verify before they go into game text: the Chalon-sur-Saône amphora numbers, the details of Ribemont-sur-Ancre, and the width of the Porte du Rebout.
+- Act III's design adds placeholders: the Mandubian magistrate who counts the grain, the centurion at the tower, Gundo's cousin, and the Mandubian runaway (still unnamed). The main quest's title, "Who's Left", is a placeholder too.
+- Act III's scope: six new maps, faces on Bibracte and Brigodunon, and about eighteen quests. If it has to shrink, cut Empty Bibracte first (the sister gets a slide), then the northern camp as its own map (the rout moves to the lines map), then the Summons' road home.
+- The player can end the game as a captive in a coffle heading south, if every way out of the distribution fails. Default yes: it is Fallout's bad ending, and it's earned.
+- Critognatus's speech: reported briefly, in his own words, and the council refuses it, as it did. Default: never shown, never a choice the player can carry out.
 - The secret ahistorical path: yes or no. Default no.
 - Is the player character fixed (a named person) or player-made? Default: player-made name and sex, fixed origin in Brigodunon, like Fallout.
 - How dark the Avaricum and Alesia sequences may get. Default: shown plainly, never lingered on.

@@ -2,6 +2,18 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-13 (Act III designed)
+
+- **The water chip is people.** Act I was the hostages and Act II the line on the book; Act III is bringing Brigodunon's people home from Alesia, wherever the first two acts put them (the king's yard, the relief, Bibracte, the player). People, not paper, because the act is the payoff and the payoff has faces.
+- **Caesar's distribution breaks the forward sale.** VII.89 has Caesar pay his army one captive a man. That turns the house's invented forward purchase from the quartermasters into bad paper, and turns the harvest into a cash scramble, so the credit and the book from Act II decide what Vettius can do. History does the work; the invention only has to sit inside it.
+- **The exemption is the last argument.** The Aedui and Arverni were set aside (VII.89-90), and the Cadurci were counted inside the Arvernian quota (VII.75). Whether a Cadurcan is an Arvernian on the field of the distribution is a real ambiguity turned into the climax's lever, never a free one: a standing line on the book counts against it.
+- **The lines close.** Free movement between the four stands until about day 255, then a skill crossing with capture on failure. That makes the choice of stand real without locking it, and capture is a way in rather than a game over.
+- **Battles are the player's corner.** No mass battles. Each of the three relief days and the two sorties is a local fight that ends on a turn count or a goal, with the battle told around it. The engine already does bands, escape and spawning; it gains traps, waves and turn-limited fights.
+- **The player can end as a captive.** Fallout's bad ending, earned when every way out of the distribution fails.
+- **The game ends at Brigodunon's gate,** in a scene, with three verdicts (barred, sent away, taken in). A hero is sent away by default, because Rome comes for the men of Alesia; that's Fallout's exile made honest. Uxellodunum (51 BC) is the epilogue in the last slide, not a playable act.
+- **The sister's last chance is Empty Bibracte.** If she's still held, the relief has emptied Bibracte of its fighting men, and the player can choose her over Alesia, at the cost of days.
+- **The ahistorical path stays no.** Nothing in Act III bends the outcome.
+
 ## 2026-12-12 (The reckoning, A2.7)
 
 - **The fall is one scene, not a playable battle.** A map deadline opens `nov_fall` on day 196 and every path ends by leaving the map. The night is a massacre the player can't stop (VII.55), so the choices are where to stand: the gate, one place in the depot, and the morning. Fighting the Aeduan horse in the dark would be a fight against history with a 0% arena number.

@@ -1,6 +1,6 @@
 # Research: what Gaul in 52 BC actually looked like
 
-Four source-cited reports, written 2026-11-18 to check the game against primary sources (Caesar, Hirtius, Diodorus, Strabo, Pliny, excavation reports) instead of general knowledge. Each one tags its claims as attested, inferred or disputed, and ends with a "check against the game" section.
+Source-cited reports, written from 2026-11-18 to check the game against primary sources (Caesar, Hirtius, Diodorus, Strabo, Pliny, excavation reports) instead of general knowledge. Each one tags its claims as attested, inferred or disputed, and ends with a "check against the game" section.
 
 | File | Covers |
 |---|---|
@@ -8,6 +8,7 @@ Four source-cited reports, written 2026-11-18 to check the game against primary 
 | [settlements-and-houses.md](settlements-and-houses.md) | Oppida, murus gallicus, Quercy forts, houses, interiors, hearths, roofs, landscape |
 | [dress-and-arms.md](dress-and-arms.md) | Gallic, Roman and Germanic dress, hair, arms and armor; the raven_helm and chief_mail items |
 | [society-and-language.md](society-and-language.md) | Clientship, law, druids, religion, food, salt, coinage, time-keeping, names |
+| [alesia.md](alesia.md) | Siege of Alesia: topography, Caesar's works against the excavations, day-by-day sequence, relief army, surrender, captives and the slave trade, named people |
 
 Applied so far: the clock, the content and name fixes, and the figure art (2026-11-18). Still waiting: the rampart, interiors and props.
 
