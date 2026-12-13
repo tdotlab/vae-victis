@@ -1,0 +1,43 @@
+// The house's pen after the sale (A3.5): force. Raid it at night (a battle;
+// the Germans guard it if Act II gave them to the house, and ride for the
+// player if Act II gave them to the player), or buy the guard off.
+@speaker House guard
+=== start
+~ clear hv_any14
+[flag folk_band=14] ~ set hv_any14
+[flag folk_levy=14] ~ set hv_any14
+[flag folk_dubnacos=14] ~ set hv_any14
+[flag germans_house] One of the house's Germans leans on the gate of the house's pen, with a spear and a torch.
+[!flag germans_house] A Gaul the house hired by the month leans on the gate of the house's pen, with a spear and a torch.
+[!flag hv_any14] The pen behind him is full of the house's buying. Nobody you know.
+[flag hv_any14] The pen behind him is full of the house's buying, and some of it is Brigodunon's.
+-> hub
+
+=== hub
+* [night, flag hv_any14] (Over the fence, and get them out.) -> raid
+* [night, flag hv_any14, !flag germans_house, silver 40] "Forty silver to look at the stars for a while." -> bribe ~ silver -40
+* [night, flag hv_any14, flag germans_house, companion gundo] "Gundo. Talk to him." -> gundo
+* "Nothing." -> END
+
+=== raid
+~ set raid_go
+~ battle raid
+-> END
+
+=== bribe
+~ quest house_alesia raided; deed freed_captives; xp 150
+[flag folk_band=14] ~ set folk_band 7
+[flag folk_levy=14] ~ set folk_levy 7
+[flag folk_dubnacos=14] ~ set folk_dubnacos 7
+He takes the silver and turns round to look at the stars. They're very good tonight. When he turns back, the pen has fewer people in it, and he can't say how many, because nobody ever counted them for him.
+-> END
+
+=== gundo
+~ quest house_alesia raided; deed freed_captives; xp 150
+[flag folk_band=14] ~ set folk_band 7
+[flag folk_levy=14] ~ set folk_levy 7
+[flag folk_dubnacos=14] ~ set folk_dubnacos 7
+Gundo talks to him in their own tongue, low, for a long time. The German laughs once. Then he spits, and opens the gate himself, and stands aside.
+
+"His mother's people and mine," Gundo says afterwards. "He says the house pays late."
+-> END

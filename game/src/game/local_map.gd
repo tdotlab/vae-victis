@@ -317,6 +317,9 @@ func _spawn_actors() -> void:
 			continue
 		if _any_flag(e.get("unless_flag", [])):
 			continue
+		# "if": dialogue conditions, for what flags alone can't say (folk_band=8).
+		if e.has("if") and not Dialogue.all_true(Game.state, e["if"]):
+			continue
 		var a := Actor.from_template(e["template"], uid)
 		if e.has("mark"):
 			a.cell = map.mark(e["mark"])

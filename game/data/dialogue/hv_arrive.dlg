@@ -1,0 +1,17 @@
+// First arrival at the harvest after the surrender (A3.5): the distribution
+// (VII.89), and where Brigodunon's people are on the ropes.
+@speaker The harvest
+=== start
+~ clear hv_any8
+[flag folk_band=8] ~ set hv_any8
+[flag folk_levy=8] ~ set hv_any8
+[flag folk_dubnacos=8] ~ set hv_any8
+[flag hv_any8, quest harvest none] ~ quest harvest start
+The king came down from the hill at noon on the day after the last fight, and gave himself up, and the chiefs with him. The arms were thrown down in a heap. Then the rest of Alesia came down, all of it, to be counted.
+
+Caesar set the Aedui and the Arverni aside, to give back to their own peoples and buy their peoples back with them. The rest he gave to his army: one captive for every man in it, as booty. Now the plain under the rampart is full of soldiers with a rope in one hand, and traders from every town in Gaul walking up and down between them with purses.
+[flag folk_band=8] By the road an optio has ten men on a single rope, and they are Brigodunon's.
+[flag folk_levy=8] A legionary has two children by the hand, on a cord, and you know them. They're the levy Brigodunon sent to the king.
+[flag folk_dubnacos=8] Dubnacos is on a rope behind a legionary near the fire, looking at nothing, the way he looks when he's thinking.
+[!flag hv_any8] You walk the lines anyway. You don't see anyone you know. You don't know if that's good.
+-> END

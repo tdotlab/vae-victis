@@ -1,0 +1,8 @@
+// The pen guard is dead and the player is a captive in the pen (A3.5).
+@speaker The counting pen
+=== start
+~ set folk_self 7; set hv_escaped; quest the_count done_escaped done
+The gap in the palisade is open. Behind you a few hundred people are looking at it. Some of them go, into the dark, and most of them don't, because they have nowhere to go to.
+
+Your things are still in the chest by the tribune's table.
+-> END

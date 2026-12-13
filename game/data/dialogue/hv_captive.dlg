@@ -1,0 +1,6 @@
+// A captive in the counting pen or on a soldier's rope (A3.5).
+@speaker Captive
+=== start
+[flag folk_self=8] "Mandubii," she says, when you ask. "From the town. They let us out between the walls and then they let us in again." She laughs at that, a little. "We were the first ones counted."
+[!flag folk_self=8] The captive looks at you, and at your purse, and away.
+-> END

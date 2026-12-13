@@ -1,0 +1,46 @@
+// Cintillus with the standards at the harvest (A3.5): every soldier gets one
+// captive, and he takes the one the player names. One, and only one.
+@speaker Cintillus
+=== start
+[flag cint_one_used] -> used
+~ clear hv_any8
+[flag folk_band=8] ~ set hv_any8
+[flag folk_levy=8] ~ set hv_any8
+[flag folk_dubnacos=8] ~ set hv_any8
+Cintillus is standing by the standards with a rope in his hand like every other man in the army, and nobody on the end of it. He sees you and doesn't smile.
+
+"Every man gets one," he says. "I haven't picked. I was waiting to see who you'd want."
+-> hub
+
+=== used
+"One," Cintillus says. "That's the deal I made with myself."
+-> END
+
+=== hub
+* [flag folk_dubnacos=8] "Dubnacos." -> dub
+* [flag folk_band=8, !flag band_one_out] "One of Brigodunon's band. The youngest." -> band
+* [flag folk_levy=8, !flag levy_one_out] "One of the children." -> child
+* [flag folk_levy=8, flag levy_one_out] "The child. The one that's left." -> child_last
+* "I'll tell you." -> END
+
+=== dub
+~ set folk_dubnacos 7; set cint_one_used; quest harvest cintillus; deed freed_captives; xp 100
+He goes and stands in front of the tribune's table, and names Dubnacos, and the clerk writes it down. Then he walks Dubnacos to the road on his rope, and cuts it, and walks back without looking round.
+-> END
+
+=== band
+~ set band_one_out; set cint_one_used; quest harvest cintillus; deed freed_captives; xp 100
+He takes the youngest off the optio's rope, a boy who was singing when Brigodunon's men went to the muster. The optio complains he's breaking a lot. Cintillus says one a man is the general's order, and the optio can take it up with the general.
+
+The other nine watch him go.
+-> END
+
+=== child
+~ set levy_one_out; set cint_one_used; quest harvest cintillus; deed freed_captives; xp 100
+He takes the younger child, because you can only take one, and the older one holds the younger one's hand until the rope is cut. Then lets go.
+-> END
+
+=== child_last
+~ set folk_levy 7; set cint_one_used; quest harvest cintillus; deed freed_captives; xp 100
+He takes the child that's left, and walks them to the road, and cuts the cord, and gives them a piece of bread out of his tunic. The two of them have that much in common, at least.
+-> END

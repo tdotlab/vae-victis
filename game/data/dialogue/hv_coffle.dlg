@@ -1,0 +1,10 @@
+// The game's bad ending (A3.5): the player sold south in a coffle.
+@speaker The road south
+=== start
+~ quest the_count failed failed; set coffle_end
+In the morning a trader nobody has ever heard of buys you with three hundred others, by the rope, and they put an iron ring round your neck and a chain through it, and you walk.
+
+The road south is a Roman road, straight, and it doesn't stop. You walk it for nineteen days. At the end of it there's a river, and boats, and a man with a tablet who writes down your name wrongly.
+~ final
+~ ending endings/act3.json
+* Go on. -> END

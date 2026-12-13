@@ -2,6 +2,15 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-13 (Act III, the harvest, A3.5)
+
+- **The house's strength is counted, not judged.** Each Act II blow (credit called, book burned or taken, Pens freed or burned) is a point; two break it. One blow alone leaves it buying. Counting makes the Act II choices legible and keeps the harvest's many states to two: broken or bidding.
+- **The sale is a deadline, not a scene.** Day 286 moves everyone still on a rope to the house's pen or the road south; day 290 the coffles go. The player has two days to work the routes, and missing them is an outcome, not a failure state.
+- **The exemption is evidence, as the council was.** The design's list became points; a standing line subtracts. It always costs something, and for a captive player the only price left is their name, which A3.6 reads.
+- **Dannotalos's Aedui are a folk state of their own (15).** Free of Rome and owned by him is neither free nor captive, and the slides need to say so.
+- **The house selling back is the line again.** Buying back on Brigodunon's line, or the house buying a captive player, writes the line back onto the book (`folk_line` 11). The original con comes full circle, as the design says.
+- **Two small engine keys:** map actors and battle waves take an `if` with dialogue conditions, because who stands on the plain depends on folk states, not just flags.
+
 ## 2026-12-13 (Act III, the relief, A3.4)
 
 - **The summons is answered at home.** The ride out with the horse is the king's errand; the choice about Brigodunon's young men is made in Brigodunon, in front of Vellaunos, so the village and the cost are on screen. A war band from Act II needs no summons and goes up on day 265.

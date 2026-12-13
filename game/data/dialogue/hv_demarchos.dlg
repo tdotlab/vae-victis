@@ -1,0 +1,27 @@
+// Demarchos at the harvest (A3.5): with the credit called, the bankers' man.
+// He shuts the house's purse in front of the soldiers, and the house can't buy.
+@speaker Demarchos
+=== start
+Demarchos is sitting at a folding table under an awning, with a tablet and a jug of water, watching the house of Vettius buy. He nods to you as if you'd seen each other yesterday.
+
+"Every denarius in that purse is the bankers' of Massilia," he says. "Called, and not yet paid. And he's spending it."
+-> hub
+
+=== hub
+* [!flag purse_shut, !flag dm_tried, roll speech 0] "Then stop him. Today. In front of the soldiers, so they know his coin's no good." -> shut | shut_no ~ set dm_tried
+* [!flag purse_shut, item master_book] "Here's what he owes, in his own hand. Every page." -> shut
+* [!flag purse_shut, item book_pages, !item master_book] "Here are the pages of his book. What he owes, and to whom." -> shut
+* [!flag purse_shut, companion theron] "Theron. Tell your cousin what the house is buying with his money." -> shut
+* "Goodbye." -> END
+
+=== shut
+[quest house_alesia none] ~ quest house_alesia start
+~ set purse_shut; clear house_bidding; quest house_alesia shut; xp 150
+Demarchos gets up, and smooths his white cloak, and walks across the mud to the house's table, slowly, so that people notice him. He says something quiet to the man at the purse. Then he puts his hand flat on the purse, and leaves it there.
+
+By noon every soldier on the plain knows that the house's silver is the Greeks' and the Greeks want it back. Nobody will take a promise from the house now, and the house can't buy.
+-> END
+
+=== shut_no
+"It's not my place to make a scene," Demarchos says. "It's my place to be paid." He goes back to watching.
+-> hub

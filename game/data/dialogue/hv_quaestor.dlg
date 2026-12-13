@@ -1,0 +1,43 @@
+// The quaestor's clerk (A3.5): the law against the house. With the book (or the
+// officers' names Vettius sold), show that the quartermasters sold the
+// general's booty forward. The house's contracts die, and its claim on
+// Brigodunon with them (house_void). It frees nobody else.
+@speaker The quaestor's clerk
+=== start
+The quaestor's clerk sits at the end of the tribune's table with a strongbox and three styluses, writing down the general's share: the arms, the gold off the chiefs, the horses. Everything at Alesia belongs to someone, and he writes down whom.
+-> hub
+
+=== hub
+* [!flag house_void, item master_book] "This is the master book of the house of Vettius. Read what it says about the harvest." -> book
+* [!flag house_void, item book_pages, !item master_book] "These pages are copied out of the house of Vettius's book. Read them." -> book
+* [!flag house_void, flag officers_named, !item master_book, !item book_pages] "Two of your quartermasters sold the general's captives to the house before he'd won them. I have their names." -> book
+* "Whose is all this?" -> what
+* "Goodbye." -> END
+
+=== what
+"The general's," the clerk says. "The general gives the men their share. The general's share is sold, by the quaestor, under the spear, and the money goes where the general says." He doesn't look up. "Everything here is the general's until the general says otherwise."
+-> hub
+
+=== book
+He doesn't want to read it. Nobody ever wants to read anything. But he holds out his hand.
+* [latin 50] (Read him the entries yourself, in his Latin, with the dates.) -> void
+* [companion theron] "Theron. Show him." -> void
+* [!flag law_tried, roll latin -10] (Find the entries for him, and translate the house's shorthand.) -> void | void_fail ~ set law_tried
+* [silver 50] "Fifty silver for your time. Read all of it." -> void ~ silver -50
+* "Not yet." -> hub
+
+=== void
+[quest house_alesia none] ~ quest house_alesia start
+~ set house_void; clear house_bidding; quest house_alesia void; renown 3; xp 200
+[flag folk_line=11] ~ set folk_line 12
+[!quest brig_line done] ~ quest brig_line done_void done
+The clerk reads, and stops reading, and reads it again. Then he goes very still, the way a man goes still when he sees a snake.
+
+The house had contracts with two of the army's quartermasters for a share of the captives of Alesia, signed in the spring, before the war was won, before there was an Alesia. The general's booty, sold forward by men who didn't own it. The general does not like to be robbed, and he likes it less in writing.
+
+By evening the quartermasters are under guard, and every contract the house signed with the army is void. Its claim on Brigodunon by name is a piece of paper nobody will honour. It frees nobody. It's only the paper that dies.
+-> END
+
+=== void_fail
+He squints at the page for a while. "This could be anything," he says, and gives it back. "Come back with somebody who can read it."
+-> hub

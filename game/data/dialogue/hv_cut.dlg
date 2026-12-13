@@ -1,0 +1,8 @@
+// A soldier holding Brigodunon's people is dead (A3.5): cut them loose.
+@speaker The harvest
+=== start
+[flag hv_s_band_dead, flag folk_band=8] ~ set folk_band 7; quest harvest stolen; deed freed_captives
+[flag hv_s_levy_dead, flag folk_levy=8] ~ set folk_levy 7; quest harvest stolen; deed freed_captives
+[flag hv_s_dub_dead, flag folk_dubnacos=8] ~ set folk_dubnacos 7; quest harvest stolen; deed freed_captives
+You cut the rope. Nobody says anything. They go into the dark the way you point, and by the time the next fire wakes up there's only a dead man by the road, and a dead man by the road is nothing new here.
+-> END

@@ -1,0 +1,5 @@
+// A legionary with his share of Alesia (A3.5).
+@speaker Legionary
+=== start
+"I asked for one that could cook," he says. "They gave me a smith. What do I want with a smith? Ten denarii and he's yours. Eight." He looks at the man on the end of his rope. "He doesn't speak Latin, so don't bother."
+-> END

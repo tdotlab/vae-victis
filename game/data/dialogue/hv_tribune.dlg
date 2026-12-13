@@ -1,0 +1,75 @@
+// The tribune who sorts the captives (A3.5): the exemption. The Cadurci were
+// counted with the Arverni (VII.75), and Caesar gave the Aedui and Arverni
+// back (VII.89-90).
+@speaker Military tribune
+=== start
+~ clear hv_any8
+[flag folk_band=8] ~ set hv_any8
+[flag folk_levy=8] ~ set hv_any8
+[flag folk_dubnacos=8] ~ set hv_any8
+The tribune doesn't look up. A clerk at his elbow reads him a name and a people, and he points left or right, and the next one comes.
+-> hub
+
+=== hub
+* [flag hv_any8, !flag exempted] "Those are Brigodunon's people, on the ropes. Cadurci. They're Arverni." -> ex
+* "Left and right. What's the difference?" -> what
+* "Goodbye." -> END
+
+=== what
+"Left is Aedui and Arverni," he says. "The general gives them back to their own peoples, and their peoples remember it. Right is everybody else." He points right. "The general gives them to the army. One a man."
+
+He looks up at you for the first time. "The general is generous," he says. "Everybody says so."
+-> hub
+
+=== ex
+~ set ex_pts 0
+[flag relief_joined] ~ add ex_pts 1
+[item king_token] ~ add ex_pts 1
+[!item king_token, flag verc_word] ~ add ex_pts 1
+[!item king_token, !flag verc_word, flag verc_child] ~ add ex_pts 1
+[standing arverni 10] ~ add ex_pts 1
+[flag luct_word] ~ add ex_pts 1
+[flag levy_pledged] ~ add ex_pts 1
+[flag band_arverni] ~ add ex_pts 1
+[flag folk_line=11, !flag house_void] ~ add ex_pts -1
+"Cadurci," the tribune says, and looks at his list. "The Cadurci are with the Arverni. So says everybody this morning. Show me."
+[flag relief_joined] You tell him where Brigodunon's men were posted in the relief: under Vercassivellaunus, the king's cousin, with the Arverni. He knows the name. Everybody in the lines knows the name.
+[item king_token] You show him the king's half boar. He turns it over, and his face changes a little.
+[!item king_token, flag verc_word] You tell him the king's last words to his own people, the ones he made you say back twice. Nobody but an Arvernian would know to say them like that.
+[!item king_token, !flag verc_word, flag verc_child] You tell him about the boy from the Lemovices you walked out on the king's word.
+[standing arverni 10] An Arvernian noble at the next table, waiting for his own people, says he knows you. He doesn't, quite, but he says it.
+[flag luct_word] You give him Lucterius's name, and the word Lucterius gave you at the muster: Brigodunon is his.
+[flag levy_pledged] Two of Brigodunon's children were hostages in the king's own yard. The tribune writes that down. "Wards of the Arverni," he says. "That's something."
+[flag band_arverni] A centurion on the northern slope wrote Brigodunon's men down as Arverni when they surrendered. The tribune sends a runner, and the runner comes back with a tablet and a nod.
+[flag folk_line=11, !flag house_void] Then a freedman of the house of Vettius steps up beside you with a sealed contract. "Brigodunon of the Cadurci," he says. "On the house's book, by name. The house claims them." The tribune frowns at the seal.
+-> ex_plea
+
+=== ex_plea
+* [flag ex_pts>=3] "That's Arverni. You know it is." -> ex_cost
+* [flag ex_pts=2, !flag ex_refused, roll speech 0] "It's enough. You know it's enough." -> ex_cost | ex_no
+* [flag ex_pts=2, !flag ex_refused, roll latin 10] (In his own Latin, the way a lawyer would say it.) "The Cadurci were counted with the Arverni at the muster. Your general returns the Arverni." -> ex_cost | ex_no
+* [flag ex_pts<=1, !flag ex_refused, roll speech -25] "Look at us. Do we look like anybody's but the Arverni's?" -> ex_cost | ex_no
+* [flag ex_pts<=1, !flag ex_refused, roll latin -15] (In Latin.) "The Cadurci are clients of the Arverni. Ask anybody." -> ex_cost | ex_no
+* "Never mind." -> hub
+
+=== ex_cost
+The tribune taps his stylus on the table. "Arverni," he says, and his clerk looks up. The clerk has a hand out, palm up, under the table, the way clerks have.
+* [silver 30] Pay the clerk his thirty. -> ex_ok ~ silver -30
+* [item king_token] Give the tribune the king's half boar, for his trophy shelf. -> ex_ok ~ take king_token
+* "Write my name down with them. I'll answer for it." -> ex_ok ~ set exempt_named
+
+=== ex_ok
+~ set exempted; quest harvest exempt; deed freed_captives; xp 200
+
+[flag folk_band=8] ~ set folk_band 7
+[flag folk_levy=8] ~ set folk_levy 7
+[flag folk_dubnacos=8] ~ set folk_dubnacos 7
+The clerk writes. The tribune points left, and the soldiers who were holding Brigodunon's people on their ropes swear, and let go, and go back to the line to be given somebody else. Left is where the Arverni sit in the mud, waiting to be walked home. Nobody has untied anybody yet. But it's left.
+[flag exempt_named] Your name goes on the tablet too, in Latin letters, as the one who spoke for them. Rome writes everything down.
+
+-> END
+
+=== ex_no
+~ set ex_refused
+"Everybody's an Arvernian this morning," the tribune says. "Half Gaul's been an Arvernian since dawn." He points right. "Come back with something I can write down."
+-> hub

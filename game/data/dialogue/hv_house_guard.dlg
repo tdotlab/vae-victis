@@ -1,0 +1,6 @@
+// The house's men at its camp (A3.5).
+@speaker House guard
+=== start
+[flag germans_house] The German looks at you over his spear and says something in his own language that doesn't need translating.
+[!flag germans_house] "The house is buying," he says. "If you're selling, see the master. If you're not, move on."
+-> END

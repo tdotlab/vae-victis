@@ -755,6 +755,62 @@
    ]
   },
   {
+   "id": "hw_credit",
+   "day": 276,
+   "silent": true,
+   "if": [
+    "flag credit_called"
+   ],
+   "fx": [
+    "add house_weak 1"
+   ]
+  },
+  {
+   "id": "hw_book_burned",
+   "day": 276,
+   "silent": true,
+   "if": [
+    "quest countinghouse=done_burned"
+   ],
+   "fx": [
+    "add house_weak 1"
+   ]
+  },
+  {
+   "id": "hw_book_taken",
+   "day": 276,
+   "silent": true,
+   "if": [
+    "quest countinghouse=done_taken"
+   ],
+   "fx": [
+    "add house_weak 1"
+   ]
+  },
+  {
+   "id": "hw_pens_freed",
+   "day": 276,
+   "silent": true,
+   "if": [
+    "flag pens_freed"
+   ],
+   "fx": [
+    "add house_weak 1"
+   ]
+  },
+  {
+   "id": "hw_pens_burned",
+   "day": 276,
+   "silent": true,
+   "if": [
+    "flag pens_burned",
+    "!flag pens_freed"
+   ],
+   "fx": [
+    "add house_weak 1"
+   ]
+  },
+  {
    "id": "mandubii_out",
    "day": 277,
    "title": "The Mandubii",
@@ -773,6 +829,17 @@
    "fx": [
     "quest grain failed failed"
    ]
+  },
+  {
+   "id": "house_broken",
+   "day": 277,
+   "silent": true,
+   "if": [
+    "flag house_weak>=2"
+   ],
+   "flags": {
+    "house_broken": 1
+   }
   },
   {
    "id": "relief_come",
@@ -958,6 +1025,223 @@
    "flags": {
     "folk_dubnacos": 8
    }
+  },
+  {
+   "id": "house_bidding",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "!flag house_broken",
+    "!flag house_void",
+    "!flag purse_shut"
+   ],
+   "flags": {
+    "house_bidding": 1
+   }
+  },
+  {
+   "id": "pen_guard_gone",
+   "day": 285,
+   "silent": true,
+   "if": [
+    "flag pen_guard_dead",
+    "flag folk_self=8"
+   ],
+   "flags": {
+    "folk_self": 7
+   }
+  },
+  {
+   "id": "the_sale",
+   "day": 286,
+   "title": "The sale",
+   "text": "On the third morning the soldiers sell. Nobody wants to march a captive to Italy, and every trader in Gaul is under the rampart with a purse. The price of a man falls all morning, until the traders are buying them by the rope, and the captives stand in lines along the road, chained by the neck in tens, waiting to be walked south.",
+   "flags": {
+    "the_sale": 1
+   }
+  },
+  {
+   "id": "house_bought",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag house_bidding",
+    "!flag house_void",
+    "!flag purse_shut"
+   ],
+   "flags": {
+    "house_bought": 1
+   }
+  },
+  {
+   "id": "sale_band_house",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag folk_band=8",
+    "flag house_bought"
+   ],
+   "flags": {
+    "folk_band": 14
+   }
+  },
+  {
+   "id": "sale_band_south",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag folk_band=8"
+   ],
+   "flags": {
+    "folk_band": 9
+   }
+  },
+  {
+   "id": "sale_levy_house",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag folk_levy=8",
+    "flag house_bought"
+   ],
+   "flags": {
+    "folk_levy": 14
+   }
+  },
+  {
+   "id": "sale_levy_south",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag folk_levy=8"
+   ],
+   "flags": {
+    "folk_levy": 9
+   }
+  },
+  {
+   "id": "sale_dubnacos_house",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag folk_dubnacos=8",
+    "flag house_bought"
+   ],
+   "flags": {
+    "folk_dubnacos": 14
+   }
+  },
+  {
+   "id": "sale_dubnacos_south",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag folk_dubnacos=8"
+   ],
+   "flags": {
+    "folk_dubnacos": 9
+   }
+  },
+  {
+   "id": "sale_self_house",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag folk_self=8",
+    "flag house_bought"
+   ],
+   "flags": {
+    "folk_self": 14
+   }
+  },
+  {
+   "id": "sale_self_south",
+   "day": 286,
+   "silent": true,
+   "if": [
+    "flag folk_self=8"
+   ],
+   "flags": {
+    "folk_self": 9
+   }
+  },
+  {
+   "id": "coffles_south",
+   "day": 290,
+   "title": "South",
+   "text": "The coffles go south down the Roman road, to the Province and the boats, a line of people a day long. The traders ride beside them. By evening the plain under the rampart is empty except for the mud.",
+   "flags": {
+    "coffles_gone": 1
+   }
+  },
+  {
+   "id": "south_band",
+   "day": 290,
+   "silent": true,
+   "if": [
+    "flag folk_band=14",
+    "!flag hv_joined"
+   ],
+   "flags": {
+    "folk_band": 9
+   }
+  },
+  {
+   "id": "south_levy",
+   "day": 290,
+   "silent": true,
+   "if": [
+    "flag folk_levy=14",
+    "!flag hv_joined"
+   ],
+   "flags": {
+    "folk_levy": 9
+   }
+  },
+  {
+   "id": "south_dubnacos",
+   "day": 290,
+   "silent": true,
+   "if": [
+    "flag folk_dubnacos=14",
+    "!flag hv_joined"
+   ],
+   "flags": {
+    "folk_dubnacos": 9
+   }
+  },
+  {
+   "id": "harvest_over",
+   "day": 290,
+   "silent": true,
+   "if": [
+    "quest harvest active"
+   ],
+   "fx": [
+    "quest harvest over done"
+   ]
+  },
+  {
+   "id": "house_alesia_over",
+   "day": 290,
+   "silent": true,
+   "if": [
+    "quest house_alesia active"
+   ],
+   "fx": [
+    "quest house_alesia over done"
+   ]
+  },
+  {
+   "id": "count_over",
+   "day": 290,
+   "silent": true,
+   "if": [
+    "quest the_count active"
+   ],
+   "fx": [
+    "quest the_count failed failed"
+   ]
   },
   {
    "id": "act3_winter",

@@ -687,6 +687,50 @@
     "done_ransom": "I paid for Brigodunon's children, and they walked out of the hostage house in daylight.",
     "failed": "The relief marched, and Brigodunon's children are still in the hostage house at Bibracte."
    }
+  },
+  {
+   "id": "harvest",
+   "name": "The Harvest",
+   "xp": 500,
+   "stages": {
+    "start": "Caesar has given every soldier one captive. Brigodunon's people are on the ropes with all the rest, under the rampart where the traders are buying. Get them off the ropes before the coffles go south.",
+    "exempt": "The tribune set Brigodunon's people aside with the Arverni, to go home.",
+    "bought": "I bought some of Brigodunon's people off the soldier who held them.",
+    "stolen": "I took some of Brigodunon's people back in the dark.",
+    "cintillus": "Cintillus took one of ours as his share, and let them go.",
+    "aedui": "Dannotalos claimed Brigodunon's people as Aedui. They're free of Rome. They're his.",
+    "house": "The house bought Brigodunon's people.",
+    "over": "The coffles have gone south. Who's Left says where everyone is."
+   }
+  },
+  {
+   "id": "the_count",
+   "name": "The Count",
+   "xp": 300,
+   "stages": {
+    "start": "I'm in the counting pen under Caesar's rampart, with everything I owned in a chest by the tribune's table. Tomorrow, or the day after, I'm somebody's share.",
+    "done_exempt": "I talked my way out of the pen as an Arvernian.",
+    "done_cintillus": "Cintillus named me as his share, and then let me go.",
+    "done_theron": "Theron bought me, and wrote it down.",
+    "done_escaped": "I went over the palisade in the dark.",
+    "done_sold_back": "The house bought me, and sold me back to Brigodunon. My price is on the line.",
+    "failed": "Nobody came."
+   }
+  },
+  {
+   "id": "house_alesia",
+   "name": "The House at Alesia",
+   "xp": 400,
+   "stages": {
+    "start": "The house of Vettius is at Alesia, buying. It has a contract with the quartermasters for its share of the harvest, and a claim on Brigodunon by name.",
+    "void": "I showed the quaestor's clerk the house's book. The house's contracts with the quartermasters are void, and its claim on Brigodunon dies with them.",
+    "shut": "The house's purse is shut. It can't buy.",
+    "joined": "I stood with the house at the harvest, and it bought Brigodunon's people for me.",
+    "betrayed": "I opened the house's pen in the night.",
+    "raided": "I broke into the house's pen in the night.",
+    "bought_back": "I bought Brigodunon's people back from the house.",
+    "over": "The house has finished buying, one way or another."
+   }
   }
  ]
 }

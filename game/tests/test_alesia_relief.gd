@@ -117,8 +117,8 @@ func test_the_world_follows_the_relief() -> void:
 	var by: Dictionary = {}
 	for l in w.locations:
 		by[l["id"]] = l.get("map_by_flag", [])
-	eq(by["alesia"][0]["flag"], "relief_come")
-	eq(by["alesia"][0]["map"], "alesia_relief")
+	eq(by["alesia"][1]["flag"], "relief_come")
+	eq(by["alesia"][1]["map"], "alesia_relief")
 	eq(by["bibracte"].map(func(e): return e["flag"]), ["relief_marched", "relief_gathering"])
 	eq(by["bibracte"][1]["map"], "relief_muster")
 	for id in ["alesia_relief", "alesia_rea", "relief_muster"]:

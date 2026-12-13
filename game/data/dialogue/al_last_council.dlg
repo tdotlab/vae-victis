@@ -69,5 +69,5 @@ Then the arms, all of them, in a heap by the gate. Then the rest of you, in a lo
 === captive
 ~ set player_captive; set folk_self 8
 [flag folk_levy=1] ~ set folk_levy 8
-~ capture alesia_walls start alesia_walls r_chest
+~ capture alesia_harvest pen alesia_harvest hv_chest
 -> END

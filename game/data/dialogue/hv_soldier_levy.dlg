@@ -1,0 +1,58 @@
+// A soldier holding Brigodunon's people at the harvest (A3.5): buy, steal at
+// night, or fight him alone. If the house is bidding, he wants twice.
+@speaker Legionary
+=== start
+[!flag folk_levy=8] -> gone
+The legionary has the two children on a cord. He holds it the way a man holds something he doesn't know what to do with.
+"Two," he says. "I asked for one man who could work. They gave me two that eat."
+[flag house_bidding] "The house of Vettius's man was round already," he says. "Offered me 48. You want them, you beat that."
+-> hub
+
+=== gone
+He's sold what he had. He doesn't want to talk about it.
+-> END
+
+=== hub
+* [companion theron, !flag hv_cheap_levy] "Theron. Talk to him." -> haggle
+* [!companion theron, !flag hv_cheap_levy, !flag hv_haggle_levy, roll barter 0] "The children? Look at them. Nobody's paying that for them." -> haggle | haggle_fail ~ set hv_haggle_levy
+* [!flag hv_cheap_levy, !flag house_bidding, silver 24] "24 silver." -> bought ~ silver -24
+* [!flag hv_cheap_levy, flag house_bidding, silver 48] "48 silver." -> bought ~ silver -48
+* [flag hv_cheap_levy, !flag house_bidding, silver 12] "12 silver, like we said." -> bought ~ silver -12
+* [flag hv_cheap_levy, flag house_bidding, silver 24] "24 silver, like we said." -> bought ~ silver -24
+* [night, !flag hv_steal_levy, roll sneak -10] (Wait till he sleeps, and cut the rope.) -> stolen | seen ~ set hv_steal_levy
+* [night] (He's alone, and everybody else is asleep. Draw on him.) -> fight
+* "Not now." -> END
+
+=== haggle
+~ set hv_cheap_levy
+[companion theron] Theron talks to him for a long time about the price of grain in Italy and the cost of marching a captive there, and the fevers they get on the boats, and what a dead captive fetches. At the end the soldier looks at them as if them might die on him in the night.
+[!companion theron] You tell him about the road to Italy, and what a captive eats on it, and what a captive fetches who dies on the way. He looks at them as if them might die on him in the night.
+"Half," he says. "Half, and I'm robbing myself."
+-> hub
+
+=== haggle_fail
+"Everybody says that," he says. "Then the trader comes and pays it."
+-> hub
+
+=== bought
+~ set folk_levy 7; quest harvest bought; deed freed_captives; xp 100
+He gives you the cord, and then, after a moment, a heel of bread he had in his tunic. "For them," he says, and goes.
+-> END
+
+=== stolen
+~ set folk_levy 7; quest harvest stolen; deed freed_captives; xp 150
+He sleeps sitting up, with the rope round his wrist. You cut it a hand's width from his wrist, and nobody breathes, and you walk them out through the traders' tents as if you were taking them to water. In the morning he will tell the others that his captives ran. Captives run every night.
+-> END
+
+=== seen
+He isn't asleep. He shouts, and the next fire shouts, and there are men on you before you've got the knife back in your belt. Stealing a soldier's booty in his own camp is a hanging matter.
+
+They don't hang you. A hanged man fetches nothing, and you're sound. They strip you and walk you to the counting pen with the rest.
+~ set folk_self 8; quest the_count start
+~ capture alesia_harvest pen alesia_harvest hv_chest
+-> END
+
+=== fight
+~ fight
+He sees it in your face and gets his shield up. Nobody else wakes.
+-> END

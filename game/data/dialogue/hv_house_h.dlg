@@ -1,0 +1,86 @@
+// The house at Alesia (A3.5): Hermeros. The house's claim by name, the player's own
+// credit called in, joining it (and betraying it), and buying back what it bought.
+@speaker Hermeros
+=== start
+[quest house_alesia none] ~ quest house_alesia start
+~ clear hv_any8
+[flag folk_band=8] ~ set hv_any8
+[flag folk_levy=8] ~ set hv_any8
+[flag folk_dubnacos=8] ~ set hv_any8
+~ clear hv_any14
+[flag folk_band=14] ~ set hv_any14
+[flag folk_levy=14] ~ set hv_any14
+[flag folk_dubnacos=14] ~ set hv_any14
+[!flag house_broken] Hermeros has the house's camp under the rampart: a row of tents, a table with a purse, and buyers going out all down the lines. He looks up from his day book and knows you.
+[flag house_broken] Hermeros has a tent and a table, and the house's day book on his knee. That's all that's left. He looks up and knows you.
+-> hub
+
+=== hub
+* "Is this what you wanted?" -> humane
+* [flag folk_line=11, !flag house_void] "Brigodunon's line." -> line
+* [flag credit_bought, !flag purse_shut] "I hold the house's credit. I'm calling it. Here, in front of them." -> call
+* [flag house_factor, !flag hv_joined, flag hv_any8] "I'm the house's factor. Buy Brigodunon's people, on the house's account, for me." -> join
+* [flag dan_partner, !flag house_factor, !flag hv_joined, flag hv_any8] "I'm your partner's partner. Buy Brigodunon's people for me." -> join
+* [flag hv_joined, night, !flag house_betrayed, flag hv_any14] (Take the key to the pen from his table while he sleeps.) -> betray
+* [flag hv_any14, !flag hv_joined, silver 120] "Sell me back Brigodunon's people. A hundred and twenty silver." -> buyback ~ silver -120
+* [flag hv_any14, !flag hv_joined, !flag house_void] "Sell them back to Brigodunon. Put it on the line." -> online
+* [night] (Draw your knife.) -> kill
+* "Goodbye." -> END
+
+=== humane
+"I was bought at Delos, when I was eleven," Hermeros says. "In a market much like this, but with better weather." He doesn't look at the lines. "I don't tell myself it's kinder. I tell myself it's business, and business pays for my freedom every year."
+-> hub
+
+=== line
+"Brigodunon is on the house's book by name, under a contract with the army's quartermasters," Hermeros says. "When Brigodunon's people come up for sale, the house has the first claim on them. That isn't cruelty. It's a contract." He spreads his hands. "Show me a better piece of paper and I'll tear mine up."
+-> hub
+
+=== call
+~ set purse_shut; clear house_bidding; quest house_alesia shut; xp 150
+You say it loudly enough for the soldiers in the line to hear: the house's silver is yours, lent and called, and you want it back today. Hermeros looks at you for a long time. Then he closes the purse and ties it.
+
+Nobody will take the house's coin after that. The house can't buy.
+-> END
+
+=== join
+~ set hv_joined; quest house_alesia joined; quest harvest house; deed joined_house; xp 100
+[flag folk_band=8] ~ set folk_band 14
+[flag folk_levy=8] ~ set folk_levy 14
+[flag folk_dubnacos=8] ~ set folk_dubnacos 14
+Hermeros nods, as if he'd been expecting it, and sends a freedman with the purse. Brigodunon's people come off the soldiers' ropes and go into the house's pen, at the house's price, which is the price Hermeros says.
+
+"They're yours," he says. "On the house's book, against your share. Nobody will touch them." He writes it down. "Nobody but you."
+-> END
+
+=== betray
+~ set house_betrayed; quest house_alesia betrayed; deed freed_captives; renown 2; xp 200
+[flag folk_band=14] ~ set folk_band 7
+[flag folk_levy=14] ~ set folk_levy 7
+[flag folk_dubnacos=14] ~ set folk_dubnacos 7
+The key is where it always is, on its thong, under his tablet. You open the pen and walk Brigodunon's people out past the house's own guards, who know you as the house's partner and nod.
+
+By morning everybody in the traders' camp knows what the house's partner did. The house's credit was never worth much. Now it's worth nothing.
+-> END
+
+=== buyback
+~ quest house_alesia bought_back; quest harvest bought; deed freed_captives; xp 100
+[flag folk_band=14] ~ set folk_band 7
+[flag folk_levy=14] ~ set folk_levy 7
+[flag folk_dubnacos=14] ~ set folk_dubnacos 7
+Hermeros counts the silver and writes it down. "Sold back to Brigodunon," he says, "at a modest profit." The house's guards open the pen.
+-> END
+
+=== online
+~ quest house_alesia bought_back; quest harvest house; set folk_line 11; set line_rewritten; xp 50
+[flag folk_band=14] ~ set folk_band 7
+[flag folk_levy=14] ~ set folk_levy 7
+[flag folk_dubnacos=14] ~ set folk_dubnacos 7
+Hermeros smiles, for the first time. "On Brigodunon's line," he says. "At the usual interest." He writes it in the book, under the old entry, in the same hand.
+
+The house bought Brigodunon's people from Rome for nearly nothing, and has sold them back to Brigodunon for a debt. It's the oldest trade the house has. It's the one it came to Gaul to do.
+-> END
+
+=== kill
+~ fight
+He sees the knife and doesn't call out at first. Then he does.
+-> END

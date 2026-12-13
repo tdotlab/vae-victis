@@ -1,0 +1,12 @@
+// The player as captive (A3.5): the counting pen under the rampart.
+@speaker The counting pen
+=== start
+[quest the_count none] ~ quest the_count start
+[quest harvest none] ~ quest harvest start
+They walk you down the hill with everyone else and across the plain, through Caesar's lines, by a gate in the rampart you've only seen from the other side. Then into a pen of stakes with a few hundred others, to wait for the tribune's table.
+
+Everything you had is in a chest by that table. There's one gap in the palisade, and a legionary standing in it.
+[flag folk_levy=8] They took the two children off at the gate, to a soldier of their own. You saw them go.
+
+Tomorrow or the day after, you will be some soldier's share of Alesia, and the soldier will sell you to whoever's buying.
+-> END

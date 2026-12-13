@@ -1,0 +1,13 @@
+// The house bought the captive player at the sale (A3.5), and sells them back
+// to Brigodunon: the original con, come full circle.
+@speaker The house of Vettius
+=== start
+~ set folk_self 7; set sold_back; set gear_back_harvest; set folk_line 11; set line_rewritten; quest the_count done_sold_back done; xp 50
+In the morning a freedman of the house of Vettius comes to the soldiers' lines with a purse and a tablet and buys you, cheaply, with forty others. That afternoon you're taken out of the house's pen and stood in front of the house's table.
+
+[!flag vettius_dead] "Brigodunon of the Cadurci," Vettius says, reading. "I thought so." He writes something under the old entry. "Sold back to Brigodunon, at cost, plus the usual interest. You'll find your things in the sack. Go home. Tell them what they owe."
+[flag vettius_dead] "Brigodunon of the Cadurci," Hermeros says, reading. "There's an entry for that." He writes something under the old one. "Sold back to Brigodunon, at cost, plus the usual interest. Your things are in the sack. Go home. Tell them what they owe."
+
+It's the oldest trade the house has. You know it better than anyone.
+~ travel alesia_harvest start
+-> END

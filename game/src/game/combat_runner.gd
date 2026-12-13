@@ -18,7 +18,7 @@ var duel_with: Actor = null        # a one-on-one: nobody else joins
 var duel_flag := ""                # set if the player wins it
 ## A battle: the player's corner of a bigger fight (map def "battles": {id:
 ## {"turns", "goal", "win_flag", "fled_flag", "after", "waves": [{"turn",
-## "template", "n", "mark", "ally"}]}}). Waves come in at their marks on their
+## "template", "n", "mark", "ally", "if"}]}}). Waves come in at their marks on their
 ## turns; it is won by lasting the turns, reaching the goal mark, or seeing
 ## off every wave; leaving by an exit sets fled_flag. "after" opens when it ends.
 var battle: Dictionary = {}
@@ -116,6 +116,9 @@ func _spawn_waves(turn: int) -> void:
 		i += 1
 		if int(w.get("turn", 0)) != turn:
 			continue
+		# "if": dialogue conditions; a wave whose conditions fail never comes.
+		if w.has("if") and not Dialogue.all_true(Game.state, w["if"]):
+			continue
 		for k in range(int(w.get("n", 1))):
 			var uid := "%s_w%d_%d" % [battle_id, i, k]
 			var a := map.spawn_actor(String(w["template"]), uid, map.map.mark(String(w["mark"])))
@@ -135,7 +138,7 @@ func _spawn_waves(turn: int) -> void:
 
 func _waves_pending() -> bool:
 	for w in battle.get("waves", []):
-		if int(w.get("turn", 0)) > round_no:
+		if int(w.get("turn", 0)) > round_no and (not w.has("if") or Dialogue.all_true(Game.state, w["if"])):
 			return true
 	return false
 

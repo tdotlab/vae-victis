@@ -1,0 +1,21 @@
+{
+ "_comment": "Act III end slides (A3.5 starts it with the coffle; A3.6 fills it in): the first slide in each group whose conditions hold is shown (src/core/endings.gd). Opened by hv_coffle.dlg and the home-coming.",
+ "title": "Vae Victis",
+ "button": "The end",
+ "final": true,
+ "slides": [
+  {
+   "group": "player",
+   "if": [
+    "flag coffle_end"
+   ],
+   "title": "You",
+   "text": "You were sold at Massilia in the winter, to a man who owned a farm in Etruria, and you worked his vines until you couldn't. Nobody at Brigodunon ever knew which road you took. Your name is in a trader's book somewhere, spelled wrong."
+  },
+  {
+   "group": "player",
+   "title": "You",
+   "text": "You went home from Alesia by the long road, the way everybody did who could."
+  }
+ ]
+}

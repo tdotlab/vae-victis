@@ -16,8 +16,14 @@ Lucterius waves the apple at you. "Brigodunon."
 
 === hub
 * "Will you be at Alesia?" -> alesia
+* [!flag luct_word] "If it comes to a counting, will you say Brigodunon is yours?" -> word
 * "Goodbye." -> END
 
 === alesia
 He looks north, up the road, for a long moment. "Somebody has to watch the south," he says. "When this is over, one way or the other, somebody has to be where Caesar isn't." He bites the apple. "There's a hill above the Oltis, on the Cadurci's side, with a spring at the bottom of it. Uxellodunum. You know it? A man could hold it for a year."
+-> hub
+
+=== word
+~ set luct_word
+Lucterius laughs. "A counting! Listen to him." Then he stops laughing. "Yes. If anybody asks, the Cadurci of Brigodunon are mine, and I am the king's, and the king is an Arvernian." He tosses you another apple. "For all the good it'll do. Romans count what they like."
 -> hub

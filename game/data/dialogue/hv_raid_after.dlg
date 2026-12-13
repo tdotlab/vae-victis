@@ -1,0 +1,29 @@
+// After the raid on the house's pen (A3.5).
+@speaker The house's pen
+=== start
+[flag raid_fled] -> fled
+~ quest house_alesia raided; deed freed_captives; xp 250
+[flag folk_band=14] ~ set folk_band 7
+[flag folk_levy=14] ~ set folk_levy 7
+[flag folk_dubnacos=14] ~ set folk_dubnacos 7
+The house's men are down or gone. You open the pen and Brigodunon's people come out of it, and a lot of other people too, more than you can count, into the dark.
+-> hub
+
+=== hub
+* [!flag vettius_dead] (Vettius's tent is twenty paces away.) -> kill_v
+* [!flag house_robbed_alesia] (The strongbox on the house's table.) -> purse
+* (Get out.) -> END
+
+=== kill_v
+~ set vettius_dead; quest house_vettius vettius_dead; honor -10; xp 50
+He's sitting up on his cot with a lamp and his tablets, as if he'd been waiting. He doesn't call for anyone. There's nobody left to call. Afterwards you can't remember if he said anything at all.
+-> hub
+
+=== purse
+~ set house_robbed_alesia; silver 150; xp 50
+The strongbox has the house's purse in it, and the contracts, and the day book. You take the purse. The paper you leave in the mud, where it can do what paper does.
+-> hub
+
+=== fled
+You got out with your life, and nothing else. The house will double its guards tomorrow, and the day after the coffles go south.
+-> END

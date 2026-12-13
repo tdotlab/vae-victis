@@ -1,0 +1,46 @@
+// Dannotalos at the harvest (A3.5): he claims "Aedui" by the dozen. As his
+// partner the player can have Brigodunon's people claimed with them: free of
+// Rome, and his.
+@speaker Dannotalos
+=== start
+~ clear hv_any8
+[flag folk_band=8] ~ set hv_any8
+[flag folk_levy=8] ~ set hv_any8
+[flag folk_dubnacos=8] ~ set hv_any8
+[flag dan_partner] Dannotalos sees you and lifts his tablet in greeting. "Partner," he says. "A good day for the Aedui. There are more of us every hour."
+[!flag dan_partner] Dannotalos sees you and smiles, as if you were an old friend he's been waiting for. "The Cadurcan," he says. "Come to see the Aedui go home?"
+Behind him, in the Aeduan pen, people sit in the mud waiting to be walked to Bibracte. Some of them are Aedui.
+-> hub
+
+=== hub
+* [flag dan_partner, flag hv_any8, !flag dan_claimed] "Brigodunon's people. Claim them as Aedui." -> claim
+* [!flag dan_partner, flag hv_any8, !flag dan_claimed, silver 60] "Sixty silver. Call Brigodunon's people Aedui." -> claim ~ silver -60
+* [!flag dan_partner, flag hv_any8, !flag dan_claimed, !flag dan_ask_tried, roll speech -10] "You owe Brigodunon. You know you do." -> claim | claim_no ~ set dan_ask_tried
+* [!flag dan_exposed, !flag dan_claimed] "Half your Aedui are Mandubii. I could tell the tribune." -> expose
+* "Goodbye." -> END
+
+=== claim
+~ set dan_claimed; quest harvest aedui; xp 100
+[flag folk_band=8] ~ set folk_band 15
+[flag folk_levy=8] ~ set folk_levy 15
+[flag folk_dubnacos=8] ~ set folk_dubnacos 15
+He walks to the tribune's table with his list and adds Brigodunon's names to it, in an Aeduan hand. The tribune doesn't look up. The Aedui are to be given back; the general wants them back. Brigodunon's people come off the soldiers' ropes and go into the Aeduan pen, and sit down in the mud with the others.
+
+"Free of Rome," Dannotalos says. He puts the tablet away. "And mine, of course. Somebody has to feed them on the road. They can work it off."
+-> END
+
+=== claim_no
+"I owe a great many people," Dannotalos says. "Brigodunon is very far down the list."
+-> hub
+
+=== expose
+* "I could. I won't." -> END
+* "I will." -> exposed
+
+=== exposed
+~ set dan_exposed; renown 2; standing aedui -10; xp 75
+[flag dan_partner] ~ set dan_betrayed
+You go to the tribune's table and tell him what the Aeduan pen is. The tribune listens, and sends a centurion, and the centurion walks along Dannotalos's Aedui asking each one a question in Aeduan, and about half of them go back to the right, onto the soldiers' ropes, crying.
+
+Dannotalos watches you the whole time. He doesn't say anything. He's writing.
+-> END

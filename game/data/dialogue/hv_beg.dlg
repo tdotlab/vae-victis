@@ -1,0 +1,44 @@
+// Before the surrender (A3.5): a broken house comes to the player. Buy back
+// the book, sell out the quartermasters, or beg.
+@speaker Vettius
+=== start
+~ set hv_beg_done
+A man in a plain good tunic is waiting for you, with two freedmen and a mule. It takes you a moment to know him. Vettius has got old.
+
+"You did this," he says, without heat. "The house is a tent now, and two freedmen, and a mule. I owe more than I will ever see. And when this hill falls there'll be fifty thousand people for sale under that rampart, and I can't buy one of them." He looks at you. "So I've come to you."
+* [item master_book] "You want your book." -> sell_book
+* [item book_pages, !item master_book] "You want your pages." -> sell_pages
+* "What are you offering?" -> sellout
+* "Get away from me." -> END
+
+=== sell_book
+"A hundred and twenty," he says. "It's all I have. It's worth more to me than to you."
+* "Done." -> sold ~ take master_book; silver 120; set book_sold
+* "No." -> END
+
+=== sell_pages
+"Sixty. For the copy. I can't have copies of my book walking about Gaul."
+* "Done." -> sold ~ take book_pages; silver 60; set book_sold
+* "No." -> END
+
+=== sold
+He puts it inside his tunic without looking at it. "Thank you," he says, and seems to mean it. Then he goes.
+-> END
+
+=== sellout
+"Two names," Vettius says. "The two quartermasters who sold me the general's booty in the spring, before there was any booty. They'll be at the harvest. The quaestor will be very interested in them." He shrugs. "They took my money. They can take their share of what comes after."
+* "And what do you want for them?" -> beg
+* "No." -> END
+
+=== beg
+"When it comes to the harvest," he says, "stay out of my way. That's all."
+* "All right." -> promised ~ set officers_named; set vettius_promise
+* "I can't promise that." -> named ~ set officers_named
+
+=== promised
+He nods, and gives you the names, written on a scrap of wax, and goes back to his mule.
+-> END
+
+=== named
+He looks at you for a while. Then he gives you the names anyway. "Somebody should have them," he says.
+-> END

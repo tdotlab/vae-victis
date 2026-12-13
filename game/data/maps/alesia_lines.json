@@ -312,6 +312,17 @@
     "!flag alesia_fallen",
     "quest wall_hungry none"
    ]
+  },
+  {
+   "id": "house_begs",
+   "dialogue": "hv_beg",
+   "if": [
+    "flag house_broken",
+    "!flag vettius_dead",
+    "!flag alesia_fallen",
+    "!flag hv_beg_done",
+    "day >= 262"
+   ]
   }
  ],
  "actors": [

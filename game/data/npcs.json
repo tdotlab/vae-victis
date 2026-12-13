@@ -5984,6 +5984,490 @@
     "hair_style": "short",
     "face": "beard"
    }
+  },
+  {
+   "id": "hv_tribune",
+   "name": "Military tribune",
+   "faction": "alesia_romans",
+   "ai": "idle",
+   "dialogue": "hv_tribune",
+   "essential": true,
+   "attrs": {
+    "STR": 6,
+    "WIT": 7,
+    "PRE": 7
+   },
+   "level": 5,
+   "skills": {
+    "latin": 80
+   },
+   "tags": [
+    "blades"
+   ],
+   "equip": [
+    "gladius",
+    "bronze_helmet"
+   ],
+   "silver": 0,
+   "xp": 0,
+   "desc": "A young man of good family with a wax tablet, sitting at a camp table with the whole of Gaul filing past him. He sorts them: Aedui to the left, Arverni to the left, everyone else to the right. He has been doing it since dawn.",
+   "look": {
+    "body": "roman",
+    "tunic": "#b8402a",
+    "shield": "#8a2a20",
+    "hair": "#2a2018",
+    "cloak": "#7a2a20"
+   }
+  },
+  {
+   "id": "hv_quaestor",
+   "name": "The quaestor's clerk",
+   "faction": "alesia_romans",
+   "ai": "idle",
+   "dialogue": "hv_quaestor",
+   "essential": true,
+   "attrs": {
+    "STR": 4,
+    "WIT": 8,
+    "PRE": 5
+   },
+   "level": 2,
+   "skills": {
+    "latin": 90
+   },
+   "silver": 0,
+   "xp": 0,
+   "desc": "The quaestor keeps the army's money and sells its booty, and this is the freedman who keeps the quaestor's books. Thin, careful, with three styluses behind his ear.",
+   "look": {
+    "body": "roman",
+    "tunic": "#c8bfa8",
+    "hair": "#3a2a1a",
+    "hair_style": "short"
+   }
+  },
+  {
+   "id": "hv_pen_guard",
+   "name": "Legionary at the pen",
+   "faction": "hv_pen",
+   "ai": "idle",
+   "dialogue": "hv_pen_guard",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 6
+   },
+   "level": 4,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet"
+   ],
+   "silver": 4,
+   "xp": 90,
+   "desc": "A legionary standing in the only gap in the counting pen's palisade, with his shield grounded and his eyes on the faces inside.",
+   "look": {
+    "body": "roman",
+    "tunic": "#8e3424",
+    "shield": "#8a2a20",
+    "hair": "#2a2018"
+   }
+  },
+  {
+   "id": "hv_soldier",
+   "name": "Legionary with a captive",
+   "faction": "hv_soldiers",
+   "ai": "idle",
+   "dialogue": "hv_filler",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 6
+   },
+   "level": 4,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet"
+   ],
+   "silver": 6,
+   "xp": 90,
+   "desc": "A legionary with a rope in his hand, and on the other end of it his share of Alesia.",
+   "look": {
+    "body": "roman",
+    "tunic": "#8e3424",
+    "shield": "#8a2a20",
+    "hair": "#2a2018"
+   }
+  },
+  {
+   "id": "hv_optio",
+   "name": "Optio",
+   "faction": "hv_optio",
+   "ai": "idle",
+   "dialogue": "hv_soldier_band",
+   "attrs": {
+    "STR": 7,
+    "END": 8,
+    "AGI": 6,
+    "WIT": 6
+   },
+   "level": 5,
+   "skills": {
+    "barter": 40
+   },
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet"
+   ],
+   "silver": 20,
+   "xp": 120,
+   "desc": "The centurion's second, a broad man with a staff and a head for sums. He has bought out his tent-mates' shares for a little each, and he has ten Cadurci on one rope.",
+   "look": {
+    "body": "roman",
+    "tunic": "#a03a28",
+    "shield": "#8a2a20",
+    "hair": "#2a2018"
+   }
+  },
+  {
+   "id": "hv_bound",
+   "name": "Captive on a rope",
+   "faction": "hv_bound",
+   "ai": "idle",
+   "dialogue": "hv_bound",
+   "attrs": {},
+   "silver": 0,
+   "xp": 0,
+   "desc": "A man of Brigodunon, tied by the wrists to the next man, with a Roman's mark scratched on a tag round his neck.",
+   "look": {
+    "tunic": "#4a6a8a",
+    "hair": "#b8985e",
+    "hair_style": "swept",
+    "face": "moustache"
+   }
+  },
+  {
+   "id": "hv_bound_child",
+   "name": "Child on a rope",
+   "faction": "hv_bound",
+   "ai": "idle",
+   "dialogue": "hv_bound",
+   "attrs": {},
+   "silver": 0,
+   "xp": 0,
+   "desc": "One of the two children Brigodunon sent to the king. They know your face.",
+   "look": {
+    "tunic": "#5a6a7a",
+    "hair": "#a87a40",
+    "hair_style": "short"
+   }
+  },
+  {
+   "id": "hv_bound_dub",
+   "name": "Dubnacos, on a rope",
+   "faction": "hv_bound",
+   "ai": "idle",
+   "dialogue": "hv_bound",
+   "attrs": {},
+   "silver": 0,
+   "xp": 0,
+   "desc": "Dubnacos, with his hands tied in front of him and nothing in them. Even like this he looks as if he's thinking about it.",
+   "look": {
+    "tunic": "#4a4a3a",
+    "cloak": "#2a2a28",
+    "hair": "#2a1a10",
+    "face": "moustache"
+   }
+  },
+  {
+   "id": "hv_vettius",
+   "name": "Vettius",
+   "faction": "vettius",
+   "ai": "idle",
+   "dialogue": "hv_house",
+   "kill_flag": "vettius_dead",
+   "kill_fx": [
+    "quest house_vettius vettius_dead"
+   ],
+   "attrs": {
+    "STR": 4,
+    "END": 5,
+    "WIT": 9,
+    "PRE": 7,
+    "PER": 7
+   },
+   "level": 3,
+   "skills": {
+    "latin": 90,
+    "barter": 80,
+    "speech": 60
+   },
+   "tags": [
+    "blades"
+   ],
+   "equip": [
+    "dagger"
+   ],
+   "silver": 60,
+   "xp": 60,
+   "desc": "Aulus Vettius Calvus, at a camp table in the mud with a wax tablet and a purse, buying. He looks older than he did at Cabillonum.",
+   "look": {
+    "body": "roman",
+    "tunic": "#e0d8c0",
+    "cloak": "#7a2a2a",
+    "hair": "#8a8a8a",
+    "hair_style": "short"
+   }
+  },
+  {
+   "id": "hv_hermeros",
+   "name": "Hermeros",
+   "faction": "vettius",
+   "ai": "idle",
+   "dialogue": "hv_house_h",
+   "attrs": {
+    "STR": 4,
+    "WIT": 8,
+    "PRE": 6
+   },
+   "level": 2,
+   "skills": {
+    "barter": 60,
+    "latin": 70
+   },
+   "silver": 60,
+   "xp": 40,
+   "desc": "The freedman from Avaricum, running the house now that there is no Vettius to run it. The same sun hat, the same folding stool, a bigger day book.",
+   "look": {
+    "body": "roman",
+    "tunic": "#c8bfa8",
+    "cloak": "#6a5a3a",
+    "hair": "#3a2a1a",
+    "hair_style": "short"
+   }
+  },
+  {
+   "id": "hv_house_man",
+   "name": "House guard",
+   "faction": "vettius",
+   "ai": "guard",
+   "dialogue": "hv_house_guard",
+   "attrs": {
+    "STR": 6,
+    "END": 6,
+    "AGI": 5
+   },
+   "level": 2,
+   "tags": [
+    "spears"
+   ],
+   "equip": [
+    "spear",
+    "club"
+   ],
+   "silver": 4,
+   "xp": 50,
+   "desc": "A Gaul the house hired by the month, with a spear and a club, to keep the house's property from walking off.",
+   "look": {
+    "tunic": "#6a5a3a",
+    "hair": "#8a6a3a",
+    "hair_style": "long",
+    "face": "moustache"
+   }
+  },
+  {
+   "id": "hv_demarchos",
+   "name": "Demarchos",
+   "faction": "greeks",
+   "ai": "idle",
+   "dialogue": "hv_demarchos",
+   "essential": true,
+   "attrs": {
+    "STR": 4,
+    "WIT": 9,
+    "PRE": 8,
+    "PER": 7
+   },
+   "level": 2,
+   "skills": {
+    "barter": 75,
+    "latin": 70,
+    "speech": 55
+   },
+   "equip": [
+    "dagger"
+   ],
+   "silver": 0,
+   "xp": 0,
+   "desc": "The Massiliot banker from Cabillonum, in the same white cloak, with mud to the knee. He has come to see that the bankers' silver doesn't buy anything it shouldn't.",
+   "look": {
+    "body": "roman",
+    "tunic": "#e8e0c8",
+    "cloak": "#2a5a8a",
+    "cloak2": "#d8c070",
+    "hair": "#4a4a4a",
+    "hair_style": "short",
+    "face": "beard"
+   }
+  },
+  {
+   "id": "hv_dannotalos",
+   "name": "Dannotalos",
+   "faction": "dannotalos",
+   "ai": "idle",
+   "leader": true,
+   "dialogue": "hv_dannotalos",
+   "kill_flag": "dannotalos_dead",
+   "kill_fx": [
+    "quest partner done_dead done",
+    "quest house_vettius partner_dead"
+   ],
+   "attrs": {
+    "STR": 5,
+    "END": 6,
+    "AGI": 5,
+    "PER": 7,
+    "WIT": 9,
+    "PRE": 9,
+    "FOR": 6
+   },
+   "level": 4,
+   "skills": {
+    "speech": 75,
+    "barter": 80,
+    "latin": 60,
+    "blades": 45
+   },
+   "tags": [
+    "blades",
+    "speech"
+   ],
+   "equip": [
+    "gallic_sword",
+    "mail_shirt"
+   ],
+   "silver": 60,
+   "xp": 120,
+   "desc": "Dannotalos, in a clean cloak among the mud, with a Roman tablet in one hand and a list of names in the other. Every name on it is Aeduan this morning.",
+   "look": {
+    "tunic": "#6a2a3a",
+    "cloak": "#2a2a4a",
+    "cloak2": "#c8a040",
+    "hair": "#8a6a3a",
+    "hair_style": "long",
+    "face": "moustache",
+    "torc": "gold"
+   }
+  },
+  {
+   "id": "hv_cintillus",
+   "name": "Cintillus",
+   "faction": "alesia_romans",
+   "ai": "idle",
+   "dialogue": "hv_cintillus",
+   "essential": true,
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 6,
+    "PER": 6,
+    "WIT": 5,
+    "PRE": 5
+   },
+   "level": 4,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet"
+   ],
+   "silver": 0,
+   "xp": 0,
+   "desc": "Cintillus, back with the standards in a Roman helmet, with a rope in his hand like every other man in the army. There's nobody on the end of it yet.",
+   "look": {
+    "body": "roman",
+    "tunic": "#8e3424",
+    "shield": "#8a2a20",
+    "hair": "#7a5a3a"
+   }
+  },
+  {
+   "id": "hv_legion_levy",
+   "name": "Legionary with a captive",
+   "faction": "hv_s_levy",
+   "ai": "idle",
+   "dialogue": "hv_filler",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 6
+   },
+   "level": 4,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet"
+   ],
+   "silver": 6,
+   "xp": 90,
+   "desc": "A legionary with a rope in his hand, and on the other end of it his share of Alesia.",
+   "look": {
+    "body": "roman",
+    "tunic": "#8e3424",
+    "shield": "#8a2a20",
+    "hair": "#2a2018"
+   }
+  },
+  {
+   "id": "hv_legion_dub",
+   "name": "Legionary with a captive",
+   "faction": "hv_s_dub",
+   "ai": "idle",
+   "dialogue": "hv_filler",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 6
+   },
+   "level": 4,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet"
+   ],
+   "silver": 6,
+   "xp": 90,
+   "desc": "A legionary with a rope in his hand, and on the other end of it his share of Alesia.",
+   "look": {
+    "body": "roman",
+    "tunic": "#8e3424",
+    "shield": "#8a2a20",
+    "hair": "#2a2018"
+   }
   }
  ]
 }

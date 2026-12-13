@@ -320,6 +320,11 @@
    "entry": "outside",
    "map_by_flag": [
     {
+     "flag": "alesia_fallen",
+     "map": "alesia_harvest",
+     "entry": "world"
+    },
+    {
      "flag": "relief_come",
      "map": "alesia_relief",
      "entry": "world"

@@ -1,0 +1,925 @@
+{
+ "id": "alesia_harvest",
+ "name": "The traders' camp",
+ "default": "grass",
+ "legend": {
+  ";": "meadow",
+  ".": "grass",
+  ",": "dirt",
+  "_": "road",
+  "R": "rampart",
+  "K": "trench",
+  "T": "tent",
+  "W": "woodpile",
+  "h": "hearth",
+  "x": "crate",
+  "t": "table",
+  "A": "altar",
+  "p": "palisade",
+  "f": "fence",
+  "w": "wall_wood",
+  "b": "bush",
+  "Q": "tree",
+  "C": "cart",
+  "u": "mud",
+  "0": {
+   "terrain": "road",
+   "mark": "lines"
+  },
+  "1": {
+   "terrain": "road",
+   "mark": "world"
+  },
+  "2": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "3": {
+   "terrain": "grass",
+   "mark": "tribune"
+  },
+  "4": {
+   "terrain": "grass",
+   "mark": "quaestor"
+  },
+  "5": {
+   "terrain": "dirt",
+   "mark": "hv_chest"
+  },
+  "6": {
+   "terrain": "dirt",
+   "mark": "pen_gate"
+  },
+  "7": {
+   "terrain": "dirt",
+   "mark": "pen"
+  },
+  "8": {
+   "terrain": "dirt",
+   "mark": "pc1"
+  },
+  "9": {
+   "terrain": "dirt",
+   "mark": "pc2"
+  },
+  "!": {
+   "terrain": "dirt",
+   "mark": "pc3"
+  },
+  "#": {
+   "terrain": "dirt",
+   "mark": "pc4"
+  },
+  "$": {
+   "terrain": "dirt",
+   "mark": "pc5"
+  },
+  "%": {
+   "terrain": "grass",
+   "mark": "cint"
+  },
+  "&": {
+   "terrain": "dirt",
+   "mark": "s_band"
+  },
+  "*": {
+   "terrain": "grass",
+   "mark": "cb1"
+  },
+  "+": {
+   "terrain": "grass",
+   "mark": "cb2"
+  },
+  "<": {
+   "terrain": "grass",
+   "mark": "cb3"
+  },
+  "=": {
+   "terrain": "grass",
+   "mark": "cb4"
+  },
+  ">": {
+   "terrain": "grass",
+   "mark": "s_levy"
+  },
+  "?": {
+   "terrain": "grass",
+   "mark": "cl1"
+  },
+  "^": {
+   "terrain": "grass",
+   "mark": "cl2"
+  },
+  "|": {
+   "terrain": "grass",
+   "mark": "s_dub"
+  },
+  "B": {
+   "terrain": "grass",
+   "mark": "cd"
+  },
+  "D": {
+   "terrain": "dirt",
+   "mark": "f1"
+  },
+  "E": {
+   "terrain": "grass",
+   "mark": "fc1"
+  },
+  "F": {
+   "terrain": "meadow",
+   "mark": "f2"
+  },
+  "G": {
+   "terrain": "dirt",
+   "mark": "fc2"
+  },
+  "H": {
+   "terrain": "grass",
+   "mark": "f3"
+  },
+  "I": {
+   "terrain": "dirt",
+   "mark": "fc3"
+  },
+  "J": {
+   "terrain": "grass",
+   "mark": "f4"
+  },
+  "L": {
+   "terrain": "grass",
+   "mark": "fc4"
+  },
+  "M": {
+   "terrain": "grass",
+   "mark": "house"
+  },
+  "N": {
+   "terrain": "grass",
+   "mark": "hg1"
+  },
+  "O": {
+   "terrain": "grass",
+   "mark": "hg2"
+  },
+  "S": {
+   "terrain": "dirt",
+   "mark": "hpen_gate"
+  },
+  "U": {
+   "terrain": "grass",
+   "mark": "hpen_out"
+  },
+  "V": {
+   "terrain": "dirt",
+   "mark": "hpen_in"
+  },
+  "X": {
+   "terrain": "dirt",
+   "mark": "hp1"
+  },
+  "Y": {
+   "terrain": "dirt",
+   "mark": "hp2"
+  },
+  "Z": {
+   "terrain": "dirt",
+   "mark": "hp3"
+  },
+  "g": {
+   "terrain": "dirt",
+   "mark": "hpc1"
+  },
+  "i": {
+   "terrain": "dirt",
+   "mark": "hpc2"
+  },
+  "j": {
+   "terrain": "dirt",
+   "mark": "hpc3"
+  },
+  "m": {
+   "terrain": "dirt",
+   "mark": "hpc4"
+  },
+  "n": {
+   "terrain": "grass",
+   "mark": "raid_allies"
+  },
+  "q": {
+   "terrain": "grass",
+   "mark": "banker"
+  },
+  "v": {
+   "terrain": "grass",
+   "mark": "dan"
+  },
+  "y": {
+   "terrain": "grass",
+   "mark": "da1"
+  },
+  "z": {
+   "terrain": "grass",
+   "mark": "da2"
+  },
+  "a": {
+   "terrain": "dirt",
+   "mark": "dc1"
+  },
+  "c": {
+   "terrain": "dirt",
+   "mark": "dc2"
+  },
+  "k": {
+   "terrain": "dirt",
+   "mark": "dc3"
+  },
+  "d": {
+   "terrain": "grass",
+   "mark": "coffle1"
+  },
+  "e": {
+   "terrain": "grass",
+   "mark": "coffle2"
+  },
+  "l": {
+   "terrain": "grass",
+   "mark": "coffle3"
+  },
+  "o": {
+   "terrain": "grass",
+   "mark": "coffle4"
+  }
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRR00RRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRR__RRRRRRRRRRRRRRRRRRRRRRR",
+  "KKKKKKKKKKKKKKKKKKKKKKK__KKKKKKKKKKKKKKKKKKKKKKK",
+  ".......,...,.........;.__..;.........,..........",
+  "............T..T..T....__..,.....T..T..T........",
+  "..............,........__...........,.;.......;.",
+  "u.....u.....5;.........__.....t.,.....u...xx....",
+  "...,..........3tt4.....__.....q.u..Mt......,....",
+  ".u..,..................__....u.,.N..,..O........",
+  ".......................__;...u,..............,..",
+  "....ppppp6pppp..u......__..uh....u..,.........u.",
+  ",...p,,,,,,,,p...;...A,__.............fffffffff.",
+  "....p,8,,,,9,p........%__........,.;..f,,,,,,,f.",
+  ".u..p,,,,7,,,p....h;...__......,....;.f,X,,,m,f.",
+  "....p,,,,,,#,p.........__......u..n...f,,g,,,,f.",
+  "....p,!,$,,,,p.......;,__...u.......U.S,,,V,Z,f.",
+  "..u.pppppppppp....;...._2.............f,,,,i,,f,",
+  "______________________________________f,Y,j,,,f_",
+  ".u.,..,..........,u....__..;.,....,...f,,,,,,,f.",
+  ",...................,.,__....;........fffffffff.",
+  "..................&....__...>..HI..........,....",
+  "..........;.hu...*+<=,;__..?^...................",
+  ";....,......,.J......,.__...,u.;.....y..v..z...;",
+  ".u........u...L........__..........fffff,ffff...",
+  ".......................__u...DE....f,,,,,,,,f...",
+  "..............;....|B..__...u;.h...f,,a,,,,,f...",
+  "....;u................,__d;........f,,,,,c,,f...",
+  "...u...........FG......__e,......,,f,,,k,,,,f...",
+  "...............,..,....__l.........f,,,,,,,,f...",
+  ".;.,......,....u.......__,oC.C.C...ffffffffff.,.",
+  "..;.........u....,.....__....,....,.............",
+  ".u.........,....,......11..................,,..."
+ ],
+ "arrive_text": "The traders' camp, under the rampart of Caesar's lines.",
+ "phase_texts": [
+  {
+   "id": "waiting",
+   "if": [
+    "!flag alesia_fallen"
+   ],
+   "covers": [],
+   "text": "Under the rampart of Caesar's lines, where the traders have camped all through the siege, waiting. Their tents are full and their purses are full, and there is nothing to buy yet."
+  },
+  {
+   "id": "harvest",
+   "if": [
+    "flag alesia_fallen",
+    "!flag the_sale"
+   ],
+   "covers": [
+    "waiting"
+   ],
+   "text": "The plain under the rampart is a market with no stalls. Every soldier in the army has one captive on a rope, and every trader in Gaul has come to buy."
+  },
+  {
+   "id": "sale",
+   "if": [
+    "flag the_sale",
+    "!flag coffles_gone"
+   ],
+   "covers": [
+    "waiting",
+    "harvest"
+   ],
+   "text": "The soldiers have sold what they were given. The captives stand in lines by the road, chained by the neck in tens, with a trader's mark on the first man of each line."
+  },
+  {
+   "id": "gone",
+   "if": [
+    "flag coffles_gone"
+   ],
+   "covers": [
+    "waiting",
+    "harvest",
+    "sale"
+   ],
+   "text": "The coffles have gone south. The mud between the tents is trodden flat, and there is nobody left to buy."
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "pen_first",
+   "dialogue": "hv_pen_arrive",
+   "if": [
+    "flag folk_self=8"
+   ]
+  },
+  {
+   "id": "harvest_first",
+   "dialogue": "hv_arrive",
+   "if": [
+    "flag alesia_fallen",
+    "!flag folk_self=8"
+   ]
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "sold_back",
+   "dialogue": "hv_sold_back",
+   "if": [
+    "flag folk_self=14"
+   ]
+  },
+  {
+   "id": "coffle",
+   "dialogue": "hv_coffle",
+   "if": [
+    "flag folk_self=9"
+   ]
+  },
+  {
+   "id": "cut_band",
+   "dialogue": "hv_cut",
+   "if": [
+    "flag hv_s_band_dead",
+    "flag folk_band=8"
+   ]
+  },
+  {
+   "id": "cut_levy",
+   "dialogue": "hv_cut",
+   "if": [
+    "flag hv_s_levy_dead",
+    "flag folk_levy=8"
+   ]
+  },
+  {
+   "id": "cut_dub",
+   "dialogue": "hv_cut",
+   "if": [
+    "flag hv_s_dub_dead",
+    "flag folk_dubnacos=8"
+   ]
+  },
+  {
+   "id": "pen_guard_down",
+   "dialogue": "hv_pen_open",
+   "if": [
+    "flag pen_guard_dead",
+    "flag folk_self=8"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "uid": "hv_tribune",
+   "template": "hv_tribune",
+   "mark": "tribune",
+   "dialogue": "hv_tribune",
+   "if_flag": "alesia_fallen"
+  },
+  {
+   "uid": "hv_quaestor",
+   "template": "hv_quaestor",
+   "mark": "quaestor",
+   "dialogue": "hv_quaestor",
+   "if_flag": "alesia_fallen"
+  },
+  {
+   "uid": "hv_pen_guard",
+   "template": "hv_pen_guard",
+   "mark": "pen_gate",
+   "dialogue": "hv_pen_guard",
+   "kill_flag": "pen_guard_dead",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "coffles_gone"
+  },
+  {
+   "uid": "hv_pc1",
+   "template": "pens_captive",
+   "mark": "pc1",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_pc2",
+   "template": "pens_captive_f",
+   "mark": "pc2",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_pc3",
+   "template": "pens_captive",
+   "mark": "pc3",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_pc4",
+   "template": "pens_captive_f",
+   "mark": "pc4",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_pc5",
+   "template": "pens_captive",
+   "mark": "pc5",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_cintillus",
+   "template": "hv_cintillus",
+   "mark": "cint",
+   "dialogue": "hv_cintillus",
+   "if_flag": [
+    "alesia_fallen",
+    "cint_standards"
+   ],
+   "unless_flag": [
+    "cint_dead",
+    "coffles_gone"
+   ]
+  },
+  {
+   "uid": "hv_s_band",
+   "template": "hv_optio",
+   "mark": "s_band",
+   "dialogue": "hv_soldier_band",
+   "kill_flag": "hv_s_band_dead",
+   "if": [
+    "flag folk_band=8"
+   ]
+  },
+  {
+   "uid": "hv_cb1",
+   "template": "hv_bound",
+   "mark": "cb1",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_band=8"
+   ]
+  },
+  {
+   "uid": "hv_cb2",
+   "template": "hv_bound",
+   "mark": "cb2",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_band=8"
+   ]
+  },
+  {
+   "uid": "hv_cb3",
+   "template": "hv_bound",
+   "mark": "cb3",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_band=8"
+   ]
+  },
+  {
+   "uid": "hv_cb4",
+   "template": "hv_bound",
+   "mark": "cb4",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_band=8"
+   ]
+  },
+  {
+   "uid": "hv_s_levy",
+   "template": "hv_legion_levy",
+   "mark": "s_levy",
+   "dialogue": "hv_soldier_levy",
+   "kill_flag": "hv_s_levy_dead",
+   "if": [
+    "flag folk_levy=8"
+   ]
+  },
+  {
+   "uid": "hv_cl1",
+   "template": "hv_bound_child",
+   "mark": "cl1",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_levy=8"
+   ]
+  },
+  {
+   "uid": "hv_cl2",
+   "template": "hv_bound_child",
+   "mark": "cl2",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_levy=8"
+   ]
+  },
+  {
+   "uid": "hv_s_dub",
+   "template": "hv_legion_dub",
+   "mark": "s_dub",
+   "dialogue": "hv_soldier_dubnacos",
+   "kill_flag": "hv_s_dub_dead",
+   "if": [
+    "flag folk_dubnacos=8"
+   ]
+  },
+  {
+   "uid": "hv_cd",
+   "template": "hv_bound_dub",
+   "mark": "cd",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_dubnacos=8"
+   ]
+  },
+  {
+   "uid": "hv_f1",
+   "template": "hv_soldier",
+   "mark": "f1",
+   "dialogue": "hv_filler",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_fc1",
+   "template": "pens_captive",
+   "mark": "fc1",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_f2",
+   "template": "hv_soldier",
+   "mark": "f2",
+   "dialogue": "hv_filler",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_fc2",
+   "template": "pens_captive_f",
+   "mark": "fc2",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_f3",
+   "template": "hv_soldier",
+   "mark": "f3",
+   "dialogue": "hv_filler",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_fc3",
+   "template": "pens_captive",
+   "mark": "fc3",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_f4",
+   "template": "hv_soldier",
+   "mark": "f4",
+   "dialogue": "hv_filler",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_fc4",
+   "template": "pens_captive_f",
+   "mark": "fc4",
+   "dialogue": "hv_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "the_sale"
+  },
+  {
+   "uid": "hv_vettius",
+   "template": "hv_vettius",
+   "mark": "house",
+   "dialogue": "hv_house",
+   "unless_flag": "vettius_dead"
+  },
+  {
+   "uid": "hv_hermeros",
+   "template": "hv_hermeros",
+   "mark": "house",
+   "dialogue": "hv_house_h",
+   "kill_flag": "hermeros_dead",
+   "if_flag": "vettius_dead",
+   "unless_flag": "hermeros_dead"
+  },
+  {
+   "uid": "hv_hg1",
+   "template": "lines_german",
+   "mark": "hg1",
+   "dialogue": "hv_house_guard",
+   "if_flag": "germans_house"
+  },
+  {
+   "uid": "hv_hg2",
+   "template": "lines_german",
+   "mark": "hg2",
+   "dialogue": "hv_house_guard",
+   "if_flag": "germans_house"
+  },
+  {
+   "uid": "hv_hg1g",
+   "template": "hv_house_man",
+   "mark": "hg1",
+   "dialogue": "hv_house_guard",
+   "unless_flag": [
+    "germans_house",
+    "house_broken"
+   ]
+  },
+  {
+   "uid": "hv_gate",
+   "template": "hv_house_man",
+   "mark": "hpen_gate",
+   "dialogue": "hv_house_gate",
+   "if_flag": "the_sale",
+   "unless_flag": [
+    "raid_won",
+    "coffles_gone"
+   ]
+  },
+  {
+   "uid": "hv_hpc1",
+   "template": "hv_bound",
+   "mark": "hpc1",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_band=14"
+   ]
+  },
+  {
+   "uid": "hv_hpc2",
+   "template": "hv_bound",
+   "mark": "hpc2",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_band=14"
+   ]
+  },
+  {
+   "uid": "hv_hpc3",
+   "template": "hv_bound_child",
+   "mark": "hpc3",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_levy=14"
+   ]
+  },
+  {
+   "uid": "hv_hpc4",
+   "template": "hv_bound_dub",
+   "mark": "hpc4",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_dubnacos=14"
+   ]
+  },
+  {
+   "uid": "hv_demarchos",
+   "template": "hv_demarchos",
+   "mark": "banker",
+   "dialogue": "hv_demarchos",
+   "if_flag": [
+    "credit_called",
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "hv_dan",
+   "template": "hv_dannotalos",
+   "mark": "dan",
+   "dialogue": "hv_dannotalos",
+   "if_flag": [
+    "dan_partner",
+    "alesia_fallen"
+   ],
+   "unless_flag": [
+    "dannotalos_dead",
+    "coffles_gone"
+   ]
+  },
+  {
+   "uid": "hv_dan_r",
+   "template": "hv_dannotalos",
+   "mark": "dan",
+   "dialogue": "hv_dannotalos",
+   "if_flag": [
+    "dannotalos_rises",
+    "alesia_fallen"
+   ],
+   "unless_flag": [
+    "dan_partner",
+    "dannotalos_dead",
+    "coffles_gone"
+   ]
+  },
+  {
+   "uid": "hv_da1",
+   "template": "house_spearman",
+   "mark": "da1",
+   "dialogue": "hv_aeduan",
+   "if_flag": "alesia_fallen",
+   "unless_flag": [
+    "dannotalos_dead",
+    "coffles_gone"
+   ]
+  },
+  {
+   "uid": "hv_dc1",
+   "template": "pens_captive",
+   "mark": "dc1",
+   "dialogue": "hv_aedui_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "coffles_gone"
+  },
+  {
+   "uid": "hv_dc2",
+   "template": "pens_captive_f",
+   "mark": "dc2",
+   "dialogue": "hv_aedui_captive",
+   "if_flag": "alesia_fallen",
+   "unless_flag": "coffles_gone"
+  },
+  {
+   "uid": "hv_dc3",
+   "template": "hv_bound",
+   "mark": "dc3",
+   "dialogue": "hv_bound",
+   "if": [
+    "flag folk_band=15"
+   ]
+  },
+  {
+   "uid": "hv_co1",
+   "template": "pens_captive",
+   "mark": "coffle1",
+   "dialogue": "hv_coffle_man",
+   "if_flag": "the_sale",
+   "unless_flag": "coffles_gone"
+  },
+  {
+   "uid": "hv_co2",
+   "template": "pens_captive_f",
+   "mark": "coffle2",
+   "dialogue": "hv_coffle_man",
+   "if_flag": "the_sale",
+   "unless_flag": "coffles_gone"
+  },
+  {
+   "uid": "hv_co3",
+   "template": "pens_captive",
+   "mark": "coffle3",
+   "dialogue": "hv_coffle_man",
+   "if_flag": "the_sale",
+   "unless_flag": "coffles_gone"
+  },
+  {
+   "uid": "hv_co4",
+   "template": "hv_soldier",
+   "mark": "coffle4",
+   "dialogue": "hv_filler",
+   "if_flag": "the_sale",
+   "unless_flag": "coffles_gone"
+  }
+ ],
+ "containers": [
+  {
+   "mark": "hv_chest",
+   "name": "A chest by the tribune's table",
+   "items": [],
+   "owner": "hv_tribune",
+   "lock": 45,
+   "free_if": "gear_back_harvest"
+  }
+ ],
+ "triggers": [],
+ "exits": [
+  {
+   "mark": "lines",
+   "to": "map:alesia_lines",
+   "entry": "start",
+   "label": "Through the gate, into the lines"
+  },
+  {
+   "mark": "world",
+   "to": "world",
+   "label": "South, down the road"
+  }
+ ],
+ "battles": {
+  "raid": {
+   "turns": 8,
+   "goal": "hpen_in",
+   "win_flag": "raid_won",
+   "fled_flag": "raid_fled",
+   "after": "hv_raid_after",
+   "say": "Over the fence, in the dark. Somebody in the house's camp shouts.",
+   "no_end": "There's no waiting this out. Get into the pen, or get out of the camp.",
+   "end_say_won": "You're inside the pen, and the house's men have stopped coming.",
+   "end_say_fled": "You got out of the house's camp. Behind you they're lighting every torch they have.",
+   "waves": [
+    {
+     "turn": 0,
+     "template": "lines_german",
+     "n": 3,
+     "mark": "hp1",
+     "if": [
+      "flag germans_house"
+     ]
+    },
+    {
+     "turn": 0,
+     "template": "hv_house_man",
+     "n": 3,
+     "mark": "hp1",
+     "if": [
+      "!flag germans_house"
+     ]
+    },
+    {
+     "turn": 0,
+     "template": "pens_german",
+     "n": 3,
+     "mark": "raid_allies",
+     "ally": true,
+     "if": [
+      "flag germans_hired"
+     ],
+     "say": "Gundo's countrymen come over the fence beside you, the ones you hired."
+    },
+    {
+     "turn": 0,
+     "template": "pens_german",
+     "n": 2,
+     "mark": "raid_allies",
+     "ally": true,
+     "if": [
+      "flag germans_used",
+      "!flag germans_hired"
+     ]
+    },
+    {
+     "turn": 2,
+     "template": "hv_house_man",
+     "n": 2,
+     "mark": "hp3",
+     "say": "More of the house's men, from the tents, with clubs."
+    },
+    {
+     "turn": 4,
+     "template": "lines_german",
+     "n": 2,
+     "mark": "hp2",
+     "if": [
+      "flag germans_house"
+     ],
+     "say": "The house's Germans, the ones it bought from the camp on the Arar."
+    }
+   ]
+  }
+ }
+}

@@ -44,7 +44,7 @@ Act III, in build order (designed 2026-12-13):
 | **A3.2 The town** (done 2026-12-13) | The town (four faces) and Under the Walls; the King's Yard, Thirty Days, the Council of the Hungry, Between the Walls from inside, the Sorties, the Last Council. |
 | **A3.3 The lines** (done 2026-12-13) | The lines map (three faces); getting in and crossing; the Standards, the Works and the trap map, the Wall of the Hungry from the Roman side, Gundo's Way Home. |
 | **A3.4 The relief** (done 2026-12-13) | The Summons, the muster below Bibracte and Empty Bibracte, the relief camp, the Weak Point, the three days and the northern camp, the rout. |
-| **A3.5 The harvest** | The traders' camp, the house at Alesia, the surrender, the distribution and every way out of it, the player as captive. |
+| **A3.5 The harvest** (done 2026-12-13) | The traders' camp, the house at Alesia, the surrender, the distribution and every way out of it, the player as captive. |
 | **A3.6 The end** | The home-coming at Brigodunon, the final slides and the Uxellodunum epilogue, companion endings, a true end screen. The whole game playable start to finish. |
 
 ## Phase 4: Finish
