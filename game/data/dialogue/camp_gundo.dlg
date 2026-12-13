@@ -48,6 +48,7 @@ Gundo gets up when he sees you. "Still going east?"
 
 === comp
 Gundo walks beside you with his spear on his shoulder, looking at the country as though he might have to walk back through it.
+* [flag alesia_fallen, quest way_home active] "It's over. The road east is open." -> east
 * "How's your Gallic coming on?" -> gallic
 * "Wait here for me." -> END ~ part
 * "Nothing." -> END
@@ -55,3 +56,35 @@ Gundo walks beside you with his spear on his shoulder, looking at the country as
 === gallic
 "Better." He grins with the broken tooth. "I know forty words now. Twenty are for horses. Ten are for beer." He thinks. "Six are rude. I learned them from you."
 * "Good." -> END
+
+=== east
+Gundo looks east, where the hills go blue. "Through the Sequani," he says. "On foot. Then the forests, then the river." He doesn't say anything about the Germans with Roman horses on the same roads, hunting anyone going home without leave. "It's a long way with nothing in my hands."
+* [silver 40] Give him forty silver for the road. -> east_silver ~ silver -40
+* [silver 120] Buy him a horse off a soldier who's selling his loot. -> east_horse ~ silver -120
+* [roll lore 0] Give him a word: the fords the Sequani don't watch, and the name to say at each one. -> east_word | east_nothing
+* "Wait. Not yet." -> END
+
+=== east_silver
+~ quest way_home done_east done; set gundo_east; opinion gundo 10; xp 150
+He weighs the silver, and puts it inside his tunic. "I'll drink to you at home," he says. "Once. Then I'll forget your face, the way you forget a good winter." He grips your arm, wrist to wrist, and goes, east, on foot, with his spear on his shoulder, and doesn't look back.
+~ part
+~ leave
+-> END
+
+=== east_horse
+~ quest way_home done_east done; set gundo_east; opinion gundo 10; xp 150
+He looks at the horse for a long time, a scrubby Gallic pony with a Roman brand on its rump. "Not a Roman horse," he says. "A horse the Romans took. That's different." He gets up on it badly and grins down at you with the broken tooth. "The hard way," he says, "but sitting down." Then he's gone, east.
+~ part
+~ leave
+-> END
+
+=== east_word
+~ quest way_home done_east done; set gundo_east; opinion gundo 12; xp 200
+He says the names back to you twice, the fords and the men at them, until he has them. "That's better than silver," he says. "Silver gets stolen." He grips your arm, wrist to wrist, and goes, east, on foot, with his spear on his shoulder, and doesn't look back.
+~ part
+~ leave
+-> END
+
+=== east_nothing
+You try to think of the fords, and the names, and all you can come up with is a river and a village that burned last year. Gundo listens politely. "I'll ask the way," he says. "Germans are good at asking." He doesn't go, yet.
+-> END

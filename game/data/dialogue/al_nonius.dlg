@@ -1,0 +1,58 @@
+// Nonius (placeholder name), the surveyor (A3.3). The Works: copy the plan of
+// the traps by eye (Perception and Wits), read the tally while interpreting
+// (Latin), or steal it at night (Sneak; caught, the army's prisoner). Kallias,
+// his slave, is a fourth way (al_kallias).
+=== start
+[flag trap_map] -> done
+[flag lines_role] -> work
+"Who let you into my yard?" The surveyor doesn't look up from his tablet. "Out. Out, or I'll have you digging."
+* [night, roll sneak -25] Come back when he's asleep, and take the tally off his table. -> stolen | caught
+* Go. -> END
+
+=== work
+The surveyor is on his knees in the grass with a measuring rod, and a soldier beside him is driving pegs where he points. Every peg is a pit, or a goad, or a sharpened branch. On the table behind him is the tally: wax tablets bound with cord, rows of little circles and crosses, and a scale in paces.
+
+"Interpreter." He doesn't look up. "Tell those men to dig where the pegs are, not where they'd like the pegs to be."
+* [PER 6, roll WIT 0] Shout at the diggers, and count the pegs as they go in. -> by_eye | lost
+* [flag lines_interpreter, roll latin 0] Hold the tally for him while he paces, and read it. -> by_latin | lost
+* [night, roll sneak -10] Come back when he's asleep, and take the tally. -> stolen | caught
+* "What are they for?" -> what
+* Go. -> END
+
+=== what
+"Goads, there." He points at a peg. "A stake a foot long with an iron hook on the end, buried to the hook. Then pits, three feet deep, in rows, with a stake in each sharpened and hardened in the fire, and brushwood over the top. The soldiers call them lilies." He almost smiles. "And in front of the ditches, branches with the ends sharpened, sunk in trenches so they can't be pulled up. The soldiers call those grave-markers. Soldiers have a word for everything." He goes back to his rod. "A man comes over this at night, he won't get to the ditch."
+-> work
+
+=== lost
+~ time 720
+You lose the count somewhere around the third row, when the surveyor moves the pegs, and then moves them back. Half a day gone. You can try again tomorrow.
+-> END
+
+=== by_eye
+~ set trap_map; give trap_map; quest works copied; xp 100
+It takes three days. You count the rows while you shout, and at night, by a lamp in a tent full of snoring diggers, you scratch them on a borrowed tablet: rows of pits, rows of goads, the branches, and between them, every so often, the path the surveyor leaves for his own men to walk. Nobody sees you do it.
+~ time 2880
+-> END
+
+=== by_latin
+~ set trap_map; give trap_map; quest works copied; xp 100
+He reads the numbers out, and you read them back, and he never thinks to wonder why an interpreter wants to read them twice. That night you scratch the whole plan onto a borrowed tablet from memory, rows and gaps and paces, and lie awake afterwards with it under your blanket.
+-> END
+
+=== stolen
+~ set trap_map; give trap_map; set works_stolen; quest works copied; xp 75
+The surveyor sleeps with his mouth open and the tally on the table beside him. You take the whole of it, and in the morning, when you're well away, you copy what you need onto your own tablet and drop the rest in a ditch.
+
+The surveyor's yard is in an uproar by noon. Somebody has to have done it, and his slave is the one who sleeps nearest the table. You hear the whipping from the road.
+-> END
+
+=== caught
+The surveyor sleeps lightly. He shouts, and a soldier is on you before you've got your hand off the table.
+
+They take everything you have and throw you in a tent with a guard on the door.
+~ capture alesia_lines start alesia_lines l_chest
+-> END
+
+=== done
+The surveyor is pacing out another row. He doesn't look up. Behind him the tally lies on the table, and you know what's on it.
+-> END

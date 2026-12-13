@@ -1,0 +1,53 @@
+// Kallias (placeholder name), the surveyor's Greek slave (A3.3), who draws the
+// plans. A fourth way to the plan of the traps: silver, Speech (his own
+// freedom is the price he can't name), or Theron in Greek.
+=== start
+[flag works_stolen, flag trap_map] -> whipped
+[flag trap_map] -> done
+A slave sits cross-legged by the surveyor's table with a board on his knees, drawing. Rows of little circles, little crosses, a scale in paces down the side. He has very neat hands, and a brand on the back of one of them.
+-> hub
+
+=== hub
+* [quest works active] "That plan. I'd pay for a copy." -> ask
+* "Where are you from?" -> from
+* Go. -> END
+
+=== from
+"Delos." He doesn't stop drawing. "Before that, I don't know. They sold my mother at Delos with me inside her. My master bought me from the market there, for my hands." He holds one up, the branded one. "I have drawn every camp the legion has made in Gaul. Nobody has ever asked where I was from."
+-> hub
+
+=== ask
+He stops drawing. "If he finds out, he'll have me flogged. Or sold." He thinks about it. "Sold might be better."
+* [silver 30] "Thirty silver." -> paid ~ silver -30
+* [roll speech -10] "What does it matter to you who wins here? Draw it twice." -> talked | refused
+* [companion theron] Let Theron talk to him in Greek. -> theron
+* "Never mind." -> hub
+
+=== paid
+~ set trap_map; give trap_map; quest works copied; xp 75
+He takes the silver, and tucks it somewhere you don't see, and the next morning there's a tablet under your blanket with the whole plan on it, neater than the surveyor's own.
+-> END
+
+=== talked
+~ set trap_map; give trap_map; quest works copied; xp 100
+He looks at you for a long time. "It doesn't," he says. "That's what nobody understands. It doesn't matter at all." In the morning there's a tablet under your blanket.
+-> END
+
+=== refused
+"No." He goes back to drawing. "I'm the one who gets whipped."
+-> hub
+
+=== theron
+~ set trap_map; give trap_map; quest works copied; xp 100; opinion theron 3
+Theron squats down by him and says something in Greek, and the slave answers, and then they're both talking at once, about Delos and the market there and somebody they both seem to know who sold figs by the harbour. Theron doesn't ask him for anything. When you leave, the slave hands Theron a tablet without a word.
+
+"He says to tell you," Theron says, on the road, "that he doesn't want to know what it's for."
+-> END
+
+=== whipped
+Kallias is drawing, with his back to you. His tunic sticks to it in long stripes. He doesn't look up.
+-> END
+
+=== done
+Kallias is drawing. He doesn't look up.
+-> END

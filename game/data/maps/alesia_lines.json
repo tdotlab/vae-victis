@@ -1,0 +1,445 @@
+{
+ "id": "alesia_lines",
+ "name": "The Roman lines at Alesia",
+ "default": "grass",
+ "legend": {
+  ";": "meadow",
+  ".": "grass",
+  ",": "dirt",
+  "_": "road",
+  "R": "rampart",
+  "K": "trench",
+  "T": "tent",
+  "W": "woodpile",
+  "h": "hearth",
+  "x": "crate",
+  "t": "table",
+  "A": "altar",
+  "p": "palisade",
+  "f": "fence",
+  "w": "wall_wood",
+  "b": "bush",
+  "Q": "tree",
+  "c": {
+   "terrain": "grass",
+   "mark": "gapR"
+  },
+  "a": {
+   "terrain": "grass",
+   "mark": "gapA_n"
+  },
+  "e": {
+   "terrain": "grass",
+   "mark": "gapA_s"
+  },
+  "k": {
+   "terrain": "grass",
+   "mark": "traps_k"
+  },
+  "l": {
+   "terrain": "grass",
+   "mark": "traps_l"
+  },
+  "0": {
+   "terrain": "road",
+   "mark": "north"
+  },
+  "1": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "2": {
+   "terrain": "road",
+   "mark": "outside"
+  },
+  "3": {
+   "terrain": "road",
+   "mark": "south"
+  },
+  "4": {
+   "terrain": "road",
+   "mark": "gate_out"
+  },
+  "5": {
+   "terrain": "road",
+   "mark": "gate_in"
+  },
+  "6": {
+   "terrain": "crate",
+   "mark": "l_chest"
+  },
+  "7": {
+   "terrain": "road",
+   "mark": "from_walls"
+  },
+  "8": {
+   "terrain": "grass",
+   "mark": "standards"
+  },
+  "9": {
+   "terrain": "dirt",
+   "mark": "auxcent"
+  },
+  "!": {
+   "terrain": "dirt",
+   "mark": "aux1"
+  },
+  "#": {
+   "terrain": "dirt",
+   "mark": "aux2"
+  },
+  "$": {
+   "terrain": "grass",
+   "mark": "clerk"
+  },
+  "%": {
+   "terrain": "dirt",
+   "mark": "engineer"
+  },
+  "&": {
+   "terrain": "crate",
+   "mark": "eng_chest"
+  },
+  "*": {
+   "terrain": "dirt",
+   "mark": "eng_slave"
+  },
+  "+": {
+   "terrain": "dirt",
+   "mark": "cousin"
+  },
+  "<": {
+   "terrain": "dirt",
+   "mark": "g1"
+  },
+  "=": {
+   "terrain": "dirt",
+   "mark": "g2"
+  },
+  ">": {
+   "terrain": "dirt",
+   "mark": "g3"
+  },
+  "?": {
+   "terrain": "grass",
+   "mark": "sentry1"
+  },
+  "^": {
+   "terrain": "grass",
+   "mark": "sentry2"
+  },
+  "|": {
+   "terrain": "grass",
+   "mark": "l1"
+  },
+  "~": {
+   "terrain": "meadow",
+   "mark": "l2"
+  },
+  "B": {
+   "terrain": "grass",
+   "mark": "l3"
+  },
+  "C": {
+   "terrain": "grass",
+   "mark": "l4"
+  },
+  "D": {
+   "terrain": "grass",
+   "mark": "dead1"
+  },
+  "E": {
+   "terrain": "grass",
+   "mark": "dead2"
+  },
+  "F": {
+   "terrain": "grass",
+   "mark": "dead3"
+  }
+ },
+ "rows": [
+  "..,......................00.;.......................",
+  ".......;.................7_.........................",
+  ";.......C...;.........,.;__...;.....................",
+  "____________________________________________________",
+  "........................,__.;...........B....;......",
+  ".;pppppppppppppppp.......__...ffffffffffff..fffffff.",
+  ".;p,,,,,,,,x,,,,,p..TT...__...f,,,,,,,,,,f.,f,,,,,f.",
+  "..p,T,,T,,A,,T,,Tp.......__...f,WW,,,,t&,f;.f,h,,=f.",
+  "..p,,!,,,,9,,,,,,p..t$6.,__...f,,,,,,%,,,f..,,,+,,f,",
+  "..p,T,,T,,,,,T,,Tp.......__...f,WW,,,,T,,f..f<,,T,f.",
+  "..p,,,,,,,,,,,#,,p.......__.;.f,,,*,,,,,,f..f,T,>,f,",
+  "..ppppppp,,ppppppp....;..__...fffff,,fffff..fffffff.",
+  ".........88....,,........1_..,......,...............",
+  "____________________________________________________",
+  "............|..........,.__....~..,;................",
+  "...T....T....T..,.T.....?__^.;...T....T.;..T....T...",
+  "......ww........ww.......44........ww........ww.....",
+  "RRRRRRRRRccRRRRRRRRRRRRRRwwRRRRRRRRRRRRRRcRRRRRRRRRR",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,__,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "KKKKKKKKKaaKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKaKKKKKKKKKK",
+  "....;..................,.__..............;..........",
+  "KKKKKKKKKeeKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKeKKKKKKKKKK",
+  ".........................55.......,.................",
+  ".l,.l..l..l..l..l..l,.l..__.l..l..l..l..l..l..l..l..",
+  "l..l..l..l..l..l..l..l..l__l..l..l,.l..l..l..l..l..l",
+  "..............;.....F....__...............;.........",
+  "..k..k..k.;k..k..k.,k..k.__..k..k,;k..k..k..k..k.,k.",
+  "k..k;.k.,k.,k..k..k..k..k__k..k..k;.k..k..k..k..k..k",
+  ".........................__............;........,..,",
+  "..............D..;.......__..,......................",
+  "........;................__......E..................",
+  ".....Q...................2_...............b.........",
+  ".......,.....;.Q.........__.............,......,,...",
+  "......;,b................__.........b..........b...,",
+  "...................;.....__..,......................",
+  "......;.................;33.;;......................"
+ ],
+ "arrive_text": "The plain of Les Laumes, between the two Roman rings. To the north the inner line faces the hill of Alesia. Here the army lives: the camps of the cohorts, the engineers' yard, the horse lines, the tents in rows along the road. To the south the outer works face the other way, out over the plain, against whoever comes to help the town.",
+ "phase_texts": [
+  {
+   "id": "fallen",
+   "flag": "alesia_fallen",
+   "covers": [
+    "night",
+    "closed",
+    "digging"
+   ],
+   "text": "The war is over here. The soldiers are drunk, or asleep, or counting. Every one of them has been promised a Gaul."
+  },
+  {
+   "id": "night",
+   "flag": "night_assault",
+   "covers": [
+    "closed",
+    "digging"
+   ],
+   "text": "The relief came over the plain in the dark with hurdles and ladders, and the outer works held. In the morning the dead lie in the traps where they fell, in rows, as the traps were laid."
+  },
+  {
+   "id": "closed",
+   "flag": "lines_closed",
+   "covers": [
+    "digging"
+   ],
+   "text": "The outer works are nearly done. The bridges over the ditches are drawn at night, the gate is shut, and in the grass in front of the rampart the soldiers have laid the pits and the goads in rows. A sentry on every tower faces outward now."
+  },
+  {
+   "id": "digging",
+   "text": "Everyone here is digging. Legionaries in their tunics, auxiliaries, Gauls hired by the day, all of them with mattocks and baskets, and a surveyor going in front with a rod. There are gaps in the outer works where the ditches haven't met yet."
+  }
+ ],
+ "cells_by_flag": [
+  {
+   "flag": "lines_closed",
+   "mark": "gapR",
+   "terrain": "rampart"
+  },
+  {
+   "flag": "lines_closed",
+   "mark": "gapA_n",
+   "terrain": "trench"
+  },
+  {
+   "flag": "lines_closed",
+   "mark": "gapA_s",
+   "terrain": "trench"
+  },
+  {
+   "flag": "lines_closed",
+   "mark": "traps_k",
+   "terrain": "stimuli"
+  },
+  {
+   "flag": "lines_closed",
+   "mark": "traps_l",
+   "terrain": "lilia"
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "gundo_lines",
+   "dialogue": "al_gundo_lines",
+   "speaker": "gundo",
+   "if": [
+    "companion gundo",
+    "quest way_home active",
+    "!flag alesia_fallen"
+   ]
+  },
+  {
+   "id": "standards",
+   "dialogue": "al_standards",
+   "speaker": "cintillus",
+   "if": [
+    "companion cintillus",
+    "quest standards none",
+    "!flag cint_deserted",
+    "!flag alesia_fallen"
+   ]
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "wall_order",
+   "dialogue": "al_wall_order",
+   "speaker": "ln_ofellius",
+   "if": [
+    "flag lines_role",
+    "flag mandubii_out",
+    "!flag alesia_fallen",
+    "quest wall_hungry none"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "uid": "ln_valgius",
+   "template": "aux_centurion",
+   "mark": "auxcent"
+  },
+  {
+   "uid": "ln_aux1",
+   "template": "auxiliary",
+   "mark": "aux1"
+  },
+  {
+   "uid": "ln_aux2",
+   "template": "auxiliary",
+   "mark": "aux2"
+  },
+  {
+   "uid": "ln_ofellius",
+   "template": "lines_clerk",
+   "mark": "clerk"
+  },
+  {
+   "uid": "ln_nonius",
+   "template": "lines_engineer",
+   "mark": "engineer"
+  },
+  {
+   "uid": "ln_kallias",
+   "template": "eng_slave",
+   "mark": "eng_slave"
+  },
+  {
+   "uid": "ln_hrodmar",
+   "template": "gundo_cousin",
+   "mark": "cousin"
+  },
+  {
+   "uid": "ln_germ1",
+   "template": "lines_german",
+   "mark": "g1"
+  },
+  {
+   "uid": "ln_germ2",
+   "template": "lines_german",
+   "mark": "g2"
+  },
+  {
+   "uid": "ln_germ3",
+   "template": "lines_german",
+   "mark": "g3"
+  },
+  {
+   "uid": "ln_sentry1",
+   "template": "alesia_legionary",
+   "mark": "sentry1"
+  },
+  {
+   "uid": "ln_sentry2",
+   "template": "alesia_legionary",
+   "mark": "sentry2"
+  },
+  {
+   "uid": "ln_leg1",
+   "template": "alesia_legionary",
+   "mark": "l1"
+  },
+  {
+   "uid": "ln_leg2",
+   "template": "alesia_legionary",
+   "mark": "l2"
+  },
+  {
+   "uid": "ln_leg3",
+   "template": "alesia_legionary",
+   "mark": "l3"
+  },
+  {
+   "uid": "ln_leg4",
+   "template": "alesia_legionary",
+   "mark": "l4"
+  }
+ ],
+ "containers": [
+  {
+   "mark": "l_chest",
+   "name": "A chest by the clerk's table",
+   "items": [],
+   "owner": "ln_ofellius",
+   "lock": 40,
+   "free_if": "gear_back_lines"
+  },
+  {
+   "mark": "eng_chest",
+   "name": "The surveyor's box",
+   "items": [
+    [
+     "bread",
+     2
+    ]
+   ],
+   "silver": 12,
+   "owner": "ln_nonius",
+   "lock": 25
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "gate_in",
+   "id": "gate_in",
+   "once": false,
+   "dialogue": "al_lines_in"
+  },
+  {
+   "mark": "gapA_s",
+   "id": "gap_in",
+   "once": false,
+   "if": [
+    "!flag lines_closed"
+   ],
+   "dialogue": "al_lines_in"
+  },
+  {
+   "mark": "gate_out",
+   "id": "gate_out",
+   "once": false,
+   "dialogue": "al_lines_out"
+  },
+  {
+   "mark": "gapR",
+   "id": "gap_out",
+   "once": false,
+   "if": [
+    "!flag lines_closed"
+   ],
+   "dialogue": "al_lines_out"
+  }
+ ],
+ "exits": [
+  {
+   "mark": "north",
+   "to": "map:alesia_walls",
+   "entry": "start",
+   "label": "North, to the inner line and the hill"
+  },
+  {
+   "mark": "south",
+   "to": "world",
+   "label": "Out over the plain"
+  }
+ ]
+}

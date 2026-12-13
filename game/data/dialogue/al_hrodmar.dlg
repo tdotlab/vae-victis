@@ -1,0 +1,43 @@
+// Hrodmar (placeholder name), Gundo's cousin among Caesar's Germans (A3.3).
+// The Way Home: Gundo rejoins them here (the easy way). Otherwise a little
+// talk about the cavalry fights.
+=== start
+[flag gundo_sold_you] -> sold
+[quest way_home=cousin, companion gundo] -> gundo
+A big fair German, sitting by a fire at the horse lines, mending a bridle. He looks up at you and says something to the men round the fire, and they laugh.
+* "You beat the king's horse on the march." -> march
+* Go. -> END
+
+=== march
+He understands about half of it. "Yes." He grins. "Gauls ride well. Fight well. Then they look back, to see who is coming behind them. We don't look back." He goes back to the bridle. "Caesar gave us the horses of his officers. Good horses. Tall. Now we don't look back on tall horses."
+-> END
+
+=== gundo
+Hrodmar gets up when he sees Gundo, and says something long in their own language, and points at a horse, a tall Roman bay with a white blaze, tied apart from the rest.
+
+Gundo looks at the horse for a long time.
+
+"He says it's mine," Gundo says, "if I want it. A Roman horse, and Roman pay, and when the war's done, home across the river with silver in a bag." He turns to you. "What do you say?"
+* "Go with him. It's your road home." -> goes
+* "Stay with me until this is over." -> stays
+* "You said you wanted the hard way." -> hard
+
+=== goes
+~ quest way_home done_rejoined done; set gundo_rejoined; opinion gundo 5; xp 100
+Gundo grips your arm, wrist to wrist, hard. "I'll look for you," he says, "in the plain. And not hit you, if I see you first." Then he goes to the horse, and puts his hand on its neck, and doesn't look back. He's already talking to his cousin in his own language.
+~ part gundo
+-> END
+
+=== stays
+~ opinion gundo 3
+Gundo says something to his cousin, and Hrodmar shrugs, enormously, and sits back down. "He says I'm a fool," Gundo says. "He always said so." He looks at the horse once more. "Later, then. When it's over."
+-> END
+
+=== hard
+Gundo laughs, short. "I did." He shakes his head at Hrodmar, who spits in the fire. "On foot, through the Sequani, owing nobody. When this is over." He doesn't look at the horse again. "Not on a Roman horse, hunting Gauls."
+~ opinion gundo 3
+-> END
+
+=== sold
+Hrodmar looks at you without much interest. Behind him, at the fire, Gundo has his back to you.
+-> END

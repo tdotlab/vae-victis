@@ -1,0 +1,9 @@
+// An auxiliary of a cohort from the Province (A3.3).
+=== start
+[flag cint_standards] -> cint
+The auxiliary leans on his mattock. "You're a Gaul," he says, in Gallic better than yours. "So's my mother. Don't stand in my ditch."
+* Go. -> END
+
+=== cint
+The auxiliary leans on his mattock. "You're the one who brought Cintillus back." He shakes his head. "Back from the dead to dig. Some men have no luck."
+* Go. -> END

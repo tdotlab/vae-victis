@@ -113,7 +113,8 @@ func test_the_end_of_act_two_opens_alesia() -> void:
 	var w := WorldData.load_world()
 	for l in w.locations:
 		if l["id"] == "alesia":
-			eq(l["map"], "alesia_walls", "the road lands under the walls")
+			eq(l["map"], "alesia_lines", "the road lands outside the Roman lines")
+			eq(l["entry"], "outside")
 			check(not l.has("closed_text"), "no longer closed")
 
 
@@ -451,6 +452,7 @@ func test_the_centurions_bargain_from_both_sides() -> void:
 	eq(gs.flag("between_sold_n"), 12)
 	eq(gs.player.silver, 0)
 	gs = _gs()
+	gs.set_flag("mandubii_out")
 	gs.set_quest("between", "start")
 	gs.player.silver = 30
 	st = _open(gs, "al_centurion")

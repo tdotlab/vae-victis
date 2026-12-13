@@ -1,0 +1,29 @@
+// Cintillus sees his old cohort's standards in the lines (A3.3, The
+// Standards). Starts the quest. He can go back (see Valgius, al_valgius) or
+// stay dead (desert for good: he won't come into the lines again).
+=== start
+~ quest standards start
+Cintillus stops in the road. Ahead of you, outside a camp of auxiliaries, a row of standards is stuck in the ground before the tents: a bronze hand on a pole, discs, a little bull.
+
+"That's my cohort," he says. He doesn't move. "That's my century's standard, third from the left. They'll have me on the roll as dead. Noviodunum burned and the garrison with it, and nobody went back to count." He watches a man come out of the tents, yawn, and go back in. "I know him. I know half of them."
+* "Then go back to them." -> back
+* "Or stay dead." -> dead
+* "Think about it. There's time." -> later
+
+=== back
+"With a story." He rubs his jaw. "I lived, I hid among the Aedui, I came back as soon as I could. A good story, in good Latin, told to Valgius, who never liked me." He breathes out. "If he believes it, I'm a soldier again. If he doesn't, I'm a deserter, and they hang deserters here, in front of the standards, so everyone can see." He looks at you. "Come with me when I tell it."
+-> END
+
+=== dead
+He's quiet a while. "Dead men don't get paid," he says. "Dead men don't get a Gaul each when it's over, either." He turns his back on the standards. "All right. Then I'd better not be seen in the lines. If they know my face, it's a rope."
+* "Then stay out of the lines." -> desert
+* "Think about it." -> later
+
+=== desert
+~ quest standards done_deserted done; set cint_deserted; opinion cintillus 5; xp 100
+He nods, once. "Outside the rings, then. Where nobody counts." He's still looking at the plain when you go on.
+-> END
+
+=== later
+"There's no time," he says. "There never is. But all right."
+-> END

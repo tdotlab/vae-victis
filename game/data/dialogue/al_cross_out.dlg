@@ -10,6 +10,7 @@
 [item vettius_seal] ~ set al_papers
 [item house_paper] ~ set al_papers
 [item roman_order] ~ set al_papers
+[item lines_pass] ~ set al_papers
 From here you can see the whole of it: the trench, the open ground where they've laid the traps, the two ditches, and the bank with the towers. A torch on every tower after dark. Somewhere along the line a sentry calls the watch, and the next tower calls it back, and the next, all the way round the hill.
 * [night, flag trap_map, roll sneak 10] Go down by night, reading the ground from the tablet in your head. -> out | caught
 * [night, !flag trap_map, roll sneak -20] Go down by night, and feel the ground in front of you with your hands. -> out | caught

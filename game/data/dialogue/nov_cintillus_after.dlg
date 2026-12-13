@@ -3,6 +3,7 @@
 // and to selling people (his companion block), and he won't fight Gauls for
 // Rome again; he hasn't decided yet whether he'll fight Romans.
 === start
+[flag cint_standards] -> soldier
 [flag cint_joined, companion cintillus] -> companion
 [flag cint_joined] -> rejoin
 [flag cint_waited] -> again
@@ -40,6 +41,7 @@ Cintillus falls in beside you. "Cadurcan?"
 -> chat
 
 === chat
+* [quest standards active] "Your cohort." -> cohort
 * "Tell me about the Helvii." -> helvii
 * "What do you make of all this?" -> war
 * [opinion cintillus >= 15, !flag cint_told] "What happened to your family?" -> family
@@ -63,3 +65,24 @@ He's quiet for a while. "My mother is from the Allobroges. My father's Helvian. 
 Cintillus is where you left him, sitting with his back to something solid, watching the road. "Cadurcan. Moving on?"
 * [room] "Come on." -> END ~ join
 * "Not yet. Wait here." -> END
+
+=== cohort
+"Third from the left," he says. "I see it every time we pass." He walks a while. "Go back to it with a good story told to Valgius, or stay dead and stay out of the lines. Those are the choices. Valgius won't make it easy."
+* "Stay dead." -> stay_dead
+* "Go back. I'll tell the story with you." -> go_back
+* "Not yet." -> chat
+
+=== go_back
+"Then come with me to his tent," he says. "And let's hope your Latin's better than mine."
+-> chat
+
+=== stay_dead
+~ quest standards done_deserted done; set cint_deserted; opinion cintillus 5; xp 100
+He nods, once. "Outside the rings, then. If they know my face in the lines, it's a rope." He doesn't look back at the camp.
+-> chat
+
+=== soldier
+Cintillus is in a tunic and a soldier's belt, filthy to the elbows, with a mattock on his shoulder. He grins when he sees you, and then remembers where he is and stops.
+
+"Third century," he says. "We dig." He lowers his voice. "When it's over, I get a Gaul, like everyone. Remember. Tell me which one."
+-> END

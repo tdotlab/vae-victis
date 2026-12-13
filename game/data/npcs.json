@@ -5498,6 +5498,222 @@
     "hair": "#a87a40",
     "hair_style": "short"
    }
+  },
+  {
+   "id": "aux_centurion",
+   "name": "Valgius, centurion",
+   "faction": "alesia_romans",
+   "ai": "idle",
+   "leader": true,
+   "dialogue": "al_valgius",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 6,
+    "WIT": 6,
+    "PRE": 7
+   },
+   "level": 5,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet",
+    "mail_shirt"
+   ],
+   "silver": 40,
+   "xp": 150,
+   "desc": "(Placeholder name.) The centurion of a cohort of auxiliaries from the Province: Helvii, Allobroges, men with Gallic mothers and Roman pay. He keeps the cohort's roll himself, and he has a long memory for faces.",
+   "look": {
+    "tunic": "#7a4a2a",
+    "shield": "#6a3a20",
+    "hair": "#4a3a2a",
+    "body": "roman",
+    "cloak": "#5a3a20",
+    "face": "beard"
+   }
+  },
+  {
+   "id": "auxiliary",
+   "name": "Auxiliary",
+   "faction": "alesia_romans",
+   "ai": "guard",
+   "dialogue": "al_auxiliary",
+   "attrs": {
+    "STR": 6,
+    "END": 6,
+    "AGI": 6
+   },
+   "level": 3,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum"
+   ],
+   "items": [
+    [
+     "bread",
+     1
+    ]
+   ],
+   "silver": 6,
+   "xp": 70,
+   "desc": "A soldier of a cohort from the Province, in Roman kit with a Gallic moustache. He swears in two languages, and digs in both.",
+   "look": {
+    "tunic": "#7a4a2a",
+    "shield": "#6a3a20",
+    "hair": "#6a4a2a",
+    "body": "roman",
+    "face": "moustache"
+   }
+  },
+  {
+   "id": "lines_clerk",
+   "name": "Ofellius, the tribune's clerk",
+   "faction": "alesia_romans",
+   "ai": "idle",
+   "dialogue": "al_ofellius",
+   "attrs": {
+    "WIT": 7,
+    "PER": 6,
+    "PRE": 5
+   },
+   "level": 2,
+   "tags": [],
+   "silver": 30,
+   "xp": 40,
+   "desc": "(Placeholder name.) A freedman with ink on his fingers and a tribune's seal on a cord round his neck. He hires interpreters, diggers and informers, and writes down what each of them costs.",
+   "look": {
+    "tunic": "#9a8a6a",
+    "hair": "#3a2a1a",
+    "hair_style": "short",
+    "body": "roman"
+   }
+  },
+  {
+   "id": "lines_engineer",
+   "name": "Nonius, surveyor",
+   "faction": "alesia_romans",
+   "ai": "idle",
+   "dialogue": "al_nonius",
+   "attrs": {
+    "WIT": 7,
+    "PER": 7
+   },
+   "level": 2,
+   "tags": [],
+   "silver": 15,
+   "xp": 40,
+   "desc": "(Placeholder name.) The legion's surveyor, with a measuring rod, a groma folded on his shoulder and a tally of every pit and stake between here and the river. He talks to the ground more than to people.",
+   "look": {
+    "tunic": "#8a7a5a",
+    "hair": "#5a4a3a",
+    "hair_style": "short",
+    "body": "roman",
+    "face": "beard"
+   }
+  },
+  {
+   "id": "eng_slave",
+   "name": "Kallias",
+   "faction": "alesia_romans",
+   "ai": "idle",
+   "dialogue": "al_kallias",
+   "attrs": {
+    "WIT": 7,
+    "PER": 6
+   },
+   "level": 1,
+   "tags": [],
+   "silver": 0,
+   "xp": 20,
+   "desc": "(Placeholder name.) A Greek slave of the surveyor's, from the Aegean somewhere, who draws the plans his master paces out. He has very neat hands and a brand on one of them.",
+   "look": {
+    "tunic": "#a09a8a",
+    "hair": "#1a1410",
+    "hair_style": "short"
+   }
+  },
+  {
+   "id": "gundo_cousin",
+   "name": "Hrodmar",
+   "faction": "alesia_germans",
+   "ai": "idle",
+   "dialogue": "al_hrodmar",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 7
+   },
+   "level": 4,
+   "tags": [
+    "spears",
+    "missiles"
+   ],
+   "equip": [
+    "spear",
+    "small_shield"
+   ],
+   "items": [
+    [
+     "javelin",
+     3
+    ]
+   ],
+   "silver": 20,
+   "xp": 90,
+   "desc": "(Placeholder name.) One of Caesar's new horsemen from across the Rhine, riding a Roman officer's horse. He has Gundo's jaw and none of his doubts.",
+   "look": {
+    "tunic": "#4a5a3a",
+    "shield": "#5a4a3a",
+    "hair": "#d8c080",
+    "hair_style": "knot",
+    "face": "beard",
+    "hide": "#5a4a38"
+   }
+  },
+  {
+   "id": "lines_german",
+   "name": "Germanic rider",
+   "faction": "alesia_germans",
+   "ai": "guard",
+   "dialogue": "al_german",
+   "attrs": {
+    "STR": 6,
+    "END": 6,
+    "AGI": 7
+   },
+   "level": 3,
+   "tags": [
+    "spears",
+    "missiles"
+   ],
+   "equip": [
+    "spear",
+    "small_shield"
+   ],
+   "items": [
+    [
+     "javelin",
+     3
+    ]
+   ],
+   "silver": 8,
+   "xp": 70,
+   "desc": "One of the four hundred horsemen Caesar sent across the Rhine for. They came on their own little horses, and he took the officers' horses away from the officers and gave them to these men instead.",
+   "look": {
+    "tunic": "#5a5a3a",
+    "shield": "#4a4a3a",
+    "hair": "#c8b070",
+    "face": "beard",
+    "hide": "#5a4a38"
+   }
   }
  ]
 }

@@ -15,7 +15,7 @@ Vesnius is outside his tent with his tablet.
 -> hub
 
 === hub
-* [quest between active, !flag between_sold] "The people on the slope. You could take some of them." -> bargain
+* [flag mandubii_out, !flag alesia_fallen, !flag between_sold] "The people on the slope. You could take some of them." -> bargain
 * "What are you counting?" -> counting
 * "Goodbye." -> END
 
@@ -25,7 +25,9 @@ Vesnius is outside his tent with his tablet.
 
 === bargain
 "Some of them." He doesn't ask which people. "The general says no one comes over. A centurion's own slaves are a centurion's own business." He shrugs. "Twelve families. Thirty silver, here, now, and they're mine and they eat."
+* [flag wall_bargain, silver 15] "Fifteen. I'm one of the army's own." -> sold ~ silver -15
 * [silver 30] "Thirty." -> sold ~ silver -30
+* [flag wall_bargain, latin 20] "You'll want an interpreter of your own when you sell them." -> free_sale
 * [latin 40] "They're worth more to you than thirty, alive. Take them for nothing and thank me." -> free_sale
 * "No." -> hub
 
@@ -35,6 +37,7 @@ He laughs, out loud, for the first time. "I like you." He writes something on th
 
 === sold
 ~ set between_sold; set between_sold_n 12; quest between done_sold done; honor -2; xp 100
+[quest wall_hungry active] ~ quest wall_hungry done_sold done
 That night a rope comes down from his tower, and twelve families of the Mandubii come up it, one at a time. In the morning they're in a pen behind his tent with a mark on their arms, eating porridge.
 
 They'll live. They'll be sold.

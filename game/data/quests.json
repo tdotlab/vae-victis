@@ -360,10 +360,16 @@
   {
    "id": "way_home",
    "name": "The Way Home",
-   "xp": 0,
+   "xp": 250,
    "stages": {
     "start": "Gundo, a young rider from Theudo's band, wants to go home across the Rhine. Not in a Roman saddle with Caesar's new recruits riding the other way: on foot, through the forests, owing nobody. He'll come with me until he finds his road.",
-    "home_begun": "Theudo's band has broken up and gone home its own ways. Gundo says the hard way is the only one left that's his."
+    "home_begun": "Theudo's band has broken up and gone home its own ways. Gundo says the hard way is the only one left that's his.",
+    "cousin": "Among Caesar's Germans in the lines at Alesia, Gundo has found his cousin Hrodmar, who offers him a Roman horse, Roman pay, and home when the war ends.",
+    "relief": "Gundo will ride with the relief against Caesar's Germans, his own people, in the plain.",
+    "done_rejoined": "Gundo went back to his own people in Caesar's pay. He'll go home the easy way.",
+    "done_east": "Gundo went east on foot, through the Sequani, the hard way. He owes nobody.",
+    "done_sold": "Gundo sold me to the German horse for the bounty on deserters' friends.",
+    "failed": "Alesia ended, and Gundo never found his road."
    }
   },
   {
@@ -587,6 +593,48 @@
    "stages": {
     "start": "The king has called the council for the last time.",
     "done": "The king gave himself up to the council, to kill him or hand him over alive. The arms are thrown down."
+   }
+  },
+  {
+   "id": "standards",
+   "name": "The Standards",
+   "xp": 300,
+   "stages": {
+    "start": "Cintillus's old cohort is in the Roman lines at Alesia. Its roll lists him dead at Noviodunum. He can go back to the standards with a survivor's story, if somebody tells it well, or he can stay dead.",
+    "done_back": "Cintillus went back to the standards. He is a soldier of Rome again, and when the Gauls are shared out, he will get one like every other soldier.",
+    "done_deserted": "Cintillus decided to stay dead. A deserter seen in the lines is hanged, so he keeps outside the rings.",
+    "done_freed": "Cintillus's centurion knew his face and called him a deserter. I talked him out of their hands.",
+    "done_bought": "Cintillus's centurion knew his face and called him a deserter. I paid what a dead man's life costs.",
+    "done_fought": "Cintillus's centurion knew his face and called him a deserter. We fought our way out of the cohort's lines together.",
+    "failed": "Alesia ended before Cintillus decided what he was."
+   }
+  },
+  {
+   "id": "works",
+   "name": "The Works",
+   "xp": 300,
+   "stages": {
+    "start": "I have a place in the Roman lines. Between the ditches the engineers are laying out pits and goads where nobody will see them. The surveyor keeps the plan on a tally.",
+    "copied": "I have the plan of the traps on a wax tablet. It could take the relief through the lines with fewer dead, or the king's men out of them. The house would pay for it too.",
+    "done_king": "I gave the plan of the traps to the king.",
+    "done_relief": "I carried the plan of the traps out to the relief's leaders.",
+    "done_house": "I sold the plan of the traps to the house, which wants the relief beaten.",
+    "failed": "The night the relief came over the plain, the plan of the traps was still in my pack."
+   }
+  },
+  {
+   "id": "wall_hungry",
+   "name": "The Wall of the Hungry",
+   "xp": 250,
+   "stages": {
+    "start": "The Mandubii are between their town's wall and the Roman inner line, begging to be taken as slaves and fed. The army wants them told no, in their own language.",
+    "bargain": "There is a centurion on the inner line, Vesnius, who takes Mandubii as his own property for silver. One of the army's own pays less.",
+    "done_obeyed": "I told the Mandubii, in their own language, that nobody comes over.",
+    "done_sold": "Vesnius took some families of the Mandubii as his own slaves. They will live, and be sold.",
+    "done_out": "I took a group of the Mandubii out through both rings by night, from the Roman side.",
+    "done_caught": "I tried to take a group of the Mandubii out through the rings, and the army caught us.",
+    "done_refused": "I wouldn't tell them. Somebody else did, and the army has no more use for me.",
+    "failed": "The town fell with the Mandubii still between the walls."
    }
   }
  ]

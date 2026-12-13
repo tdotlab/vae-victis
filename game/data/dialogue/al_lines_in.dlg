@@ -1,0 +1,95 @@
+// The outer works of the Roman lines, coming in from the plain (A3.3). Before
+// the cavalry leaves (day 245) a sentry asks your business; until lines_closed
+// a picket on the gate or the gaps; after it, a night's crossing, and failing
+// makes the player the army's prisoner. A deserted Cintillus won't come in.
+@speaker The outer works
+=== start
+~ clear al_papers
+[item orbius_seal] ~ set al_papers
+[item vettius_seal] ~ set al_papers
+[item house_paper] ~ set al_papers
+[item roman_order] ~ set al_papers
+[item lines_pass] ~ set al_papers
+[companion cintillus, flag cint_deserted] -> cint_waits
+[flag lines_closed] -> closed
+[flag cavalry_out] -> picket
+-> sentry
+
+=== cint_waits
+~ part cintillus
+Cintillus stops short of the works and sits down in the grass. "A deserter in the lines gets a rope," he says. "I'll be here." He doesn't look at the towers.
+[flag lines_closed] -> closed
+[flag cavalry_out] -> picket
+-> sentry
+
+=== sentry
+The works are a building site, a mile of it: men digging, men carrying, carts of timber. A legionary with a spear leans on the unfinished bank where the road goes in and watches who comes and goes. He looks at you without much interest.
+* [flag al_papers] Show him your papers. -> through
+* [roll speech 20] "Selling. Cheese, and whatever else your centurion wants." -> through | turned
+* [roll latin 10] Ask him in Latin where a man goes to find work. -> through | turned
+* [silver 5] Give him something for his trouble. Five silver. -> through ~ silver -5
+* [companion theron] Let Theron talk. -> theron
+* Turn back. -> END
+
+=== picket
+There's a picket at the gap now, round a fire: four legionaries and a fifth on the bank, watching the plain. Since the Gallic horse rode out through the works, nobody comes in without being asked who they are, twice.
+* [night, roll sneak -10] Wait until the fire burns down, and go in on your belly. -> through | turned
+* [flag al_papers, latin 30] Show them your papers, and talk to them in Latin. -> through
+* [silver 20] "For your fire." Twenty silver. -> through ~ silver -20
+* [companion theron] Let Theron talk. -> theron
+* [companion cintillus, !flag cint_deserted] Let Cintillus talk to them. -> cintillus
+* Turn back. -> END
+
+=== closed
+The outer works are shut. A rampart with towers on it, two ditches in front of it, and in the grass in front of the ditches, rows of something you can't see. The bridges are drawn at night. A torch on every tower, and on every tower a sentry facing outward, at you.
+* [night, flag trap_map, roll sneak 10] Go in by night, reading the ground from the tablet in your head. -> crossed | caught
+* [night, !flag trap_map, roll sneak -20] Go in by night, and feel the ground in front of you with your hands. -> crossed | caught
+* [flag al_papers, roll latin 0] Walk up to the gate in daylight with your papers held up, shouting in Latin. -> papers | caught
+* [silver 40, roll barter 0] Get word to a tower's watch that there's forty silver in it. -> bribe | caught ~ silver -40
+* [companion cintillus, !flag cint_deserted, roll speech 0] Let Cintillus shout up to the tower. -> cintillus | caught
+* Not tonight. -> END
+
+=== through
+~ xp 10
+You're through, among the tents.
+~ travel alesia_lines start
+-> END
+
+=== turned
+He looks at you a while longer, and then he jerks his spear at the plain. "No." Somewhere behind him another man laughs.
+-> END
+
+=== theron
+Theron talks. He talks about wine and oil and contracts with the quaestor, and drops the name of a tribune, and then another, and somewhere in it you become his clerk, and he becomes the man the legion's been waiting for. Nobody can follow it. They let you both through to be rid of him.
+~ travel alesia_lines start
+-> END
+
+=== cintillus
+Cintillus talks to them in barrack Latin, about the Twelfth and somebody's mother, and they laugh and let you through.
+~ travel alesia_lines start
+-> END
+
+=== crossed
+~ xp 50; set crossed_lines
+It takes most of a night. Twice you put your hand on something sharp in the grass and go round it; once on a pit, and lie there listening to your own heart. The ditches are worse, waist-deep and cold. And then you're over the bank, among the tents, and no one has seen you.
+~ travel alesia_lines start
+-> END
+
+=== papers
+~ xp 30; set crossed_lines
+They keep you at the edge of the traps with your hands up while somebody fetches somebody. The man who reads your papers reads them twice. Then a plank comes down across the ditches, and a voice tells you to walk exactly where you're told.
+~ travel alesia_lines start
+-> END
+
+=== bribe
+~ set crossed_lines
+After dark a torch is waved twice on the third tower. A plank comes down, and a hand takes the silver before it helps you up.
+~ travel alesia_lines start
+-> END
+
+=== caught
+A dog barks. Then a horn, and torches coming along the bank from both ways, and you're in the ditch with spear points over you.
+
+They take everything you have, tie you, and throw you in a tent with a guard on the door. In the morning, they say, the tribune's clerk will decide what you're for.
+~ capture alesia_lines start alesia_lines l_chest
+-> END

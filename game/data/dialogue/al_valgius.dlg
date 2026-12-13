@@ -1,0 +1,66 @@
+// Valgius (placeholder name), centurion of Cintillus's cohort (A3.3). The
+// Standards: tell Cintillus's story (Latin, or Speech without it); believed,
+// he goes back to the standards and leaves the player. Not believed, he is a
+// deserter: talk him free (Speech), pay for him, or fight out with him.
+=== start
+[quest standards active, companion cintillus] -> cint
+[flag cint_standards] -> after
+Valgius is outside his tent with the cohort's roll on his knee, a wax tablet thick as a loaf, crossing out names.
+
+"Gaul." He doesn't get up. "Selling, or begging? We've got nothing to buy and nothing to give."
+* "What are you crossing out?" -> roll
+* "Goodbye." -> END
+
+=== roll
+"The dead." He crosses one out. "And the sick, and the ones who ran. It all comes out the same on the roll."
+-> END
+
+=== after
+Valgius nods to you, the way a centurion nods to a man he's had to make a decision about. "He's on the roll," he says. "Third century. He digs like the rest."
+-> END
+
+=== cint
+Valgius looks up from the roll, at you, and past you at Cintillus, and his face doesn't change at all.
+
+"Cintillus." He puts the stylus down. "I wrote you dead. Myself. Noviodunum, burned with the garrison." He waits. "So which is it? Did you get out of the fire, or did you walk out before it?"
+* [roll latin 0] Tell it for him, in good Latin: he held the stable until the roof came in, hid with an Aeduan family who owed his mother's people, and came back to the standards the first day he could. -> back | arrest
+* [roll speech -15] Tell it in the Latin you have, and let Cintillus nod at the right places. -> back | arrest
+* "Tell him yourself." -> self
+
+=== self
+Cintillus tells it. He tells it badly, because it's half true, and he looks at the ground for the other half.
+-> arrest
+
+=== back
+~ quest standards done_back done; set cint_standards; opinion cintillus 10; xp 150
+Valgius hears it out to the end. Then he picks up the stylus, and on the roll, very carefully, he scratches out a mark.
+
+"Back from the dead," he says. "You owe the cohort eight months' rations, which you won't get, and the gods a lamb, which you'll find." He jerks his head at the tents. "Third century. You dig in the morning."
+
+Cintillus stands there a moment longer. Then he turns to you and takes your arm, the way soldiers do, wrist to wrist. "When it's over," he says, low, "they'll give every man a Gaul. One each. I'll get one, like everyone." He holds on. "Tell me which one."
+~ part cintillus
+-> END
+
+=== arrest
+Valgius stands up. "No," he says, almost gently. "You walked out before the fire. Deserter." He raises his voice, and men come out of the tents. "Take him."
+
+Cintillus doesn't move. His hand is on his sword and he doesn't draw it.
+* [roll speech -10] "If he were a deserter, why would he walk into your camp? Count your dead again, centurion." -> freed | fight_now
+* [silver 100] "What is a dead man's life worth to the cohort? Name it." -> bought ~ silver -100
+* "Then we'll go through you." -> fight_now
+
+=== freed
+~ quest standards done_freed done; set cint_free; opinion cintillus 10; xp 150
+Valgius looks at you for a long time. Then he sits down again. "Go," he says to Cintillus. "Go and be dead somewhere else. If I see you in these lines again, I'll know what you are." He picks up the stylus. He doesn't cross anything out.
+-> END
+
+=== bought
+~ quest standards done_bought done; set cint_free; opinion cintillus 5; xp 100
+Valgius weighs the purse in his hand. "His back pay," he says, "and the lamb." He tosses it to one of the men. "Go and be dead somewhere else. If I see either of you in these lines again, I'll want the rest."
+-> END
+
+=== fight_now
+~ quest standards done_fought done; set cint_free; set lines_wanted; opinion cintillus 8; honor 2
+Cintillus draws. So do they.
+~ fight_all alesia_aux
+-> END

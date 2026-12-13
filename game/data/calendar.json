@@ -616,6 +616,17 @@
    }
   },
   {
+   "id": "works_ends",
+   "day": 281,
+   "silent": true,
+   "if": [
+    "quest works active"
+   ],
+   "fx": [
+    "quest works failed failed"
+   ]
+  },
+  {
    "id": "rea_assault",
    "day": 283,
    "title": "The northern camp",
@@ -686,6 +697,28 @@
    ],
    "fx": [
     "quest sorties first done"
+   ]
+  },
+  {
+   "id": "wall_hungry_ends",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "quest wall_hungry active"
+   ],
+   "fx": [
+    "quest wall_hungry failed failed"
+   ]
+  },
+  {
+   "id": "standards_ends",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "quest standards active"
+   ],
+   "fx": [
+    "quest standards failed failed"
    ]
   },
   {

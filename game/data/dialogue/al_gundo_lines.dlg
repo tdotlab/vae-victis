@@ -1,0 +1,48 @@
+// Gundo sees Caesar's Germans at the horse lines (A3.3, The Way Home). With
+// his opinion of the player low, he sells them to the German horse for the
+// bounty on deserters' friends; otherwise he finds his cousin Hrodmar.
+=== start
+~ set gundo_cousin_met
+[opinion gundo <= -10] -> sells
+Gundo has stopped. He's looking past the tents at the horse lines, where men in hide cloaks are grooming tall Roman horses and talking loudly in his own language.
+
+"Ubii," he says. "And men from past them, up the river. Some of ours." Then he's walking, and then running, and a big fair man by the fires turns round and shouts his name, and they're hitting each other on the back hard enough to hurt.
+
+When he comes back he's grinning with the broken tooth. "My cousin," he says. "Hrodmar. Caesar sent over the river for horsemen, and they came. Roman pay. Roman horses, the officers' own; Caesar took them off the officers and gave them to us." He looks back at the horse lines. "He says come with them. Home when the war's done, rich, on a horse." He stops grinning. "The easy way."
+~ quest way_home cousin
+* "It's your road. Take it if you want it." -> choice
+* "Those men are hunting Gauls." -> hunting
+
+=== hunting
+"Yes." He doesn't pretend otherwise. "They broke the king's horse on the march. They'll break it again." He looks at you. "I rode with Theudo against nobody in particular for a year. This is the same, only with better horses. That's what Hrodmar says."
+-> choice
+
+=== choice
+"I'll think," Gundo says. "I'll talk to him again." He shoulders his spear. "Come with me when I do."
+-> END
+
+=== sells
+Gundo has stopped, and he's looking past the tents at the horse lines, where men in hide cloaks are grooming tall Roman horses. He looks at them, and then at you, for a long moment.
+
+"Wait here," he says.
+
+He walks over to the horse lines and talks to a big fair man by the fires. He doesn't look back. The big man looks at you over Gundo's shoulder, and then he calls three others, and they come across to you without hurrying, with their spears.
+
+"Caesar pays for deserters," the big man says, in bad Gallic. "And for the friends of deserters. He says you're a friend." Behind him, Gundo is already sitting by the fire.
+~ quest way_home done_sold done; set gundo_sold_you; part gundo
+* [roll speech -10] "He's lying. Ask the tribune's clerk who I am." -> talked | taken
+* Fight. -> fight
+* Go quietly. -> taken
+
+=== talked
+The big man thinks about the tribune's clerk, and the tribune, and how much trouble it would be. He spits. "Go, then." Over by the fire, Gundo doesn't look round.
+-> END
+
+=== fight
+~ fight_all alesia_germans
+-> END
+
+=== taken
+They tie your hands and take your things, and walk you to the tribune's clerk, and stand there while he counts out the bounty. It isn't much.
+~ capture alesia_lines start alesia_lines l_chest
+-> END

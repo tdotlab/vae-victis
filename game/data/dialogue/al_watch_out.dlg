@@ -6,6 +6,7 @@
 [item vettius_seal] ~ set al_papers
 [item house_paper] ~ set al_papers
 [item roman_order] ~ set al_papers
+[item lines_pass] ~ set al_papers
 Below the trench there's a Roman picket on the gap, four men round a brazier and one on the bank. Since the king's horse rode out through the works, they watch the hill all night.
 * [night, roll sneak -10] Wait for the brazier to burn down, then go through on your belly. -> through | turned
 * [latin 30, flag al_papers] Walk down to them with your papers in your hand, talking Latin. -> papers

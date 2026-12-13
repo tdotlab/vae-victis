@@ -1,0 +1,81 @@
+// Ofellius (placeholder name), the tribune's clerk in the lines (A3.3). Hires
+// interpreters (Latin), clerks (Theron) and diggers (before lines_closed): any
+// of them is a place in the lines (lines_role), which starts The Works. Deals
+// with a captured player and gives back their gear: Latin, Speech, or digging.
+=== start
+[flag gear_alesia_lines, !flag gear_back_lines] -> prisoner
+[flag lines_wanted] -> wanted
+[flag al_ofellius_met] -> again
+~ set al_ofellius_met
+A clerk at a folding table under an awning, with a ledger, a box of lead tags and a legionary to keep people off him. He looks up when your shadow falls on the ledger.
+
+"Interpreter, digger, or selling something?" He dips his pen. "The tribune's paying for the first two. The third, go to the traders' camp and pay them."
+-> hub
+
+=== again
+Ofellius is at his table with the ledger.
+-> hub
+
+=== hub
+* [!flag lines_role, roll latin 10] Answer him in Latin. You're an interpreter. -> interp | badlatin
+* [!flag lines_role, companion theron] Let Theron explain that you're his clerk. -> theron
+* [!flag lines_role, !flag lines_closed] "I'll dig." -> dig
+* [flag lines_role, quest works none] "What are they building out there?" -> works
+* "What happens to the Gauls who come over to you?" -> deserters
+* "Goodbye." -> END
+
+=== interp
+~ set lines_role; set lines_interpreter; give lines_pass; xp 50
+He listens to a sentence and a half and then holds up his hand. "Good enough. Better than the last one." He writes a name in the ledger, not yours, and hands you a lead tag on a cord. "Wear that. Lose it and you're a spy. The tribune wants the deserters asked where the grain is kept and how much is left. The surveyor wants someone to shout at the Gauls he hires. You'll do both."
+[quest works none] -> works
+
+=== badlatin
+He listens to half a sentence, and laughs, not unkindly. "No. But you can dig in any language."
+-> hub
+
+=== theron
+~ set lines_role; set lines_theron; give lines_pass; xp 25
+Theron leans over the table and explains, in Greek, then in Latin, then in Greek again, that you are his clerk, that he is supplying the Twelfth with oil under contract to the quaestor, and that if his clerk can't come and go he can't count his jars. Ofellius looks at him for a long time and hands you a lead tag without a word.
+[quest works none] -> works
+
+=== dig
+~ time 1440; set lines_role; set lines_laborer; silver 3; xp 25
+He writes a mark in the ledger and points at the ditch. You dig. The basket goes up, the basket comes down; a legionary counts the baskets. At sunset you get three silver and a bowl of something with barley in it.
+[quest works none] -> works
+
+=== works
+~ quest works start
+"Building?" He looks at you as though you'd asked what the sun was for. "Everything. Two rings, eleven miles and fourteen miles. Trench, ditches, rampart, towers. And in front of the ditches the surveyor's pits and goads, so whoever comes over the plain at night finds them with his feet." He goes back to the ledger. "Nonius has the whole plan on his tally. If you're working for him, you'll see it."
+-> hub
+
+=== deserters
+"We ask them where the grain is, how much, how long, who's arguing with whom. Then they dig." He shrugs. "The general hasn't said what happens to them after. He'll say when it's over. Everything's decided when it's over."
+-> hub
+
+=== wanted
+Ofellius sees you and puts his hand on the bell on his table. He doesn't ring it yet. "Go away," he says quietly, "before I remember your face."
+* Go. -> END
+
+=== prisoner
+Ofellius looks at you over the ledger. Your things are in a chest by his table.
+
+"Crawling about in the works at night." He writes something. "Spy, deserter, or fool? I don't much care which. The general wants all three digging."
+* [roll latin 10] Answer him in Latin. -> free_latin | dig_forced
+* [roll speech -10] "A trader, robbed on the plain, looking for help. Your sentries are quick." -> free_speech | dig_forced
+* "I'll dig." -> dig_forced
+
+=== free_latin
+~ set gear_back_lines; clear gear_alesia_lines; set lines_role; set lines_interpreter; xp 25
+He stops writing after your first sentence. "Interpreter," he decides. "That's what you're for." He nods at the chest. "Take your things. You're the tribune's now."
+[!item lines_pass] ~ give lines_pass
+-> hub
+
+=== free_speech
+~ set gear_back_lines; clear gear_alesia_lines; xp 15
+He doesn't believe a word of it, and it's too much trouble not to. He nods at the chest. "Your things. If I see you in the ditch again you'll hang in it."
+-> hub
+
+=== dig_forced
+~ time 2880; set gear_back_lines; clear gear_alesia_lines; set lines_role; set lines_laborer; honor -2
+You dig. Two days of it, in a line of Gauls caught on the wrong side of something, with a legionary counting baskets over you. At the end of the second day Ofellius nods at the chest without looking up. "You're on the ledger now," he says. "Diggers come and go."
+-> hub

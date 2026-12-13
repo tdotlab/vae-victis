@@ -2,9 +2,18 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-13 (Act III, the lines, A3.3)
+
+- **The road lands outside the outer ring.** Alesia's world location now enters `alesia_lines` from the plain; the walls map is north of the lines. Anyone coming from Gaul has the outer works to get through first, which is the relief's problem and now the player's, and it puts the Roman side between the player and the town, as it was.
+- **A place in the lines is one flag.** Interpreter, Theron's clerk and digger all set `lines_role`; the interpreter also gets a lead pass that counts as papers at every crossing. The Works and the Wall of the Hungry read the role, not which one, so the cheaper ways in stay worth taking.
+- **Stealing the tally costs someone else.** The surveyor's slave is whipped for it, and says nothing. The cheap route has a price the player sees but doesn't pay.
+- **`part uid` parts a named companion.** Cintillus has to leave the company in Valgius's dialogue and at the edge of the works, where he isn't the speaker. The engine's `part` took only the speaker.
+- **Cintillus's cohort is its own faction.** Fighting out of the arrest turns the cohort, not every Roman on the map, so the clerk and the surveyor's slave don't join a fight they have no part in. The player is remembered (`lines_wanted`) and the clerk won't deal with them after.
+- **Gundo's betrayal is a capture.** A Gundo who thinks little of the player sells them to the German horse, who sell them on to the clerk for the bounty. It reuses the lines' capture and gear-return instead of a new prison.
+
 ## 2026-12-13 (Act III, the town, A3.2)
 
-- **The road lands under the walls, not in the town.** Alesia's world location enters `alesia_walls` on the Roman side, with the town up the slope. Getting in is the act's first question, so the player always arrives outside it.
+- **The road lands outside the town.** Getting in is the act's first question, so the player always arrives outside it. (A3.3 moved the landing further out, to the plain beyond the lines.)
 - **Two kinds of crossing.** From day 245 to `lines_closed`, pickets stand on the gaps and failing them only turns the player back; after it, crossings capture. The works close gradually in history, and a capture this early would punish exploring before the act has shown its rules.
 - **Captured gear comes back through a person, or a lockpick.** A container's `free_if` flag drops its lock and owner. Ollognatos sets the town's for the king's trust, the player's own pledge, Speech or a day's wait; Vesnius sets the walls' for Latin, silver or two days' digging. The crate and the tent can also be picked or robbed. Capture is meant to cost time and standing, not the run.
 - **Phase texts accept dialogue conditions.** Gergovia's siege maps had been written with `if` lists that the engine never read; entering them during the siege threw a script error. The engine now takes `if` or `flag`, and the content test checks both. The validator also rejects `standing faction >= n` (the condition takes a bare number, and the operator form silently passed for everyone) and `[flag x]` in the middle of a line, which was read out as text.

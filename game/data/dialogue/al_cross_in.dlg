@@ -8,6 +8,7 @@
 [item vettius_seal] ~ set al_papers
 [item house_paper] ~ set al_papers
 [item roman_order] ~ set al_papers
+[item lines_pass] ~ set al_papers
 Here the stream goes under the inner line in a culvert of logs, and the bank above it is lower than anywhere else. Beyond the bank are the ditches, and the traps, and the trench, and the hill. A torch on every tower after dark.
 * [night, flag trap_map, roll sneak 10] Go under by night, reading the ground from the tablet in your head. -> in | caught
 * [night, !flag trap_map, roll sneak -20] Go under by night, and feel the ground in front of you with your hands. -> in | caught

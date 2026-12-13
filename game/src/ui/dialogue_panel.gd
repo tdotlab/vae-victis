@@ -196,9 +196,11 @@ func _finish() -> void:
 					Game.say("%s joins you." % speaker.display_name(), "good")
 					m.save_map_state()
 			"part":
-				if speaker and speaker.is_companion:
-					Game.say(Companions.text("stays", "%s stays here.") % speaker.display_name())
-					m.part_companion(speaker)
+				# "part" alone parts the speaker; "part uid" parts that companion.
+				var who: Actor = m.find_actor(parts[1]) if parts.size() > 1 else speaker
+				if who and who.is_companion:
+					Game.say(Companions.text("stays", "%s stays here.") % who.display_name())
+					m.part_companion(who)
 			"ally":
 				if speaker:
 					speaker.ally = true

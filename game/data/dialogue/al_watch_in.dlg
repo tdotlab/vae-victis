@@ -8,6 +8,7 @@
 [item vettius_seal] ~ set al_papers
 [item house_paper] ~ set al_papers
 [item roman_order] ~ set al_papers
+[item lines_pass] ~ set al_papers
 There's a picket on the gap: four legionaries round a brazier, and a fifth up on the half-built bank, watching the hill. Since the Gallic horse rode out through the works a few nights ago, nobody walks through here without being asked who they are.
 * [night, roll sneak -10] Wait for the brazier to burn down, then go through on your belly. -> through | turned
 * [latin 30, flag al_papers] Show them your papers, and talk to them in Latin. -> papers

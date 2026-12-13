@@ -1,0 +1,49 @@
+// The Wall of the Hungry (A3.3): the Mandubii from the Roman side, from day
+// 277, for a player with a place in the lines. Obey (simplest), send them to
+// Vesnius's bargain (cheaper for one of the army's own), smuggle a group out
+// through the outer ring (harder from this side), or refuse the order.
+@speaker Ofellius, the tribune's clerk
+=== start
+~ quest wall_hungry start
+[flag lines_interpreter] Ofellius sends for you before dawn. "The Mandubii are at the inner line," he says. "All of them, with their children, begging to be taken. The general says no. The legate wants it said in their own tongue so nobody can pretend afterwards they didn't understand. You're the interpreter. Go up on the rampart and say it."
+[!flag lines_interpreter] Ofellius sends for you before dawn. "The Mandubii are at the inner line, all of them, begging to be taken. The general says no. Every man with a spade goes up on the rampart today with a spear instead, in case they try to come over." He hands you a spear. "Go."
+* "I'll go." -> obey
+* "There's a centurion on the inner line who'd take a few of them for himself." -> bargain
+* [night, roll sneak -30] Say yes, and that night take a group of them out the other way, through the outer works. -> out | caught
+* "No. Get someone else." -> refuse
+
+=== obey
+~ quest wall_hungry done_obeyed done; honor -3; xp 50
+You go up on the rampart. Below you, the length of the slope, the Mandubii stand up when they see the soldiers, and the ones in front hold up their children.
+[flag lines_interpreter] You say it. You say it twice, the second time louder, because they don't stop calling up to you while you're saying it. Then you say it a third time, because the tribune is listening. Nobody comes over.
+[!flag lines_interpreter] You stand there with the spear all day. Nobody comes over. In the evening they stop calling up, and sit down.
+-> END
+
+=== bargain
+~ quest wall_hungry bargain; set wall_bargain
+Ofellius looks at you for a moment. "Vesnius," he says. "A centurion's slaves are a centurion's business." He dips his pen. "I didn't hear it."
+-> END
+
+=== out
+[quest between active] ~ quest between done_out done
+~ quest wall_hungry done_out done; set between_out_done; set between_out 20; deed freed_captives; honor 8; xp 250
+You go up on the rampart with everyone else. After dark you go down the other side of it, which an interpreter can do and a Gaul can't.
+
+It takes the whole night. Twenty of them, the ones who can walk fast and keep quiet, out of the ditch at the stream bed, along the road between the camps in your shadow, and over the outer works where you know the bridge is left down for the surveyor's men. Out on the plain, before dawn, an old man kisses your hands. You walk back in by the gate with your pass before anyone has missed you.
+-> END
+
+=== caught
+[quest between active] ~ quest between done_caught done
+~ quest wall_hungry done_caught done; set between_out_done; set between_caught 20; clear lines_role; clear lines_interpreter; clear lines_laborer; honor 5
+You get them as far as the outer ditch. Then a dog, and torches on the bank, and soldiers in the ditch with you.
+
+The Mandubii are put back over the inner line with spear shafts, in the morning, in front of everyone. You're thrown in a tent.
+~ capture alesia_lines start alesia_lines l_chest
+-> END
+
+=== refuse
+~ quest wall_hungry done_refused done; clear lines_role; clear lines_interpreter; clear lines_laborer; take lines_pass; honor 3; xp 50
+Ofellius looks at you, and holds out his hand for the lead tag, and you give it to him. "Somebody else, then," he says. He writes something in the ledger. "There's always somebody else."
+
+Somebody else does.
+-> END

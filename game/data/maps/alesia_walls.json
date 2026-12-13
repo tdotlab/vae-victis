@@ -548,8 +548,9 @@
   },
   {
    "mark": "south",
-   "to": "world",
-   "label": "South, out between the camps"
+   "to": "map:alesia_lines",
+   "label": "South, into the Roman lines",
+   "entry": "from_walls"
   }
  ],
  "battles": {
@@ -638,5 +639,17 @@
     }
    ]
   }
- }
+ },
+ "quiet_dialogues": [
+  {
+   "id": "wall_order",
+   "dialogue": "al_wall_order",
+   "if": [
+    "flag lines_role",
+    "flag mandubii_out",
+    "!flag alesia_fallen",
+    "quest wall_hungry none"
+   ]
+  }
+ ]
 }

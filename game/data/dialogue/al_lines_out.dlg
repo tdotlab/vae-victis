@@ -1,0 +1,64 @@
+// The outer works of the Roman lines, going out onto the plain (A3.3). The
+// same three faces as al_lines_in. A pass holder walks out by day; after
+// lines_closed anyone else crosses by night, and failing makes the player
+// the army's prisoner.
+@speaker The outer works
+=== start
+~ clear al_papers
+[item orbius_seal] ~ set al_papers
+[item vettius_seal] ~ set al_papers
+[item house_paper] ~ set al_papers
+[item roman_order] ~ set al_papers
+[item lines_pass] ~ set al_papers
+[flag lines_closed] -> closed
+[flag cavalry_out] -> picket
+-> sentry
+
+=== sentry
+The sentry on the road out barely looks at you. People go out to the woods for timber all day.
+* Go out. -> out
+* Stay. -> back
+
+=== picket
+The picket on the gap watches you come. Nobody goes out without saying why.
+* [flag al_papers] Show them your papers. -> out
+* [roll speech 0] "Timber. The surveyor wants stakes." -> out | refused
+* [silver 20] Twenty silver for their fire. -> out ~ silver -20
+* [night, roll sneak 0] Go out on your belly after the fire burns down. -> out | refused
+* Stay inside. -> back
+
+=== closed
+The gate is shut and the bridges are drawn. Beyond the bank are the ditches, and beyond those the traps, and the dark plain.
+* [item lines_pass, !night] Show the tower your pass, and say you've the tribune's errand. -> out_pass
+* [night, flag trap_map, roll sneak 10] Go over the bank by night, and through the traps by the tablet. -> out | caught
+* [night, !flag trap_map, roll sneak -20] Go over the bank by night, and feel your way through. -> out | caught
+* [silver 40, roll barter 0] Pay a tower's watch to look the other way. -> out | caught ~ silver -40
+* [companion cintillus, !flag cint_deserted, roll speech 0] Let Cintillus talk to the tower. -> out | caught
+* Stay inside. -> back
+
+=== out_pass
+~ xp 10
+The sentry looks at the lead tag a long time, and calls down to the gate, and the gate opens just wide enough. "Back before dark," he says, "or you stay out."
+~ travel alesia_lines outside
+-> END
+
+=== out
+You're out on the plain, with the works behind you.
+~ travel alesia_lines outside
+-> END
+
+=== refused
+"No." A spear points you back to the tents.
+~ travel alesia_lines start
+-> END
+
+=== back
+~ travel alesia_lines start
+-> END
+
+=== caught
+Somebody shouts on the bank, and in a moment there are men all round you with torches. A Gaul going out over the works at night is a spy until he's proved otherwise, and nobody's in a hurry to prove it.
+
+They take everything you have and throw you in a tent with a guard on the door.
+~ capture alesia_lines start alesia_lines l_chest
+-> END

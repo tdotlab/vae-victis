@@ -802,6 +802,14 @@
    "value": 0,
    "quest": true,
    "desc": "A plain gold ring, heavier than it looks, that Vercingetorix took off his hand in the last council and put in yours. Who it is meant for is the errand."
+  },
+  {
+   "id": "lines_pass",
+   "name": "Interpreter's pass",
+   "type": "quest",
+   "weight": 0,
+   "value": 0,
+   "desc": "A little lead tag on a cord, stamped with a tribune's seal and scratched with a number. It says that whoever wears it belongs to the army, and may be asked about it."
   }
  ]
 }

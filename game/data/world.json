@@ -304,8 +304,8 @@
    "desc": "A hill town of the Mandubii between two rivers, where the king of all Gaul has shut himself in, and Caesar is digging.",
    "size": 2,
    "hidden": true,
-   "map": "alesia_walls",
-   "entry": "start"
+   "map": "alesia_lines",
+   "entry": "outside"
   },
   {
    "id": "cabillonum",

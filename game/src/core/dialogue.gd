@@ -33,8 +33,8 @@ extends RefCounted
 ##   attr ATTR n (raise or lower one of the player's attributes for good, never below 1)
 ##   opinion uid n | deed tag (companions react, see Companions) | pay price_id
 ##   violate host_faction (break the guest-bond, see Hospitality)
-##   ally (the speaker fights on your side) | ally_all faction | part (a
-##   companion stays here instead of following) | duel uid [flag] (the
+##   ally (the speaker fights on your side) | ally_all faction | part [uid] (a
+##   companion, the speaker or the one named, stays here instead of following) | duel uid [flag] (the
 ##   player fights that actor alone, by agreement; flag is set on a win)
 ##   stamp flag (set it to today's day) | escort key location (the people
 ##   counted in the flag <key>_out walk with you there; see Escort)
