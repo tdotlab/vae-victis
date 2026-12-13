@@ -41,7 +41,7 @@ Act III, in build order (designed 2026-12-13):
 | Milestone | Done when |
 |---|---|
 | **A3.1 Systems** (done 2026-12-13) | The Act III clock; crossings gated by `lines_closed`; capture (gear to a chest, the player moved); hunger in the town; traps (lilia, stimuli, ditches and hurdles); battle fights that end on a turn count or a goal cell, with waves; per-person captive state for Brigodunon's people. Covered by tests and the arena. |
-| **A3.2 The town** | The town (four faces) and Under the Walls; the King's Yard, Thirty Days, the Council of the Hungry, Between the Walls from inside, the Sorties, the Last Council. |
+| **A3.2 The town** (done 2026-12-13) | The town (four faces) and Under the Walls; the King's Yard, Thirty Days, the Council of the Hungry, Between the Walls from inside, the Sorties, the Last Council. |
 | **A3.3 The lines** | The lines map (three faces); getting in and crossing; the Standards, the Works and the trap map, the Wall of the Hungry from the Roman side, Gundo's Way Home. |
 | **A3.4 The relief** | The Summons, the muster below Bibracte and Empty Bibracte, the relief camp, the Weak Point, the three days and the northern camp, the rout. |
 | **A3.5 The harvest** | The traders' camp, the house at Alesia, the surrender, the distribution and every way out of it, the player as captive. |

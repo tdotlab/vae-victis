@@ -1,0 +1,58 @@
+// Brigodunon's two levy children in the king's yard at Alesia (A3.2). The way
+// out by night: with the cavalry on the night of day 245, through the
+// unfinished works before lines_closed (Sneak), or by the runaway's path
+// after it. Failing after lines_closed means capture by the king's men.
+@speaker Child of Brigodunon
+=== start
+[flag levy_gone] -> END
+[!flag al_levy_met] -> first
+-> hub
+
+=== first
+~ set al_levy_met
+The older of the two gets up out of the mud when you come to the hurdles and stands there with their hands at their sides, the way you'd stand in front of Vellaunos.
+
+"You're from home," they say. "Did you come to take us home?"
+-> hub
+
+=== hub
+[flag yard_fed] They look better than the other children in the yard. Not well. Better.
+[flag mandubii_out] They're thin, and very quiet, and the younger one won't let go of the older one's hand.
+* [night, flag cavalry_out, !flag lines_closed, roll sneak -10] "Tonight. Do exactly what I do, and don't make a sound." -> out_works | caught_works
+* [night, flag lines_closed, flag runaway_freed, roll survival -10] "Tonight. There's a woman of the Mandubii who knows a path. Hold my belt." -> out_path | caught_path
+* [night, flag lines_closed, !flag runaway_freed] Look at the works by night, and at the two of them, and know you can't get them through. -> no_way
+* [quest yard=fed] "You're eating?" -> eating
+* "Not yet. Be brave." -> END
+
+=== no_way
+You couldn't get yourself through those ditches without luck. Two children, in the dark, through the traps? You know how that ends.
+-> END
+
+=== eating
+"Every day." The younger one holds up a fist of millet cake as proof. "Ollognatos says you shouted at him."
+-> END
+
+=== out_works
+~ set levy_gone; set levy_out_night; set folk_levy 7; quest yard done_out done; deed freed_captives; xp 150; honor 5
+You take them over the hurdles in the second watch and down the slope behind the camp. The gap in the works is a black space between two braziers. You go through it on your bellies, all three, so slowly that the younger one falls asleep halfway and you have to wake them with a hand over their mouth.
+
+On the far side, among the Roman carts, you point them down the valley, west and south, towards home, and give them everything you've got to eat. The older one doesn't say goodbye. They just take the younger one's hand and go.
+-> END
+
+=== caught_works
+~ set levy_caught
+A picket's dog. Torches. You get the children back over the hurdles before anyone sees whose they are, but the whole hill heard it, and Ollognatos watches the yard every night after that.
+-> END
+
+=== out_path
+~ set levy_gone; set levy_out_night; set folk_levy 7; quest yard done_out done; deed freed_captives; xp 200; honor 5
+The runaway meets you at the west wall with a pig on a rope, of all things. "If anyone sees us, we're after the pig," she says.
+
+Nobody sees you. She takes you down the west side by a track you'd never have found, and under the works where the stream goes, with the cold water to the children's chins, and through the traps a hand's breadth at a time. At dawn the children are in the woods beyond the outer line, with half a loaf and the way home, and you're lying in a ditch on the wrong side of the works, laughing for no reason.
+~ travel alesia_walls start
+-> END
+
+=== caught_path
+A torch on the bank. A shout. The runaway pulls the children back the way you came and you go after them, but somebody has to be caught so the others can get away, and it's you.
+~ capture alesia_town start alesia_town g_chest
+-> END

@@ -1,0 +1,61 @@
+// Vercingetorix inside Alesia (A3.2). The King's Yard route "ask the king":
+// before the cavalry rides out (day 245), with the half bronze boar, Arvernian
+// standing or renown, plus Presence, he lets Brigodunon's children ride out
+// with it as messengers' boys (yard_released).
+=== start
+[renown >= 15] ~ set verc_trusts
+[flag levy_self] ~ set verc_trusts
+[quest wall done] ~ set verc_trusts
+[item king_token] ~ set al_verc_ok
+[standing arverni 20] ~ set al_verc_ok
+[renown >= 15] ~ set al_verc_ok
+[flag al_verc_met] -> again
+~ set al_verc_met
+The king has taken the house of a Mandubian noble on the high end of the plateau, and he works in its yard, at a table under the open sky, so that anyone on the hill can see him working.
+
+He looks up when you come, and you can see him place you. "Cadurci."
+[flag verc_trusts] "You. Good. I have a use for everyone this month, and for you more than most."
+[!flag verc_trusts] He goes back to his map.
+-> hub
+
+=== again
+[!flag cavalry_out] The king is at his table with the cavalry's officers around him, and a map scratched in the dust.
+[flag cavalry_out, !flag mandubii_out] The king is at his table. There's a tally stick on it now, next to the map, and he looks at it more than at the map.
+[flag mandubii_out] The king is at his table, alone. He has been alone a great deal since the council.
+-> hub
+
+=== hub
+* [quest yard active, !flag cavalry_out, !flag levy_gone, !flag al_verc_asked] "Brigodunon's two children are in your yard. Let them go home." -> ask
+* "What happens now?" -> now
+* "Nothing, lord." -> END
+
+=== now
+[!flag cavalry_out] "Now Caesar digs, and we watch him do it." He taps the map. "He can't take this hill. He knows it. So he'll ring it, and starve it, and wait. And while he digs, I send the horse out through his ditches, all of it, to every people in Gaul, and Gaul comes here and catches him between his own walls." He looks up. "Thirty days of grain. Longer, if we're careful. Long enough."
+[flag cavalry_out, !flag mandubii_out] "Now we wait." He puts his hand flat on the tally stick. "We have grain for thirty days, if we're careful. We're being careful."
+[flag mandubii_out] He doesn't answer for a long time. "Now," he says, "they come, or they don't."
+-> hub
+
+=== ask
+~ set al_verc_asked
+He hears you out without stopping you.
+
+"They are Brigodunon's pledge," he says, "and Brigodunon is a long way off and the Cadurci are counted with my own people. What are they to you?"
+* [flag al_verc_ok, PRE 6] "They're children, lord, and children don't hold a wall. Send them out with the horse. Let them carry your summons." -> released
+* [flag al_verc_ok] "They're my people. I gave them to you, and I'm asking for them back." -> refused_softly
+* [!flag al_verc_ok] "They're my people, lord." -> refused
+* "Nothing, lord. Forget I asked." -> hub
+
+=== released
+~ set yard_released; set levy_gone; set folk_levy 7; quest yard done_released done; deed freed_captives; xp 150; renown 2
+He looks at you a while, and then at the yard, and then he laughs, once, without much in it.
+
+"Messengers' boys. Every rider in Gaul will want one." He calls a man over and speaks to him low. "They go out with the horse on the night. One to a rider, all the way to the Oltis, and the rider brings word back to me with the Cadurci." He is already looking at the map again. "Brigodunon's faith is in your keeping now, then. Don't make me sorry."
+-> hub
+
+=== refused_softly
+"Back." He shakes his head slowly. "If I give two back, I give the yard back. Every people in Gaul has its children in that yard, and every one of them would ask." He turns back to the map. "Ask me again when it's over."
+-> hub
+
+=== refused
+"Everyone in that yard is someone's people." He doesn't look up. "No."
+-> hub

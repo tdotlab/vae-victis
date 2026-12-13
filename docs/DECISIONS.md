@@ -2,6 +2,14 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-13 (Act III, the town, A3.2)
+
+- **The road lands under the walls, not in the town.** Alesia's world location enters `alesia_walls` on the Roman side, with the town up the slope. Getting in is the act's first question, so the player always arrives outside it.
+- **Two kinds of crossing.** From day 245 to `lines_closed`, pickets stand on the gaps and failing them only turns the player back; after it, crossings capture. The works close gradually in history, and a capture this early would punish exploring before the act has shown its rules.
+- **Captured gear comes back through a person, or a lockpick.** A container's `free_if` flag drops its lock and owner. Ollognatos sets the town's for the king's trust, the player's own pledge, Speech or a day's wait; Vesnius sets the walls' for Latin, silver or two days' digging. The crate and the tent can also be picked or robbed. Capture is meant to cost time and standing, not the run.
+- **Phase texts accept dialogue conditions.** Gergovia's siege maps had been written with `if` lists that the engine never read; entering them during the siege threw a script error. The engine now takes `if` or `flag`, and the content test checks both. The validator also rejects `standing faction >= n` (the condition takes a bare number, and the operator form silently passed for everyone) and `[flag x]` in the middle of a line, which was read out as text.
+- **The last council's captives go to the walls map for now.** The field of the distribution is A3.5; until then a captive lands where they can still be found.
+
 ## 2026-12-13 (Act III systems, A3.1)
 
 - **Hunger counts days, not meals.** One food item a day in the hungry zone, or a point of hunger that costs 2 max HP; outside the zone a point comes back each day. The siege is a few weeks long, so a per-meal system would be bookkeeping with no decisions in it; the choice is whether to carry bread in and whether to give it away.

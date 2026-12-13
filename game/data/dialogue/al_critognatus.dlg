@@ -1,0 +1,8 @@
+// Critognatus, the Arvernian noble who speaks in the council of the hungry
+// (VII.77), seen around the king's hall at Alesia (A3.2). What he proposes is
+// never shown; see al_council.
+=== start
+[!flag mandubii_out] Critognatus looks at you the way a man looks at weather in another valley. "Cadurci. Counted with us." He says it as if it settled something. "When it comes to it, remember whose you are."
+[!flag mandubii_out] -> END
+Critognatus nods to you, gravely, as a man nods who has said what he had to say and knows what was thought of it.
+-> END

@@ -1,0 +1,41 @@
+// The same picket from the hill side (A3.2): getting out through the
+// unfinished works between day 245 and lines_closed.
+@speaker A Roman picket
+=== start
+[item orbius_seal] ~ set al_papers
+[item vettius_seal] ~ set al_papers
+[item house_paper] ~ set al_papers
+[item roman_order] ~ set al_papers
+Below the trench there's a Roman picket on the gap, four men round a brazier and one on the bank. Since the king's horse rode out through the works, they watch the hill all night.
+* [night, roll sneak -10] Wait for the brazier to burn down, then go through on your belly. -> through | turned
+* [latin 30, flag al_papers] Walk down to them with your papers in your hand, talking Latin. -> papers
+* [silver 20] Show them silver from a long way off. -> bribe ~ silver -20
+* [companion cintillus] Let Cintillus talk to them. -> cintillus
+* Go back up. -> END ~ travel alesia_walls slope
+
+=== through
+~ xp 25
+The brazier pops and the men round it swear and lean back, and you're past, down among the Roman tents and the carts with the earth still on their wheels.
+~ travel alesia_walls start
+-> END
+
+=== turned
+Somebody on the bank shouts and a sling stone goes past your ear, and then another. You run back up the slope with the whole picket laughing at you.
+~ travel alesia_walls slope
+-> END
+
+=== papers
+~ xp 15
+"Deserter?" says the one who reads them. "Interpreter," you tell him. He looks at you, and at the hill, and back. "Interpreter," he says, and waves you through.
+~ travel alesia_walls start
+-> END
+
+=== bribe
+They let you come down, take it, and send you on with a kick, as if you were just another Gaul they'd caught.
+~ travel alesia_walls start
+-> END
+
+=== cintillus
+Cintillus walks up to them with his hands open and talks to them like a man who has stood on a picket in the rain for his whole life, which he has. They let you both through.
+~ travel alesia_walls start
+-> END

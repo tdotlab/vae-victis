@@ -1,0 +1,73 @@
+// The Last Council (A3.2), day 284 (VII.89). The king offers himself to the
+// council, to kill or hand over alive. A player with his trust is in the room
+// and gets a last errand: his ring, a word to the Arverni, or a child out of
+// the yard. Then the arms are thrown down and a player inside the town walks
+// out with the army, into the distribution, as a captive.
+@speaker The last council
+=== start
+~ quest last_council start
+[flag verc_trusts] -> room
+-> outside
+
+=== outside
+In the morning the king calls the council for the last time. You stand outside the hall with everybody else and wait, and when the doors open the chiefs come out one at a time, and none of them will look at anybody.
+
+Envoys go down the hill to Caesar. The word comes back up: arms, and chiefs.
+-> fall
+
+=== room
+In the morning the king calls the council for the last time, and a man of his comes to bring you in.
+
+He stands. He says that he did not undertake this war for his own needs, but for the freedom of all. Since they must yield to fortune, he offers himself to them, to satisfy the Romans with his death, or to hand him over alive, whichever they think best.
+
+Nobody speaks for a long time. Then they send envoys down the hill.
+
+When it's done, and the hall is emptying, he calls you over, and speaks to you low.
+
+"I have one errand left, and you're the one I trust with it."
+* "Your ring, lord?" -> ring
+* "A word, to the Arverni?" -> word
+* "One child out of the yard." -> child
+
+=== ring
+~ give king_ring 1; set verc_ring; xp 100
+He takes the ring off his hand and puts it in yours, and closes your fingers over it.
+
+"For whoever holds the Arverni after me. They'll know it. Say I was not taken. Say I went." He lets go. "They'll take everything else."
+-> errand_end
+
+=== word
+~ set verc_word; xp 100
+He tells you, and makes you say it back to him twice.
+
+"To the Arverni. To my own." He looks past you, at the hall. "They will go home, I think. Caesar needs them. Say this to them when they do."
+
+What he says isn't yours to repeat. But you have it, and it's the kind of thing an Arvernian would know came from him.
+-> errand_end
+
+=== child
+~ set verc_child; xp 100
+[flag levy_pledged, !flag levy_gone] ~ set levy_one_out
+"One." He nods, as if he'd expected it. He sends a man to Ollognatos. "Whichever you choose. Walk them out with you as your servant, before the count, and nobody will ask."
+[flag levy_pledged, !flag levy_gone] Ollognatos brings the older of Brigodunon's two to the door of the hall by the hand. The younger one he keeps. "One," he says, and doesn't look at you.
+[!flag levy_pledged] Ollognatos brings out the boy from the Lemovices, the one whose father is a great man. He holds your hand all the way down the hill.
+[flag levy_gone] Ollognatos brings out the boy from the Lemovices, the one whose father is a great man. He holds your hand all the way down the hill.
+-> errand_end
+
+=== errand_end
+"Go now," the king says. "Before they come up."
+-> fall
+
+=== fall
+~ quest last_council done done
+[quest yard active] ~ quest yard failed failed
+At noon they go down the hill: the chiefs first, then the king. Caesar is sitting on a platform in front of his camp. From the back of the line you can't see what happens there. Later the bards will say the king rode round the platform once in his best armor, and got down, and sat at Caesar's feet without a word. What you see is the chiefs going down, and not coming back.
+
+Then the arms, all of them, in a heap by the gate. Then the rest of you, in a long line down the hill, to be counted.
+* Go down. -> captive
+
+=== captive
+~ set player_captive; set folk_self 8
+[flag folk_levy=1] ~ set folk_levy 8
+~ capture alesia_walls start alesia_walls r_chest
+-> END

@@ -1,0 +1,8 @@
+// The king's warriors at Alesia, in the town and the camp under the wall (A3.2).
+=== start
+[!flag cavalry_out] "Cadurci? Your horse should be with the rest of the horse. The king's got a use for every horse he's got." The warrior grins. "And for every man without one."
+[flag cavalry_out, !flag mandubii_out] "Thirty days," the warrior says. "The relief will be here in thirty days. Then we go down that hill." He looks down it. "I've counted the ditches. I count them every day."
+[flag mandubii_out, !flag relief_come] The warrior doesn't say anything at first. Then: "My mother's from a town like this one." He doesn't say anything else.
+[flag relief_come, !flag alesia_fallen] "You saw them? On the hill?" The warrior is grinning like a boy. "Gaul. All of Gaul."
+[flag alesia_fallen] The warrior is sitting by the heap of arms with nothing in his hands.
+* Leave him to it. -> END

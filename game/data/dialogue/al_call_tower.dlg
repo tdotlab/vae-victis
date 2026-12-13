@@ -1,0 +1,43 @@
+// Shouting to the tower at the inner line from the slope (A3.2), during
+// Between the Walls: the centurion's bargain from the hill side. He will take
+// a few families in as his own property, for silver, or for Latin and less.
+@speaker Vesnius, centurion
+=== start
+[flag between_sold] The centurion on the tower lifts a hand to you, as to a man he's done business with, and goes back to his watch.
+[flag between_sold] -> END
+The tower by the old oak has a centurion on it who doesn't look away. He watches the people on the slope the way you'd watch a field you might buy.
+
+You go down as far as the edge of the trench and call up to him.
+* [latin 30] Call up to him in Latin. -> latin
+* Call up to him in Gallic, and hope. -> gallic
+* Go back up. -> END
+
+=== gallic
+He listens to you shout for a while, then shouts back one word in Gallic, which is "Silver", and holds up five fingers, and then five again, and then five again.
+* [silver 60] Throw up a purse with sixty in it. -> sold ~ silver -60
+* Go back up. -> END
+
+=== latin
+He looks surprised, and then interested. "A Gaul with Latin. What do you want, Gaul with Latin?"
+
+You tell him. He thinks about it a while, chewing.
+
+"The general says no one comes through. The general says. But a man of mine can take a few runaways who come over the wall at night, and keep them as his own, and nobody looks too hard at a centurion's slaves." He shrugs. "Twelve. Families with children who'll grow. Forty silver, and they're mine."
+* [silver 40] "Forty." -> sold ~ silver -40
+* [roll barter -10, silver 25] "Twenty-five, and they're worth more than that to you alive." -> sold_cheap | latin_no
+* Go back up. -> END
+
+=== latin_no
+"Forty." He turns his back.
+-> END
+
+=== sold_cheap
+~ silver -25
+-> sold
+
+=== sold
+~ set between_sold; set between_sold_n 12; quest between done_sold done; honor -2; xp 100
+That night a rope comes down from his tower, and twelve families of the Mandubii go up it, one at a time, the old man watching from the slope with no expression at all. In the morning they're in a pen behind the centurion's tent with a mark on their arms, and a bowl of porridge each.
+
+They'll live. They'll be sold.
+-> END

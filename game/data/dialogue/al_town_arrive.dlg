@@ -1,0 +1,18 @@
+// First arrival inside Alesia (A3.2). With levy_self, Ollognatos claims the
+// player as Brigodunon's pledge (folk_self = 2, inside Alesia).
+@speaker Alesia
+=== start
+[quest alesia none] ~ quest alesia start
+~ set al_inside
+The gate is a passage through a rampart of timber and stone and earth twenty feet thick, and the men in it look at you only long enough to see you're a Gaul.
+
+Inside, the town is an army camp that happens to have houses in it. Mandubian women stand in their doorways with their arms folded and watch it eat.
+[flag levy_self] -> pledge
+-> END
+
+=== pledge
+~ set self_held; set folk_self 2
+You haven't gone fifty paces before a man is standing in front of you with two tally sticks behind his ears.
+
+"Brigodunon." Ollognatos looks you up and down. "The pledge. I wondered if you'd come, or if I'd have to send for you." He doesn't smile. "You're the king's now, inside these walls, the way you swore. Walk where you like. Don't walk out."
+-> END

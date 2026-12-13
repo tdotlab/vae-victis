@@ -1,0 +1,23 @@
+// First arrival under the walls of Alesia (A3.2). Starts the main line, Who's
+// Left, whichever side the player comes in on.
+@speaker Alesia
+=== start
+[quest alesia none] ~ quest alesia start
+[!flag lines_closed] -> open
+-> closed
+
+=== open
+You come up the valley between the two rivers and there it is: a long, flat-topped hill with a town on it, and all round its foot, as far as you can see in both directions, men digging.
+
+They are Romans, in their shirts, with baskets and mattocks, and they are cutting a trench across the plain as straight as a road. Behind them more of them are piling the earth into a bank. Every few hundred paces a tower of green timber is going up. Nobody stops you. Nobody even looks: the trench isn't finished, and the gaps in it are full of carts.
+
+Up on the hill, the king of all Gaul is watching them do it.
+-> END
+
+=== closed
+You come up the valley between the two rivers and stop where the Roman camps begin.
+
+The hill of Alesia is ringed. A trench, two more, a bank with a breastwork on it, towers every eighty feet, and behind the towers the camps; and then, facing the other way, all of it again. Caesar has built a city with a wall on the inside and a wall on the outside, and he is living between them.
+
+Up on the hill the smoke of the town goes straight up. There isn't much of it.
+-> END

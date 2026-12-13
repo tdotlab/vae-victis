@@ -1,0 +1,569 @@
+{
+ "id": "alesia_town",
+ "name": "Alesia",
+ "default": "grass",
+ "legend": {
+  ".": "grass",
+  ",": "dirt",
+  ";": "meadow",
+  "_": "road",
+  "m": "mud",
+  "C": "cliff",
+  "R": "rampart",
+  "w": "wall_wood",
+  "f": "floor_earth",
+  "d": "door",
+  "h": "hearth",
+  "B": "bed",
+  "t": "table",
+  "a": "amphorae",
+  "x": "crate",
+  "n": "fence",
+  "S": "shelter",
+  "W": "woodpile",
+  "q": "quern",
+  "G": "granary",
+  "L": "loom",
+  "T": "tent",
+  "k": "smithy",
+  "c": "cart",
+  "A": "altar",
+  "b": "bush",
+  "0": {
+   "terrain": "road",
+   "mark": "gate"
+  },
+  "1": {
+   "terrain": "road",
+   "mark": "gate"
+  },
+  "2": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "3": {
+   "terrain": "floor_earth",
+   "mark": "king"
+  },
+  "4": {
+   "terrain": "floor_earth",
+   "mark": "guard1"
+  },
+  "5": {
+   "terrain": "floor_earth",
+   "mark": "guard2"
+  },
+  "6": {
+   "terrain": "dirt",
+   "mark": "ollognatos"
+  },
+  "7": {
+   "terrain": "dirt",
+   "mark": "y1"
+  },
+  "8": {
+   "terrain": "dirt",
+   "mark": "y2"
+  },
+  "9": {
+   "terrain": "dirt",
+   "mark": "y3"
+  },
+  "!": {
+   "terrain": "dirt",
+   "mark": "l1"
+  },
+  "#": {
+   "terrain": "dirt",
+   "mark": "l2"
+  },
+  "$": {
+   "terrain": "grass",
+   "mark": "magistrate"
+  },
+  "%": {
+   "terrain": "floor_earth",
+   "mark": "hoarder"
+  },
+  "&": {
+   "terrain": "floor_earth",
+   "mark": "hoard"
+  },
+  "*": {
+   "terrain": "floor_earth",
+   "mark": "cellar"
+  },
+  "+": {
+   "terrain": "floor_earth",
+   "mark": "runaway"
+  },
+  "<": {
+   "terrain": "floor_earth",
+   "mark": "e1"
+  },
+  "=": {
+   "terrain": "floor_earth",
+   "mark": "e2"
+  },
+  ">": {
+   "terrain": "floor_earth",
+   "mark": "e3"
+  },
+  "?": {
+   "terrain": "grass",
+   "mark": "e4"
+  },
+  "^": {
+   "terrain": "floor_earth",
+   "mark": "critognatus"
+  },
+  "|": {
+   "terrain": "floor_earth",
+   "mark": "council"
+  },
+  "~": {
+   "terrain": "floor_earth",
+   "mark": "council2"
+  },
+  "D": {
+   "terrain": "grass",
+   "mark": "v1"
+  },
+  "E": {
+   "terrain": "grass",
+   "mark": "v2"
+  },
+  "F": {
+   "terrain": "dirt",
+   "mark": "v3"
+  },
+  "I": {
+   "terrain": "grass",
+   "mark": "v4"
+  },
+  "J": {
+   "terrain": "grass",
+   "mark": "v5"
+  },
+  "K": {
+   "terrain": "road",
+   "mark": "v6"
+  },
+  "M": {
+   "terrain": "mud",
+   "mark": "west_path"
+  },
+  "N": {
+   "terrain": "mud",
+   "mark": "west_path"
+  },
+  "O": {
+   "terrain": "road",
+   "mark": "r1"
+  },
+  "P": {
+   "terrain": "road",
+   "mark": "r2"
+  },
+  "Q": {
+   "terrain": "road",
+   "mark": "r3"
+  },
+  "U": {
+   "terrain": "road",
+   "mark": "r4"
+  },
+  "V": {
+   "terrain": "grass",
+   "mark": "gate_guard"
+  },
+  "X": {
+   "terrain": "crate",
+   "mark": "g_chest"
+  }
+ },
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRC",
+  "CR..,,..;....;....,wwwwwwwwwwwwww,................RC",
+  "CR.nnnnnnnnnnnnn;..wBffffffffffBw,,wwwwwwwwwwww...RC",
+  "CR.n,S,,S,,S,,Sn...wfhfttttttfhfw..wfffffffffAw...RC",
+  "CR.n,,,,,,,,,,,n.,.wfffff3ffffffw..wfhffffffhfw...RC",
+  "CR.n,,7,,,,,9,,n.,.wff4ffffff5ffw..wffttttttffw...RC",
+  "CR.n,,,,,8,,,,,n...waffXffffffffw..wfff~^|ffffw...RC",
+  "CR.n,,,!,,,#,,,n...wwwwwwddwwwwww.,wffffffffffw...RC",
+  "CR.n,,,,,,,,,,,n...;,....__...,....wwwwwddwwwww...RC",
+  "CR.n,W,,,q,,,h,n.........U_;..........m.......,...RC",
+  "CR.nnnnnn__nnnnn.G.G.G.G.G_.G.G.G,;...m.........m.RC",
+  "CR......;.6,.c........q.$__...xx..kW.....,..S..S..RC",
+  "CR...,m...,.m.;....;.,...__..,.........;.....J..,.RC",
+  "CR.....,____Q_c__________________K______O_______2_0C",
+  "CR..;,.;__________________________________________1C",
+  "CR.......;...........;...__.......V....;,....,....RC",
+  "CR.wwwwww.wwwwww...T..T.,__,.T..T,...m,......m....RC",
+  "CR.whffBw.whffBw?...mD.m.P_...E.....wwwwwdwwwwww..RC",
+  "CR.wffffw.wffffw..m.S....__....S.,..wfffffwfffBw..RC",
+  "CR.wff+fw.wf<ffwG........__.........wfhfffdff&Bw..RC",
+  "CMbwwdwww.wwdwww...T..T..__..T..T...wff%ffwf*ffw..RC",
+  "CNm,.........,..Lm,.,F...__...I..m,.wfftttfffffw..RC",
+  "CR.wwdwww.wwdwww....S...,__....S....wffffffaaafw..RC",
+  "CR.whfffw.whfffw.;.,.....__......,..wffffffffffw.;RC",
+  "CR.wffffw.wffffw,WmT..T.;__..T..T...wwwwwwwwwwww..RC",
+  "CR,wf=fBw.wff>Bwm......,.__......,,...m......,....RC",
+  "CR.wwwwww,wwwwww.,..............,...;....,....;...RC",
+  "CRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ],
+ "hunger_if": [
+  "flag mandubii_out",
+  "!flag alesia_fallen"
+ ],
+ "arrive_text": "The top of the hill is flat, and a mile long, and full. Every lane between the Mandubian houses has a tent in it and every yard a horse. Smoke from a thousand cookfires lies on the plateau like weather. Below the rampart, on every side, you can hear the Romans digging.",
+ "phase_texts": [
+  {
+   "id": "fallen",
+   "flag": "alesia_fallen",
+   "covers": [
+    "empty",
+    "rationed",
+    "crowded"
+   ],
+   "text": "The arms lie in a heap by the gate where they were thrown down. The town is empty except for the dogs, and the Romans counting what's left."
+  },
+  {
+   "id": "empty",
+   "flag": "mandubii_out",
+   "covers": [
+    "rationed",
+    "crowded"
+   ],
+   "text": "The Mandubian quarter is empty. Its doors stand open, and soldiers have taken the roofs for firewood. Nobody in the town says where the people went. You can see them from the wall."
+  },
+  {
+   "id": "rationed",
+   "flag": "cavalry_out",
+   "covers": [
+    "crowded"
+   ],
+   "text": "The horses are gone, ridden out by night through a gap in the works, each man to his own people. The lanes are quieter. Every morning the magistrates and the king's officers stand at the granaries with tally sticks, and every morning the ration is a little smaller."
+  },
+  {
+   "id": "crowded",
+   "text": "The plateau is crowded past bearing: the king's army, its horses, and the Mandubii whose town it was, all eating from the same granaries. Horsemen exercise their mounts on the lanes because there is nowhere else."
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "town_first",
+   "dialogue": "al_town_arrive",
+   "if": [
+    "!flag alesia_fallen"
+   ]
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "hungry_council",
+   "dialogue": "al_council",
+   "if": [
+    "flag mandubii_out",
+    "!flag alesia_fallen",
+    "day <= 278"
+   ]
+  },
+  {
+   "id": "sortie_night",
+   "dialogue": "al_sortie_call",
+   "if": [
+    "flag night_assault",
+    "!flag rea_assault",
+    "day < 281",
+    "hour >= 20"
+   ]
+  },
+  {
+   "id": "sortie_day",
+   "dialogue": "al_sortie_call",
+   "if": [
+    "flag rea_assault",
+    "!flag alesia_fallen",
+    "hour >= 10",
+    "hour < 18"
+   ]
+  },
+  {
+   "id": "last_council",
+   "dialogue": "al_last_council",
+   "if": [
+    "flag alesia_fallen",
+    "day <= 285"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "uid": "al_verc",
+   "template": "vercingetorix",
+   "mark": "king",
+   "dialogue": "al_vercingetorix",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_guard1",
+   "template": "kings_guard",
+   "mark": "guard1",
+   "dialogue": "al_warrior",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_guard2",
+   "template": "kings_guard",
+   "mark": "guard2",
+   "dialogue": "al_warrior",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_ollognatos",
+   "template": "ollognatos",
+   "mark": "ollognatos",
+   "dialogue": "al_ollognatos",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_yard1",
+   "template": "yard_child",
+   "mark": "y1",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_yard2",
+   "template": "yard_child",
+   "mark": "y2",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_yard3",
+   "template": "yard_child",
+   "mark": "y3",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_levy1",
+   "template": "levy_child",
+   "mark": "l1",
+   "if_flag": [
+    "levy_pledged"
+   ],
+   "unless_flag": [
+    "levy_gone",
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_levy2",
+   "template": "levy_child",
+   "mark": "l2",
+   "if_flag": [
+    "levy_pledged"
+   ],
+   "unless_flag": [
+    "levy_gone",
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_vepos",
+   "template": "mandubian_magistrate",
+   "mark": "magistrate",
+   "unless_flag": [
+    "mandubii_out"
+   ]
+  },
+  {
+   "uid": "al_andebrogios",
+   "template": "mandubian_hoarder",
+   "mark": "hoarder",
+   "unless_flag": [
+    "mandubii_out"
+   ]
+  },
+  {
+   "uid": "al_runaway",
+   "template": "runaway_home",
+   "mark": "runaway",
+   "if_flag": [
+    "runaway_freed"
+   ],
+   "unless_flag": [
+    "mandubii_out"
+   ]
+  },
+  {
+   "uid": "al_town1",
+   "template": "mandubian",
+   "mark": "e1",
+   "unless_flag": [
+    "mandubii_out"
+   ]
+  },
+  {
+   "uid": "al_town2",
+   "template": "mandubian_f",
+   "mark": "e2",
+   "unless_flag": [
+    "mandubii_out"
+   ]
+  },
+  {
+   "uid": "al_town3",
+   "template": "mandubian",
+   "mark": "e3",
+   "unless_flag": [
+    "mandubii_out"
+   ]
+  },
+  {
+   "uid": "al_town4",
+   "template": "mandubian_f",
+   "mark": "e4",
+   "unless_flag": [
+    "mandubii_out"
+   ]
+  },
+  {
+   "uid": "al_critognatus",
+   "template": "critognatus",
+   "mark": "critognatus",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_war1",
+   "template": "alesia_warrior",
+   "mark": "v1",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_war2",
+   "template": "alesia_warrior",
+   "mark": "v2",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_war3",
+   "template": "alesia_warrior",
+   "mark": "v3",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_war4",
+   "template": "alesia_warrior",
+   "mark": "v4",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_rider1",
+   "template": "alesia_warrior",
+   "mark": "v5",
+   "unless_flag": [
+    "cavalry_out"
+   ]
+  },
+  {
+   "uid": "al_rider2",
+   "template": "alesia_warrior",
+   "mark": "v6",
+   "unless_flag": [
+    "cavalry_out"
+   ]
+  },
+  {
+   "uid": "al_gateman",
+   "template": "alesia_warrior",
+   "mark": "gate_guard",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "mark": "g_chest",
+   "name": "A crate in the king's house",
+   "items": [],
+   "owner": "al_ollognatos",
+   "lock": 30,
+   "free_if": "gear_back_town"
+  },
+  {
+   "mark": "hoard",
+   "name": "Andebrogios's grain, under the floor",
+   "items": [
+    [
+     "millet_cake",
+     10
+    ]
+   ],
+   "owner": "al_andebrogios",
+   "if_flag": [
+    "grain_known"
+   ]
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "cellar",
+   "id": "cellar",
+   "once": false,
+   "if_flag": [
+    "grain_seen"
+   ],
+   "unless_flag": [
+    "grain_known"
+   ],
+   "dialogue": "al_cellar"
+  },
+  {
+   "mark": "west_path",
+   "id": "west_path",
+   "once": false,
+   "if": [
+    "flag lines_closed",
+    "flag runaway_freed",
+    "!flag alesia_fallen"
+   ],
+   "dialogue": "al_cross_out"
+  }
+ ],
+ "exits": [
+  {
+   "mark": "gate",
+   "to": "map:alesia_walls",
+   "entry": "gate",
+   "label": "The gate, down to the slope and the works"
+  }
+ ]
+}

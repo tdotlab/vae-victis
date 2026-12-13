@@ -476,6 +476,10 @@ static func validate(d: Dictionary) -> Array:
 					errs.append(where + "unknown condition " + c)
 				if head == "item" and DB.item(String(c).split(" ")[1]).is_empty():
 					errs.append(where + "unknown item in " + c)
+				if head == "standing":
+					var sp: PackedStringArray = String(c).trim_prefix("!").strip_edges().split(" ", false)
+					if sp.size() != 3 or not sp[2].is_valid_int():
+						errs.append(where + "standing takes a faction and a number: " + c)
 				if head in ["price", "priced"] and Prices.named_def(String(c).split(" ")[1]).is_empty():
 					errs.append(where + "unknown price in " + c)
 				if head == "opinion" and Companions.def(_split_op(String(c).trim_prefix("!").strip_edges().substr(8))[0]).is_empty():
@@ -506,6 +510,9 @@ static func validate(d: Dictionary) -> Array:
 				elif parts[0] == "opinion" and Companions.def(parts[1]).is_empty():
 					errs.append(where + "opinion of someone who isn't a companion in " + e)
 			if op.get("t", "") == "text":
+				for h in ["[flag ", "[!flag ", "[quest ", "[item ", "[!item "]:
+					if String(op["text"]).find(h) >= 0:
+						errs.append(where + "a condition in the middle of a line is read out as text: " + String(op["text"]).left(60))
 				for id in _price_tokens(String(op["text"])):
 					if Prices.named_def(id).is_empty():
 						errs.append(where + "unknown price {price %s}" % id)

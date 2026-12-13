@@ -1,0 +1,43 @@
+// A Roman picket on a gap in the unfinished works (A3.2), between the
+// cavalry leaving (day 245) and the lines closing (~255), coming from the
+// Roman side. Get past by night (Sneak), with Latin and papers, or a bribe;
+// failing only turns the player back. After lines_closed, see al_cross_in.
+@speaker A Roman picket
+=== start
+[item orbius_seal] ~ set al_papers
+[item vettius_seal] ~ set al_papers
+[item house_paper] ~ set al_papers
+[item roman_order] ~ set al_papers
+There's a picket on the gap: four legionaries round a brazier, and a fifth up on the half-built bank, watching the hill. Since the Gallic horse rode out through the works a few nights ago, nobody walks through here without being asked who they are.
+* [night, roll sneak -10] Wait for the brazier to burn down, then go through on your belly. -> through | turned
+* [latin 30, flag al_papers] Show them your papers, and talk to them in Latin. -> papers
+* [silver 20] "For your brazier." Twenty silver. -> bribe ~ silver -20
+* [companion cintillus] Let Cintillus talk to them. -> cintillus
+* Go back. -> END ~ travel alesia_walls start
+
+=== through
+~ xp 25
+Nobody shouts. On the far side of the gap you lie in the long grass for a while, until your heart slows down, and then go on up the hill.
+~ travel alesia_walls slope
+-> END
+
+=== turned
+A stone turns under your knee, and in a moment there's a javelin point at your throat and a lot of Latin you don't need to understand. They kick you back the way you came and tell you, very clearly, that next time it'll be a cross.
+~ travel alesia_walls start
+-> END
+
+=== papers
+~ xp 15
+The legionary who reads them reads them very slowly, moving his lips, and gives them back. "Interpreter, is it." He jerks his head at the hill. "Your funeral." They let you through.
+~ travel alesia_walls slope
+-> END
+
+=== bribe
+The legionary takes the silver without looking at it and turns his back to warm the other side at the brazier.
+~ travel alesia_walls slope
+-> END
+
+=== cintillus
+Cintillus says something to them about their mothers and the Twelfth, and they laugh, and one of them gives him a drink, and while they're doing that you walk through.
+~ travel alesia_walls slope
+-> END

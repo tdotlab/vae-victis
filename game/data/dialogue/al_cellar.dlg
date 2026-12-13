@@ -1,0 +1,48 @@
+// The store room of Andebrogios's house (A3.2), once the player knows the
+// count is short (grain_seen). Search it (Perception), and once the grain is
+// found: take it for your own people (Sneak), or carry it out to sell to the
+// soldiers at siege prices (Barter; a cruelty deed if caught).
+@speaker The store room
+=== start
+[flag grain_known] -> found
+The store room at the back of Andebrogios's house is empty, swept clean, as a store room should be in a hungry town. Too clean.
+* [roll PER 0] Look at the floor. -> search_win | search_lose
+* Leave it. -> END
+
+=== search_win
+~ set grain_known; quest grain found; xp 75
+The floor is boards, not earth, and one of them has been lifted so often the nails are bright. Under it, a pit lined with straw, and in the straw, sack after sack after sack. Enough for a hundred people for a month.
+-> found
+
+=== search_lose
+Boards, dust, the smell of grain. The smell of grain is everywhere in this town.
+-> END
+
+=== found
+[flag grain_resolved] The pit under the boards is empty now.
+[flag grain_resolved] -> END
+The sacks are under the boards.
+* [roll sneak -10] Take what you can carry, and come back for more after dark. -> steal | caught
+* [roll barter 0] Carry it out to the soldiers on the wall, a sack at a time, and sell it for what a sack is worth this month. -> sold | sold_caught
+* Leave it, and go to Eluontios. -> END
+* Leave it. -> END
+
+=== steal
+~ set grain_stolen; set grain_resolved; give millet_cake 8; quest grain done_stolen done; xp 50
+By morning you have eight days' bread hidden under your cloak and in your bed, and some to spare for people who need it. Andebrogios's steward counts his sacks and goes white.
+-> END
+
+=== caught
+~ set grain_stolen; set grain_resolved; give millet_cake 3; quest grain done_stolen done; standing mandubii -10
+The steward catches you on the second trip and screams thief loud enough to wake the hill. You get away with what you were carrying. Andebrogios's house will remember your face.
+-> END
+
+=== sold
+~ set grain_sold; set grain_resolved; silver 150; quest grain done_sold done; honor -5
+A soldier on the wall will give anything for a sack of grain: rings, silver, his sword. You take the silver. By the end of a night you have a purse heavier than any you've carried, and a great many hungry men know your face.
+-> END
+
+=== sold_caught
+~ set grain_sold; set grain_resolved; silver 40; quest grain done_sold done; deed cruelty; honor -15; standing arverni -10
+On the third trip an officer of the king's is waiting at the bottom of the lane. He takes the sack, and your name, and tells the whole camp what you were selling, and to whom, and at what price, in a hungry town. You keep what you made before that. Nobody will eat with you.
+-> END

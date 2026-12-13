@@ -1,0 +1,14 @@
+// Starts the sortie battle on the walls map (A3.2) for whichever sortie the
+// player went down with (al_sortie_call).
+@speaker The sortie
+=== start
+[flag sortie_go2] -> day
+-> night
+
+=== night
+The slope is full of men in the dark, all going down. Ahead of you the Roman trench is a black line, and torches are coming along the bank on the other side of it.
+* Go. -> END ~ battle night280
+
+=== day
+The slope is full of men going down in the sunlight, and the Romans on the towers have seen them coming for an hour.
+* Go. -> END ~ battle day283

@@ -1,0 +1,12 @@
+// One of the king's other hostage children in the yard at Alesia (A3.2).
+@speaker Hostage child
+=== start
+[!flag rationed] The child looks up from the knucklebones. "Are you a hostage? You're too old." They go back to the game.
+[flag rationed, !flag mandubii_out] The child is chewing a piece of leather from a strap, slowly, for something to chew.
+[flag mandubii_out] The child is asleep against the hurdles in the middle of the day.
+* [flag levy_pledged] "Where are you from?" -> where
+* Leave them be. -> END
+
+=== where
+"The Lemovices." They say it with great dignity. "My father is a great man. He'll come with the relief and get me." They look up at you. "Is your father a great man?"
+-> END

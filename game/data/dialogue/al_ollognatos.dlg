@@ -1,0 +1,92 @@
+// Ollognatos at Alesia (A3.2): the King's Yard, and the player's gear if the
+// king's men caught them going over the works (al_cross_out). Yard routes: ask
+// the king before the cavalry leaves (al_vercingetorix), argue the yard's
+// ration (Speech), get them out by night (al_levy_child), stay with them, or
+// leave them.
+=== start
+[flag gear_alesia_town, !flag gear_back_town] -> prisoner
+[flag levy_pledged, quest yard none] ~ quest yard start
+[flag al_ollo_met] -> again
+~ set al_ollo_met
+Ollognatos has moved his tally sticks from Gergovia to a lean-to at the gate of a yard fenced with hurdles, and the children are inside it: thirty or forty of them, the sons and daughters of half the peoples of Gaul, playing a game with knucklebones in the mud with the grave attention of children who have nothing else to do.
+
+"Brigodunon." He has a new stick in his hand. "You kept your word. Here they are."
+[!flag levy_pledged] "You kept your word some other way. Here are everybody else's."
+-> hub
+
+=== again
+[!flag rationed] "Brigodunon." Ollognatos is counting heads in the yard, as he does every morning.
+[flag rationed, !flag mandubii_out] "Brigodunon." Ollognatos is cutting the day's ration into a stick. The notches get closer together every day.
+[flag mandubii_out] Ollognatos looks as if he hasn't slept since the Mandubii went out. He probably hasn't.
+-> hub
+
+=== hub
+* [quest yard active, flag rationed, !flag yard_fed, !flag levy_gone] "The yard's getting half a soldier's ration. Children eat more than that, not less." -> argue
+* [quest yard active, !flag levy_gone, !flag yard_stayed] "I'll stay in the yard with Brigodunon's two." -> stay
+* [quest yard active, !flag levy_gone, !flag cavalry_out] "Can they go home?" -> home
+* "What happens to them, if it goes badly?" -> badly
+* "Goodbye." -> END
+
+=== home
+"Home." He says it carefully, as if it were a word in another language. "They're the king's pledge for Brigodunon's faith. If the king wants to give them back, he'll tell me." He looks across the yard at the king's house. "Ask him. Before the horse rides out, if you're going to. After that there's no way out of this hill that a child could walk."
+-> hub
+
+=== badly
+He looks at the children for a while.
+
+"The Romans take hostages too. If it goes badly, these are worth more to Caesar than they were to the king: thirty peoples' children in one yard." He puts his stick behind his ear. "Or they go with the rest of us, to whoever wins us in the count. I don't know. I count. I don't know."
+-> hub
+
+=== argue
+* [roll speech -10] "A child who starves is a pledge you can't return. The king will need every one of them, after." -> fed | not_fed
+* [PRE 7] "You'd feed a horse before you'd starve it. These are worth more than horses." -> fed
+* "Never mind." -> hub
+
+=== fed
+~ set yard_fed; quest yard fed; xp 50
+He stares at you, then at the stick in his hand, and then, with great care, he cuts the notch for the yard's ration a little further from the last one.
+
+"A soldier's ration," he says. "If anyone asks, you argued me into it, and I'll say you were very loud."
+-> hub
+
+=== not_fed
+"Everyone eats less." He doesn't look up. "Everyone. The king eats less. I can't make the grain longer by being sorry."
+-> hub
+
+=== stay
+~ set yard_stayed; quest yard done_stayed done; set folk_self 1; honor 5
+"Stay?" He looks at you as if you'd asked to sleep with the horses. Then he shrugs and opens the hurdle gate. "As you like. The yard's ration, the yard's mud, and the yard's company. If anyone asks, you're Brigodunon's third hostage, and I can't count."
+
+The two children from Brigodunon watch you come in, and then go back to their knucklebones as if you'd always been there. That's the kindest thing anyone has done for you in a month.
+-> hub
+
+=== prisoner
+"Brigodunon." He has your things in a sack at his feet. "Going down to the Romans in the dark. Everybody sees how it ends, and everybody thinks they're the only one clever enough to leave."
+* [flag verc_trusts] "The king knows me. Ask him what I was doing." -> trusted
+* [flag self_held] "I'm Brigodunon's pledge. You said walk where I like." -> pledge
+* [roll speech -10] "I was looking at the works. Somebody has to." -> talked | not_talked
+* "Do what you're going to do." -> wait
+
+=== trusted
+~ set gear_back_town; clear gear_alesia_town
+"He does." Ollognatos doesn't sound happy about it. He pushes the sack across with his foot. "Take your things. Next time tell me before you go, and I'll tell the men on the wall not to put a spear through you."
+-> hub
+
+=== pledge
+~ set gear_back_town; clear gear_alesia_town; honor -3
+"I said don't walk out." He pushes the sack over with his foot. "I didn't say I'd tie you up. A pledge who runs is a pledge Brigodunon pays for. Remember that, next time you feel like a walk."
+-> hub
+
+=== talked
+~ set gear_back_town; clear gear_alesia_town; xp 25
+He looks at you for a long time. "Looking at the works." He pushes the sack across. "Next time, look from the wall."
+-> hub
+
+=== not_talked
+"No." He sits down on the sack. "You can have it back tomorrow, when I've decided you're not worth hanging."
+-> wait
+
+=== wait
+~ time 1440; set gear_back_town; clear gear_alesia_town; honor -3
+They leave you a day in a corner of the king's house, with water and nothing else. In the morning Ollognatos pushes the sack across the floor to you without a word. The king needs every sword on the wall, even a deserter's.
+-> END

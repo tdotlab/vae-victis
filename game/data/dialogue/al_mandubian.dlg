@@ -1,0 +1,13 @@
+// The Mandubii of Alesia, in the town and later between the walls (A3.2).
+=== start
+[!flag mandubii_out, !flag rationed] "The army's eating us out of our town," the Mandubian says. "The king says it's for Gaul. Gaul is very hungry."
+[!flag mandubii_out, flag rationed] "Half a cake of millet a day, and they count it in front of you so you know it's fair." The Mandubian looks at you. "It's fair. It's not enough."
+[flag mandubii_out, !flag alesia_fallen] The Mandubian doesn't look up at you. They're looking down the slope at the Roman towers, the way you'd look at weather coming.
+[flag alesia_fallen] The Mandubian is sitting on the slope, waiting to be counted.
+* [flag mandubii_out, item millet_cake] Give them your millet cake. -> give
+* Leave them be. -> END
+
+=== give
+~ take millet_cake 1; add between_fed_n 1; honor 1
+They take it without a word and break it into four pieces, for the people around them, and keep the smallest.
+-> END

@@ -1,0 +1,53 @@
+// Crossing out of the ring after lines_closed (A3.2), from the hill side: the
+// stream bed under the works, or the runaway's pig path down the west slope.
+// Routes: Sneak by night (the trap map helps), the runaway's path, Latin and
+// papers shouted to a tower, a bribe to a tower's watch, Cintillus. Failing
+// makes the player the king's prisoner (the side they were leaving).
+@speaker The works
+=== start
+~ clear al_papers
+[item orbius_seal] ~ set al_papers
+[item vettius_seal] ~ set al_papers
+[item house_paper] ~ set al_papers
+[item roman_order] ~ set al_papers
+From here you can see the whole of it: the trench, the open ground where they've laid the traps, the two ditches, and the bank with the towers. A torch on every tower after dark. Somewhere along the line a sentry calls the watch, and the next tower calls it back, and the next, all the way round the hill.
+* [night, flag trap_map, roll sneak 10] Go down by night, reading the ground from the tablet in your head. -> out | caught
+* [night, !flag trap_map, roll sneak -20] Go down by night, and feel the ground in front of you with your hands. -> out | caught
+* [night, flag runaway_freed, roll survival 0] Take the runaway's path: the pig track down the west side and the place where the stream goes under the bank. -> out | caught
+* [flag al_papers, roll latin 0] Walk down in daylight with your papers held up, shouting in Latin. -> papers | caught
+* [silver 40, roll barter 0] Get word to the tower's watch that there's forty silver in it. -> bribe | caught ~ silver -40
+* [companion cintillus, roll speech 0] Let Cintillus shout up to the tower in the voice of a man of the Twelfth. -> cintillus | caught
+* Not tonight. -> END
+
+=== out
+~ xp 50; set crossed_out
+It takes the half of a night. You get down into the trench and out of it, and across the open ground on your belly, a hand's breadth at a time. Twice you put your hand on something sharp in the grass and go round it. The ditches are worse: cold water to the waist in the second one, and a sentry on the bank above you so close you can hear him eating.
+
+And then you're through, among the Roman tents behind the line, and nobody has seen you, and you're shaking.
+~ travel alesia_walls start
+-> END
+
+=== papers
+~ xp 30; set crossed_out
+They make you stand at the edge of the traps with your hands up for an hour while somebody fetches somebody, and then they throw you a rope at the bank. The tribune who looks at your papers looks at them for a long time. "Interpreter," he says finally, as if it were a disease. "Find your officer."
+~ travel alesia_walls start
+-> END
+
+=== bribe
+~ set crossed_out
+The word comes back after dark: a torch is waved twice on the third tower. You go down under it, and a rope comes down from the bank, and a hand takes the silver before it helps you up.
+~ travel alesia_walls start
+-> END
+
+=== cintillus
+~ set crossed_out
+Cintillus stands at the edge of the traps and bellows up at the tower in barrack Latin until somebody bellows back, and then the two of them have a long, filthy conversation about a centurion they both seem to know. In the end they throw you a rope.
+~ travel alesia_walls start
+-> END
+
+=== caught
+The king's men catch you before the Romans do. A patrol of the king's own, coming back from the ditch, and they know a man going the wrong way when they see one.
+
+They don't hit you much. They bring you up the hill with your hands tied and your things in a sack, and leave you in a corner of the king's house to think about desertion until somebody decides what to do with you.
+~ capture alesia_town start alesia_town g_chest
+-> END

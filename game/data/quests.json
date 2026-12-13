@@ -504,6 +504,90 @@
     "done_story": "I gave Bitugenos a better story than the one that got him beaten: mine. He is writing it down in his head, all of it, including the parts I'd rather he didn't.",
     "failed": "The war moved on to Alesia, and I left Bitugenos outside the Rebout gate, singing for his supper."
    }
+  },
+  {
+   "id": "alesia",
+   "name": "Who's Left",
+   "xp": 0,
+   "stages": {
+    "start": "Vercingetorix is shut inside Alesia and Caesar is digging two rings around it. Brigodunon's people are scattered across this war. The journal keeps the list of who's left, and where.",
+    "done": "Alesia is over. What's left is the road home."
+   }
+  },
+  {
+   "id": "yard",
+   "name": "The King's Yard",
+   "xp": 250,
+   "stages": {
+    "start": "Ollognatos keeps the king's hostages in a pen of hurdles at Alesia, the children of half of Gaul. Brigodunon's two are among them, because I promised them.",
+    "fed": "I argued with Ollognatos until the yard got a soldier's ration. The children eat. They are still in the yard.",
+    "done_released": "The king let Brigodunon's two children ride out with his cavalry as messengers' boys. They are out of the ring, somewhere on the roads of Gaul.",
+    "done_out": "I got Brigodunon's two children out of the yard by night and out through the works. They are on the road home.",
+    "done_stayed": "I stay with the children in the king's yard. Whatever happens to them happens to me.",
+    "done_left": "I left Brigodunon's children in the king's yard. They came out at the surrender with everybody else.",
+    "failed": "Brigodunon's children were still in the king's yard when the town surrendered."
+   }
+  },
+  {
+   "id": "grain",
+   "name": "Thirty Days",
+   "xp": 250,
+   "stages": {
+    "start": "Eluontios, a magistrate of the Mandubii, counts the grain with the king's officers, and the count comes up short every morning. The great houses are hiding grain from it.",
+    "found": "Andebrogios's house has a store room under the floor full of grain the count never saw.",
+    "done_exposed": "I showed the king's officers Andebrogios's hidden grain. It went into the ration, and the town lasts a little longer.",
+    "done_stolen": "I took Andebrogios's grain for my own people.",
+    "done_sold": "I sold Andebrogios's grain to the soldiers at siege prices.",
+    "done_bribed": "Andebrogios paid me to forget his store room, and I forgot it.",
+    "failed": "The grain ran out before anyone found where the rest of it went."
+   }
+  },
+  {
+   "id": "hungry_council",
+   "name": "The Council of the Hungry",
+   "xp": 200,
+   "stages": {
+    "start": "The day the relief was promised has passed and the grain is gone. The leaders are sitting in council.",
+    "done_kept": "I argued that the Mandubian craftsmen were useful for war, and some families were kept inside when the rest were driven out.",
+    "done_yard": "I made sure the king's yard eats. The hostage children aren't Mandubii, and they stay.",
+    "done_silent": "I said nothing at the council, and the Mandubii were driven out of their own town.",
+    "done_critognatus": "I stood with Critognatus at the council. The council refused him anyway.",
+    "done_heard": "I was outside the hall when the council decided. The Mandubii were driven out of their own town."
+   }
+  },
+  {
+   "id": "between",
+   "name": "Between the Walls",
+   "xp": 300,
+   "stages": {
+    "start": "The Mandubii stand between their own town's wall and the Roman line, with their wives and children, and beg the Romans to take them as slaves and feed them. The Romans have put guards on the rampart.",
+    "done_fed": "I brought food down to the people between the walls. It won't last, but it lasts until the end.",
+    "done_sold": "A centurion took some families in as his own property, for silver. They will live, and be sold.",
+    "done_out": "I took a group of the Mandubii out through both rings by night.",
+    "done_caught": "I tried to take a group of the Mandubii out through the rings by night, and the Romans caught us all.",
+    "done_left": "I left the people between the walls where they were.",
+    "failed": "The town fell with the Mandubii still between the walls."
+   }
+  },
+  {
+   "id": "sorties",
+   "name": "The Sorties",
+   "xp": 250,
+   "stages": {
+    "start": "The relief is fighting at the outer line, and the king is taking the town out to meet it halfway.",
+    "first": "I went out with the town on the night of the relief's attack and came back.",
+    "done": "I went out with the town twice, and came back both times.",
+    "failed": "The town went out to the lines without me."
+   }
+  },
+  {
+   "id": "last_council",
+   "name": "The Last Council",
+   "xp": 200,
+   "stages": {
+    "start": "The king has called the council for the last time.",
+    "done": "The king gave himself up to the council, to kill him or hand him over alive. The arms are thrown down."
+   }
   }
  ]
 }

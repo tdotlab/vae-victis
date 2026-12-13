@@ -1,0 +1,642 @@
+{
+ "id": "alesia_walls",
+ "name": "Under the walls of Alesia",
+ "default": "meadow",
+ "legend": {
+  ";": "meadow",
+  ".": "grass",
+  ",": "dirt",
+  "_": "road",
+  "m": "mud",
+  "R": "rampart",
+  "s": "wall_stone",
+  "D": "ditch",
+  "K": "trench",
+  "S": "shelter",
+  "T": "tent",
+  "W": "woodpile",
+  "h": "hearth",
+  "x": "crate",
+  "r": "rock",
+  "b": "bush",
+  "w": "wall_wood",
+  "g": {
+   "terrain": "grass",
+   "mark": "gap15"
+  },
+  "a": {
+   "terrain": "grass",
+   "mark": "gapA"
+  },
+  "c": {
+   "terrain": "grass",
+   "mark": "gapR"
+  },
+  "k": {
+   "terrain": "grass",
+   "mark": "traps_k"
+  },
+  "l": {
+   "terrain": "grass",
+   "mark": "traps_l"
+  },
+  "0": {
+   "terrain": "road",
+   "mark": "town"
+  },
+  "1": {
+   "terrain": "road",
+   "mark": "start"
+  },
+  "2": {
+   "terrain": "road",
+   "mark": "south"
+  },
+  "3": {
+   "terrain": "meadow",
+   "mark": "slope"
+  },
+  "4": {
+   "terrain": "road",
+   "mark": "gate"
+  },
+  "5": {
+   "terrain": "mud",
+   "mark": "stream_top"
+  },
+  "6": {
+   "terrain": "grass",
+   "mark": "stream_foot"
+  },
+  "7": {
+   "terrain": "crate",
+   "mark": "r_chest"
+  },
+  "8": {
+   "terrain": "meadow",
+   "mark": "call_tower"
+  },
+  "9": {
+   "terrain": "grass",
+   "mark": "centurion"
+  },
+  "!": {
+   "terrain": "meadow",
+   "mark": "w1"
+  },
+  "#": {
+   "terrain": "meadow",
+   "mark": "w2"
+  },
+  "$": {
+   "terrain": "meadow",
+   "mark": "w3"
+  },
+  "%": {
+   "terrain": "meadow",
+   "mark": "w4"
+  },
+  "&": {
+   "terrain": "meadow",
+   "mark": "hurdles"
+  },
+  "*": {
+   "terrain": "meadow",
+   "mark": "m1"
+  },
+  "+": {
+   "terrain": "meadow",
+   "mark": "m2"
+  },
+  "<": {
+   "terrain": "dirt",
+   "mark": "m3"
+  },
+  "=": {
+   "terrain": "meadow",
+   "mark": "m4"
+  },
+  ">": {
+   "terrain": "grass",
+   "mark": "m5"
+  },
+  "?": {
+   "terrain": "grass",
+   "mark": "m6"
+  },
+  "^": {
+   "terrain": "meadow",
+   "mark": "m7"
+  },
+  "|": {
+   "terrain": "meadow",
+   "mark": "m8"
+  },
+  "~": {
+   "terrain": "meadow",
+   "mark": "elder"
+  },
+  "A": {
+   "terrain": "grass",
+   "mark": "r1"
+  },
+  "B": {
+   "terrain": "grass",
+   "mark": "r2"
+  },
+  "C": {
+   "terrain": "grass",
+   "mark": "r3"
+  },
+  "E": {
+   "terrain": "dirt",
+   "mark": "r4"
+  },
+  "F": {
+   "terrain": "meadow",
+   "mark": "sortie"
+  },
+  "G": {
+   "terrain": "road",
+   "mark": "goal"
+  },
+  "H": {
+   "terrain": "grass",
+   "mark": "s_r1"
+  },
+  "I": {
+   "terrain": "grass",
+   "mark": "s_r2"
+  },
+  "J": {
+   "terrain": "grass",
+   "mark": "s_r3"
+  },
+  "L": {
+   "terrain": "grass",
+   "mark": "s_r4"
+  },
+  "M": {
+   "terrain": "meadow",
+   "mark": "s_g1"
+  },
+  "N": {
+   "terrain": "meadow",
+   "mark": "s_g2"
+  },
+  "O": {
+   "terrain": "meadow",
+   "mark": "s_g3"
+  }
+ },
+ "rows": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRR00RRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRR__RRRRRRRRRRRRRRRRRRRRRRRRR",
+  ".;;;;;;,;;;;;;;;;;;;;;;.;__;;;;,;;;;;.;;;;;;;;;;;,;;",
+  ";..;S;;;S;;;S.;;S;;;;;;;;4_;;;;;;T;;;T.;;T.;;T;;;;;;",
+  ";;;;.;!;;;;;;;;;;;;T;;;;;__;;;h;.;.;;,.;;;;;;;;;;;;;",
+  "..;;;;;,;;;;;;#;;;,;;;.;;__.;;;;;;;;$;;;;;;;%;;.;;;,",
+  ";;;;;S;;;;S.;;;T;.;;.W&;;__;;;xx;,;S;;;;T;;;;;T;;;;;",
+  ";;;;;;;;;;;;;;;;;;;;;;,;;__.,;;;;;;;;;,;;.;;;;.;,;;;",
+  ";;ssssssssssssssssssssss_GG_ssssssssssssssssssssss;;",
+  ";;DDDDDDDDDDDDDDDDDDDDDD____DDDDDDDDDDDDDDDDDDDDDD;;",
+  ",;;;;;;;;;.;;;;;;,;;;;;.;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
+  ",;;;;r;;;.;;+;;;r;.;;;;;;3;;;;O;;;;;;^;;b;;.r;;;;;;;",
+  ";.;;;;;;b*;;;;b;;;<;,;;;;;;,;>;;;;b;;;r;;;;;;;b;;;;;",
+  ";;;;;;;;.;;r;;;;.M;;b;=;;;;~;;;;.?;N;;;;;;|;;;;;r;;,",
+  ";;;b;;;8;;;;;;;;;;;;,;;;;;F;;;.;;.;;;.;;;;;;;55;;;;;",
+  "KKKKKKKKKKKKggKKKKKKKKKKKKKKKKKKKKKKKKggKKKKKKKKKKKK",
+  ";;,;;;;;;;;;;;;;;;;;;;;;;;,;;;;;;;;;;;;.;;.;;mm;;,;,",
+  ";k;;k;;k;;k;;k;;k;;k;,k;;k;;k;;k;;k,;k;;k;;k;;k;;k;;",
+  "k;;k;;k;;k;;k;;k;;k;,k;;k.;k;;k;;k;;k;;k;;k;,k;;k;;k",
+  ";l.;l;;l;.l;;l.;l;;l..l;.l;;l;;l;;l;;l,.l;;l.;l;;l,;",
+  ";;l;;l;;l;;l;;l;;l,;l;;l;;l.;l;;l;,l.;l;;l;;l;.l;;l;",
+  "KKKKKKKKKKKKKKKKKKKKaaKKKKKKKKKKKaKKKKKKKKKKKKKKKKKK",
+  "...................H..I.........J.L.................",
+  "KKKKKKKKKKKKKKKKKKKKaaKKKKKKKKKKKaKKKKKKKKKKKKKKKKKK",
+  "RRRRRRRRRRRRRRRRRRRRccRRRRRRRRRRRcRRRRRRRRRRRRRRRRRR",
+  ";;;;;;ww.;;;;;;,;;ww;;;;.;,,;;ww,;;;;;;;;;ww;;;;;;;.",
+  "..,....9..7W................,.......x...........,...",
+  "..,.....,.,...A.,.,,..........B..............66.....",
+  "____________________________________________________",
+  "...........,........E...,1_.............C...........",
+  "...T.....T.....T.....T...__T,....T.....T.....T......",
+  ".......,...............,.22.......,..,.......,....,."
+ ],
+ "arrive_text": "The town's rampart runs along the top of the slope, and below it, the length of the hill, the Gallic camp, then the king's ditch and his dry wall of piled stone, six feet high. Below that the slope runs down to the Roman works: a trench, then two more, then a rampart of earth with towers on it. Men are digging all along it, in both directions as far as you can see.",
+ "phase_texts": [
+  {
+   "id": "fallen",
+   "flag": "alesia_fallen",
+   "covers": [
+    "between",
+    "closed",
+    "open"
+   ],
+   "text": "The slope is quiet. The people who were on it have been counted, like everybody else."
+  },
+  {
+   "id": "between",
+   "flag": "mandubii_out",
+   "covers": [
+    "closed",
+    "open"
+   ],
+   "text": "The Mandubii are on the slope between their own wall and the Roman rampart, the whole people of the town with their children and their old, sitting on the grass. They call up to the Romans on the towers in the morning and again in the evening. The Romans don't answer."
+  },
+  {
+   "id": "closed",
+   "flag": "lines_closed",
+   "covers": [
+    "open"
+   ],
+   "text": "The works are closed. The rampart runs unbroken round the hill, and in the grass below it, if you know where to look, you can see where they have laid the traps."
+  },
+  {
+   "id": "open",
+   "text": "The Roman works are still going up. There are gaps where the ditches haven't met, and a man can walk through one if the picket on it lets him."
+  }
+ ],
+ "cells_by_flag": [
+  {
+   "flag": "lines_closed",
+   "mark": "gap15",
+   "terrain": "trench"
+  },
+  {
+   "flag": "lines_closed",
+   "mark": "gapA",
+   "terrain": "trench"
+  },
+  {
+   "flag": "lines_closed",
+   "mark": "gapR",
+   "terrain": "rampart"
+  },
+  {
+   "flag": "lines_closed",
+   "mark": "traps_k",
+   "terrain": "stimuli"
+  },
+  {
+   "flag": "lines_closed",
+   "mark": "traps_l",
+   "terrain": "lilia"
+  }
+ ],
+ "arrive_dialogues": [
+  {
+   "id": "walls_first",
+   "dialogue": "al_walls_arrive"
+  },
+  {
+   "id": "sortie1",
+   "dialogue": "al_sortie_start",
+   "if": [
+    "flag sortie_go1",
+    "!flag sortie1_done",
+    "!flag sortie1_fled"
+   ]
+  },
+  {
+   "id": "sortie2",
+   "dialogue": "al_sortie_start",
+   "if": [
+    "flag sortie_go2",
+    "!flag sortie2_done",
+    "!flag sortie2_fled"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "uid": "al_camp1",
+   "template": "alesia_warrior",
+   "mark": "w1",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_camp2",
+   "template": "alesia_warrior",
+   "mark": "w2",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_camp3",
+   "template": "alesia_warrior",
+   "mark": "w3",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_camp4",
+   "template": "alesia_warrior",
+   "mark": "w4",
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_elder",
+   "template": "mandubian_elder",
+   "mark": "elder",
+   "if_flag": [
+    "mandubii_out"
+   ],
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_runaway_out",
+   "template": "runaway_home",
+   "mark": "m4",
+   "if_flag": [
+    "mandubii_out",
+    "runaway_freed"
+   ],
+   "unless_flag": [
+    "alesia_fallen",
+    "runaway_out"
+   ]
+  },
+  {
+   "uid": "al_mand1",
+   "template": "mandubian_f",
+   "mark": "m1",
+   "if_flag": [
+    "mandubii_out"
+   ],
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_mand2",
+   "template": "mandubian",
+   "mark": "m2",
+   "if_flag": [
+    "mandubii_out"
+   ],
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_mand3",
+   "template": "mandubian_f",
+   "mark": "m3",
+   "if_flag": [
+    "mandubii_out"
+   ],
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_mand5",
+   "template": "mandubian",
+   "mark": "m5",
+   "if_flag": [
+    "mandubii_out"
+   ],
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_mand6",
+   "template": "mandubian_f",
+   "mark": "m6",
+   "if_flag": [
+    "mandubii_out"
+   ],
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_mand7",
+   "template": "mandubian",
+   "mark": "m7",
+   "if_flag": [
+    "mandubii_out"
+   ],
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_mand8",
+   "template": "mandubian_f",
+   "mark": "m8",
+   "if_flag": [
+    "mandubii_out"
+   ],
+   "unless_flag": [
+    "alesia_fallen"
+   ]
+  },
+  {
+   "uid": "al_vesnius",
+   "template": "tower_centurion",
+   "mark": "centurion"
+  },
+  {
+   "uid": "al_leg1",
+   "template": "alesia_legionary",
+   "mark": "r1"
+  },
+  {
+   "uid": "al_leg2",
+   "template": "alesia_legionary",
+   "mark": "r2"
+  },
+  {
+   "uid": "al_leg3",
+   "template": "alesia_legionary",
+   "mark": "r3"
+  },
+  {
+   "uid": "al_leg4",
+   "template": "alesia_legionary",
+   "mark": "r4"
+  }
+ ],
+ "containers": [
+  {
+   "mark": "hurdles",
+   "name": "A stack of hurdles",
+   "items": [
+    [
+     "hurdle",
+     6
+    ]
+   ]
+  },
+  {
+   "mark": "r_chest",
+   "name": "A chest in the centurion's tent",
+   "items": [],
+   "owner": "al_vesnius",
+   "lock": 35,
+   "free_if": "gear_back_walls"
+  }
+ ],
+ "triggers": [
+  {
+   "mark": "gapR",
+   "id": "watch_in",
+   "once": false,
+   "if": [
+    "flag cavalry_out",
+    "!flag lines_closed"
+   ],
+   "dialogue": "al_watch_in"
+  },
+  {
+   "mark": "gap15",
+   "id": "watch_out",
+   "once": false,
+   "if": [
+    "flag cavalry_out",
+    "!flag lines_closed"
+   ],
+   "dialogue": "al_watch_out"
+  },
+  {
+   "mark": "stream_top",
+   "id": "cross_out",
+   "once": false,
+   "if": [
+    "flag lines_closed",
+    "!flag alesia_fallen"
+   ],
+   "dialogue": "al_cross_out"
+  },
+  {
+   "mark": "stream_foot",
+   "id": "cross_in",
+   "once": false,
+   "if": [
+    "flag lines_closed",
+    "!flag alesia_fallen"
+   ],
+   "dialogue": "al_cross_in"
+  },
+  {
+   "mark": "call_tower",
+   "id": "call_tower",
+   "once": false,
+   "if": [
+    "quest between active"
+   ],
+   "dialogue": "al_call_tower"
+  }
+ ],
+ "exits": [
+  {
+   "mark": "town",
+   "to": "map:alesia_town",
+   "entry": "start",
+   "label": "Up to the town gate"
+  },
+  {
+   "mark": "south",
+   "to": "world",
+   "label": "South, out between the camps"
+  }
+ ],
+ "battles": {
+  "night280": {
+   "turns": 8,
+   "goal": "goal",
+   "win_flag": "sortie1_done",
+   "fled_flag": "sortie1_fled",
+   "after": "al_sortie_after",
+   "say": "The king's horns, and the whole hill goes down to the works in the dark with hurdles and poles and hooks. Somewhere out past the rings the relief is attacking. Fill the trench, keep your head down, and get back to the dry wall.",
+   "no_end": "There is no waiting this out. Fight, or get back to the dry wall.",
+   "end_say_won": "You are back behind the king's dry wall, breathing. Out on the plain the noise goes on until dawn.",
+   "end_say_fled": "You got out of it. Not everybody did.",
+   "waves": [
+    {
+     "turn": 0,
+     "template": "alesia_warrior",
+     "n": 3,
+     "mark": "slope",
+     "ally": true
+    },
+    {
+     "turn": 1,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "s_g1",
+     "say": "A cohort comes over the trench on planks to meet you."
+    },
+    {
+     "turn": 3,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "s_g2"
+    },
+    {
+     "turn": 5,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "s_g3",
+     "say": "More of them, from the towers. Time to go."
+    }
+   ]
+  },
+  "day283": {
+   "turns": 10,
+   "goal": "goal",
+   "win_flag": "sortie2_done",
+   "fled_flag": "sortie2_fled",
+   "after": "al_sortie_after",
+   "say": "Noon. From the far side of the hills comes a noise like the sea: the relief is on the camp on the northern hill. The king takes the town out against the inner line with everything it has left. Fill the trench. Get back.",
+   "no_end": "There is no waiting this out. Fight, or get back to the dry wall.",
+   "end_say_won": "You are back behind the dry wall. Out past the hills the noise breaks, and turns into a different noise.",
+   "end_say_fled": "You got out of it. Not everybody did.",
+   "waves": [
+    {
+     "turn": 0,
+     "template": "alesia_warrior",
+     "n": 4,
+     "mark": "slope",
+     "ally": true
+    },
+    {
+     "turn": 1,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "s_g1"
+    },
+    {
+     "turn": 2,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "s_g2"
+    },
+    {
+     "turn": 4,
+     "template": "alesia_legionary",
+     "n": 3,
+     "mark": "s_g3",
+     "say": "Labienus's cohorts are coming along the line. Not for you. Not yet."
+    },
+    {
+     "turn": 7,
+     "template": "alesia_legionary",
+     "n": 2,
+     "mark": "s_g1"
+    }
+   ]
+  }
+ }
+}

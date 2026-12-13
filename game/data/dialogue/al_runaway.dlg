@@ -1,0 +1,65 @@
+// The Mandubian runaway from Act II (runaway_freed), home at Alesia (A3.2).
+// Inside the town she knows where the great houses hid grain (Thirty Days)
+// and the pig path down the west slope (the crossings). After the Mandubii
+// are driven out she is between the walls with her people (Between the Walls).
+@speaker Mandubian woman
+=== start
+[flag mandubii_out] -> between
+[flag al_run_met] -> again
+~ set al_run_met
+She knows you before you know her: a woman in good shoes, standing in the door of a low house with pigs in a pen behind it, with a split lip healed white.
+
+"The Cadurcan." She almost smiles. "My mother wants to know how much you paid for me. I told her it was a great deal." She looks at the lanes, full of the king's soldiers. "You came a long way to be inside this."
+-> hub
+
+=== again
+The runaway is in her mother's doorway, watching the soldiers eat her town.
+-> hub
+
+=== hub
+* [quest grain active, !flag grain_known, !flag grain_resolved] "Somebody's hiding grain from the count. Who?" -> grain
+* "Is there a way down the hill that the Romans don't watch?" -> path
+* "How is your mother?" -> mother
+* "Goodbye." -> END
+
+=== grain
+~ set grain_known; set grain_seen; quest grain found; xp 50
+"Who isn't?" She snorts. "But if you want the most of it, it's Andebrogios. His people carried sacks into his house every night for a week when the army came. My mother sat up and counted them." She shrugs. "Under the floor of the store room at the back. Everyone in this lane knows. Nobody in this lane will tell the king's men, because Andebrogios's house will still be here after."
+-> hub
+
+=== path
+"There's a pig track down the west side." She points with her chin. "Mine. My mother's. It goes down through the scrub to where the stream comes out of the hill, and you can follow the stream bed a long way without anyone seeing you, if you don't mind wet." She looks at you.
+[!flag lines_closed] "Now it goes past Roman pickets. They're not watching it yet."
+[flag lines_closed] "Now it goes under their wall, where the stream goes. I've been down it twice at night. It's not for the slow."
+"If you need it, come and get me. I'll show you."
+-> hub
+
+=== mother
+"Old." She looks back into the house. "She has her pigs. When the army ate the last of the town's, she brought hers inside and sleeps with them, with a knife." She does smile, then. "The king's soldiers are very respectful of my mother."
+-> hub
+
+=== between
+[flag al_run_between] -> between_again
+~ set al_run_between
+She's sitting on the slope with her mother and the pigs, which are gone now, and the rest of her lane, with their backs to the town's wall.
+
+"They put us out," she says, as if you might not have heard. "Our own town. We took the king in and fed him and he put us out of our own gate with what we could carry." She looks down the slope at the Roman towers. "Now we ask the Romans to take us as slaves, morning and evening. They don't answer."
+-> between_hub
+
+=== between_again
+The runaway looks up at you from the slope.
+-> between_hub
+
+=== between_hub
+* [quest between active, !flag between_out_done] "If I took some of you out by night, through both rings. Would you show me the way?" -> lead
+* "Is there anything I can do?" -> anything
+* "Goodbye." -> END
+
+=== anything
+"Food." She says it the way you'd say water to a man on fire. "And somebody to make the Romans answer. And for it to be over." She looks at her mother. "Food first."
+-> between_hub
+
+=== lead
+"Yes." She doesn't think about it. "The children and the ones who can walk fast. Not the old. Not my mother." She is quiet a moment. "Talk to the old man, he decides who goes. I'll take you down."
+~ set runaway_leads
+-> between_hub

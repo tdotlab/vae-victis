@@ -1,0 +1,37 @@
+// The king takes the town out against the inner line (A3.2): the night of day
+// 280 (VII.81-82) and noon on day 283 (VII.84-86). A quiet scene in the town;
+// going sends the player down to the walls map, where the battle starts
+// (al_sortie_start).
+@speaker The sortie
+=== start
+[quest sorties none] ~ quest sorties start
+[flag rea_assault] -> day
+-> night
+
+=== night
+At midnight, from out past the Roman rings, a shout goes up from a hundred thousand throats, and then the sound of trumpets, and then nothing you can make sense of: the relief is attacking the lines on the plain.
+
+On the hill the king's horns answer it. The whole town is moving, down to the gate, with hurdles on their backs and poles and grappling hooks and the ladders they've been making for a month.
+* Go down with them. -> go1
+* Stay in the town. -> stay
+
+=== go1
+~ set sortie_go1
+~ travel alesia_walls sortie
+-> END
+
+=== day
+It's noon on a bright day, and from far away beyond the hills on the north side there's a noise like the sea. The relief has gone round in the night, and it's on the Roman camp on the northern hill, all of it at once.
+
+The king doesn't wait. Everything the town has left goes down the hill to the inner line: the hurdles, the long poles, the hooks, every man who can still stand.
+* Go down with them. -> go2
+* Stay in the town. -> stay
+
+=== go2
+~ set sortie_go2
+~ travel alesia_walls sortie
+-> END
+
+=== stay
+You stay. You can hear all of it from the wall, and see some.
+-> END

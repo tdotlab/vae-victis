@@ -1,0 +1,52 @@
+// Eluontios (placeholder name), a Mandubian magistrate who counts the grain with
+// the king's officers (A3.2). Gives Thirty Days once the ration begins (day
+// 245), hands out the daily ration, and takes the hidden grain into the count
+// if the player exposes it (grain_found: the town lasts longer).
+=== start
+[flag rationed, quest grain none] ~ quest grain start; set grain_seen
+[flag al_vepos_met] -> again
+~ set al_vepos_met
+A grey man with a beard, and ink on his fingers from tallies on wax, standing at the granaries with an Arvernian officer at each elbow.
+
+"You're not one of mine," he says. "Mandubii, I mean. This was our town." He says it without bitterness, the way you'd say it was raining. "Now it's the king's, and I count his grain for him."
+-> hub
+
+=== again
+[!flag rationed] Eluontios is at the granaries, counting sacks with the king's officers.
+[flag rationed] Eluontios is at the granaries. He looks at you the way he looks at everyone now: as another mouth.
+-> hub
+
+=== hub
+* [flag rationed, !flag al_ration] "Is there a ration for me?" -> ration
+* [flag rationed, since al_ration >= 1] "Is there a ration for me?" -> ration
+* [quest grain=start] "Your count's short, isn't it?" -> short
+* [flag grain_known, quest grain active] "Andebrogios has a store room under his floor, full of grain." -> expose
+* "How long will it last?" -> howlong
+* "Goodbye." -> END
+
+=== ration
+~ stamp al_ration; give millet_cake 1
+He cuts a notch, and a boy hands you a cake of millet the size of your palm. "Today's," Eluontios says. "Tomorrow's is tomorrow."
+-> hub
+
+=== howlong
+[!flag rationed] "With the army eating like this? Not long. The king says he'll start the ration when the horse goes out." He shakes his head. "He should have started it the day he came."
+[flag rationed, !flag grain_found] "Thirty days, he said. Thirty days from the night the horse rode out." He looks at his tallies. "Less. There's always less."
+[flag grain_found] "Thirty days, and a few more, now. A few more days is a great many people." He nods to you, very slightly.
+-> hub
+
+=== short
+~ set grain_seen
+He looks at the officers on either side of him, and lowers his voice.
+
+"Every morning. Not much. A sack here, a jar there." He wipes his fingers on his tunic. "When the army came, the great houses carried their grain up to the granaries for the king, as they were told. Not all of it. Everybody knows. Nobody can find it, and the houses are full of the king's officers' friends." He looks at you. "You're nobody's friend here. You could look."
+-> hub
+
+=== expose
+~ set grain_found; set grain_resolved; quest grain done_exposed done; standing mandubii 15; standing arverni 5; honor 5; xp 100
+Eluontios goes very still. Then he says something to the officer at his elbow, and the officer goes, fast, and comes back with twenty men, and they all go down to Andebrogios's house together.
+
+It takes them all afternoon to carry it up. Andebrogios stands in his doorway and watches them do it, and doesn't look at you once.
+
+"A few more days," Eluontios says that evening, cutting a new stick. "For everyone. You understand what that is?"
+-> hub

@@ -40,6 +40,7 @@ var _leaving := false
 var _post: CanvasLayer
 var _roofs: Array = []
 var _atmos: Atmos
+var _last_day := -1
 var _trap_cells: Array = []        # Caesar's traps on this map
 var _trap_rolled: Dictionary = {}  # traps already looked for this visit
 
@@ -243,14 +244,20 @@ func part_companion(a: Actor) -> void:
 ## A map can change with the calendar. Each phase text is said once, the
 ## first time the player is on the map with its flag set (no flag: always),
 ## in list order; "covers" marks other phases as seen without saying them,
-## so a later phase can stand in for the ones the player missed.
+## so a later phase can stand in for the ones the player missed. "if" takes
+## dialogue conditions instead of a flag; a phase with no id is keyed by its
+## place in the list.
 func _phase_texts() -> Array:
 	var gs := Game.state
 	var seen: Dictionary = gs.map_states[map.id].get("phases", {})
 	var out: Array = []
-	for p in map.def.get("phase_texts", []):
-		var id: String = p["id"]
+	var phases: Array = map.def.get("phase_texts", [])
+	for i in range(phases.size()):
+		var p: Dictionary = phases[i]
+		var id: String = String(p.get("id", "phase%d" % i))
 		if seen.has(id) or (p.has("flag") and gs.flag(p["flag"]) == 0):
+			continue
+		if p.has("if") and not Dialogue.all_true(gs, p["if"]):
 			continue
 		seen[id] = 1
 		for other in p.get("covers", []):
@@ -375,6 +382,9 @@ func _setup_containers_and_exits() -> void:
 	var saved: Dictionary = ms.get("containers", {})
 	for c in map.def.get("containers", []):
 		var mark: String = c["mark"]
+		# A container can be hidden until something is found ("if_flag").
+		if c.has("if_flag") and not _all_flags(c["if_flag"]):
+			continue
 		var st: Dictionary
 		if saved.has(mark):
 			st = saved[mark]
@@ -421,7 +431,8 @@ func save_map_state() -> void:
 				st["visitor"] = true
 			a_states[a.uid] = st
 	ms["actors"] = a_states
-	var c_states := {}
+	# Containers hidden by a flag keep what they had.
+	var c_states: Dictionary = ms.get("containers", {}).duplicate()
 	for m in containers:
 		c_states[m] = containers[m]["state"]
 	ms["containers"] = c_states
@@ -835,11 +846,20 @@ func _process(delta: float) -> void:
 		_update_night()
 		_check_deadline()
 		_check_hunger()
+		_check_news()
 
 
-## A map can end on a day ("deadline": {"day", "dialogue"}): a player still
-## on it when that day comes is shown the dialogue, which should take them off
-## the map. Avaricum uses it, so waiting out the siege inside means the fall.
+## News that comes while the player stays on a map (the siege's days pass
+## inside the town): said, and then a timed scene may follow.
+func _check_news() -> void:
+	var news := Game.check_calendar()
+	for ev in news:
+		Game.say("%s. %s" % [ev.get("title", ""), ev.get("text", "")], "story")
+	if not news.is_empty() or Game.state.day() != _last_day:
+		_last_day = Game.state.day()
+		check_quiet()
+
+
 ## Inside the starving town a day without food costs max HP (Siege).
 func _check_hunger() -> void:
 	var gs := Game.state
@@ -849,6 +869,9 @@ func _check_hunger() -> void:
 		Game.say(m[0], m[1])
 
 
+## A map can end on a day ("deadline": {"day", "dialogue"}): a player still
+## on it when that day comes is shown the dialogue, which should take them off
+## the map. Avaricum uses it, so waiting out the siege inside means the fall.
 func _check_deadline() -> void:
 	var d: Dictionary = map.def.get("deadline", {})
 	if d.is_empty() or busy or Game.state.day() < int(d["day"]):
@@ -947,7 +970,9 @@ func _check_triggers(c: Vector2i) -> void:
 			continue
 		if not map.mark_cells(t["mark"]).has(c):
 			continue
-		if t.has("if_flag") and Game.state.flag(t["if_flag"]) == 0:
+		if t.has("if_flag") and not _all_flags(t["if_flag"]):
+			continue
+		if t.has("if") and not Dialogue.all_true(Game.state, t["if"]):
 			continue
 		if _any_flag(t.get("unless_flag", [])):
 			continue
@@ -991,7 +1016,10 @@ func open_container(mark: String) -> void:
 	if _any_flag(c["def"].get("unless_flag", [])):
 		Game.say(c["def"].get("gone_text", "There's nothing left in it."))
 		return
-	if not st.get("unlocked", true):
+	# "free_if": once that flag is set the owner gives it up (a captive's own
+	# gear, handed back): no lock, and nobody minds.
+	var free: bool = c["def"].has("free_if") and Game.state.flag(String(c["def"]["free_if"])) != 0
+	if not free and not st.get("unlocked", true):
 		var lock := int(c["def"].get("lock", 0))
 		var skill := player.sheet.skill("locks") + _tool_bonus("locks")
 		var chance := clampi(skill - lock + 50, 5, 95)
@@ -1003,7 +1031,7 @@ func open_container(mark: String) -> void:
 		else:
 			Game.say("The lock holds. (Locks %d%%)" % skill, "bad")
 			return
-	if c["def"].has("owner"):
+	if c["def"].has("owner") and not free:
 		if _owner_check(c["def"]["owner"], c["def"].get("if_seen", "")):
 			return
 	hud.open_loot(c["def"].get("name", "Container"), st, null)

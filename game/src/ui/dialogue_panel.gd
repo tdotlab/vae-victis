@@ -219,6 +219,11 @@ func _finish() -> void:
 				for a2 in m.actors.duplicate():
 					if a2.is_companion and a2.is_active():
 						m.part_companion(a2)
+				# The chest may be on this map: take what was put in it.
+				var saved: Dictionary = Game.state.map_states.get(m.map.id, {}).get("containers", {})
+				for mk in m.containers:
+					if saved.has(mk):
+						m.containers[mk]["state"] = saved[mk]
 				Game.say(DB.story().get("siege_text", {}).get("captured", "They take everything you have."), "bad")
 			"battle":
 				m.save_map_state()

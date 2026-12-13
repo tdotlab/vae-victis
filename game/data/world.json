@@ -301,10 +301,11 @@
     27,
     7
    ],
-   "desc": "A hill town of the Mandubii.",
-   "closed_text": "The road goes on, but this part of Gaul isn't built yet. The way home is open.",
+   "desc": "A hill town of the Mandubii between two rivers, where the king of all Gaul has shut himself in, and Caesar is digging.",
    "size": 2,
-   "hidden": true
+   "hidden": true,
+   "map": "alesia_walls",
+   "entry": "start"
   },
   {
    "id": "cabillonum",

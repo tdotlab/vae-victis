@@ -1,0 +1,7 @@
+// The legionaries of the inner line at Alesia (A3.2).
+=== start
+[!flag lines_closed] "Dig, dig, dig." The legionary leans on his mattock. "Fourteen miles of ditch, the engineers say, and then another thirteen facing out. My grandfather marched with Marius, and you know what he did? He dug." He spits. "Move along, Gaul."
+[flag lines_closed, !flag mandubii_out] "Done." The legionary looks at the wall as if he made it with his hands, which he did. "Now we sit, and they starve."
+[flag mandubii_out, !flag alesia_fallen] The legionary looks up the slope at the people sitting on it, and away again. "Orders," he says, though you didn't ask.
+[flag alesia_fallen] "One each," the legionary says, rubbing his hands. "One each, he says. A Gaul for every man in the army. I'm selling mine, I'm not walking him to Italy."
+* Move along. -> END

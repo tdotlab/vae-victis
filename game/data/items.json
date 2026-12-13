@@ -793,6 +793,15 @@
    "weight": 0,
    "value": 10,
    "desc": "A Roman engineer's tablet, the wax scratched with rows of little circles and crosses and a scale in paces. The pits, the goads, and where the gaps between them are."
+  },
+  {
+   "id": "king_ring",
+   "name": "The king's ring",
+   "type": "misc",
+   "weight": 0,
+   "value": 0,
+   "quest": true,
+   "desc": "A plain gold ring, heavier than it looks, that Vercingetorix took off his hand in the last council and put in yours. Who it is meant for is the errand."
   }
  ]
 }

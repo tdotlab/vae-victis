@@ -1,0 +1,73 @@
+// An old man who speaks for the Mandubii between the walls (A3.2), from day
+// ~277. Gives Between the Walls. Routes: feed them (food, Healing), the
+// centurion's bargain (al_call_tower, al_centurion), out through both rings
+// by night with a group (Sneak and Survival; failure is capture), or leave.
+@speaker Old Mandubian
+=== start
+[quest between none] ~ quest between start
+[flag al_elder_met] -> again
+~ set al_elder_met
+The old man gets up off the grass when he sees you're not a Mandubian, slowly, with a hand on his knee.
+
+"You came down from up there." He nods up at the town. "Or over from over there." He nods at the Roman towers. "Either way you can walk. Most of us can't, any more, very far."
+
+"The king put us out to save the grain. We've asked the Romans to take us as slaves and feed us. Every morning we ask. They put more men on the wall." He looks at you with no hope at all, which is worse than if he had some. "If you can do anything, do it. I don't know what it would be."
+-> hub
+
+=== again
+The old man watches you come, the same way he watches the towers.
+-> hub
+
+=== hub
+* [item millet_cake 3] "Here. It isn't much." Give him three millet cakes. -> feed ~ take millet_cake 3
+* [flag grain_stolen, !flag al_fed_grain] "I've got grain hidden in the town. I'll bring it down." -> feed_grain
+* [roll healing -10, !flag al_healed] Look at the sick. -> healed | not_healed
+* [flag runaway_leads, night, !flag between_out_done, roll sneak -10] "Choose me the ones who can walk fast. Tonight." -> out_sneak | caught
+* [!flag runaway_leads, night, !flag between_out_done, roll survival -25] "Choose me the ones who can walk fast. Tonight. I'll find a way." -> out_sneak | caught
+* "What are the Romans doing?" -> romans
+* "I can't help you." -> leave
+
+=== romans
+"Standing on the wall." He shrugs. "Sometimes one of them throws bread, and then a centurion beats him. There's one centurion at the tower by the old oak who comes and looks at us, like a man at a market. Him I don't like." He spits. "He may be the only one who'll do anything."
+-> hub
+
+=== feed
+~ add between_fed_n 10; set between_fed; quest between done_fed done; honor 5; xp 50
+He breaks it among the children nearest him, very fairly, with his thumbnail.
+-> hub
+
+=== feed_grain
+~ set al_fed_grain; add between_fed_n 60; set between_fed; quest between done_fed done; honor 8; xp 100
+You bring it down at night, a sack at a time, past the king's men on the gate who look the other way because some of them have mothers. It won't last. It will last until the end.
+-> hub
+
+=== healed
+~ set al_healed; add between_fed_n 20; set between_fed; quest between done_fed done; honor 5; xp 75
+There's dysentery, and a cut gone bad, and a child with a fever. You do what you can with what there is, which is boiled water and a knife and your two hands, and some of them will see the end of this who wouldn't have.
+-> hub
+
+=== not_healed
+~ set al_healed
+You do what you can. It isn't much. The child with the fever is dead in the morning.
+-> hub
+
+=== out_sneak
+~ set between_out_done; set between_out 40; quest between done_out done; deed freed_captives; honor 10; xp 250
+He chooses them himself, quickly and without arguing, the way you'd choose seed corn: children, and mothers with children, and young men to carry the children. Forty people.
+
+You take them down in the second watch. The runaway goes first, and you go last. Under the bank where the stream goes, across the traps a hand's breadth at a time, through the two ditches with the water to the children's necks, and nobody cries out, and nobody sees, and at dawn there are forty Mandubii in the woods beyond the outer line, with nowhere to go, and alive.
+~ travel alesia_walls start
+-> END
+
+=== caught
+~ set between_out_done; set between_caught 40; quest between done_caught done; honor 5
+Halfway across the traps a child cries out, and then a horn, and then torches along the whole line. The Romans take all of you. The Mandubii go to the slave pens behind the camp; somebody says they'll be sold with the rest when it's over.
+
+You go to a tent with a guard on it.
+~ capture alesia_walls start alesia_walls r_chest
+-> END
+
+=== leave
+~ quest between done_left done
+He nods. He wasn't expecting anything.
+-> END

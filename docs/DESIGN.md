@@ -642,7 +642,7 @@ There are six new maps, several with faces by flag. Two existing maps also get n
 
   Crossing after `lines_closed` is a trigger at the edge of each map with routes: Sneak at night (the trap map from The Works helps), Latin and a pass, a bribe to a tower's watch, Cintillus, or the Mandubian path. A failed check captures the player. They wake on the other side with their gear in someone else's chest, and getting it back is a small quest of its own.
 
-#### The town
+#### The town (built in A3.2)
 
 The town is Fallout's besieged-city setting turned inside out: the player is inside with the people being besieged. It is the stand closest to the king and furthest from any way out.
 
@@ -650,13 +650,14 @@ The town is Fallout's besieged-city setting turned inside out: the player is ins
   - Ask the king for them before the cavalry leaves. It takes the half bronze boar, Arvernian standing, or renown, plus Presence, and he lets them ride out with the cavalry as messengers' boys (`yard_released`).
   - Argue with Ollognatos (Speech): children eat, and the yard's ration is a soldier's.
   - Get them out with the cavalry on the night of day 245 (Sneak). Before `lines_closed` it is a night walk; after it, the runaway's path.
-  - Stay with them. Hostages of the king are Arverni's wards, and that makes them part of the exemption argument at the harvest.
+  - Stay with them (the player goes into the yard: `folk_self` 1). Hostages of the king are Arverni's wards, and that makes them part of the exemption argument at the harvest.
   - Leave them. They come out at the surrender with everyone else.
-- **Thirty Days.** A Mandubian magistrate (placeholder) and the king's officers count the grain. The great houses hide grain from the count, and the poor eat the ration. Routes:
+- **Thirty Days.** A Mandubian magistrate (Eluontios, placeholder) and the king's officers count the grain. The great houses hide grain from the count, and the poor eat the ration. Routes:
   - Find the hidden grain (Perception or the runaway) and expose it. The town lasts longer, which saves Mandubii (`grain_found`).
   - Steal it. The player's people eat (Sneak).
   - Sell it to the soldiers at siege prices (Barter; a `cruelty` deed if the player is caught).
-  - Take the great house's bribe and keep quiet.
+  - Take the great house's bribe and keep quiet (Andebrogios, placeholder).
+  - Shame the great house into carrying it up itself (Presence).
 - **The Council of the Hungry.** On day ~277 the leaders sit. Critognatus, an Arvernian noble, proposes what their fathers did against the Cimbri: to live on the bodies of those too old or young to fight, rather than surrender (VII.77). The council refuses that, and decides first to send out everyone useless for war. The Mandubii, who took the army into their town, are driven out of it with their wives and children (VII.78). The player can speak if they're inside and have a patron (the king's trust, Arvernian standing, or renown). The outcome is fixed. What the player can change is the edges of it:
   - Argue that the Mandubian craftsmen, smiths and grain-carriers are useful for war (Speech; better with `grain_found`). Some families are kept inside (`mandubii_kept`, a count).
   - Argue for the king's yard (Presence). The hostage children aren't Mandubii and stay, but the player makes sure they eat.
@@ -666,7 +667,7 @@ The town is Fallout's besieged-city setting turned inside out: the player is ins
   Critognatus's speech is reported in his own words, briefly. The game never shows what he proposes. The council refuses it, as it did.
 - **Between the Walls** (from day 277). The Mandubii stand between the town's wall and the Roman inner line, begging the Romans to take them as slaves and feed them. Caesar sets guards on the rampart and refuses (VII.78). Caesar never says what became of them; Cassius Dio says they starved there (XL.40). The Mandubian runaway is with them if she came home. It is the moral center of the act. Routes:
   - Feed them. Bring food from the town, by stealing from the ration or by `grain_found`, and treat the sick (Healing). There is only a week. It keeps a number alive until the surrender, and then they are captives like everyone else.
-  - Slaves, as they begged. A centurion at one tower (placeholder) will take a few families in as his own property for silver, or for Latin and a bribe. They live, and they are sold. If the house is buying, he sells to the house.
+  - Slaves, as they begged. A centurion at one tower (Vesnius, placeholder) will take a few families in as his own property for silver, or for Latin and a bribe. They live, and they are sold. If the house is buying, he sells to the house.
   - Out through both rings by night with a group (Sneak and Survival): the stream bed under the works, the runaway's path, and the trap map from The Works. This is small numbers at high risk. If it fails, the Romans catch the group, and the player too.
   - Through the Roman side. A player in the lines can do the same from the other side, which is easier to arrange and harder to hide.
   - Leave them.

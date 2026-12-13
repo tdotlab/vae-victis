@@ -1,0 +1,25 @@
+// After a sortie (A3.2), back behind the king's dry wall: bring the wounded
+// back. Moves The Sorties on.
+@speaker The sortie
+=== start
+[flag sortie2_done] ~ quest sorties done done
+[!flag sortie2_done] ~ quest sorties first
+Behind the dry wall men are sitting with their backs to the stones and their heads down. Out on the slope, between here and the trench, there are men who didn't make it back. Some of them are moving.
+* [roll healing 0] Go back out for the ones who are moving, and patch them where they lie. -> healed | some
+* [STR 7] Go back out for them and carry them in, one at a time. -> carried
+* Stay where you are. -> END
+
+=== healed
+~ add sortie_brought 6; xp 100; honor 5
+You go out four times. Six men who were going to die on the slope are behind the dry wall at dawn, with their wounds bound up, cursing you for the pain of it.
+-> END
+
+=== some
+~ add sortie_brought 2; xp 50; honor 3
+You go out twice, and bring back two. The third one you go out for is dead when you get to him.
+-> END
+
+=== carried
+~ add sortie_brought 4; xp 75; honor 4
+You carry four men up the slope on your back, one at a time, with sling stones coming down from the towers. The fifth time, the man next to you takes one in the face and you carry him in instead.
+-> END

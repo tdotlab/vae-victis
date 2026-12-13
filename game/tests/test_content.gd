@@ -141,6 +141,14 @@ func test_maps_reference_real_things() -> void:
 			for c in qd.get("if", []):
 				var head := String(c).trim_prefix("!").split(" ")[0]
 				check(head in Dialogue.COND_HEADS or head in Dialogue.SKILL_IDS or head in Dialogue.ATTR_IDS, "%s: quiet scene condition %s" % [id, c])
+		var phase_ids: Array = def.get("phase_texts", []).map(func(p): return p.get("id", ""))
+		for p in def.get("phase_texts", []):
+			check(p.has("text"), "%s: a phase with no text" % id)
+			for c in p.get("if", []):
+				var head := String(c).trim_prefix("!").split(" ")[0]
+				check(head in Dialogue.COND_HEADS, "%s: phase condition %s" % [id, c])
+			for other in p.get("covers", []):
+				check(other in phase_ids, "%s: phase %s covers unknown %s" % [id, p.get("id", ""), other])
 		for h in def.get("hospitality", []):
 			check(h.get("host", "") != "", "%s: a roof with no host" % id)
 			if h.has("mark"):

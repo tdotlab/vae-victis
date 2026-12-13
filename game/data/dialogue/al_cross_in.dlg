@@ -1,0 +1,49 @@
+// Crossing into the ring after lines_closed (A3.2), from the Roman side: the
+// stream bed under the works. The same routes as al_cross_out; failing makes
+// the player Rome's prisoner (the side they were leaving).
+@speaker The works
+=== start
+~ clear al_papers
+[item orbius_seal] ~ set al_papers
+[item vettius_seal] ~ set al_papers
+[item house_paper] ~ set al_papers
+[item roman_order] ~ set al_papers
+Here the stream goes under the inner line in a culvert of logs, and the bank above it is lower than anywhere else. Beyond the bank are the ditches, and the traps, and the trench, and the hill. A torch on every tower after dark.
+* [night, flag trap_map, roll sneak 10] Go under by night, reading the ground from the tablet in your head. -> in | caught
+* [night, !flag trap_map, roll sneak -20] Go under by night, and feel the ground in front of you with your hands. -> in | caught
+* [night, flag runaway_freed, roll survival 0] Take the runaway's way: up the stream bed and the pig track on the west slope. -> in | caught
+* [flag al_papers, roll latin 0] Tell the tower you've orders to go up and talk to the Gauls. -> papers | caught
+* [silver 40, roll barter 0] Pay the watch on the tower to look at the stars. -> bribe | caught ~ silver -40
+* [companion cintillus, roll speech 0] Let Cintillus talk to the tower. -> cintillus | caught
+* Not tonight. -> END
+
+=== in
+~ xp 50; set crossed_in
+Into the culvert on your back, with the water over your ears and the logs an inch from your face. Out of it into the ditches, and through the traps on your elbows, slowly, slowly, and over the lip of the trench. Up the hill, then, to the king's dry wall, where a Gaul with a spear stands up out of the dark and nearly kills you before you can tell him who you are.
+~ travel alesia_walls slope
+-> END
+
+=== papers
+~ xp 30; set crossed_in
+The tribune reads your papers, then reads you. "If you want to go up there," he says at last, "you can go up there. I'd not count on coming back." They put you over the bank on a ladder and pull the ladder up behind you.
+~ travel alesia_walls slope
+-> END
+
+=== bribe
+~ set crossed_in
+The torch on the tower goes out for as long as it takes to cross the traps, and not a moment longer.
+~ travel alesia_walls slope
+-> END
+
+=== cintillus
+~ set crossed_in
+Cintillus knows the password, or knows the man who does. The watch looks the other way, grumbling, and you're over the bank.
+~ travel alesia_walls slope
+-> END
+
+=== caught
+A dog barks. Then a horn, and torches coming along the bank from both sides, and men in the ditch with you with their swords out.
+
+They take everything you have, tie you, and throw you in a tent behind the line with a guard at the door. In the morning a centurion has a look at you and decides you're more use digging than hanging.
+~ capture alesia_walls start alesia_walls r_chest
+-> END

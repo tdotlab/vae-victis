@@ -1,0 +1,47 @@
+// Andebrogios (placeholder name), head of a great Mandubian house, who hid
+// grain from the count (A3.2). Once the player knows, he offers to buy their
+// silence: the bribe route of Thirty Days.
+=== start
+[flag grain_known, quest grain active, !flag grain_resolved] -> knows
+[flag grain_bribed] -> bought
+[flag grain_found] Andebrogios looks at you from his doorway, and goes inside, and shuts the door.
+[flag grain_found] -> END
+[flag grain_stolen] "Someone has been in my house." He looks at you very hard. "I don't suppose you'd know who."
+[flag grain_stolen] -> END
+"Cadurci?" Andebrogios looks you over in his doorway. "The king's guests are everywhere this month. What do you want in my house?"
+* "Just looking." -> END
+* "How is it you're so well fed?" -> fed
+
+=== fed
+"I'm not." He smiles. "I'm only well made. My father was the same." He doesn't move out of the doorway.
+-> END
+
+=== knows
+He comes out of his doorway to meet you, and takes your arm in a friendly way, and walks you a little down the lane, where nobody can hear.
+
+"You've been in my store room," he says pleasantly. "Don't trouble to say no. My steward counts better than Eluontios." He stops. "My house is forty people. My father's father's house. When the army is gone, Alesia will still need my house. You understand? This isn't hoarding. This is the town, after."
+* "Sixty silver says I understand." -> bribe
+* [roll speech -10] "A hundred, and I understand very well." -> bribe_big | bribe
+* [PRE 7] "The town, after, is a hill full of dead men. Take it to Eluontios yourself, today, and I'll forget I saw it." -> confess
+* "I'm going to Eluontios." -> END
+
+=== bribe
+~ set grain_bribed; set grain_resolved; silver 60; quest grain done_bribed done; honor -5
+He counts it into your hand himself, sixty pieces of good Arvernian silver. "The town, after," he says, and pats your arm, and goes back into his house.
+-> END
+
+=== bribe_big
+~ set grain_bribed; set grain_resolved; silver 100; quest grain done_bribed done; honor -5
+He looks at you with a new respect, and the price goes up to a hundred. "The town, after," he says.
+-> END
+
+=== confess
+~ set grain_found; set grain_resolved; quest grain done_exposed done; standing mandubii 20; honor 8; xp 150
+He stands there for a long time in the lane.
+
+Then he goes back into his house, and a little later his own slaves are carrying the sacks up to the granaries in the daylight, and Andebrogios is walking beside them telling everybody how he found it this morning, a store his father had forgotten. Nobody believes him. Everybody eats.
+-> END
+
+=== bought
+Andebrogios nods to you from his doorway, pleasantly, the way you nod to a neighbor.
+-> END

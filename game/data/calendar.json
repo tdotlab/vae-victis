@@ -578,6 +578,17 @@
    }
   },
   {
+   "id": "grain_runs_out",
+   "day": 277,
+   "silent": true,
+   "if": [
+    "quest grain active"
+   ],
+   "fx": [
+    "quest grain failed failed"
+   ]
+  },
+  {
    "id": "relief_come",
    "day": 278,
    "title": "The relief",
@@ -621,6 +632,61 @@
    "flags": {
     "alesia_fallen": 1
    }
+  },
+  {
+   "id": "yard_closes",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "quest yard active"
+   ],
+   "fx": [
+    "quest yard failed failed"
+   ]
+  },
+  {
+   "id": "folk_levy_taken",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "flag folk_levy=1"
+   ],
+   "flags": {
+    "folk_levy": 8
+   }
+  },
+  {
+   "id": "between_ends",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "quest between active"
+   ],
+   "fx": [
+    "quest between failed failed"
+   ]
+  },
+  {
+   "id": "sorties_missed",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "quest sorties=start"
+   ],
+   "fx": [
+    "quest sorties failed failed"
+   ]
+  },
+  {
+   "id": "sorties_one",
+   "day": 284,
+   "silent": true,
+   "if": [
+    "quest sorties=first"
+   ],
+   "fx": [
+    "quest sorties first done"
+   ]
   },
   {
    "id": "act3_winter",

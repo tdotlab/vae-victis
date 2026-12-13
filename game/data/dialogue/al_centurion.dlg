@@ -1,0 +1,62 @@
+// Vesnius (placeholder name), a centurion with a tower on the inner line
+// (A3.2). Gives back a captured player's gear (Latin, silver, digging), and
+// makes the Mandubii bargain from the Roman side, where it's easier.
+=== start
+[flag gear_alesia_walls, !flag gear_back_walls] -> prisoner
+[flag al_vesnius_met] -> again
+~ set al_vesnius_met
+A centurion sitting on an upturned basket outside his tent, with a wax tablet on his knee, doing sums. He looks up at you without much interest.
+
+"Gaul. Trader, or interpreter, or spy?" He goes back to his sums. "Doesn't matter. All three can dig."
+-> hub
+
+=== again
+Vesnius is outside his tent with his tablet.
+-> hub
+
+=== hub
+* [quest between active, !flag between_sold] "The people on the slope. You could take some of them." -> bargain
+* "What are you counting?" -> counting
+* "Goodbye." -> END
+
+=== counting
+"Everything." He taps the tablet. "Feet of ditch dug. Stakes cut. Rations drawn. Men sick, men dead, men flogged. The legate wants to know." He looks at you. "The legate's going to want to know how many Gauls we took, too, when it's done. One each, the general says. One for every man." He goes back to his sums. "That's a lot of counting."
+-> hub
+
+=== bargain
+"Some of them." He doesn't ask which people. "The general says no one comes over. A centurion's own slaves are a centurion's own business." He shrugs. "Twelve families. Thirty silver, here, now, and they're mine and they eat."
+* [silver 30] "Thirty." -> sold ~ silver -30
+* [latin 40] "They're worth more to you than thirty, alive. Take them for nothing and thank me." -> free_sale
+* "No." -> hub
+
+=== free_sale
+He laughs, out loud, for the first time. "I like you." He writes something on the tablet. "All right. For nothing. You'll owe me."
+-> sold
+
+=== sold
+~ set between_sold; set between_sold_n 12; quest between done_sold done; honor -2; xp 100
+That night a rope comes down from his tower, and twelve families of the Mandubii come up it, one at a time. In the morning they're in a pen behind his tent with a mark on their arms, eating porridge.
+
+They'll live. They'll be sold.
+-> hub
+
+=== prisoner
+"You." Vesnius looks at you without getting up. "Crawling about in my ditch at night. You know what the general does with men in his ditch at night?" He waits. "Neither do I, because I didn't tell him. Your things are in my tent. You can have them back when I've decided what you're for."
+* [latin 30] Answer him in Latin. -> latin
+* [silver 20] "I'll pay for them." -> paid ~ silver -20
+* "I'll dig." -> dig
+
+=== latin
+~ set gear_back_walls; clear gear_alesia_walls; xp 25
+He looks at you differently after the first sentence. "Interpreter," he decides. "That's what you're for. The legate's short of them." He jerks his head at the tent. "Take your things. If anyone asks, you're mine."
+-> hub
+
+=== paid
+~ set gear_back_walls; clear gear_alesia_walls
+He takes it, and nods at the tent. "Your things. Don't make me find you in my ditch again."
+-> hub
+
+=== dig
+~ time 2880; set gear_back_walls; clear gear_alesia_walls; honor -2
+You dig. Two days of it, in a line of Gauls caught on the wrong side of something, with a legionary over you and a mattock in your hands, and at the end of the second day Vesnius nods you towards his tent without a word.
+-> hub

@@ -1,0 +1,74 @@
+// The Council of the Hungry (A3.2), day ~277: a quiet scene in the town. The
+// outcome is fixed (VII.77-78): Critognatus's proposal is refused, and the
+// Mandubii are driven out with their wives and children. A player with a
+// patron (the king's trust, Arvernian standing, renown) can change the edges:
+// craftsmen kept (Speech, better with grain_found), the yard fed (Presence),
+// silence, or backing Critognatus (cruelty). What he proposes is never shown.
+@speaker The council
+=== start
+~ quest hungry_council start
+[flag verc_trusts] ~ set al_patron
+[standing arverni 20] ~ set al_patron
+[renown >= 15] ~ set al_patron
+The day the relief was promised comes and goes. Nobody comes over the hills. In the evening the grain is gone, all of it, and the king calls the council into the hall.
+[flag al_patron] -> inside
+-> outside
+
+=== outside
+~ quest hungry_council done_heard done
+You stand outside the hall with the crowd and hear it through the door, in pieces.
+
+Some want to surrender. Some want to go down the hill now, all of them, while there's strength enough left to fight. And then a voice you know, Critognatus, the Arvernian, heavy and slow, and the crowd at the door goes quiet to hear him.
+
+He talks about their fathers, in the war against the Cimbri and the Teutones, when they were shut up in their towns as we are now, and what they did to hold out, rather than give in. He says what they did. The men at the door look at each other, and nobody says anything for a long time.
+
+The council refuses it. It decides first to send out of the town everyone who is no use for war.
+-> out
+
+=== inside
+Someone from the king makes room for you at the end of a bench. The hall is full: the chiefs of thirty peoples, sitting close because there's nowhere else to sit, and the smell of hungry men.
+
+Some want to surrender. Some want to go down the hill now, while there's strength enough left to fight. Then Critognatus stands up, the Arvernian, a man of great birth and great weight, and the hall goes quiet for him.
+
+He talks about their fathers, in the war against the Cimbri and the Teutones, when they were shut up in their towns as we are now, and what they did to hold out rather than give in. He says what they did. He says it plainly. Nobody looks at anybody.
+
+When he sits down, the king looks round the hall, and his eyes stop on you.
+* [flag grain_found, roll speech 10] "The Mandubii's smiths are making our spearheads. Their women grind our grain, what there is. Eluontios found us the last days we had. Send out the mouths, if you must. Keep the hands." -> kept | silent_failed
+* [roll speech -10] "Their smiths make our spearheads. Their carriers bring the stones to the wall. Send out the mouths, if you must. Keep the hands." -> kept | silent_failed
+* [PRE 6] "The king's yard is the children of thirty peoples, not Mandubii. They're your pledges. Feed them." -> yard
+* Say nothing. -> silent
+* [roll speech 0] Stand up and say Critognatus is right. -> critognatus | critognatus
+
+=== kept
+~ set mandubii_kept 300; quest hungry_council done_kept done; standing mandubii 20; xp 150
+There's a long argument after that, and you lose most of it. But the smiths stay, with their wives and children, and the grain-carriers, and the men who mend the wall: three hundred people, in a town of how many thousand.
+
+Three hundred is a number you will remember.
+-> out
+
+=== silent_failed
+~ quest hungry_council done_silent done
+You say it, and the hall listens to you, and then it goes on as if you hadn't.
+-> out
+
+=== yard
+~ set yard_fed; set yard_council; quest hungry_council done_yard done; xp 100
+The king nods before anyone else can speak. "The yard eats," he says. "From what's left of the horses." It's the shortest thing anyone says all night, and the only thing nobody argues with.
+[quest yard=start] ~ quest yard fed
+-> out
+
+=== silent
+~ quest hungry_council done_silent done
+You say nothing. Nobody asks you to.
+-> out
+
+=== critognatus
+~ set backed_critognatus; quest hungry_council done_critognatus done; deed cruelty; honor -20; standing arverni 5
+You stand up and say it. Critognatus looks at you, gravely, as if you'd done him a courtesy. The hall looks at you as if you had two heads.
+
+The council refuses it anyway.
+-> out
+
+=== out
+In the morning they open the gate and drive the Mandubii out of their own town, with their wives and their children and their old, and what they can carry, and shut it behind them.
+-> END

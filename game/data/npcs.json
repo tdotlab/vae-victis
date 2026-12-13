@@ -5186,6 +5186,318 @@
     "face": "moustache",
     "torc": "gold"
    }
+  },
+  {
+   "id": "alesia_warrior",
+   "name": "Gallic warrior",
+   "faction": "alesia_gauls",
+   "ai": "idle",
+   "dialogue": "al_warrior",
+   "attrs": {
+    "STR": 7,
+    "END": 6,
+    "AGI": 6
+   },
+   "level": 3,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gallic_sword",
+    "gallic_shield"
+   ],
+   "silver": 4,
+   "xp": 60,
+   "desc": "One of the eighty thousand. Thinner than he was a month ago, and his shield has been painted over twice.",
+   "look": {
+    "tunic": "#5a6a3a",
+    "hair": "#8a6a3a",
+    "hair_style": "long",
+    "face": "moustache"
+   }
+  },
+  {
+   "id": "alesia_legionary",
+   "name": "Legionary",
+   "faction": "alesia_romans",
+   "ai": "guard",
+   "dialogue": "al_legionary",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 6
+   },
+   "level": 4,
+   "tags": [
+    "blades",
+    "shield"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet"
+   ],
+   "items": [
+    [
+     "bread",
+     1
+    ]
+   ],
+   "silver": 8,
+   "xp": 90,
+   "desc": "A legionary with dirt to the elbows. He has dug more earth this month than he has fought, and he'd rather fight.",
+   "look": {
+    "tunic": "#8e3424",
+    "shield": "#8a2a20",
+    "hair": "#2a2018",
+    "body": "roman"
+   }
+  },
+  {
+   "id": "tower_centurion",
+   "name": "Vesnius, centurion",
+   "faction": "alesia_romans",
+   "ai": "idle",
+   "leader": true,
+   "dialogue": "al_centurion",
+   "attrs": {
+    "STR": 7,
+    "END": 7,
+    "AGI": 5,
+    "WIT": 7,
+    "PRE": 7
+   },
+   "level": 5,
+   "tags": [
+    "blades",
+    "shield",
+    "barter"
+   ],
+   "equip": [
+    "gladius",
+    "scutum",
+    "bronze_helmet",
+    "mail_shirt"
+   ],
+   "silver": 60,
+   "xp": 150,
+   "desc": "(Placeholder name.) A centurion with a tower on the inner line and a tally of everything his century has dug, eaten and lost. He is careful with all three.",
+   "look": {
+    "tunic": "#8e3424",
+    "shield": "#8a2a20",
+    "hair": "#5a4a3a",
+    "body": "roman",
+    "cloak": "#6a2a20"
+   }
+  },
+  {
+   "id": "mandubian_magistrate",
+   "name": "Eluontios",
+   "faction": "mandubii",
+   "ai": "idle",
+   "essential": true,
+   "dialogue": "al_magistrate",
+   "attrs": {
+    "PER": 7,
+    "WIT": 8,
+    "PRE": 5
+   },
+   "level": 2,
+   "tags": [
+    "lore",
+    "barter"
+   ],
+   "equip": [],
+   "silver": 10,
+   "xp": 0,
+   "desc": "(Placeholder name.) A magistrate of the Mandubii, whose town this was before the army came. He counts the grain with the king's officers every morning, and every morning there is less of it than his count.",
+   "look": {
+    "tunic": "#6a5a3a",
+    "hair": "#9a9a90",
+    "hair_style": "long",
+    "face": "beard"
+   }
+  },
+  {
+   "id": "mandubian_hoarder",
+   "name": "Andebrogios",
+   "faction": "mandubii",
+   "ai": "idle",
+   "dialogue": "al_hoarder",
+   "attrs": {
+    "PER": 6,
+    "WIT": 7,
+    "PRE": 7
+   },
+   "level": 2,
+   "tags": [
+    "barter",
+    "speech"
+   ],
+   "equip": [
+    "dagger"
+   ],
+   "silver": 90,
+   "xp": 40,
+   "desc": "(Placeholder name.) The head of one of the great Mandubian houses. Well fed, for the time of year, and he would like to know why you're looking at him like that.",
+   "look": {
+    "tunic": "#3a4a7a",
+    "hair": "#5a3a20",
+    "hair_style": "long",
+    "face": "moustache",
+    "torc": "gold",
+    "cloak": "#5a2a2a"
+   }
+  },
+  {
+   "id": "mandubian",
+   "name": "Mandubian",
+   "faction": "mandubii",
+   "ai": "idle",
+   "dialogue": "al_mandubian",
+   "attrs": {
+    "END": 5
+   },
+   "silver": 2,
+   "xp": 0,
+   "desc": "One of the Mandubii, the people of the town. The army came into their town to be safe, and ate it.",
+   "look": {
+    "tunic": "#6a5a4a",
+    "hair": "#6a4a2a",
+    "hair_style": "long",
+    "face": "moustache"
+   }
+  },
+  {
+   "id": "mandubian_f",
+   "name": "Mandubian woman",
+   "sex": "f",
+   "faction": "mandubii",
+   "ai": "idle",
+   "dialogue": "al_mandubian",
+   "attrs": {
+    "END": 5
+   },
+   "silver": 2,
+   "xp": 0,
+   "desc": "A woman of the Mandubii with a child on her hip and a basket with nothing in it.",
+   "look": {
+    "tunic": "#7a5a4a",
+    "hair": "#5a3a1a",
+    "hair_style": "long"
+   }
+  },
+  {
+   "id": "mandubian_elder",
+   "name": "Old Mandubian",
+   "faction": "mandubii",
+   "ai": "idle",
+   "dialogue": "al_elder",
+   "attrs": {
+    "WIT": 7,
+    "PRE": 6
+   },
+   "silver": 0,
+   "xp": 0,
+   "desc": "An old man of the Mandubii who has made himself the voice of the people under the wall, because somebody had to be.",
+   "look": {
+    "tunic": "#5a4a3a",
+    "hair": "#c8c8c0",
+    "hair_style": "long",
+    "face": "beard"
+   }
+  },
+  {
+   "id": "runaway_home",
+   "name": "Mandubian woman",
+   "sex": "f",
+   "faction": "mandubii",
+   "ai": "idle",
+   "essential": true,
+   "dialogue": "al_runaway",
+   "attrs": {
+    "AGI": 6,
+    "END": 5,
+    "PER": 7
+   },
+   "silver": 0,
+   "xp": 0,
+   "desc": "The woman who ran from the Pens and walked home. Good shoes, the same split lip healed white, and her mother's people around her.",
+   "look": {
+    "tunic": "#6a4a3a",
+    "hair": "#5a3a1a",
+    "hair_style": "long"
+   }
+  },
+  {
+   "id": "critognatus",
+   "name": "Critognatus",
+   "faction": "arverni",
+   "ai": "idle",
+   "essential": true,
+   "dialogue": "al_critognatus",
+   "attrs": {
+    "STR": 7,
+    "WIT": 7,
+    "PRE": 8
+   },
+   "level": 6,
+   "tags": [
+    "blades",
+    "speech"
+   ],
+   "equip": [
+    "gallic_sword",
+    "mail_shirt"
+   ],
+   "silver": 0,
+   "xp": 0,
+   "desc": "An Arvernian noble of great birth and great weight in the council. He has a way of listening as if he were waiting for the end of your sentence to arrive so he can set it aside.",
+   "look": {
+    "tunic": "#4a3a2a",
+    "hair": "#7a5a3a",
+    "hair_style": "long",
+    "face": "moustache",
+    "torc": "gold",
+    "cloak": "#3a2a2a"
+   }
+  },
+  {
+   "id": "yard_child",
+   "name": "Hostage child",
+   "faction": "arverni",
+   "ai": "idle",
+   "dialogue": "al_yard_child",
+   "attrs": {
+    "AGI": 6
+   },
+   "silver": 0,
+   "xp": 0,
+   "desc": "A child of some people of Gaul, given to the king as a pledge. A good cloak, too big, and a face that has stopped asking when it can go home.",
+   "look": {
+    "tunic": "#6a6a4a",
+    "hair": "#8a6a3a",
+    "hair_style": "short"
+   }
+  },
+  {
+   "id": "levy_child",
+   "name": "Child of Brigodunon",
+   "faction": "arverni",
+   "ai": "idle",
+   "dialogue": "al_levy_child",
+   "attrs": {
+    "AGI": 6
+   },
+   "silver": 0,
+   "xp": 0,
+   "desc": "One of the two children Brigodunon sent to the king for your promise. They know your face from home.",
+   "look": {
+    "tunic": "#5a6a7a",
+    "hair": "#a87a40",
+    "hair_style": "short"
+   }
   }
  ]
 }
