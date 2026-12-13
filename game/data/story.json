@@ -101,6 +101,14 @@
     "flag act2_over"
    ],
    "dialogue": "act2_end"
+  },
+  {
+   "id": "act3",
+   "if": [
+    "flag act3_over",
+    "!flag game_over"
+   ],
+   "dialogue": "act3_end"
   }
  ],
  "siege_text": {

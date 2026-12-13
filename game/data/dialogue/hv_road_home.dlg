@@ -1,0 +1,19 @@
+// The road home from Alesia (A3.6): walk it on the world map, or play it as
+// one page. It is about ten days on foot either way.
+@speaker The road home
+=== start
+The road runs south from under the rampart into country two armies have stripped to the ground. Brigodunon is ten days away on foot, in the Cadurci hills, if nothing happens on the way. Something usually does.
+* (Walk it, a day at a time.) -> END ~ set road_walk
+* (Go home. The whole road, in one go.) -> home
+* (Not yet.) -> END
+
+=== home
+~ set road_straight; time 14400
+You walk south for ten days through a country that has nothing left to sell anyone. The Aedui are back on Caesar's side and their pickets are on the fords again, and they let a Cadurcan with an empty purse go by without asking where he's been, because everybody on the roads this autumn has been at Alesia.
+[flag folk_band=7] Brigodunon's young men walk with you, the ones who marched with the relief, in a straggle along the verge, and nobody sings.
+[flag folk_levy=7] The two children from the king's yard ride in turns on your shoulders when the road is bad, which is most of the time.
+[flag folk_dubnacos=7] Dubnacos walks a little apart, as he always has, and keeps the watch at night without being asked.
+
+You sleep in barns, in the woods, once in a shrine with the god's leave. The leaves are down by the time the Oltis is under you, and the hills are the right shape again.
+~ travel brigodunon world
+-> END

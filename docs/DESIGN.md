@@ -606,7 +606,7 @@ Historical facts here follow [research/alesia.md](research/alesia.md) and [resea
 | ~280 | A day making hurdles; then the relief attacks the plain at midnight with hurdles, ladders and hooks, and Vercingetorix comes out to meet it (VII.81-82). | `night_assault` |
 | ~283 | After a night's march, Vercassivellaunus attacks the upper camp at noon with sixty thousand men, while the town comes out against the inner line. Caesar comes, known by the colour of his cloak, and the relief breaks (VII.83-88). | `rea_assault` |
 | ~284 | The surrender. Caesar distributes the captives (VII.89-90). | `alesia_fallen` |
-| ~284-300 | The harvest. The coffles go south. The game ends at home or on the road (see "How the game ends"). | `act3_over` |
+| ~284-320 | The harvest. The coffles go south (290). Day 300 brings the winter news; the snow on day 320 ends the game wherever the player is (see "How the game ends"). | `act3_over` |
 
 Days follow Raaflaub and Ramsey's reconstruction in [research/alesia.md](research/alesia.md) (Brunaux puts everything about 22 days earlier). Caesar gives none of them.
 
@@ -780,7 +780,7 @@ As built (A3.4): arriving in the upper town after Act II with anyone still held 
 
 #### How the game ends
 
-After the distribution the player is free (or not), and the road home is open. Walking it is the last journey. The final dialogue at Alesia also offers to go home straight away, playing the road as a single slide. Either way, the game ends at Brigodunon's gate. If the player hasn't come home by about day 300, the winter brings the slides wherever they are.
+After the distribution the player is free (or not), and the road home is open. Walking it is the last journey. The final dialogue at Alesia also offers to go home straight away, playing the road as a single slide. Either way, the game ends at Brigodunon's gate. If the player hasn't come home by day 320 (the snow; the walk from Alesia takes nine to eleven days, so day 300 left no room after the coffles), the winter brings the slides wherever they are.
 
 **The home-coming** is a scene at the gate and the hall. Vellaunos, Matugenta and the village see what comes back and who comes with it. The verdict:
 - **Barred.** The house's partner, a guest-murderer, or the one who sold the levy's children. Fallout's exile, earned.
@@ -798,6 +798,8 @@ The final slides (`endings/act3.json`):
 - Brigodunon.
 
 Brigodunon's slide carries the epilogue: Uxellodunum in 51 BC, Lucterius, the spring, and the hands (VIII.32-44). Whether the line stood decides what Rome does with the Cadurci on the book. A player who stayed home is in that slide.
+
+**As built (A3.6).** The road home is a trigger on the harvest's south road (`hv_road_home`): walk it on the world map, or take the whole road in one page (ten days, then Brigodunon). `brig_homecoming` opens on arrival or at the first quiet moment once Alesia has fallen and it is day 290 or later; it brings everyone at folk state 7 home (6). Barred is the house's partner who didn't betray it, or any guest-murderer; selling the levy children isn't a route anywhere, so that case is absent. Sent away is two or more fame points: renown 35 and again 60, a name on the exemption tablet, an escaped captive, the ford held, the sorties, betraying or raiding the house. Otherwise taken in, with stay or go. A player who never went to Alesia gets the news and the stragglers. The snow (`act3_snow`, day 320) sets `act3_over`, and `act3_end` ends the game anywhere else. `endings/act3.json` has groups for the king, the Mandubii, the yard, the relief, the band, the levy, Dubnacos, the hostages left at Bibracte, the house, Dannotalos, each companion, the player, Uxellodunum, Brigodunon's line (a standing line is collected after Uxellodunum; a struck one leaves the village unknown) and a last "Vae victis" card.
 
 #### What Act III needs from the engine (A3.1, built)
 

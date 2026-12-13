@@ -324,6 +324,16 @@
  ],
  "arrive_dialogues": [
   {
+   "id": "homecoming",
+   "dialogue": "brig_homecoming",
+   "if": [
+    "flag alesia_fallen",
+    "day >= 290",
+    "!flag home_done"
+   ],
+   "speaker": "vellaunos"
+  },
+  {
    "id": "house_arrives",
    "dialogue": "brig_house_arrive",
    "if": [
@@ -389,6 +399,17 @@
     "house_man"
    ],
    "if_flag": "house_met"
+  }
+ ],
+ "quiet_dialogues": [
+  {
+   "id": "homecoming_q",
+   "dialogue": "brig_homecoming",
+   "if": [
+    "flag alesia_fallen",
+    "day >= 290",
+    "!flag home_done"
+   ]
   }
  ]
 }

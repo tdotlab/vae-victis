@@ -1247,7 +1247,13 @@
    "id": "act3_winter",
    "day": 300,
    "title": "Winter",
-   "text": "Caesar has sent the legions to winter quarters among the Sequani, the Remi, the Aedui and the Bituriges, and gone himself to Bibracte. In Rome, when his letters were read, the Senate voted twenty days of thanksgiving.",
+   "text": "Caesar has sent the legions to winter quarters among the Sequani, the Remi, the Aedui and the Bituriges, and gone himself to Bibracte. In Rome, when his letters were read, the Senate voted twenty days of thanksgiving."
+  },
+  {
+   "id": "act3_snow",
+   "day": 320,
+   "title": "Snow",
+   "text": "The snow has come down on the hills early this year, and the roads are closing. Whatever hasn't got home by now won't, until the spring.",
    "flags": {
     "act3_over": 1
    }

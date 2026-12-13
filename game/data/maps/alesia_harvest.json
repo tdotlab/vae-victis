@@ -183,8 +183,8 @@
    "mark": "hp2"
   },
   "Z": {
-   "terrain": "dirt",
-   "mark": "hp3"
+   "terrain": "road",
+   "mark": "home_road"
   },
   "g": {
    "terrain": "dirt",
@@ -282,7 +282,7 @@
   "...u...........FG......__e,......,,f,,,k,,,,f...",
   "...............,..,....__l.........f,,,,,,,,f...",
   ".;.,......,....u.......__,oC.C.C...ffffffffff.,.",
-  "..;.........u....,.....__....,....,.............",
+  "..;.........u....,.....ZZ....,....,.............",
   ".u.........,....,......11..................,,..."
  ],
  "arrive_text": "The traders' camp, under the rampart of Caesar's lines.",
@@ -836,7 +836,19 @@
    "free_if": "gear_back_harvest"
   }
  ],
- "triggers": [],
+ "triggers": [
+  {
+   "mark": "home_road",
+   "id": "home_road",
+   "once": false,
+   "dialogue": "hv_road_home",
+   "if": [
+    "flag alesia_fallen",
+    "!flag folk_self=8",
+    "!flag road_walk"
+   ]
+  }
+ ],
  "exits": [
   {
    "mark": "lines",

@@ -2,6 +2,12 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-13 (Act III, the end, A3.6)
+
+- **The winter moved from day 300 to day 320.** The walk from Alesia to Brigodunon measured 210 to 260 game hours; with the coffles leaving on day 290, a day-300 deadline would have ended most honest games on the road. Day 300 keeps the news (winter quarters, the thanksgiving); the snow on day 320 ends it.
+- **The verdict is counted, as the house was.** Barred is a fact (the house's partner, a guest-murderer). Sent away is fame points, because Rome comes for names it knows, and the design wanted the hero's default to be exile. Taken in is what's left, with the choice.
+- **The epilogue hangs on the line.** Whether Brigodunon is still on the house's book decides whether the settlement after Uxellodunum collects it. The con from Act I pays out after the game's last battle.
+
 ## 2026-12-13 (Act III, the harvest, A3.5)
 
 - **The house's strength is counted, not judged.** Each Act II blow (credit called, book burned or taken, Pens freed or burned) is a point; two break it. One blow alone leaves it buying. Counting makes the Act II choices legible and keeps the harvest's many states to two: broken or bidding.

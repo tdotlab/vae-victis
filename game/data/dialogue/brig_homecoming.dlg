@@ -1,0 +1,131 @@
+// The home-coming (A3.6): the gate and the hall at Brigodunon after Alesia.
+// Who comes back, and the verdict: barred (the house's partner at Alesia, a
+// guest-murderer), sent away (a face Rome will know: renown, a name on a Roman
+// tablet, an escaped captive, the fights everybody saw), or taken in. Then the
+// end of the game.
+@speaker Brigodunon
+=== start
+~ set home_done
+[quest alesia active] ~ quest alesia done done
+[quest alesia none] -> stayed
+-> gate
+
+=== stayed
+~ set stayed_home
+The news comes up the valley from the Arverni in pieces, the way news does: Alesia surrendered. The king gave himself up. The Arverni are home, and everybody else was given to the soldiers, one a man.
+For days after that, people come up the road in ones and twos, and the whole village goes down to the bank each time to see whose they are.
+[flag folk_band=7] Brigodunon's young men come up the road behind you, the ones who marched with the relief. Their mothers count them on the bank, and get to ten, and then everybody is shouting at once.
+[!flag folk_band=7, flag band_one_out] One of the young men comes up the road behind you: the youngest. He doesn't say anything about the other nine, and nobody asks him, not in front of his mother.
+[flag folk_levy=7] The two children from the king's yard come in through the gate holding hands, and their families come down off the bank and take them, and don't let go.
+[!flag folk_levy=7, flag levy_one_out] One child comes home from the king's yard. One family comes down off the bank to take her. The other family stays on the bank.
+[flag folk_dubnacos=7] Dubnacos stops at the gate, as he stopped at it once before, and waits to be told he can come in. Vellaunos tells him.
+[flag folk_eponina=7] Your sister walks in through the gate beside you, and your mother sees her from the hall door, and sits down on the step as if her legs had gone.
+[flag folk_iccios=7] Iccios goes straight to the forge. His father is at the anvil, and doesn't stop hammering for a long time, because he can't see what he's doing.
+[flag folk_ateula=7] Ateula comes home, and Vellaunos stops being the chief of the elders for as long as it takes to hold his daughter.
+[flag folk_band=9, !flag band_one_out] The young men aren't with you. Somebody has to say where they are, and the people on the bank are looking at you.
+[flag folk_band=15] The young men aren't with you. They're at Bibracte, working off what Dannotalos says it cost him to call them Aedui.
+[flag folk_band=14] The young men aren't with you. They're in the house of Vettius's pen at Alesia, on your account.
+[flag folk_levy=9, !flag levy_one_out] The levy children aren't with you. Their families know before you say it.
+[companion theron] Theron looks at the rampart, and the forty houses, and the people on the bank, and says it's smaller than he'd pictured, and then that he didn't mean it like that.
+[companion cintillus] Cintillus stops on the road below the gate and takes off his Roman helmet, and holds it, as if he doesn't know where to put it.
+[companion gundo] Gundo looks up at the hills to the east and says nothing at all.
+[companion bitugenos] Bitugenos is already composing. You can see his lips move.
+[companion keeper_dog] The dog goes in first, as if it lived here, and finds the hearth.
+-> settle
+
+=== gate
+~ set home_back
+Brigodunon is where you left it, on its hill above the Oltis, with smoke coming out of the thatch. Somebody on the rampart sees you on the road and shouts, and by the time you reach the gate half the village is on the bank, counting what comes back.
+[flag folk_band=7] Brigodunon's young men come up the road behind you, the ones who marched with the relief. Their mothers count them on the bank, and get to ten, and then everybody is shouting at once.
+[!flag folk_band=7, flag band_one_out] One of the young men comes up the road behind you: the youngest. He doesn't say anything about the other nine, and nobody asks him, not in front of his mother.
+[flag folk_levy=7] The two children from the king's yard come in through the gate holding hands, and their families come down off the bank and take them, and don't let go.
+[!flag folk_levy=7, flag levy_one_out] One child comes home from the king's yard. One family comes down off the bank to take her. The other family stays on the bank.
+[flag folk_dubnacos=7] Dubnacos stops at the gate, as he stopped at it once before, and waits to be told he can come in. Vellaunos tells him.
+[flag folk_eponina=7] Your sister walks in through the gate beside you, and your mother sees her from the hall door, and sits down on the step as if her legs had gone.
+[flag folk_iccios=7] Iccios goes straight to the forge. His father is at the anvil, and doesn't stop hammering for a long time, because he can't see what he's doing.
+[flag folk_ateula=7] Ateula comes home, and Vellaunos stops being the chief of the elders for as long as it takes to hold his daughter.
+[flag folk_band=9, !flag band_one_out] The young men aren't with you. Somebody has to say where they are, and the people on the bank are looking at you.
+[flag folk_band=15] The young men aren't with you. They're at Bibracte, working off what Dannotalos says it cost him to call them Aedui.
+[flag folk_band=14] The young men aren't with you. They're in the house of Vettius's pen at Alesia, on your account.
+[flag folk_levy=9, !flag levy_one_out] The levy children aren't with you. Their families know before you say it.
+[companion theron] Theron looks at the rampart, and the forty houses, and the people on the bank, and says it's smaller than he'd pictured, and then that he didn't mean it like that.
+[companion cintillus] Cintillus stops on the road below the gate and takes off his Roman helmet, and holds it, as if he doesn't know where to put it.
+[companion gundo] Gundo looks up at the hills to the east and says nothing at all.
+[companion bitugenos] Bitugenos is already composing. You can see his lips move.
+[companion keeper_dog] The dog goes in first, as if it lived here, and finds the hearth.
+-> settle
+
+=== settle
+[flag folk_band=7] ~ set folk_band 6
+[flag folk_levy=7] ~ set folk_levy 6
+[flag folk_dubnacos=7] ~ set folk_dubnacos 6
+[flag folk_eponina=7] ~ set folk_eponina 6
+[flag folk_iccios=7] ~ set folk_iccios 6
+[flag folk_ateula=7] ~ set folk_ateula 6
+[flag folk_self=7] ~ set folk_self 6
+[flag stayed_home] -> stay_end
+~ set barred 0; set fame 0
+[flag hv_joined, !flag house_betrayed] ~ set barred 1
+[flag guest_murder] ~ set barred 1
+[renown >= 35] ~ add fame 1
+[renown >= 60] ~ add fame 1
+[flag exempt_named] ~ add fame 1
+[flag hv_escaped] ~ add fame 1
+[quest rout=done_ford] ~ add fame 1
+[quest sorties done] ~ add fame 1
+[flag house_betrayed] ~ add fame 1
+[quest house_alesia=raided] ~ add fame 1
+[flag barred=1] -> barred
+[flag fame>=2] -> sent
+-> taken
+
+=== stay_end
+~ set home_stayed
+-> end
+
+=== barred
+~ set home_barred
+Vellaunos comes down to the gate, but he doesn't open it. He talks to you through the gap between the leaves, the way you talk to a stranger.
+[flag hv_joined] "Men from here saw you at Alesia," he says. "At the house of Vettius's table, with its purse, buying Gauls off the soldiers by the rope. They told me before you got here. They walked faster than you."
+[flag guest_murder] "You killed a man under his own roof," he says. "The gods saw it, and so did everyone else, and the gods are the easier of the two to put off."
+"What you brought home, we'll keep. That isn't the same as keeping you." He looks at you a long time. "The gate's shut. Not for tonight. For good."
+
+Your mother comes down to the gate after him, and puts bread and a cloak through the gap, and doesn't say anything, because there's nothing she's allowed to say.
+-> end
+
+=== sent
+~ set home_sent
+Vellaunos opens the gate and takes you by the shoulders in front of everybody, and the village shouts. Then he takes you into the hall, and lets the door hide fall, and you know what he's going to say before he says it.
+
+"Everybody between here and the Arar knows your name," he says.
+[flag exempt_named] "It's on a Roman tablet at Alesia, I hear. In Roman letters. They'll read it."
+[flag hv_escaped] "Rome counts its captives. It'll have counted one short."
+"In the spring the legions come south. Caninius is wintering among the Ruteni already, a day's ride from here. They'll come asking for the men who stood at Alesia, by name, and a name everybody knows brings them straight to the gate." He doesn't look away. "Stay the winter. Then go. Go far."
+
+Your mother says nothing at all. She starts packing for you in the morning, a little every day, so it won't all be at once.
+[flag line_rewritten] And then, last, Vellaunos says: "And Brigodunon's on the house's book again, I'm told. At the usual interest." He doesn't say it's your fault. He doesn't have to.
+-> end
+
+=== taken
+Vellaunos opens the gate. Nobody makes a speech. Nobody outside these hills knows your name, which after a war is the best thing that can be said about anybody.
+
+In the hall he gives you a place by the fire, and your mother puts a bowl in your hands, and watches you eat it the way she used to when you were small.
+[flag line_rewritten] "Brigodunon's on the house's book again, I hear," Vellaunos says. "At the usual interest. We'll pay it. We've paid worse."
+"There's a farm on the south slope with nobody to work it," he says. "Stay."
+* "I'll stay." -> stay
+* "Not here. Not now. Maybe not ever." -> go
+
+=== stay
+~ set home_stayed
+You stay. In the spring you plough the south slope. Your hands remember how, after a while.
+-> end
+
+=== go
+~ set home_left
+"I know," Vellaunos says. "I could see it at the gate." He gives you his iron ring again, the worn one. "Show it to any Cadurci. They'll know you were ours."
+-> end
+
+=== end
+~ final
+~ ending endings/act3.json
+* Go on. -> END

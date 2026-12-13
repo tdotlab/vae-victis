@@ -1,21 +1,588 @@
 {
- "_comment": "Act III end slides (A3.5 starts it with the coffle; A3.6 fills it in): the first slide in each group whose conditions hold is shown (src/core/endings.gd). Opened by hv_coffle.dlg and the home-coming.",
+ "_comment": "Act III end slides, and the game's: the first slide in each group whose conditions hold is shown (src/core/endings.gd). Opened by brig_homecoming (the gate), hv_coffle (the road south) and act3_end (the snow). final: the title screen comes after.",
  "title": "Vae Victis",
  "button": "The end",
  "final": true,
  "slides": [
+  {
+   "group": "king",
+   "if": [
+    "item king_token"
+   ],
+   "title": "The king",
+   "text": "Vercingetorix came down from Alesia and gave himself up, and Caesar wrote it in a single word. Rome kept him six years in chains for a triumph, and walked him through the city in it in the summer of 46, and afterwards killed him. You still have half of his bronze boar. The other half was in his hand when he went down the hill."
+  },
+  {
+   "group": "king",
+   "if": [],
+   "title": "The king",
+   "text": "Vercingetorix came down from Alesia and gave himself up, and Caesar wrote it in a single word. The Greeks who told it later gave him a horse and his best armour and a ride round Caesar's chair; Caesar didn't bother. Rome kept him six years in chains for a triumph, and walked him through the city in it in the summer of 46, and afterwards killed him."
+  },
+  {
+   "group": "mandubii",
+   "if": [
+    "quest between=done_out"
+   ],
+   "title": "The Mandubii",
+   "text": "Some of the Mandubii got out through both of Caesar's rings in the dark, because you took them. They went west into the woods with nothing, and some of them reached the Lingones, and some didn't. They were the only people of Alesia that nobody counted."
+  },
+  {
+   "group": "mandubii",
+   "if": [
+    "quest wall_hungry=done_out"
+   ],
+   "title": "The Mandubii",
+   "text": "Twenty of the Mandubii went out through the Roman lines one night, the way you showed them, past sentries who had orders to let nobody in and had never been told about out. Nobody counted them, which is the only kind of freedom Alesia had left."
+  },
+  {
+   "group": "mandubii",
+   "if": [
+    "quest hungry_council=done_kept"
+   ],
+   "title": "The Mandubii",
+   "text": "The Mandubian craftsmen you argued for stayed inside the walls when the rest were driven out. They lived through the siege. At the surrender they were counted with everyone else, and their skills put them high on the soldiers' lists."
+  },
+  {
+   "group": "mandubii",
+   "if": [
+    "quest between=done_sold"
+   ],
+   "title": "The Mandubii",
+   "text": "The families the centurion took for silver went south as his property. They lived, and were sold, and lived, which is more than the people between the walls did."
+  },
+  {
+   "group": "mandubii",
+   "if": [
+    "quest wall_hungry=done_sold"
+   ],
+   "title": "The Mandubii",
+   "text": "Vesnius's families went south as his property, in the spring, with his share. They lived, and were sold, which is more than the people between the walls did."
+  },
+  {
+   "group": "mandubii",
+   "if": [
+    "quest between=done_fed"
+   ],
+   "title": "The Mandubii",
+   "text": "The food you brought down between the walls lasted until the end, which is all it had to do. Then the end came."
+  },
+  {
+   "group": "mandubii",
+   "if": [],
+   "title": "The Mandubii",
+   "text": "Caesar says the Mandubii came to his lines in tears and begged to be taken as slaves and fed, and that he put guards on the rampart and wouldn't let them in. He says nothing about what happened next. Dio says they died between the walls. Nobody counted them, because nobody owned them."
+  },
+  {
+   "group": "yard",
+   "if": [
+    "quest yard=done_released"
+   ],
+   "title": "The king's yard",
+   "text": "Brigodunon's two children rode out of Alesia with the king's cavalry, as messengers' boys, before the ring closed. The rest of the king's yard, the children of half of Gaul, came down the hill at the surrender and were counted with everyone else."
+  },
+  {
+   "group": "yard",
+   "if": [
+    "quest yard=done_out"
+   ],
+   "title": "The king's yard",
+   "text": "You took Brigodunon's two out of the king's yard at night, through both rings. The rest of the yard, the children of half of Gaul, came down the hill at the surrender and were counted with everyone else."
+  },
+  {
+   "group": "yard",
+   "if": [
+    "quest yard=done_stayed"
+   ],
+   "title": "The king's yard",
+   "text": "You stayed in the king's yard with the children until the end, and came down the hill with them, and stood with them at the tribune's table. It's the only promise anyone made in Alesia that was kept all the way."
+  },
+  {
+   "group": "yard",
+   "if": [
+    "flag levy_pledged"
+   ],
+   "title": "The king's yard",
+   "text": "The king's yard came down the hill at the surrender, the children of half of Gaul, and stood in rows at the tribune's table to be counted, and nobody there was anybody's hostage anymore. They were just booty."
+  },
+  {
+   "group": "relief",
+   "if": [
+    "quest rout=done_ford"
+   ],
+   "title": "The relief",
+   "text": "Brigodunon's young men got across the stream at the northern camp because somebody held the ford. Vercassivellaunus was taken alive in the rout, and most of his column with him. They weren't."
+  },
+  {
+   "group": "relief",
+   "if": [
+    "quest rout=done_woods"
+   ],
+   "title": "The relief",
+   "text": "Brigodunon's young men came out of the rout at the northern camp through the woods, in a line, holding each other's belts in the dark, while the German horse rode down the column on the open slope behind them."
+  },
+  {
+   "group": "relief",
+   "if": [
+    "quest rout=done_gundo"
+   ],
+   "title": "The relief",
+   "text": "At the northern camp Gundo called to his cousin's riders in their own tongue, and they let Brigodunon's young men go, and rode on to kill somebody else's."
+  },
+  {
+   "group": "relief",
+   "if": [
+    "quest rout=done_surrendered"
+   ],
+   "title": "The relief",
+   "text": "You gave Brigodunon's young men up to a Roman officer at the northern camp, and had them written down as Arverni. It was the fastest way to save them. It was also the plainest kind of surrender."
+  },
+  {
+   "group": "relief",
+   "if": [
+    "flag band_relief"
+   ],
+   "title": "The relief",
+   "text": "Brigodunon's young men marched to Alesia with the Arverni, under Vercassivellaunus, and were in the column at the northern camp when it broke. A quarter of a million men came to relieve Alesia, Caesar says. He counted them generously, and the dead more generously still."
+  },
+  {
+   "group": "relief",
+   "if": [
+    "quest summons=done_paid"
+   ],
+   "title": "The relief",
+   "text": "Brigodunon paid its share of the relief in silver and sent nobody. The silver went to Alesia. It didn't come back either."
+  },
+  {
+   "group": "relief",
+   "if": [
+    "quest summons=done_kept"
+   ],
+   "title": "The relief",
+   "text": "Brigodunon sent nobody to the relief of Alesia. The Cadurcan envoy wrote its name down. Nobody has ever come asking about the list, which is how it goes with lists, until it doesn't."
+  },
+  {
+   "group": "band",
+   "if": [
+    "flag folk_band=9",
+    "flag band_one_out"
+   ],
+   "title": "The war band",
+   "text": "One of Brigodunon's young men came home, the youngest, because Cintillus picked him off the rope. The other nine were sold south, as a lot, to a trader from Massilia, and went down the Rhodanus in a boat. One of them was heard of years later, on an estate near Capua. The rest weren't."
+  },
+  {
+   "group": "band",
+   "if": [
+    "flag folk_band=9"
+   ],
+   "title": "The war band",
+   "text": "Brigodunon's young men were sold south as a lot, ten on one rope, to a trader from Massilia, and went down the Rhodanus in a boat. One of them was heard of years later, on an estate near Capua. The rest weren't."
+  },
+  {
+   "group": "band",
+   "if": [
+    "flag folk_band=15"
+   ],
+   "title": "The war band",
+   "text": "Brigodunon's young men are Aedui now, on Dannotalos's tablet, and work his fields above Bibracte. He feeds them. He says they'll have worked off their freedom in a few years. He's said that to a lot of people."
+  },
+  {
+   "group": "band",
+   "if": [
+    "flag folk_band=14"
+   ],
+   "title": "The war band",
+   "text": "Brigodunon's young men are on the house of Vettius's book, on your account, and work where the house sends them. Nobody touches them. Nobody but you."
+  },
+  {
+   "group": "band",
+   "if": [
+    "flag folk_band=6"
+   ],
+   "title": "The war band",
+   "text": "Brigodunon's young men are home. In the evenings they sit by the gate and don't talk about Alesia, and the boys who were too young to go follow them about, and want to hear."
+  },
+  {
+   "group": "levy",
+   "if": [
+    "flag folk_levy=9",
+    "flag levy_one_out"
+   ],
+   "title": "The levy",
+   "text": "One of the two children from the king's yard came home. The other was sold with the soldiers' share, south, to Italy, and grew up in a Roman house speaking Latin, and forgot the word for home in the language of the Cadurci, and then forgot that it had been forgotten."
+  },
+  {
+   "group": "levy",
+   "if": [
+    "flag folk_levy=9"
+   ],
+   "title": "The levy",
+   "text": "The two children from the king's yard were sold south with the soldiers' share, to Italy. They grew up in a Roman house, speaking Latin. In time they forgot the word for home in the language of the Cadurci, and then they forgot that it had been forgotten."
+  },
+  {
+   "group": "levy",
+   "if": [
+    "flag folk_levy=15"
+   ],
+   "title": "The levy",
+   "text": "The two children from the king's yard are Aedui now, in Dannotalos's hall at Bibracte, where they wait at table. They're fed. They're nobody's."
+  },
+  {
+   "group": "levy",
+   "if": [
+    "flag folk_levy=14"
+   ],
+   "title": "The levy",
+   "text": "The two children from the king's yard are on the house of Vettius's book, on your account, against your share."
+  },
+  {
+   "group": "levy",
+   "if": [
+    "flag folk_levy=6"
+   ],
+   "title": "The levy",
+   "text": "The two children Brigodunon gave to the king came home. They don't play the hostage games anymore, the ones every child in Gaul played that year. Nobody else in the village plays them either."
+  },
+  {
+   "group": "dubnacos",
+   "if": [
+    "flag folk_dubnacos=9"
+   ],
+   "title": "Dubnacos",
+   "text": "Dubnacos was sold south, and got out of the coffle on the second night, and was caught on the third, and they made an example of him on the road. He'd have said it was a better end than the one they had planned for him."
+  },
+  {
+   "group": "dubnacos",
+   "if": [
+    "flag folk_dubnacos=15"
+   ],
+   "title": "Dubnacos",
+   "text": "Dubnacos worked one season on Dannotalos's land, called an Aeduan. Then he left one night with two of Dannotalos's horses, and wasn't called anything after that."
+  },
+  {
+   "group": "dubnacos",
+   "if": [
+    "flag folk_dubnacos=14"
+   ],
+   "title": "Dubnacos",
+   "text": "Dubnacos is on the house of Vettius's book, on your account. He doesn't talk to you anymore."
+  },
+  {
+   "group": "dubnacos",
+   "if": [
+    "flag folk_dubnacos=6"
+   ],
+   "title": "Dubnacos",
+   "text": "Dubnacos is home, the second time. He was an outlaw, and then a pardoned man, and then a captive of Rome, and now he's a man of Brigodunon who keeps the gate at night. Nobody asks him to. Nobody needs to."
+  },
+  {
+   "group": "sister",
+   "if": [
+    "flag folk_eponina=5"
+   ],
+   "title": "Your sister",
+   "text": "Your sister was still in the hostage house at Bibracte when the Aedui went back to Caesar that winter. What the Aedui held, they held for Rome again. She went where Rome said, and you never found out where."
+  },
+  {
+   "group": "sister",
+   "if": [
+    "flag folk_eponina=6"
+   ],
+   "title": "Your sister",
+   "text": "Your sister is home. She's nineteen. She bit a Roman once, through the glove, when she was nine. She'd do it again."
+  },
+  {
+   "group": "others",
+   "if": [
+    "flag folk_ateula=5"
+   ],
+   "title": "Ateula",
+   "text": "Ateula stayed at Bibracte, with the vergobret's rolls and the hostages of Gaul, and when the Aedui went back to Caesar she went with the rolls. Somebody had to keep them. She'd always thought it might as well be her."
+  },
+  {
+   "group": "others",
+   "if": [
+    "flag folk_iccios=5"
+   ],
+   "title": "Iccios",
+   "text": "Iccios was still in the hostage house at Bibracte when the Aedui went back to Caesar. A smith's boy is useful to anybody. He was useful to the Aedui, and then to Rome."
+  },
+  {
+   "group": "house",
+   "if": [
+    "flag house_void"
+   ],
+   "title": "The house of Vettius",
+   "text": "The quartermasters who sold Caesar's booty forward were sent back to Italy in disgrace, and the house of Vettius's contracts with the army were voided by the quaestor's clerk in a single afternoon. The house survived it. Houses do. But it never wrote Brigodunon's name again."
+  },
+  {
+   "group": "house",
+   "if": [
+    "flag purse_shut"
+   ],
+   "title": "The house of Vettius",
+   "text": "With its purse shut by the bankers of Massilia in front of the whole army, the house of Vettius bought nothing at Alesia. Its creditors took the rest in the winter. The book went to auction in Arelate with the furniture, and nobody bid for it."
+  },
+  {
+   "group": "house",
+   "if": [
+    "flag house_betrayed"
+   ],
+   "title": "The house of Vettius",
+   "text": "Everyone in the traders' camp at Alesia heard how the house of Vettius's own partner emptied its pen in the night. A house runs on its word, and on the word of the people it does business with. It ran on neither after that."
+  },
+  {
+   "group": "house",
+   "if": [
+    "quest house_alesia=raided"
+   ],
+   "title": "The house of Vettius",
+   "text": "The house of Vettius's pen at Alesia was emptied in a night, and what it had bought on credit it now owed for and didn't have. It went into the winter owing more than it ever would again."
+  },
+  {
+   "group": "house",
+   "if": [
+    "flag hv_joined"
+   ],
+   "title": "The house of Vettius",
+   "text": "The house of Vettius did well at Alesia. Its partner bought well, and the house wrote it all down, and in the spring opened a branch at Cabillonum with a bigger table."
+  },
+  {
+   "group": "house",
+   "if": [
+    "flag house_broken"
+   ],
+   "title": "The house of Vettius",
+   "text": "The house of Vettius was a tent and two freedmen at Alesia, and bought nobody. In the winter it went back to Italy, and its creditors had what was left."
+  },
+  {
+   "group": "house",
+   "if": [
+    "flag vettius_dead"
+   ],
+   "title": "The house of Vettius",
+   "text": "Hermeros ran the house at Alesia, and bought, and sent south what he bought, and kept the book well. He was bought himself once, at Delos, when he was eleven. He doesn't tell himself it's kinder. He tells himself it's business."
+  },
+  {
+   "group": "house",
+   "if": [],
+   "title": "The house of Vettius",
+   "text": "The house of Vettius bought at Alesia by the hundred, and sent its coffles south before the snow, and paid its debts in Massilia in the spring with a little left over. Vettius believes, still, that he was the humane option. He has the accounts to prove it."
+  },
+  {
+   "group": "dannotalos",
+   "if": [
+    "flag dan_exposed"
+   ],
+   "title": "Dannotalos",
+   "text": "Half of Dannotalos's Aedui went back on the soldiers' ropes the day you told the tribune what they were. He went home to Bibracte with the other half, and wrote down what you'd done, and he's a patient man."
+  },
+  {
+   "group": "dannotalos",
+   "if": [
+    "flag dan_claimed"
+   ],
+   "title": "Dannotalos",
+   "text": "Dannotalos went home from Alesia with more Aedui than he'd brought, and Brigodunon's among them. The vergobret thanked him for his care of the people. Everybody at Bibracte knew what that meant, and thanked him too."
+  },
+  {
+   "group": "dannotalos",
+   "if": [
+    "flag dannotalos_rises"
+   ],
+   "title": "Dannotalos",
+   "text": "Dannotalos came home from Alesia with a column of Aedui that had been Mandubii and Lingones and Senones the week before, and nobody at Bibracte asked. He's a great man among the Aedui now. Rome finds him very useful."
+  },
+  {
+   "group": "cintillus",
+   "if": [
+    "flag cint_took_self"
+   ],
+   "title": "Cintillus",
+   "text": "Cintillus's one captive was you. He never said a word about it afterwards, and he took his share of nothing else. He served his twenty-five years with the auxiliaries and got his citizenship on a bronze tablet, and went home to a country that had stopped being the one he left."
+  },
+  {
+   "group": "cintillus",
+   "if": [
+    "flag cint_one_used"
+   ],
+   "title": "Cintillus",
+   "text": "Cintillus took one captive at Alesia, the one you named, and walked them to the road and cut the rope. He took his share of nothing else. He served out his years in the auxiliaries and got his citizenship on a bronze tablet."
+  },
+  {
+   "group": "cintillus",
+   "if": [
+    "companion cintillus"
+   ],
+   "title": "Cintillus",
+   "text": "Cintillus still walks behind you and watches the road. He's let his hair grow. He has stopped answering to the Roman name."
+  },
+  {
+   "group": "cintillus",
+   "if": [
+    "flag cint_standards"
+   ],
+   "title": "Cintillus",
+   "text": "Cintillus went back to the standards and served out his years in the auxiliaries, and got his citizenship on a bronze tablet, and his sons have Roman names."
+  },
+  {
+   "group": "theron",
+   "if": [
+    "flag theron_paid_you"
+   ],
+   "title": "Theron",
+   "text": "Theron went home to Massilia in the spring, and sent you, every year after, a reckoning of what you owed him for the counting pen, with interest, in Greek. He never collected. That wasn't what it was for."
+  },
+  {
+   "group": "theron",
+   "if": [
+    "companion theron"
+   ],
+   "title": "Theron",
+   "text": "Theron is still with you, and is writing a book about the Gauls. He says it's for the Greeks, who think the Gauls are all the same. He's only got as far as the chapter on the Cadurci."
+  },
+  {
+   "group": "gundo",
+   "if": [
+    "quest way_home=done_rejoined"
+   ],
+   "title": "Gundo",
+   "text": "Gundo rode home across the Rhine the easy way, in a Roman saddle, with Caesar's pay in his belt. His cousin says he's quiet now, and looks west in the evenings."
+  },
+  {
+   "group": "gundo",
+   "if": [
+    "quest way_home=done_east"
+   ],
+   "title": "Gundo",
+   "text": "Gundo went east on foot, through the Sequani, the hard way. Nobody ever heard if he got there. He owed nobody. It was the only thing he'd wanted."
+  },
+  {
+   "group": "gundo",
+   "if": [
+    "quest way_home=done_sold"
+   ],
+   "title": "Gundo",
+   "text": "Gundo sold you for the bounty and rode home on it. Somewhere across the Rhine there's a German with a good horse who doesn't talk about where he got it."
+  },
+  {
+   "group": "gundo",
+   "if": [
+    "companion gundo"
+   ],
+   "title": "Gundo",
+   "text": "Gundo is still with you. He says the Rhine will be there next year. He's been saying it for a while."
+  },
+  {
+   "group": "bitugenos",
+   "if": [
+    "companion bitugenos"
+   ],
+   "title": "Bitugenos",
+   "text": "Bitugenos made a song about Alesia, and in it the king rode out of the gate in his best armour and circled Caesar's chair on his horse before he threw down his arms. You were there. That isn't how it happened. Everybody sings it his way."
+  },
+  {
+   "group": "dog",
+   "if": [
+    "companion keeper_dog"
+   ],
+   "title": "The dog",
+   "text": "The dog from the Bone Field is old now, and sleeps in the sun by the gate, and growls at Romans, and the Aedui, and the man who comes about the tax."
+  },
   {
    "group": "player",
    "if": [
     "flag coffle_end"
    ],
    "title": "You",
-   "text": "You were sold at Massilia in the winter, to a man who owned a farm in Etruria, and you worked his vines until you couldn't. Nobody at Brigodunon ever knew which road you took. Your name is in a trader's book somewhere, spelled wrong."
+   "text": "You were sold at Massilia in the winter, to a man who owned vines in Etruria, and you worked them until you couldn't. Nobody at Brigodunon ever knew which road you took. Your name is in a trader's book somewhere, spelled wrong."
   },
   {
    "group": "player",
+   "if": [
+    "flag winter_end"
+   ],
    "title": "You",
-   "text": "You went home from Alesia by the long road, the way everybody did who could."
+   "text": "The snow found you on the road, a long way from Brigodunon, and you wintered where it found you. What you did in the spring is your own story."
+  },
+  {
+   "group": "player",
+   "if": [
+    "flag home_barred"
+   ],
+   "title": "You",
+   "text": "Brigodunon's gate stayed shut to you. You went south, over the hills, to the Province, where nobody asks a man where he was at Alesia, because everybody there knows which side they were on."
+  },
+  {
+   "group": "player",
+   "if": [
+    "flag home_sent"
+   ],
+   "title": "You",
+   "text": "You stayed the winter at Brigodunon, and went in the spring, before the legions came looking. Your name went on without you: the Cadurcan who stood at Alesia. They sang it at Brigodunon for years, quietly, when there were no strangers in the hall."
+  },
+  {
+   "group": "player",
+   "if": [
+    "flag stayed_home"
+   ],
+   "title": "You",
+   "text": "You never went to Alesia. You were at Brigodunon when the news came, and when the people came home in ones and twos, and when they didn't. Somebody had to be."
+  },
+  {
+   "group": "player",
+   "if": [
+    "flag home_stayed"
+   ],
+   "title": "You",
+   "text": "You stayed at Brigodunon, and ploughed the south slope, and married, and grew old enough to bore the young men about Alesia. Nobody outside the hills ever knew your name. That was the point."
+  },
+  {
+   "group": "player",
+   "if": [
+    "flag home_left"
+   ],
+   "title": "You",
+   "text": "You went from Brigodunon with Vellaunos's ring, and walked out of the story. Somewhere there's a Cadurcan who stood at Alesia and never says so."
+  },
+  {
+   "group": "player",
+   "if": [],
+   "title": "You",
+   "text": "You came through Alesia. That's more than most."
+  },
+  {
+   "group": "uxellodunum",
+   "if": [
+    "flag home_stayed"
+   ],
+   "title": "Uxellodunum",
+   "text": "In the summer of the next year Lucterius came through the hills with Drappes, gathering men, and shut himself up in Uxellodunum, a town of his own clients a few days from Brigodunon, and Rome came after him. You were at Brigodunon when the news came that the spring under the town had dried up, because Caesar's sappers had tunnelled to it, and the defenders took it as the gods' verdict and surrendered. Caesar let them live, and cut off the hands of every man who had carried a weapon. For years afterwards men with no hands came up the road to Brigodunon, begging, and you gave them what you could."
+  },
+  {
+   "group": "uxellodunum",
+   "if": [],
+   "title": "Uxellodunum",
+   "text": "In the summer of the next year Lucterius came through the hills with Drappes, gathering men, and shut himself up in Uxellodunum, a town of his own clients, a few days from Brigodunon. Rome came after him. Caesar's sappers tunnelled to the spring under the town and drained it, and the defenders took the dried spring as the gods' verdict, and surrendered. Caesar let them live, and cut off the hands of every man who had carried a weapon, so that everyone in Gaul would see them. Drappes starved himself in chains. Lucterius ran, and an Arvernian gave him up."
+  },
+  {
+   "group": "brigodunon",
+   "if": [
+    "flag folk_line=11"
+   ],
+   "title": "Brigodunon",
+   "text": "When Rome settled the Cadurci after Uxellodunum, the house of Vettius's man came with the settlement, and a copy of the book. Brigodunon was in it, sold forward in a war that was over, and now the paper was good. The house collected that autumn: forty families, at a fair price, on a contract signed before you were born to the war. Rome writes everything down."
+  },
+  {
+   "group": "brigodunon",
+   "if": [],
+   "title": "Brigodunon",
+   "text": "When Rome settled the Cadurci after Uxellodunum, Brigodunon wasn't on anybody's book. The surveyors counted it as a hill fort of the Cadurci, forty houses above the Oltis, and taxed it, and moved on. Nobody in Rome ever knew its name. In a war, that's the best thing that can happen to a village."
+  },
+  {
+   "group": "end",
+   "if": [],
+   "title": "Vae victis",
+   "text": "Woe to the conquered. A Gaul said it first, at Rome, more than three hundred years before Alesia, when he threw his sword onto the scales where the Romans were weighing out their ransom. Rome remembered it."
   }
  ]
 }

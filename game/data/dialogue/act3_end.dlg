@@ -1,0 +1,13 @@
+// The end by winter (A3.6): opened at the first quiet moment once act3_over is
+// set (the snow, day 320; see story.json act_ends) if the game hasn't ended at
+// Brigodunon's gate or on the road south.
+@speaker Winter
+=== start
+[quest alesia active] ~ quest alesia done done
+~ set winter_end
+The snow comes down on the hills, and the roads close, and the war is over for the year. Caesar is at Bibracte among the Aedui. The legions are in their winter camps, among the Sequani and the Remi and the Bituriges and the Ruteni. The Senate in Rome has voted twenty days of thanksgiving.
+
+Wherever you are when the snow comes, that's where it finds you.
+~ final
+~ ending endings/act3.json
+* Go on. -> END
