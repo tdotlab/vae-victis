@@ -19,6 +19,8 @@ class ErrorCounter extends Logger:
 
 
 func _initialize() -> void:
+	# Let the autoloads start, so tests can put a real map in the tree.
+	await process_frame
 	var errors := ErrorCounter.new()
 	OS.add_logger(errors)
 	var only := ""
@@ -52,7 +54,8 @@ func _initialize() -> void:
 			var inst = script.new()
 			inst.current_test = "%s::%s" % [f.get_basename(), m]
 			var before := errors.count
-			inst.call(m)
+			# A test may wait on frames (test_live_map.gd plays on a real map).
+			await inst.call(m)
 			total += 1
 			if errors.count > before:
 				inst.failures.append("%s: script error: %s" % [inst.current_test, errors.last])

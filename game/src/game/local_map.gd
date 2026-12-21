@@ -304,6 +304,12 @@ func _spawn_actors() -> void:
 	player.look = {"tunic": "#3f6f8a", "cloak": "#5a4a30", "hair": "#6a4a2a" if gs.player.sex == "m" else "#8a5a2a"}
 	var entry := gs.entry if map.has_mark(gs.entry) else "start"
 	player.cell = map.mark(entry)
+	# A game saved by hand opens where the player stood, not at the way in.
+	if gs.spot.size() == 2:
+		var c := Vector2i(int(gs.spot[0]), int(gs.spot[1]))
+		if map.is_walkable(c):
+			player.cell = c
+	gs.spot = []
 	actors.append(player)
 	# Map NPCs. One who travels with the player comes in as a companion below.
 	var with_player := {}
@@ -609,6 +615,7 @@ func _explore_click(c: Vector2i) -> void:
 
 func _approach_and(target: Vector2i, then: Callable) -> void:
 	if Hex.distance(player.cell, target) <= 1:
+		_stop_walking()
 		then.call()
 		return
 	var path := Pathfinder.find_path(map, player.cell, target, occupied(player), 400, true)
@@ -616,6 +623,13 @@ func _approach_and(target: Vector2i, then: Callable) -> void:
 		Game.say("You can't reach that.")
 		return
 	_walk_player(path, then)
+
+
+## Drops the walk in progress, if any, and whatever was to follow it.
+func _stop_walking() -> void:
+	_move_token += 1
+	player.remove_meta("walking")
+	busy = false
 
 
 func _walk_player(path: Array[Vector2i], then: Callable = Callable()) -> void:
@@ -633,14 +647,14 @@ func _walk_player(path: Array[Vector2i], then: Callable = Callable()) -> void:
 		_after_player_step()
 		if trap_step(player):
 			break
-		if combat.active or _leaving:
+		if combat.active or modal_open or _leaving:
 			break
 	if token != _move_token:
 		return
 	player.remove_meta("walking")
 	busy = false
 	_update_preview()
-	if not combat.active and not _leaving and then.is_valid():
+	if not combat.active and not modal_open and not _leaving and then.is_valid():
 		then.call()
 
 
@@ -959,9 +973,7 @@ func _check_detection() -> void:
 	for a in actors:
 		if a.hostile and a.is_active() and can_see(a, player):
 			Game.say("%s has spotted you!" % a.display_name(), "bad")
-			_move_token += 1
-			player.remove_meta("walking")
-			busy = false
+			_stop_walking()
 			combat.start_combat(a)
 			return
 
@@ -985,9 +997,7 @@ func _check_triggers(c: Vector2i) -> void:
 		if t.has("set_flag"):
 			Game.state.set_flag(t["set_flag"])
 		if t.has("dialogue"):
-			_move_token += 1
-			player.remove_meta("walking")
-			busy = false
+			_stop_walking()
 			open_dialogue(t["dialogue"], null)
 
 
@@ -1116,8 +1126,10 @@ func quick_save(slot: String = "quick") -> void:
 		Game.say("You can't save during a fight.")
 		return
 	save_map_state()
+	Game.state.spot = [player.cell.x, player.cell.y]
 	if Game.save_game(slot):
 		Game.say("Game saved.", "good")
+	Game.state.spot = []
 
 
 ## Called by dialogue and combat when an NPC's state changes in a way the map

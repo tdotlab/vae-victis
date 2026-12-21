@@ -2,6 +2,13 @@
 
 Newest first. Each entry: the decision, and why.
 
+## 2026-12-21 (audit)
+
+- **An essential NPC who is beaten stops being hostile when the fight ends.** They came round at 1 HP still hostile and started the same fight again, forever. Now they've had enough, as the loser of a duel has.
+- **Out of arrows is not out of the fight.** A fighter with nothing left to shoot puts the bow up (1 AP) for a hand weapon from the pack, or fists. They used to stand idle.
+- **A save by hand keeps the player's place; an autosave keeps the way in.** Reopening at the entry mark put a player who saved across a ditch back on the wrong side of it.
+- **Some tests play on a real map.** The runner waits on tests that wait on frames, so `test_live_map.gd` can click, walk and fight. The rules tests alone let a fight nobody could walk in stay green for a week.
+
 ## 2026-12-13 (Act III, the end, A3.6)
 
 - **The winter moved from day 300 to day 320.** The walk from Alesia to Brigodunon measured 210 to 260 game hours; with the coffles leaving on day 290, a day-300 deadline would have ended most honest games on the road. Day 300 keeps the news (winter quarters, the thanksgiving); the snow on day 320 ends it.

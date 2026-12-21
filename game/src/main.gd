@@ -41,7 +41,19 @@ func _ready() -> void:
 
 
 func _on_screen(screen: String, args: Dictionary) -> void:
+	if screen == "load":
+		# Load first: a slot that is empty or damaged leaves the player where
+		# they are, not at the title with the running game gone.
+		if Game.load_game(args.get("slot", "quick")):
+			_on_screen("map" if Game.state.map_id != "" else "world", {})
+			Game.say("Game loaded.", "good")
+		elif _screen == null:
+			_on_screen("title", {})
+		return
 	if _screen:
+		# It lives until the end of the frame: stop it now, so an old map can't
+		# spend a scene or a day's news of the game that was just loaded.
+		_screen.process_mode = Node.PROCESS_MODE_DISABLED
 		_screen.queue_free()
 		_screen = null
 	match screen:
@@ -61,13 +73,6 @@ func _on_screen(screen: String, args: Dictionary) -> void:
 			var t2 := TextScreen.new()
 			t2.args = {"title": "Vae victis", "text": args.get("text", ""), "next": "title", "button": "Return to the title"}
 			_screen = t2
-		"load":
-			if Game.load_game(args.get("slot", "quick")):
-				_on_screen("map" if Game.state.map_id != "" else "world", {})
-				Game.say("Game loaded.", "good")
-			else:
-				_on_screen("title", {})
-			return
 		_:
 			push_error("Unknown screen " + screen)
 			_screen = TitleScreen.new()

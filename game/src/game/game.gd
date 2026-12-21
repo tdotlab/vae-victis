@@ -136,18 +136,25 @@ func save_game(slot: String = "quick") -> bool:
 	if state == null:
 		return false
 	DirAccess.make_dir_recursive_absolute(save_dir)
-	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
-	if f == null:
-		say("Could not save the game.", "bad")
-		return false
 	var d := state.to_dict()
 	d["meta"] = {
 		"name": state.player.name, "level": state.player.level,
 		"day": state.day(), "date": state.date_text(), "place": place,
 		"saved_at": int(Time.get_unix_time_from_system()),
 	}
-	f.store_string(JSON.stringify(d, "	"))
-	f.close()
+	# Written beside the old save and then moved over it, so a full disk or a
+	# crash half way leaves the old one whole.
+	var path := _save_path(slot)
+	var f := FileAccess.open(path + ".tmp", FileAccess.WRITE)
+	var ok := f != null and f.store_string(JSON.stringify(d, "	"))
+	if f != null:
+		f.flush()
+		ok = ok and f.get_error() == OK
+		f.close()
+	if not ok or DirAccess.rename_absolute(path + ".tmp", path) != OK:
+		DirAccess.remove_absolute(path + ".tmp")
+		say("Could not save the game.", "bad")
+		return false
 	return true
 
 
@@ -168,9 +175,10 @@ func has_save(slot: String = "quick") -> bool:
 func load_game(slot: String = "quick") -> bool:
 	var path := _save_path(slot)
 	if not FileAccess.file_exists(path):
+		say(String(DB.story().get("saves", {}).get("none", "There is no save there.")), "bad")
 		return false
 	var d = _read(path)
-	if not d is Dictionary:
+	if not _whole(d):
 		say("That save is damaged.", "bad")
 		return false
 	state = GameState.from_dict(d)
@@ -199,7 +207,7 @@ func save_info(slot: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var d = _read(path)
-	if not d is Dictionary or not d.has("player"):
+	if not _whole(d):
 		return {"slot": slot, "damaged": true, "saved_at": 0}
 	var m: Dictionary = d.get("meta", {}).duplicate()
 	if m.is_empty():
@@ -223,6 +231,11 @@ func newest_save() -> String:
 			best_t = int(info.get("saved_at", 0))
 			best = slot
 	return best
+
+
+## True if what a save file held can be a game: JSON alone isn't enough.
+static func _whole(d: Variant) -> bool:
+	return d is Dictionary and d.get("player") is Dictionary and not d["player"].is_empty()
 
 
 ## A save file's contents, or null if it isn't JSON (quietly: a damaged save
