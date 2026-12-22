@@ -113,3 +113,45 @@ func _stamp(slot: String, t: int) -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
+
+
+func test_json_that_is_not_a_game_is_damaged() -> void:
+	_setup()
+	DirAccess.make_dir_recursive_absolute(DIR)
+	for text in ["{}", "[]", "{\"player\": 3}", "{\"player\": {}}"]:
+		var f := FileAccess.open(DIR + "/slot2.json", FileAccess.WRITE)
+		f.store_string(text)
+		f.close()
+		check(g.save_info("slot2").get("damaged", false), "shown as damaged: " + text)
+		var before: GameState = g.state
+		check(not g.load_game("slot2"), "won't load: " + text)
+		check(g.state == before, "the running game is untouched")
+	_teardown()
+
+
+func test_a_save_that_fails_leaves_the_old_one() -> void:
+	_setup()
+	g.save_game("slot1")
+	# Something in the way of the new file: a folder where it would be written.
+	DirAccess.make_dir_absolute(DIR + "/slot1.json.tmp")
+	g.state.player.name = "Somebody else"
+	check(not g.save_game("slot1"), "says it failed")
+	DirAccess.remove_absolute(DIR + "/slot1.json.tmp")
+	eq(g.save_info("slot1").get("name"), "Ambiorix", "the old save is whole")
+	_teardown()
+
+
+func test_loading_an_empty_slot_keeps_the_screen() -> void:
+	var old_dir: String = Game.save_dir
+	var tree: SceneTree = Engine.get_main_loop()
+	Game.save_dir = DIR + "_none"
+	var main: Node = load("res://src/main.gd").new()
+	tree.root.add_child(main)
+	await tree.process_frame
+	var before: Node = main.current_screen()
+	Game.goto("load", {"slot": "quick"})
+	await tree.process_frame
+	check(main.current_screen() == before and is_instance_valid(before), "still on the same screen")
+	main.queue_free()
+	await tree.process_frame
+	Game.save_dir = old_dir

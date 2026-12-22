@@ -197,12 +197,12 @@ func _hears_friends(a: Actor, fighters: Array) -> bool:
 	return false
 
 
+## Readies someone for the fight. Their place in the turn order is the
+## caller's to give: adding them here too gave latecomers two turns a round.
 func _join(a: Actor) -> void:
 	a.in_combat = true
 	a.bonus_defense = 0
 	a.morale = 100
-	if not order.has(a) and active and order.size() > 0:
-		order.append(a)
 
 
 func _end_combat() -> void:
@@ -225,6 +225,11 @@ func _end_combat() -> void:
 		a.ap = 0
 		if a.unconscious and not a.dead:
 			a.unconscious = false
+		if a.has_meta("beaten"):
+			# Someone history needs, beaten: they come round, but they've had
+			# enough. Left hostile they would start the same fight again.
+			a.remove_meta("beaten")
+			a.hostile = false
 		if a.has_meta("broken"):
 			a.remove_meta("broken")
 	_note_wiped_factions()
@@ -406,7 +411,7 @@ func on_click(c: Vector2i, button: int) -> void:
 	if button == MOUSE_BUTTON_RIGHT:
 		map.examine(c)
 		return
-	if not map.is_walkable(c) and Hex.distance(map.player.cell, c) <= 1 and map.player.ap >= 4:
+	if not map.map.is_walkable(c) and Hex.distance(map.player.cell, c) <= 1 and map.player.ap >= 4:
 		if map.try_fill(c):
 			map.player.ap -= 4
 			map.hud.refresh()
@@ -458,7 +463,10 @@ func player_attack(target: Actor, aim: String) -> void:
 	if not active:
 		return
 	if _fight_over():
-		_end_combat()
+		if not battle.is_empty():
+			_battle_end("won")
+		else:
+			_end_combat()
 		_player_done.emit()
 
 
@@ -560,6 +568,7 @@ func attack(att: Actor, def: Actor, w: Dictionary, aim: String = "torso") -> voi
 		def.sheet.hp = 1
 		def.unconscious = true
 		def.set_meta("wake_round", round_no + 1000)
+		def.set_meta("beaten", true)
 		Game.say("%s goes down and doesn't get up." % whom)
 		return
 	if def.sheet.hp <= 0:
@@ -694,6 +703,11 @@ func _ai_turn(a: Actor) -> void:
 		var dist := Hex.distance(a.cell, t.cell)
 		# Throw a javelin first if one is carried and the target is not yet in reach.
 		var w := a.sheet.weapon_def()
+		if not CombatRules.has_ammo(a, w):
+			# Nothing left to shoot: a blade if they carry one, or their hands.
+			CombatRules.put_up_empty(a)
+			a.ap -= 1
+			continue
 		var throw_w := _throwable(a)
 		if not throw_w.is_empty() and dist >= 2 and dist <= CombatRules.weapon_range(throw_w) \
 				and map.map.has_line_of_sight(a.cell, t.cell) and CombatRules.attack_ap(throw_w, false) <= a.ap:

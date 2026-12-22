@@ -18,6 +18,7 @@ var standing: Dictionary = {}  # faction -> int
 var opinion: Dictionary = {}   # companion uid -> what they think of the player (Companions)
 var map_id := ""
 var entry := "start"           # mark name to place the player on map entry
+var spot: Array = []           # [x, y] where the player stood on a save by hand; used up by the map a load opens
 var map_states: Dictionary = {}  # map id -> {"actors": {uid: state}, "containers": {...}, "taken": [...]}
 var world_pos := Vector2i.ZERO
 var known_locations: Array = []
@@ -91,7 +92,7 @@ func to_dict() -> Dictionary:
 		"companions": companions,
 		"flags": flags, "quests": quests, "quest_log": quest_log,
 		"minutes": minutes, "honor": honor, "renown": renown,
-		"standing": standing, "opinion": opinion, "map_id": map_id, "entry": entry,
+		"standing": standing, "opinion": opinion, "map_id": map_id, "entry": entry, "spot": spot,
 		"map_states": map_states,
 		"world_pos": [world_pos.x, world_pos.y],
 		"known_locations": known_locations, "titles": titles,
@@ -118,6 +119,7 @@ static func from_dict(d: Dictionary) -> GameState:
 		g.opinion[k] = int(g.opinion[k])
 	g.map_id = d.get("map_id", "")
 	g.entry = d.get("entry", "start")
+	g.spot = d.get("spot", [])
 	g.map_states = d.get("map_states", {})
 	var wp: Array = d.get("world_pos", [0, 0])
 	g.world_pos = Vector2i(int(wp[0]), int(wp[1]))

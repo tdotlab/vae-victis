@@ -28,6 +28,17 @@ static func has_ammo(a: Actor, w: Dictionary) -> bool:
 	return true
 
 
+## Puts away a weapon with nothing left to shoot and takes up a hand weapon
+## from the pack, or nothing (fists) if there is none.
+static func put_up_empty(a: Actor) -> void:
+	a.sheet.unequip("weapon")
+	for id in a.sheet.inventory.ids():
+		var d := DB.item(id)
+		if d.get("type", "") == "weapon" and not is_ranged(d):
+			a.sheet.equip(id)
+			return
+
+
 ## Percent chance to hit, 0 if impossible (out of range).
 static func hit_chance(att: Actor, def: Actor, w: Dictionary, dist: int, aim: String = "torso", cover: int = 0) -> int:
 	if dist > weapon_range(w):
